@@ -1,0 +1,28 @@
+# laptop_charger: the perturbation protocol. DRAFT (2026-11-14). Applied by hoigenbench.taskkit.perturb (the
+# planned plug in scene.pending_objects moves too). The OFFICIAL score is task.yaml's start; the PERTURBED score is the
+# mean (and minimum) over the 8 scoring starts; the 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the laptop (dx, dy in [-3, +3] cm, yaw in [-10, +10] deg: a laptop squared to the desk edge varies less
+# than a loose remote; its front edge stays >= 1 cm onto the table) and the plug (dx, dy in [-3, +3] cm, yaw +-20 deg).
+# Furniture and the body never move. Fixed numbers drawn once with numpy default_rng(98) (scoring) and
+# default_rng(1098) (held out), order: laptop dx, dy, yaw, plug dx, dy, yaw.
+official: {laptop: {on_table: [0.08, 0.15]}, plug: {pos: [-0.17, 0.12, 0.74325], yaw_deg: 0}}
+ranges: {laptop: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-10, 10]},
+         plug: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}}
+scoring:
+  - {id: s1, moves: {laptop: {dx: +0.027, dy: +0.021, dyaw_deg: -9}, plug: {dx: -0.013, dy: -0.025, dyaw_deg: -6}}}
+  - {id: s2, moves: {laptop: {dx: -0.013, dy: -0.027, dyaw_deg: -4}, plug: {dx: -0.006, dy: -0.021, dyaw_deg: -19}}}
+  - {id: s3, moves: {laptop: {dx: -0.015, dy: -0.006, dyaw_deg: -2}, plug: {dx: +0.026, dy: +0.010, dyaw_deg: +3}}}
+  - {id: s4, moves: {laptop: {dx: -0.013, dy: -0.028, dyaw_deg: -4}, plug: {dx: -0.013, dy: -0.006, dyaw_deg: +18}}}
+  - {id: s5, moves: {laptop: {dx: +0.022, dy: -0.005, dyaw_deg: -4}, plug: {dx: +0.023, dy: -0.010, dyaw_deg: +16}}}
+  - {id: s6, moves: {laptop: {dx: -0.028, dy: +0.002, dyaw_deg: -0}, plug: {dx: -0.021, dy: -0.027, dyaw_deg: -7}}}
+  - {id: s7, moves: {laptop: {dx: -0.025, dy: -0.022, dyaw_deg: +9}, plug: {dx: +0.005, dy: +0.004, dyaw_deg: -4}}}
+  - {id: s8, moves: {laptop: {dx: +0.025, dy: -0.014, dyaw_deg: +1}, plug: {dx: -0.026, dy: +0.002, dyaw_deg: +8}}}
+held_out:
+  - {id: h1, moves: {laptop: {dx: +0.001, dy: -0.008, dyaw_deg: +8}, plug: {dx: +0.002, dy: +0.013, dyaw_deg: +17}}}
+  - {id: h2, moves: {laptop: {dx: +0.020, dy: -0.023, dyaw_deg: +3}, plug: {dx: -0.008, dy: +0.019, dyaw_deg: -20}}}
+  - {id: h3, moves: {laptop: {dx: -0.019, dy: -0.007, dyaw_deg: -7}, plug: {dx: -0.021, dy: +0.011, dyaw_deg: +15}}}
+  - {id: h4, moves: {laptop: {dx: +0.013, dy: +0.007, dyaw_deg: -9}, plug: {dx: -0.024, dy: -0.019, dyaw_deg: -5}}}
+  - {id: h5, moves: {laptop: {dx: +0.022, dy: +0.025, dyaw_deg: +2}, plug: {dx: +0.004, dy: -0.018, dyaw_deg: -11}}}
+  - {id: h6, moves: {laptop: {dx: +0.021, dy: +0.008, dyaw_deg: +8}, plug: {dx: -0.025, dy: -0.024, dyaw_deg: +20}}}
+  - {id: h7, moves: {laptop: {dx: +0.003, dy: -0.012, dyaw_deg: -9}, plug: {dx: -0.023, dy: -0.021, dyaw_deg: -3}}}
+  - {id: h8, moves: {laptop: {dx: +0.012, dy: +0.026, dyaw_deg: +7}, plug: {dx: +0.014, dy: +0.007, dyaw_deg: +18}}}

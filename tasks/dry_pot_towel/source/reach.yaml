@@ -1,0 +1,24 @@
+# Contacts the text implies (world frame, m), for hoigenbench.taskkit.reach (seated_reach.Contact fields).
+# Scene: drainer x -0.374..0.074, y 0.15..0.501 (walls to z 0.844); the pot upside down on its wires (origin
+# (-0.15, 0.28, 0.870)), handle pointing -y, handle centre (-0.15, 0.106, 0.783); towel bar axis y -0.04, z 0.69,
+# x 0.16..0.61, the towel hanging over it (x 0.182..0.588, down to z ~0.38).
+contacts:
+  # 1) the right hand takes the towel where it hangs over the bar (a pinch / handful of the outer layer below the bar)
+  - {cid: take_towel_at_bar, side: R, kind: pinch, p: [0.38, -0.06, 0.66], n: [0, 1, 0], f: [0, 0, -1]}
+  # 2) the left hand takes the pot by its stick handle in the drainer (overhand power grasp; the handle runs -y, 15 deg down)
+  - {cid: grasp_pot_handle_rack, side: L, kind: power, p: [-0.15, 0.106, 0.783], n: [0, 0, -1], t: [0, -0.966, -0.259], r: 0.012}
+  # 3) drying: the pot held up in front by the left hand (handle grip), the right hand wiping with the towel
+  - {cid: hold_pot_drying, side: L, kind: power, p: [-0.12, 0.10, 0.93], n: [0, 0, -1], t: [0, -1, 0], r: 0.012}
+  - {cid: dry_outside_base, side: R, kind: palm, p: [0.0, 0.27, 0.99], n: [0, 0, -1], f: [0, 1, 0], pair: hold_pot_drying}
+  - {cid: dry_outside_near_wall, side: R, kind: palm, p: [0.0, 0.17, 0.95], n: [0, 1, 0], f: [0, 0, 1], pair: hold_pot_drying}
+  - {cid: dry_inside_floor, side: R, kind: palm, p: [0.0, 0.27, 0.90], n: [0, 0, -1], f: [0, 1, 0], pair: hold_pot_drying}
+  # the far inner wall: the left hand tips the pot toward the person (opening facing the right hand); a flat palm at
+  # (0, 0.33, 0.93) facing +y was class C (first run): the text says the pot is tipped toward the person
+  - {cid: dry_inside_far_wall, side: R, kind: palm, p: [0.0, 0.29, 0.94], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707], pair: hold_pot_drying}
+  # 4) the pot set down upright on the table in front (handle toward the person), left hand on the handle
+  - {cid: set_pot_on_table, side: L, kind: power, p: [0.05, 0.126, 0.826], n: [0, 0, -1], t: [0, -0.966, 0.259], r: 0.012}
+  # 5) the right hand lays the towel back over the bar (fingers over the bar's top)
+  - {cid: hang_towel_over_bar, side: R, kind: pinch, p: [0.385, -0.04, 0.72], n: [0, 0, -1], f: [0, 1, 0]}
+boxes:
+  - {name: dish_rack, lo: [-0.374, 0.150, 0.74], hi: [0.074, 0.501, 0.844]}
+  - {name: towel_bar, lo: [0.16, -0.0525, 0.6775], hi: [0.61, 0.0, 0.7025]}

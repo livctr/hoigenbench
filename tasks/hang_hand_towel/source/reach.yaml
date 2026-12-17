@@ -1,0 +1,16 @@
+# Contacts the text implies (world frame, m): the towel on the table, the ring (palm facing the wall), and the far
+# (wall) side of the ring where the threaded end is pulled down.
+contacts:
+  - {cid: heap_R, side: R, kind: pinch, p: [0.22, 0.22, 0.77], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: heap_L, side: L, kind: pinch, p: [0.10, 0.22, 0.77], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: ring_bottom_room_side_R, side: R, kind: pinch, p: [0.54, 0.10, 1.197], n: [1, 0, 0], f: [0, 1, 0]}
+  - {cid: ring_wall_side_R, side: R, kind: pinch, p: [0.575, 0.10, 1.147], n: [0, 0, 1], f: [1, 0, 0]}
+  - {cid: ring_bottom_room_side_L, side: L, kind: pinch, p: [0.53, 0.10, 1.197], n: [1, 0, 0], f: [0, 1, 0], required: false,
+     decided: "not required: class C, so text.md has the right hand thread and pull (reading 4)"}
+  # Rig path points (feasibility section 8): the left hand holds the far hem while the right
+  # threads; the right hand's pinch through the ring, and at the end of the wall-side pull-down.
+  - {cid: hold_rest_L, side: L, kind: pinch, p: [0.30, 0.10, 1.30], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: ring_through_R, side: R, kind: pinch, p: [0.565, 0.10, 1.30], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: pull_low_R, side: R, kind: pinch, p: [0.575, 0.10, 0.86], n: [0, 0, 1], f: [1, 0, 0]}
+boxes:
+  - {name: wall, lo: [0.60, -0.5, 0.0], hi: [0.62, 0.7, 1.8]}

@@ -1,0 +1,378 @@
+{
+ "task": "liquid_medicine",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "medicine",
+  "N": 150,
+  "radius": 0.0035,
+  "v_p": 2.8e-07,
+  "start_container": "bottle",
+  "mass_each": 0.00018,
+  "total_volume": 4.2e-05
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "cabinet": {
+   "entity": "cabinet",
+   "kind": "fixture",
+   "fixture": "cabinet_door",
+   "mass": 0.05,
+   "radius": 0.005,
+   "height": 0.141,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.005,
+    "length": 0.141,
+    "projection": 0.033,
+    "clearance": 0.023,
+    "centres": 0.128,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0705
+    ],
+    "out_local": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "hinge_radius": 0.265
+   },
+   "joint": {
+    "name": "cabinet_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     1.9198621771937625
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.1,
+    "damping": 0.05,
+    "direction": "open toward the user",
+    "hinge_side": "right",
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_world": [
+     0.44999999999999996,
+     0.14,
+     0.742
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.18499999999999997,
+     0.09300000000000001,
+     0.8315
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "cabinet_mount",
+    "pos": [
+     0.3,
+     0.14,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.3,
+      0.25,
+      0.902
+     ],
+     "half": [
+      0.152,
+      0.11,
+      0.162
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "cabinet_door",
+    "mass": 1.418
+   },
+   "parts": [
+    "cabinet_door",
+    "cabinet_mount"
+   ],
+   "model": {
+    "catch": {
+     "F_rated": 2.0089285714285716,
+     "gap_rated": 0.002,
+     "level": "low",
+     "gap0": 0.002,
+     "lam": 0.0015,
+     "r": 0.27999999999999997
+    }
+   },
+   "params": {
+    "width": 0.3,
+    "height": 0.32,
+    "thickness": 0.019,
+    "depth": 0.22,
+    "panel": 0.015,
+    "hinge_side": "right",
+    "max_open_deg": 110.0,
+    "frictionloss": 0.1,
+    "damping": 0.05,
+    "catch": true,
+    "catch_N": 19.6,
+    "catch_gap_rated": 0.002,
+    "catch_level": "low",
+    "catch_low_handle_N": 2.5,
+    "catch_gap0": 0.002,
+    "catch_lambda": 0.0015,
+    "catch_inset": 0.02,
+    "self_close": false,
+    "self_close_peak_Nm": 1.0,
+    "self_close_peak_deg": 4.0,
+    "self_close_end_deg": 35.0,
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "pull_inset": 0.035,
+    "pull_height": 0.5,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "jain2010",
+    "hafele_catch",
+    "sugatsune_mc",
+    "hettich_sensys",
+    "blum_hinges",
+    "mdf_density"
+   ]
+  },
+  "bottle": {
+   "entity": "bottle",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.024,
+   "height": 0.12,
+   "shoulder_z": 0.08,
+   "mouth_z": 0.1183,
+   "mouth_radius": 0.0109,
+   "neck_radius": 0.0137,
+   "interior_profile": [
+    [
+     0.004,
+     0.0225
+    ],
+    [
+     0.08,
+     0.0225
+    ],
+    [
+     0.0854,
+     0.021108
+    ],
+    [
+     0.0924,
+     0.01612
+    ],
+    [
+     0.1,
+     0.0109
+    ],
+    [
+     0.1183,
+     0.0109
+    ]
+   ],
+   "V_interior": 0.00014784845,
+   "mass": 0.03,
+   "neck_version": 3,
+   "smooth_walls": true
+  },
+  "cap": {
+   "entity": "cap",
+   "parent": "bottle",
+   "R_cap": 0.0152,
+   "height": 0.016,
+   "h_seat": 0.104,
+   "h_free": 0.107467,
+   "phi_eng": 6.806784,
+   "pitch": 0.0032,
+   "breakaway_torque": 0.12,
+   "running_torque": 0.06,
+   "mass": 0.003,
+   "cr": {
+    "kind": "push_and_turn",
+    "shell_body": "cap_shell",
+    "shell_radius": 0.0167,
+    "shell_top_z": 0.0225,
+    "lug_gap": 0.001,
+    "travel": 0.0025,
+    "preload_N": 8.0,
+    "stiffness_N_per_m": 1333.0,
+    "engage_N": 9.333,
+    "full_N": 11.332,
+    "n_lugs": 6,
+    "lug_mu": 0.3,
+    "spin_friction_Nm": 0.002,
+    "closing": "push needed both ways",
+    "extra": [
+     "cap_push",
+     "cap_shell_spin"
+    ],
+    "note": "outer shell on a native spring slide + free spin hinge; torque only through lug contact pairs"
+   },
+   "R_grip": 0.0167,
+   "height_with_shell": 0.0235
+  },
+  "dosing_cup": {
+   "entity": "dosing_cup",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "outer_radius": 0.019501,
+   "rim_z": 0.031,
+   "inner_height": 0.028,
+   "interior_profile": [
+    [
+     0.003,
+     0.0172
+    ],
+    [
+     0.031,
+     0.0185
+    ]
+   ],
+   "V_cup": 2.8039887e-05,
+   "mass": 0.006,
+   "smooth_walls": true,
+   "kind": "dosing_cup",
+   "line_ml": 10.0,
+   "line_z": 0.013461
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

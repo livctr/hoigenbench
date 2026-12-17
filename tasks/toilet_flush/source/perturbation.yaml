@@ -1,0 +1,26 @@
+# toilet_flush perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start. Next to it a run reports the PERTURBED score: mean and minimum over the
+# 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves: the toilet
+# (with its seat, lid and lever) relative to the standing person, uniformly: dx, dy in [-2, +2] cm, dyaw in [-5, +5] deg
+# (chosen: where a person stands beside a toilet varies by a few cm; the bowl's side stays >= 15 cm from the left foot
+# at any draw). Fixed numbers drawn once with numpy default_rng(45) (scoring) and default_rng(1045) (held out).
+official: {toilet: {pos: [0.0, 0.62, 0.0], yaw_deg: 0}}
+ranges: {toilet: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-5, 5]}}
+scoring:
+  - {id: s1, moves: {toilet: {dx: +0.003, dy: +0.001, dyaw_deg: +2.6}}}
+  - {id: s2, moves: {toilet: {dx: +0.012, dy: +0.000, dyaw_deg: +2.8}}}
+  - {id: s3, moves: {toilet: {dx: +0.012, dy: +0.004, dyaw_deg: -0.9}}}
+  - {id: s4, moves: {toilet: {dx: +0.007, dy: +0.005, dyaw_deg: +3.4}}}
+  - {id: s5, moves: {toilet: {dx: +0.009, dy: +0.001, dyaw_deg: +4.6}}}
+  - {id: s6, moves: {toilet: {dx: -0.001, dy: +0.012, dyaw_deg: +3.7}}}
+  - {id: s7, moves: {toilet: {dx: +0.005, dy: -0.018, dyaw_deg: -4.5}}}
+  - {id: s8, moves: {toilet: {dx: -0.015, dy: +0.008, dyaw_deg: -4.6}}}
+held_out:
+  - {id: h1, moves: {toilet: {dx: +0.014, dy: -0.008, dyaw_deg: +2.2}}}
+  - {id: h2, moves: {toilet: {dx: +0.002, dy: +0.010, dyaw_deg: +0.5}}}
+  - {id: h3, moves: {toilet: {dx: -0.006, dy: -0.016, dyaw_deg: -4.1}}}
+  - {id: h4, moves: {toilet: {dx: +0.004, dy: -0.006, dyaw_deg: +2.3}}}
+  - {id: h5, moves: {toilet: {dx: -0.019, dy: +0.019, dyaw_deg: +2.3}}}
+  - {id: h6, moves: {toilet: {dx: +0.003, dy: +0.012, dyaw_deg: -0.4}}}
+  - {id: h7, moves: {toilet: {dx: -0.019, dy: +0.013, dyaw_deg: -4.7}}}
+  - {id: h8, moves: {toilet: {dx: +0.001, dy: -0.001, dyaw_deg: +2.4}}}

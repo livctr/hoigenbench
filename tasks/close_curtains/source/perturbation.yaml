@@ -1,0 +1,26 @@
+# close_curtains: perturbation protocol (draft, 2026-11-14). OFFICIAL = task.yaml (leading edges at x = -0.45 / +0.45,
+# both panels bunched to 0.30 m). What moves: each panel's starting leading-edge position, independently, by
+# dlead_x in [-5, +5] cm (the panel bunches more or less: open_width 0.30 + |dlead_x| adjusted by the builder); the
+# window, rod, wall and body never move. Chosen range: curtains pushed open by hand stop anywhere within a few cm of
+# the frame. Fixed numbers from numpy default_rng(100) / (1100). perturb.py applies the move as a builder param
+# (open_width and the bunched centre; the outer edge stays at the rod end).
+official: {curtain_l: {lead_x: -0.45}, curtain_r: {lead_x: 0.45}}
+ranges: {dlead_x_m: [-0.05, 0.05]}
+scoring:
+  - {id: s1, moves: {curtain_l: {dlead_x: +0.033}, curtain_r: {dlead_x: +0.010}}}
+  - {id: s2, moves: {curtain_l: {dlead_x: -0.021}, curtain_r: {dlead_x: -0.046}}}
+  - {id: s3, moves: {curtain_l: {dlead_x: +0.047}, curtain_r: {dlead_x: +0.010}}}
+  - {id: s4, moves: {curtain_l: {dlead_x: +0.029}, curtain_r: {dlead_x: +0.041}}}
+  - {id: s5, moves: {curtain_l: {dlead_x: +0.019}, curtain_r: {dlead_x: -0.031}}}
+  - {id: s6, moves: {curtain_l: {dlead_x: +0.048}, curtain_r: {dlead_x: -0.022}}}
+  - {id: s7, moves: {curtain_l: {dlead_x: +0.013}, curtain_r: {dlead_x: +0.008}}}
+  - {id: s8, moves: {curtain_l: {dlead_x: +0.010}, curtain_r: {dlead_x: +0.004}}}
+held_out:
+  - {id: h1, moves: {curtain_l: {dlead_x: -0.031}, curtain_r: {dlead_x: -0.028}}}
+  - {id: h2, moves: {curtain_l: {dlead_x: +0.023}, curtain_r: {dlead_x: -0.049}}}
+  - {id: h3, moves: {curtain_l: {dlead_x: -0.029}, curtain_r: {dlead_x: +0.005}}}
+  - {id: h4, moves: {curtain_l: {dlead_x: -0.021}, curtain_r: {dlead_x: -0.023}}}
+  - {id: h5, moves: {curtain_l: {dlead_x: -0.036}, curtain_r: {dlead_x: +0.015}}}
+  - {id: h6, moves: {curtain_l: {dlead_x: -0.000}, curtain_r: {dlead_x: +0.020}}}
+  - {id: h7, moves: {curtain_l: {dlead_x: +0.042}, curtain_r: {dlead_x: -0.049}}}
+  - {id: h8, moves: {curtain_l: {dlead_x: -0.021}, curtain_r: {dlead_x: -0.045}}}

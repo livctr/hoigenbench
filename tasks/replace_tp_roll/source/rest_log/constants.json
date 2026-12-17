@@ -1,0 +1,233 @@
+{
+ "task": "replace_tp_roll",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.4,
+    0.0
+   ],
+   [
+    0.4,
+    0.0
+   ],
+   [
+    0.4,
+    0.6
+   ],
+   [
+    -0.4,
+    0.6
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "wall": {
+   "entity": "wall",
+   "kind": "wall",
+   "face_x": 0.5,
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "y_range": [
+    -0.9,
+    0.9
+   ],
+   "height": 2.2,
+   "thickness": 0.12
+  },
+  "holder": {
+   "kind": "a12_tp_post",
+   "entity": "holder",
+   "mass": 0.0,
+   "face": "-x",
+   "axis_world": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "post_base_world": [
+    0.428,
+    0.1,
+    0.8
+   ],
+   "post_top_world": [
+    0.428,
+    0.1,
+    0.8600000000000001
+   ],
+   "post_r": 0.011,
+   "post_len": 0.06,
+   "flange_r": 0.03,
+   "wall_x": 0.5,
+   "plate_offset": [
+    -0.07200000000000001,
+    0.0,
+    0.0
+   ],
+   "core": {
+    "entity": "holder_tube",
+    "od": 0.045,
+    "id": 0.042,
+    "length": 0.1,
+    "mass": 0.006,
+    "n_seg": 12,
+    "center0_world": [
+     0.428,
+     0.1,
+     0.8505
+    ]
+   },
+   "params": {
+    "face": "-x",
+    "plate": [
+     0.006,
+     0.05,
+     0.06
+    ],
+    "axis_out": 0.072,
+    "arm_w": 0.016,
+    "arm_h": 0.012,
+    "flange_r": 0.03,
+    "flange_t": 0.004,
+    "post_r": 0.011,
+    "post_len": 0.06
+   },
+   "refs": [
+    "KOHLER K-78383 vertical toilet paper holder; KOHLER Margaux K-16255 vertical single post; Gatco Latitude II upright 8 in high, 4 1/4 in deep [V-cit]",
+    "roll 3.9-4.5 in wide on 1.6-1.7 in cores [V-cit]"
+   ]
+  },
+  "holder_tube": {
+   "kind": "a12_tp_core",
+   "mass": 0.006,
+   "od": 0.045,
+   "id": 0.042,
+   "length": 0.1,
+   "aabb": [
+    [
+     -0.0225,
+     -0.0225,
+     -0.05
+    ],
+    [
+     0.0225,
+     0.0225,
+     0.05
+    ]
+   ]
+  },
+  "roll": {
+   "kind": "a12_tp_roll",
+   "entity": "roll",
+   "mass": 0.12,
+   "od": 0.115,
+   "id": 0.042,
+   "length": 0.1,
+   "unwind_axis_local": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "aabb": [
+    [
+     -0.0575,
+     -0.0575,
+     -0.05
+    ],
+    [
+     0.0575,
+     0.0575,
+     0.05
+    ]
+   ],
+   "marked_end_local": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "params": {
+    "od": 0.115,
+    "id": 0.042,
+    "length": 0.1,
+    "mass": 0.12,
+    "n_seg": 12,
+    "core_rgba": null,
+    "upright": true
+   },
+   "refs": [
+    "roll 3.9-4.5 in wide on 1.6-1.7 in cores [V-cit]; 100-150 g [E]"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

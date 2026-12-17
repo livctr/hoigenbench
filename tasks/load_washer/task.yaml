@@ -1,0 +1,103 @@
+# Benchmark scenario ADL-018 (tasks/adl_library.csv row 18: "Load a front-loading washer"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md,
+# internal cloth-asset notes, not released (A-TOWEL), hoigenbench/sim/objects/laundry_pair.py (the machines).
+# STATUS pending_physics: the clothes are limp cloth. MuJoCo 4.0.1 runs rectangular cloth under the body's standard
+# solver (cloth_graded), so both items are PLANNED as cloth_graded rectangles, but they are
+# not built here yet: no rig has shown cloth_graded starting bunched in a basket (initial "vertices" from an offline
+# settle) and carried by the body's hand through a porthole into a box drum on 4.0.1 (a cloth task moves to
+# draft only with rigs that pass). What builds today: laundry_pair (a front-loading washer and a dryer on 15 in
+# pedestals; the washer door on a vertical hinge with the fixtures' latch law), and a laundry basket on a stand
+# (a4_static). The items are scene.pending_objects; the rubric reads the door (from its logged handle frame), the drum
+# box (constants) and the planned items' vertices; fakes.py grafts the items onto the real rest log.
+id: load_washer
+adl_id: ADL-018
+title: Load a front-loading washer
+status: implemented           # draft | pending_physics | implemented
+version: 8                    # v8 (2026-12-12): basket + both heaps +0.06 m x (R home clear of the basket after the pass); v7 (2026-12-12): rubric E2 IN_FRAC 0.98 -> 0.90 + X3 end-state clause (scene unchanged); v6 (2026-12-10): stance 10 cm further from the machines (feet y -0.30 -> -0.40), basket + heaps moved with it (clear of the dryer's pull bar); v5 (2026-12-08): horizontal door pull bar 6 cm off the door, hinge return spring removed, episode 100 s, arena 800 MB; v4 (2026-11-26): shirt edge_solimp [0.97, 0.997, 0.0045] (knit-like stretch; was the near-rigid default); v3 (2026-11-21): DOOR_OPEN 80 -> 55 deg; v2: the cloth items built (cl8_heap_cloth), iterations 300
+posture: standing
+tags: [standing, bimanual, cloth, hinge, latch, transfer, laundry, adl-018, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}  # the planned cloth items; the machines and the basket build today
+
+subject: {set: smplx, version: v1_1, id: neutral}
+# standing body with balance v2 (every standing task declares it)
+body: {preset: v3, stance: standing, balance: v2}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.0, -0.40]}    # v6: -0.30 -> -0.40 (room for a two-hand pass in front of the machines; v5:    # washer_to_dryer's validated washer stance (door sweep >= 58 mm clear)
+
+episode:
+  duration_s: 100            # v5: 60 -> 100 s (the body's chain: door ~10 s, each item ~32 s with the hand-to-hand pass, close ~8 s); M3's ~20 s estimate unchanged
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+# standard air at 20 C: required by cloth_graded once the items are built
+physics: {noslip_iterations: 10, density: 1.204, viscosity: 1.81e-5, iterations: 300}   # 300: the cloth scenes' rule (100 blows up)
+
+scene:
+  furniture: []
+  objects:
+    # laundry_pair's front-loading washer (left) + dryer (right) on 15 in pedestals, 0.22 m apart (washer_to_dryer's layout), doors hinged on
+    # their outer edges; the washer's porthole centre at (-0.453, 0, 0.93), a box drum 0.50 x 0.50 x 0.55 m deep behind it
+    # v5 (2026-12-08): handle_axis x = a HORIZONTAL pull bar at the door's mid height (0.93 m), hooked from above (the
+    # vertical bar at hip height 10 cm in front of the shoulder cannot be hooked with a hanging arm: IK 27-90 mm off); handle_standoff 0.06 (bar axis 6 cm off the door face = 5 cm finger clearance;
+    # was 3 cm / 2 cm, less than a fingertip's ~1.6 cm thickness plus margin; ADA 404.2.7 / 309.4 class pulls give >= 38 mm knuckle clearance)
+    - {name: laundry, type: laundry_pair, pos: [0.0, 0.0, 0.0], params: {gap: 0.22, handle_standoff: 0.06, handle_axis: x, door_stiffness: 0.0}}
+    # a rectangular laundry basket (inner 0.42 x 0.30 x 0.22 m: estimate for a 40-50 L basket) on a stand 0.80 m tall
+    # (a laundry cart / utility table ~31-32 in: estimate; the floor hamper is out of the static stance's reach;
+    # at 0.70 m the heap's far part was out of the right wrist's reach), right of the person in front of the
+    # dryer (clear of the dryer's closed door at y > -0.05)
+    - name: hamper
+      type: a4_static
+      pos: [0.58, -0.36, 0.0]    # v8 (2026-12-12): x 0.52 -> 0.58 and stand 0.80 -> 0.88 m (basket + heaps 6 cm further right, 8 cm higher: the R home after the pass hit the basket wall; heaps shift rigidly with pos - ref_pos); v6: y -0.26 -> -0.36 (moved with the stance; same pose relative to the body): v5's dryer pull bar (y -0.085..-0.108) sat INSIDE the basket's back wall (y -0.11..-0.06; 8e6 N contact from t 0, dryer door held at -2 deg)
+      params:
+        kind: laundry_basket_on_stand
+        rgba: [0.55, 0.62, 0.72, 1.0]
+        parts:
+          - {name: stand, type: box, size: [0.20, 0.16, 0.44], pos: [0, 0, 0.44]}    # v8: stand 0.80 -> 0.88 m (all parts +0.08 z)
+          # 2026-11-22: walls 5 cm and floor 5 cm thick (were 1 cm), outer faces moved out, inner faces unchanged
+          # (inner 0.42 x 0.30 x 0.22 m as before): a 1 cm wall is thinner than the items' 3.2 cm cloth cells, so cloth
+          # edges straddled it (vertex-sphere contact) and the towel snagged on the left wall during the carry (L stuck at
+          # x -0.14..-0.20, runs q8 vs q9/q10). Stand-in for a basket's rolled rim; same geometry as the heap settle.
+          - {name: floor, type: box, size: [0.26, 0.20, 0.025], pos: [0, 0, 0.865]}
+          - {name: wall_l, type: box, size: [0.025, 0.20, 0.11], pos: [-0.235, 0, 1.00]}
+          - {name: wall_r, type: box, size: [0.025, 0.20, 0.11], pos: [0.235, 0, 1.00]}
+          - {name: wall_f, type: box, size: [0.26, 0.025, 0.11], pos: [0, -0.175, 1.00]}
+          - {name: wall_b, type: box, size: [0.26, 0.025, 0.11], pos: [0, 0.175, 1.00]}
+        regions: {interior: {box: [[-0.21, -0.15, 0.89], [0.21, 0.15, 1.11]]}}
+    # v2: the items are BUILT. cl8_heap_cloth = a32_cloth (gamma 1/s, cloth contact off: the rubric reads
+    # vertex positions only) over cloth_graded, starting as a settled heap computed offline
+    # (an offline settle: centre held by an offline-only pin, lowered into the basket, released,
+    # settled 2.5 s; hoigenbench/sim/objects/data/cl8_load_washer_*_heap.npz). RE-SETTLED (2026-11-21) by
+    # a second offline settle: the old heaps had 1-16 vertices THROUGH the 1 cm basket wall / under its
+    # floor (3.2 cm cloth edges straddle it), which jammed the towel pick; the settle now uses an offline-only thick basket
+    # (walls +4 cm outward, floor +4 cm down, inner faces unchanged), lowers at the basket centre and drags the low pin to
+    # the item position, settles 4.5 s: 0 vertices outside the interior in all 17 heaps. pos = the heap's reference point (a
+    # start perturbation moves the heap rigidly). Mesh: a 1.5-1.7 cm grip zone within 15 cm of the item's centre (the
+    # pad rule: cells ~ the pad diameter; even root-cell counts across), ~3.2 cm elsewhere.
+    - name: towel
+      type: cl8_heap_cloth
+      pos: [0.43, -0.37, 0.89]    # v8: +0.06 x, +0.08 z with the basket
+      # v5: arena_mb 800 (the towel hanging from the body's hand against the machines made 1422 contacts and overflowed the 86 MB default)
+      params: {heap: cl8_load_washer_towel_heap.npz, arena_mb: 800, size: [0.40, 0.66], areal_density: 0.45, coarse: 0.0333,
+               fine: 0.015, refine: [{point: [0.0, 0.0]}], radius: 0.15, grade: 0.05, radius_cloth: 0.002, gamma: 1.0,
+               rgba: [0.92, 0.80, 0.55, 1.0],
+               note: "a hand towel ~16 x 26 in (estimate), terry 0.45 kg/m^2 (cloth_graded default,
+                 Krasteva 2015) = 119 g; logs extra/towel_verts"}
+    # v4: the shirt's edges were near-rigid (strip pull 1.65 kN/m per unit strain, 3.0 % at
+    # 490 N/m); two layers of plain cotton jersey are 214-736 N/m (2 x 107-368, Kim, Inui & Takatera, Table 4) and one
+    # jersey layer stretches ~21 % at 490 N/m (Ramaiah, via the cloth-asset notes). edge_solimp (cloth_graded's
+    # own key, passed through) [0.97, 0.997, 0.0045]: a strip-pull rig (uniform 3.125 cm sheet) 529 N/m, 12.3 % at 490 N/m;
+    # this graded mesh 373 N/m, 17.8 %; its 1.5 cm grip zone alone ~213 N/m (soft constraints
+    # scale with vertex mass). Set per cloth by strip pull; towel unchanged (woven). The shirt's official heap and its 16
+    # start heaps were RE-SETTLED with these edges (the 2026-11-21 re-settle recipe and args).
+    - name: shirt
+      type: cl8_heap_cloth
+      pos: [0.57, -0.36, 0.89]    # v8: +0.06 x, +0.08 z with the basket
+      params: {heap: cl8_load_washer_shirt_heap.npz, size: [0.50, 0.70], areal_density: 0.32, coarse: 0.03125,
+               fine: 0.015, refine: [{point: [0.0, 0.0]}], radius: 0.15, grade: 0.05, radius_cloth: 0.001, gamma: 1.0,
+               edge_solimp: [0.97, 0.997, 0.0045],
+               rgba: [0.45, 0.60, 0.85, 1.0],
+               note: "a rectangle standing in for a folded-double t-shirt: two layers of cotton single jersey ~160 g/m^2
+                 each (estimate) = 112 g (a men's M t-shirt ~150 g: estimate); logs extra/shirt_verts"}

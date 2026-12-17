@@ -1,0 +1,106 @@
+{
+  "subject_id": "c003",
+  "who": {
+    "location": "Indonesia",
+    "iso3": "IDN",
+    "region": "Southeast Asia",
+    "super_region": "Southeast Asia, east Asia, and Oceania"
+  },
+  "targets": {
+    "sex": "male",
+    "age": 28.618,
+    "height_cm": 165.24,
+    "weight_kg": 59.952,
+    "bmi": 21.957,
+    "young_height_cm": 165.24,
+    "hand_length_cm": 18.825,
+    "hand_breadth_cm": 8.534,
+    "palm_length_cm": 10.82
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 0.0,
+      "age": 0.78385,
+      "muscle": 0.5,
+      "weight": 0.57872,
+      "height": 0.26183,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.1308,
+      "r-hand-fingers-length-incr": 0.1308,
+      "l-hand-scale-incr": -0.07076,
+      "r-hand-scale-incr": -0.07076
+    }
+  },
+  "achieved": {
+    "stature_cm": 165.24,
+    "shape_mass_kg": 59.952,
+    "model_mass_kg": 59.952,
+    "density_kg_m3": 980.0,
+    "waist_cm": 80.614,
+    "humerus_cm": 25.116,
+    "femur_cm": 38.882,
+    "hand_length_cm": 18.825,
+    "hand_breadth_cm": 8.534
+  },
+  "appearance": {
+    "skin_tone": 6,
+    "hair": "short03",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "scrub_green"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "scrub_green"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 6,
+    "hair": "short03",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "namuhekam_male_polo_shirt",
+        "colour": "navy"
+      },
+      {
+        "item": "punkduck_male_classic_jeans",
+        "colour": null
+      },
+      {
+        "item": "shoes05",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "subject_id": "c008",
+  "who": {
+    "location": "Mozambique",
+    "iso3": "MOZ",
+    "region": "Eastern sub-Saharan Africa",
+    "super_region": "Sub-Saharan Africa"
+  },
+  "targets": {
+    "sex": "male",
+    "age": 49.96,
+    "height_cm": 161.358,
+    "weight_kg": 76.309,
+    "bmi": 29.309,
+    "young_height_cm": 162.255,
+    "hand_length_cm": 18.628,
+    "hand_breadth_cm": 8.312,
+    "palm_length_cm": 11.73
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 0.0,
+      "age": 0.81169,
+      "muscle": 0.04321,
+      "weight": 0.69334,
+      "height": 0.22624,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.33337,
+      "r-hand-fingers-length-incr": 0.33337,
+      "l-hand-scale-incr": -0.20171,
+      "r-hand-scale-incr": -0.20171
+    }
+  },
+  "achieved": {
+    "stature_cm": 161.358,
+    "shape_mass_kg": 76.309,
+    "model_mass_kg": 76.309,
+    "density_kg_m3": 980.0,
+    "waist_cm": 102.522,
+    "humerus_cm": 24.799,
+    "femur_cm": 36.428,
+    "hand_length_cm": 18.628,
+    "hand_breadth_cm": 8.312
+  },
+  "appearance": {
+    "skin_tone": 9,
+    "hair": "short01",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "scrub_navy"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 9,
+    "hair": "short01",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "namuhekam_male_polo_shirt",
+        "colour": "olive"
+      },
+      {
+        "item": "mindfront_male_trousers_2",
+        "colour": "charcoal"
+      },
+      {
+        "item": "dressupdoc_sandals1",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

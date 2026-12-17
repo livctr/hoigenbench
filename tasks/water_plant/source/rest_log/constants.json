@@ -1,0 +1,263 @@
+{
+ "task": "water_plant",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "water",
+  "N": 900,
+  "radius": 0.0035,
+  "v_p": 2.8e-07,
+  "start_container": "can",
+  "mass_each": 0.00028,
+  "total_volume": 0.000252
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "can": {
+   "entity": "can",
+   "kind": "watering_can",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.062,
+   "height": 0.158,
+   "inner_radius": 0.06,
+   "interior_profile": [
+    [
+     0.006,
+     0.06
+    ],
+    [
+     0.156,
+     0.06
+    ]
+   ],
+   "V_interior": 0.001696460033,
+   "spout": {
+    "origin": [
+     0.06,
+     0.0,
+     0.006
+    ],
+    "axis": [
+     0.866025,
+     0.0,
+     0.5
+    ],
+    "normal": [
+     -0.5,
+     0.0,
+     0.866025
+    ],
+    "bore_w": 0.022,
+    "bore_h": 0.022,
+    "length": 0.17,
+    "inward": 0.004,
+    "outlet": [
+     0.201724,
+     0.0,
+     0.100526
+    ],
+    "outlet_lip": [
+     0.207224,
+     0.0,
+     0.091
+    ],
+    "pitch_deg": 30.0
+   },
+   "handle": {
+    "centre": [
+     0.0,
+     0.0,
+     0.223
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.011,
+    "length": 0.104,
+    "posts": [
+     [
+      -0.052,
+      0.0,
+      0.158
+     ],
+     [
+      0.052,
+      0.0,
+      0.158
+     ]
+    ],
+    "post_radius": 0.007,
+    "geom": "can_handle"
+   },
+   "mass": 0.2,
+   "material": "pp",
+   "aabb": [
+    [
+     -0.062,
+     -0.062,
+     0.0
+    ],
+    [
+     0.221724,
+     0.062,
+     0.234
+    ]
+   ],
+   "parts": [
+    "can"
+   ],
+   "refs": [
+    "watering_can_listings (catalog.yaml refs)",
+    "bottle.V_P_CALIBRATED (v_p)"
+   ]
+  },
+  "pot": {
+   "entity": "pot",
+   "kind": "plant_pot",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.076018,
+   "height": 0.135,
+   "outer_radius": 0.076018,
+   "inner_radius_top": 0.073,
+   "rim_z": 0.135,
+   "interior_profile": [
+    [
+     0.11,
+     0.07018
+    ],
+    [
+     0.135,
+     0.073
+    ]
+   ],
+   "V_basin": 0.000402578668,
+   "soil": {
+    "z": 0.11,
+    "radius_top": 0.07018,
+    "geom": "pot_soil"
+   },
+   "stem": {
+    "radius": 0.007,
+    "height": 0.16,
+    "base_z": 0.11,
+    "geom": "pot_stem"
+   },
+   "mass": 1.2,
+   "material": "pp",
+   "aabb": [
+    [
+     -0.07601846171271247,
+     -0.07601846171271247,
+     0.0
+    ],
+    [
+     0.07601846171271247,
+     0.07601846171271247,
+     0.277
+    ]
+   ],
+   "parts": [
+    "pot"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

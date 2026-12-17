@@ -1,0 +1,117 @@
+# toys_in_lidded_bin: contacts the text implies. Same contacts as the authoring reach check
+# (source/feasibility.md section 1). Alternatives: the best member is required,
+# the others required: false. taskcheck classifies them (hoigenbench/taskkit/reach.py).
+contacts:
+- cid: lid_tab
+  side: R
+  kind: pinch
+  p: [0.15, 0.052, 0.945]
+  n: [0.0, 1.0, 0.0]
+  f: [0.0, 0.0, 1.0]
+  free: [-45, 0, 45]
+  touch: [toy_box]
+  note: finger lip at the closed lid's front edge
+- cid: lid_open_60
+  side: R
+  kind: pinch
+  p: [0.15, 0.185, 1.1565]
+  n: [0.0, 0.866, -0.5]
+  f: [0.0, 0.0, 1.0]
+  free: [-45, 0, 45]
+  touch: [toy_box]
+  note: the lid's front edge at 60 deg
+- cid: lid_top_at_90
+  side: R
+  kind: pinch
+  p: [0.15, 0.3, 1.18]
+  n: [0.0, 1.0, 0.0]
+  f: [0.0, 0.0, 1.0]
+  free: [-45, 0, 45]
+  touch: [toy_box]
+  note: the open lid's top (front) edge at 90 deg, pulled forward
+- cid: lid_face_at_90
+  side: R
+  kind: palm
+  p: [0.15, 0.3, 1.08]
+  n: [0.0, 1.0, 0.0]
+  f: [0.0, 0.0, 1.0]
+  free: [-45, 0, 45]
+  touch: [toy_box]
+  required: false
+  note: 'palm on the open lid''s face (the side toward the person); alternative to lid_top_at_90 (authoring reach: B)'
+- cid: plush_L
+  side: L
+  kind: power
+  p: [-0.25, 0.18, 0.81]
+  n: [0.0, 0.0, -1.0]
+  t: [1.0, 0.0, 0.0]
+  r: 0.05
+  free: [-60, -30, 0, 30, 60]
+- cid: plush_R
+  side: R
+  kind: power
+  p: [-0.25, 0.18, 0.81]
+  n: [0.0, 0.0, -1.0]
+  t: [1.0, 0.0, 0.0]
+  r: 0.05
+  free: [-60, -30, 0, 30, 60]
+  required: false
+  note: 'alternative to plush_L (authoring reach: D)'
+- cid: block_a_L
+  side: L
+  kind: pinch
+  p: [-0.12, 0.16, 0.76]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+- cid: block_a_R
+  side: R
+  kind: pinch
+  p: [-0.12, 0.16, 0.76]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  required: false
+  note: 'alternative to block_a_L (authoring reach: A)'
+- cid: block_b_R
+  side: R
+  kind: pinch
+  p: [0.42, 0.2, 0.76]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+- cid: drop_in_box_R
+  side: R
+  kind: power
+  p: [0.15, 0.185, 0.91]
+  n: [0.0, 0.0, -1.0]
+  t: [-1.0, 0.0, 0.0]
+  r: 0.03
+  free: [-60, -30, 0, 30, 60]
+  touch: [toy_box]
+  note: a toy held inside the box, below the rim
+- cid: drop_in_box_L
+  side: L
+  kind: power
+  p: [0.05, 0.185, 0.91]
+  n: [0.0, 0.0, -1.0]
+  t: [1.0, 0.0, 0.0]
+  r: 0.03
+  free: [-60, -30, 0, 30, 60]
+  touch: [toy_box]
+boxes:
+- name: toy_box_bottom
+  lo: [-0.05, 0.06, 0.74]
+  hi: [0.35, 0.31, 0.746]
+- name: toy_box_front
+  lo: [-0.05, 0.06, 0.74]
+  hi: [0.35, 0.066, 0.94]
+- name: toy_box_back
+  lo: [-0.05, 0.304, 0.74]
+  hi: [0.35, 0.31, 0.94]
+- name: toy_box_left
+  lo: [-0.05, 0.06, 0.74]
+  hi: [-0.044, 0.31, 0.94]
+- name: toy_box_right
+  lo: [0.344, 0.06, 0.74]
+  hi: [0.35, 0.31, 0.94]

@@ -1,0 +1,34 @@
+# tv_remote: the perturbation protocol (lesson 6 from drink_water: one start is not a benchmark).
+# DRAFT (2026-11-14). Applied by tasks/tv_remote/perturb.py: overrides(start_id) -> task overrides.
+#
+# The OFFICIAL score stays the fixed start of task.yaml (remote centre [0.12, 0.17] on the table, yaw 180 deg).
+# Next to it a run reports the PERTURBED score: the mean (and the minimum) of the rubric totals over the 8 "scoring"
+# starts below, each a separate episode with the same policy and no other change. The 8 "held_out" starts are for
+# whoever tunes a policy on the scoring starts: report them too, so tuning to the 8 cannot pass as robustness.
+#
+# What moves: only the remote, independently and uniformly: dx, dy in [-3, +3] cm (on the table, world frame) and its
+# yaw in [-20, +20] deg about the vertical through its centre (chosen ranges: a remote "on the coffee table in front
+# of you" lands anywhere within a few cm and a few tens of degrees; the 6 x 6 cm square stays inside the right hand's
+# reach of the fixed start, 0.58-0.64 m from the right shoulder). The TV, the furniture and the body never move.
+# The lists are fixed numbers (drawn once with numpy default_rng(96) and default_rng(1096)), not seeds, so every
+# run of every model sees the same starts.
+official: {on_table: [0.12, 0.17], yaw_deg: 180}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, dx: +0.014, dy: +0.014, dyaw_deg: +1.9}
+  - {id: s2, dx: -0.001, dy: +0.002, dyaw_deg: +7.4}
+  - {id: s3, dx: -0.024, dy: +0.028, dyaw_deg: +16.4}
+  - {id: s4, dx: -0.016, dy: +0.019, dyaw_deg: -12.6}
+  - {id: s5, dx: -0.022, dy: -0.002, dyaw_deg: +17.5}
+  - {id: s6, dx: +0.006, dy: -0.005, dyaw_deg: -13.7}
+  - {id: s7, dx: +0.003, dy: +0.010, dyaw_deg: -1.9}
+  - {id: s8, dx: -0.029, dy: -0.028, dyaw_deg: +17.5}
+held_out:
+  - {id: h1, dx: +0.028, dy: +0.024, dyaw_deg: -10.3}
+  - {id: h2, dx: +0.029, dy: +0.007, dyaw_deg: -7.5}
+  - {id: h3, dx: -0.010, dy: -0.014, dyaw_deg: +12.5}
+  - {id: h4, dx: -0.028, dy: +0.027, dyaw_deg: +10.6}
+  - {id: h5, dx: -0.020, dy: +0.005, dyaw_deg: -14.5}
+  - {id: h6, dx: -0.025, dy: -0.004, dyaw_deg: +1.7}
+  - {id: h7, dx: -0.003, dy: +0.024, dyaw_deg: -10.4}
+  - {id: h8, dx: +0.005, dy: +0.008, dyaw_deg: +4.3}

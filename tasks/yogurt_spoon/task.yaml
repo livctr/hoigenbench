@@ -1,0 +1,63 @@
+# Benchmark scenario ADL-034 (tasks/adl_library.csv row 35: "Open a yogurt cup and take a spoonful"). Drafted
+# 2026-11-15 (part of the cut / tear / peel task batch). Sources: source/rubric.md,
+# source/feasibility.md, hoigenbench/grasp/catalog.d/A31.yaml.
+# STATUS pending_physics: "peel the foil lid off by its tab, set the lid aside" needs an adhesive foil seal that peels
+# and a free ~0.4 g lid, and "scoop a spoonful" needs a viscoplastic yogurt. MuJoCo 4.0.1 has no adhesion on a film
+# next to the body (an adhesion audit patch was not adopted), a peel chain (M2) would leave the lid hinged on
+# the cup (the ADL says fully removed), and a paste is not a supported material (spread_jam is pending_physics for
+# the same reason). [task v2 update: superseded by the k8_yogurt_cup scene below and rubric v2.] The scene builds today (table, chair, the sealed full cup as ONE rigid stand-in, the catalog dinner
+# spoon) and the rubric is written against the planned physics: it reads the cup's and spoon's frames, the planned lid
+# (object `lid`), the yogurt (log particles) and contacts, so it runs on the planned scene unchanged.
+id: yogurt_spoon
+adl_id: ADL-034
+title: Open a yogurt cup and take a spoonful
+status: implemented           # draft | pending_physics | implemented (L1 2026-11-21)
+version: 8                    # v8 (2026-12-10): the pack 3.5 cm nearer (cup on_table y 0.16 -> 0.125; front flange 6.5 mm inside the table edge): the R scoop was at the reach limit (elbow 8 deg straight arm). v7 (2026-12-10): E4 ignores the hinged root strip (rubric) + opt-in seal_release: 1 (a peeled seal strip does not re-bond). v6 (2026-12-10): the foil pull tab stands bent up 80 deg on its own root crease (opt-in tab_hinge: 1, tab_up_deg: 80), so a key pinch can take it (no reachable pinch on the flat tab). v5 (2026-12-03): pack mirrored (opt-in pack_y: 1): neighbours right, FRONT, front-right, so the R hand presses the front neighbour clear of the L tab approach and the lay-back. v4 (2026-12-03): the cup is one corner of a sealed 2x2 multipack (opt-in k8_yogurt_cup pack: 4), peel strength 7 -> 4.5 N/15 mm (US 5,474,855 easy-peel 3.9-22), spoon x 0.18 -> 0.22. v3 (2026-11-26): cup start [-0.03, 0.16] yaw 180 (tab toward -x), start pose only. v2 (2026-11-21): k8_yogurt_cup scene + rubric on the hinged lay-back and the computed spoonful (source/rubric.md section 9)
+posture: seated
+tags: [seated, bimanual, pinch, peel, scoop, tool-use, paste, adl-034]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 60             # ~3x a person's time (estimate ~15-20 s: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10, iterations: 300, solver: Newton}   # the R1 lid needs Newton (CG explodes at reset)
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # v2 (2026-11-21): the open-able cup (hoigenbench/sim/objects/k8_paste.py k8_yogurt_cup): e6_yogurt's
+    # hollow PP cup and 6-strip foil lid (object `lid`, tab at the cup frame's +x) on the R1 adhesive seal, hinged on its last crease at
+    # the far rim (v2), with the 150 g of yogurt as a COMPUTED volume (SpoonfulHook: no contact, no force;
+    # the spoon's dish carries what it lifts out, spill by the plastic heap envelope). Was the sealed rigid stand-in
+    # yogurt_cup_sealed_rigid; a particle-yogurt draft was not adopted.
+    # v3 (2026-11-26; start pose only, text.md adaptation 4): was on_table [-0.06, 0.24], yaw 0 (tab
+    # toward +x). With the tab at +x a right-hand key pinch from the near side curls the index INTO the cup (in a run:
+    # index tip on the wall, seals 6/6), and the tab's lay-back arc is 12-136 mm out. Turned 180 deg (tab toward -x, hinge
+    # and lay-back at +x) and 8 cm nearer / 3 cm right: plan-time IK tab pinch + full peel
+    # path 0 mm arm only (index pointing outward), lever-key dig 2.2 mm arm only (0.9 with a 2 deg lean).
+    # v4: the cup is the front-left cup of a sealed 2x2 multipack joined at
+    # the flanges (`pack: 4`: three sealed full neighbours on the hinge side (+x world) and behind, never on the tab side),
+    # 0.63 kg on a 158 mm square: the other hand holds the pack by pressing a neighbour, off the lid being peeled (before:
+    # the only cup hold found was a press ON the lid, which blocks the peel; a flange press tipped the lone 156 g cup).
+    # Peel strength 7 N / 15 mm (US 10,894,648 worked example) -> 4.5 N / 15 mm (4.0 let the lid settle 3 deg at start s4): inside the 80-450 g per 3 mm (3.9-22 N /
+    # 15 mm) that US 5,474,855 calls easy peel for polystyrene dairy cups (Google Patents text, read 2026-12-03).
+    # v5: pack_y 1 mirrors the three neighbours to the near side (world right, front, front-right).
+    - {name: cup, type: k8_yogurt_cup, on_table: [-0.03, 0.125], yaw_deg: 180, params: {yogurt: {spoon: spoon}, pack: 4, pack_y: 1, peel_N_per_m: 300.0, tab_hinge: 1, tab_up_deg: 80.0, seal_release: 1}}
+    # v8: y 0.16 -> 0.125 (pack nearer; scoop elbow 8 -> ~50 deg at plan time).
+    # v6: tab_hinge 1 = the tab creases at its root (foil plastic moment, as the strips), tab_up_deg 80 = lifted at the start (lift-tab peel lids).
+    # The spoon (catalog dinner_spoon, 195 mm, 30 g) right of the cup, pointing away (the napkin is dropped:
+    # adaptation 2).
+    # v2: the catalog dinner spoon with a concave bowl (e6_concave_spoon; same footprint, mass and constants): the
+    # declared tool of the computed spoonful.
+    # v4: x 0.18 -> 0.22, keeping the old cup-spoon clearance to the pack's right column (79 mm wider)
+    - {name: spoon, type: e6_concave_spoon, on_table: [0.22, 0.20], yaw_deg: 90, params: {catalog: dinner_spoon}}

@@ -1,0 +1,53 @@
+# Benchmark scenario ADL-063 (tasks/adl_library.csv row 63: "Clean the bathroom mirror"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings for every scene number
+# (hoigenbench/sim/objects/a17_cleaning.py, a5_cleaning.py, fixtures.py).
+# Seated relocation (tasks/adl_triage.csv ADL-063 seated_variant relocate-approved: "mirror panel within seated reach;
+# cabinet; chair"). The cloth is a rigid folded pad; the spray trigger is spray_bottle_trigger's sprung lever (an
+# ordinary product mechanism, as wipe_spill); no liquid is simulated (the spray is re-checked from the bottle's pose).
+id: clean_mirror
+adl_id: ADL-063
+title: Clean the bathroom mirror
+status: implemented                 # draft | pending_physics | implemented
+version: 5                    # v5 2026-12-04: self-closing cabinet hinges (fixture param self_close, closing range 35 deg, Hettich Sensys); v4 2026-12-04: glass 0.36 -> 0.22 m wide (centre x -0.04 -> -0.105, right end 0.14 -> 0.005, clear of the cabinet), cloth 5.5 cm right (x 0.255 -> 0.31); v2 2026-12-04: bottle 3 cm left in the cabinet (x 0.42 -> 0.39); v3 2026-12-04: two-finger trigger lever (45 -> 60 mm)
+posture: seated
+tags: [seated, bimanual-optional, cabinet, trigger, wipe, adl-063]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}     # the stock SMPL-X neutral, betas 0 (healthy adult)
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 120, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~40 s (estimate, M3)
+physics: {noslip_iterations: 10}
+
+# World frame as drink_water: z up, +y away from the person, +x to the person's right, origin on the floor under the
+# middle of the table's near edge.
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The mirror: a framed wall mirror standing at the back of a shallow vanity counter (the table), its glass 0.22 x
+    # 0.28 m (v4: was 0.36 wide; with the 2 cm frame 0.26 x 0.32 m outside, a small framed mirror
+    # between the 8 x 10 in and 11 x 14 in standard frame sizes) from 0.10 m above the counter, the face 0.21 m onto the
+    # counter (adaptations 1-2). Its right end (x 0.005) is 20 cm left of the cabinet, inside the one-hand pad reach.
+    - {name: mirror, type: a17_wall_mirror, on_table: [-0.105, 0.21], params: {glass_w: 0.22}}
+    # The cabinet under the sink, brought onto the counter at the right (a tabletop cabinet: the cabinet_door fixture,
+    # as liquid_medicine / refill_soap): carcass 0.304 x 0.22 x 0.324 m, MDF overlay door hinged on its RIGHT edge,
+    # vertical bar pull near the free edge, magnetic catch 'low' (2.5 N to start opening, Jain et al. 2010). Closed.
+    # v5: self-closing concealed hinges, as most kitchen / bath cabinet hinges: the builder's sourced
+    # self_close model (closing torque over the last 35 deg, Hettich Sensys 'automatic closing angle 35 deg'; peak near
+    # 4 deg, Jain et al. 2010 closing-spring shape; builder defaults 1.0 N m peak). Acts only through the hinge joint.
+    - {name: cabinet, type: cabinet_door, on_table: [0.36, 0.08], params: {width: 0.30, height: 0.32, depth: 0.22, hinge_side: right, catch_level: low, self_close: true}}
+    # The glass-cleaner spray bottle (spray_bottle_trigger, a 500 mL trigger sprayer, 0.55 kg) on the cabinet's bottom panel (top at
+    # 0.755 m), nozzle pointing away from the person (yaw 90), right of the cloth. v3: a two-finger
+    # trigger, the lever 60 mm long (index + middle on it; retail triggers take 2-3 fingers, e.g. The Cary Company
+    # 30W7TS / McMaster-Carr trigger spray heads: 'three-finger trigger'); the pump spring is still rated 8 -> 20 N at
+    # 40 mm from the pivot (US 8,322,631), unchanged.
+    - {name: bottle, type: spray_bottle_trigger, pos: [0.39, 0.17, 0.7555], yaw_deg: 90, params: {lever: 0.06}}
+    # The folded microfibre cloth (rigid pad 0.15 x 0.15 x 0.010 m, 27 g) standing on its edge near the cabinet's
+    # left wall, its faces toward the walls (file-folded storage; adaptation 3). v4: 5.5 cm further right (x 0.31,
+    # 4 cm left of the bottle), so the front-edge pinch reaches it without the wrist-extension stop.
+    - {name: cloth, type: a17_cloth_pad, pos: [0.31, 0.18, 0.7555], params: {size: [0.15, 0.15, 0.010], stand: true}}

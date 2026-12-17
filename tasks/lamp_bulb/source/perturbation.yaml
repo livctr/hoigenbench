@@ -1,0 +1,36 @@
+# lamp_bulb: the perturbation protocol. DRAFT (2026-11-14). Applied by tasks/lamp_bulb/perturb.py.
+# The OFFICIAL score is task.yaml's fixed start. The PERTURBED score is the mean (and minimum) over the 8 scoring
+# starts; the 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the lamp with its shade and old bulb as one group, dx, dy in [-2, +2] cm, and the lamp's yaw in
+# [-20, +20] deg (turns the harp's wires about the socket axis; the shade and bulbs are round); the carton with the new
+# bulb as a second group, dx, dy in [-3, +3] cm (chosen ranges: a lamp is not moved often, a carton lands anywhere
+# within a few cm; the lamp group's +-2 cm keeps the shade's near-rim pinch arm-only, source/feasibility.md).
+# v2 (2026-12-03): the carton now stands 0.16 m from the lamp's axis under the clip-on shade's reach
+# (new globe 29-31 mm outside the shade's rim at the official start): the carton group moves WITH the lamp group plus
+# one third of its drawn move (its own dx, dy in [-1, +1] cm); the drawn numbers are kept. The lamp's yaw turns
+# nothing visible now (no harp).
+# v3 (2026-12-03): no shade (bare-bulb lamp); its entries are removed, every drawn number is kept (the
+# carton keeps its tie to the lamp group). Fixed
+# numbers drawn once with numpy default_rng(83) (scoring) and default_rng(1083) (held out). Furniture and the body
+# never move.
+official: {lamp: {on_table: [0.16, 0.02]}, old_bulb: {pos: [0.16, 0.02, 0.838]},
+           box: {on_table: [0.30, 0.10]}, new_bulb: {pos: [0.30, 0.10, 0.7415]}}
+ranges: {lamp_dxy_m: [-0.02, 0.02], lamp_dyaw_deg: [-20, 20], box_rel_dxy_m: [-0.01, 0.01]}
+scoring:
+  - {id: s1, moves: {lamp: {dx: -0.007, dy: -0.018, dyaw_deg: +5.2}, old_bulb: {dx: -0.007, dy: -0.018}, box: {dx: -0.011, dy: -0.021}, new_bulb: {dx: -0.011, dy: -0.021}}}
+  - {id: s2, moves: {lamp: {dx: -0.010, dy: +0.016, dyaw_deg: -3.7}, old_bulb: {dx: -0.010, dy: +0.016}, box: {dx: -0.013, dy: +0.018}, new_bulb: {dx: -0.013, dy: +0.018}}}
+  - {id: s3, moves: {lamp: {dx: -0.000, dy: +0.003, dyaw_deg: +7.8}, old_bulb: {dx: -0.000, dy: +0.003}, box: {dx: -0.002, dy: +0.004}, new_bulb: {dx: -0.002, dy: +0.004}}}
+  - {id: s4, moves: {lamp: {dx: -0.003, dy: +0.005, dyaw_deg: +15.5}, old_bulb: {dx: -0.003, dy: +0.005}, box: {dx: -0.002, dy: +0.014}, new_bulb: {dx: -0.002, dy: +0.014}}}
+  - {id: s5, moves: {lamp: {dx: +0.011, dy: -0.014, dyaw_deg: -2.9}, old_bulb: {dx: +0.011, dy: -0.014}, box: {dx: +0.002, dy: -0.019}, new_bulb: {dx: +0.002, dy: -0.019}}}
+  - {id: s6, moves: {lamp: {dx: -0.001, dy: -0.007, dyaw_deg: +8.2}, old_bulb: {dx: -0.001, dy: -0.007}, box: {dx: -0.000, dy: -0.012}, new_bulb: {dx: -0.000, dy: -0.012}}}
+  - {id: s7, moves: {lamp: {dx: +0.001, dy: +0.011, dyaw_deg: +10.9}, old_bulb: {dx: +0.001, dy: +0.011}, box: {dx: -0.006, dy: +0.018}, new_bulb: {dx: -0.006, dy: +0.018}}}
+  - {id: s8, moves: {lamp: {dx: -0.018, dy: -0.018, dyaw_deg: +6.6}, old_bulb: {dx: -0.018, dy: -0.018}, box: {dx: -0.028, dy: -0.024}, new_bulb: {dx: -0.028, dy: -0.024}}}
+held_out:
+  - {id: h1, moves: {lamp: {dx: -0.004, dy: +0.013, dyaw_deg: -17.8}, old_bulb: {dx: -0.004, dy: +0.013}, box: {dx: -0.012, dy: +0.015}, new_bulb: {dx: -0.012, dy: +0.015}}}
+  - {id: h2, moves: {lamp: {dx: -0.005, dy: +0.011, dyaw_deg: +5.6}, old_bulb: {dx: -0.005, dy: +0.011}, box: {dx: -0.014, dy: +0.004}, new_bulb: {dx: -0.014, dy: +0.004}}}
+  - {id: h3, moves: {lamp: {dx: -0.005, dy: -0.001, dyaw_deg: -4.5}, old_bulb: {dx: -0.005, dy: -0.001}, box: {dx: -0.005, dy: -0.007}, new_bulb: {dx: -0.005, dy: -0.007}}}
+  - {id: h4, moves: {lamp: {dx: -0.004, dy: +0.018, dyaw_deg: +7.0}, old_bulb: {dx: -0.004, dy: +0.018}, box: {dx: -0.009, dy: +0.017}, new_bulb: {dx: -0.009, dy: +0.017}}}
+  - {id: h5, moves: {lamp: {dx: +0.014, dy: +0.008, dyaw_deg: -11.7}, old_bulb: {dx: +0.014, dy: +0.008}, box: {dx: +0.006, dy: +0.015}, new_bulb: {dx: +0.006, dy: +0.015}}}
+  - {id: h6, moves: {lamp: {dx: -0.013, dy: +0.016, dyaw_deg: +2.3}, old_bulb: {dx: -0.013, dy: +0.016}, box: {dx: -0.007, dy: +0.007}, new_bulb: {dx: -0.007, dy: +0.007}}}
+  - {id: h7, moves: {lamp: {dx: -0.008, dy: -0.012, dyaw_deg: -18.8}, old_bulb: {dx: -0.008, dy: -0.012}, box: {dx: -0.002, dy: -0.019}, new_bulb: {dx: -0.002, dy: -0.019}}}
+  - {id: h8, moves: {lamp: {dx: +0.019, dy: -0.014, dyaw_deg: -18.3}, old_bulb: {dx: +0.019, dy: -0.014}, box: {dx: +0.020, dy: -0.005}, new_bulb: {dx: +0.020, dy: -0.005}}}

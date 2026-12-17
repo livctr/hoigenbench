@@ -1,0 +1,359 @@
+{
+ "task": "wallet_card_cash",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "wallet": {
+   "kind": "a7_wallet",
+   "entity": "wallet",
+   "left_entity": "wallet_left",
+   "parts": [
+    "wallet",
+    "wallet_left"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "mass": 0.11,
+   "material": "leather",
+   "joint": {
+    "name": "wallet_fold",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.2617993877991494,
+     3.141592653589793
+    ],
+    "q_open": 0.2617993877991494,
+    "q_closed": 3.141592653589793,
+    "axis_local": [
+     0,
+     1,
+     0
+    ],
+    "pivot_local": [
+     0.0,
+     0.0,
+     0.0065
+    ],
+    "frictionloss": 0.025665412500000005,
+    "direction": "+q folds the left leaf up and over onto the right leaf"
+   },
+   "card_slot": {
+    "frame": "wallet",
+    "lo": [
+     0.012,
+     -0.047,
+     0.0025
+    ],
+    "hi": [
+     0.106,
+     -0.001,
+     0.0053
+    ],
+    "open_side": "-y",
+    "card_axis": "x"
+   },
+   "bill_pocket": {
+    "frame": "wallet_left",
+    "lo": [
+     -0.11,
+     -0.04,
+     -0.004
+    ],
+    "hi": [
+     -0.008,
+     0.045,
+     -0.0014999999999999996
+    ],
+    "open_side": "-y",
+    "bill_axis": "y"
+   },
+   "leaf": {
+    "w": 0.114,
+    "h": 0.094,
+    "slab": 0.0025
+   },
+   "closed_thickness": 0.013,
+   "aabb": [
+    [
+     -0.1145,
+     -0.047,
+     0.0
+    ],
+    [
+     0.1145,
+     0.047,
+     0.0063
+    ]
+   ],
+   "params": {
+    "leaf_w": 0.114,
+    "leaf_h": 0.094,
+    "slab": 0.0025,
+    "panel": 0.001,
+    "spine_gap": 0.0005,
+    "card_x": [
+     0.012,
+     0.106
+    ],
+    "card_y": [
+     -0.047,
+     -0.001
+    ],
+    "card_gap": 0.0028,
+    "bill_x": [
+     -0.11,
+     -0.008
+    ],
+    "bill_y": [
+     -0.04,
+     0.045
+    ],
+    "bill_gap": 0.0025,
+    "axis_z": 0.0065,
+    "mass_right": 0.075,
+    "mass_left": 0.035,
+    "hold_factor": 1.3,
+    "damping": 0.001,
+    "open_stop_deg": 15.0,
+    "closed": true,
+    "start_open_deg": 30
+   },
+   "refs": [
+    "grasp catalog wallet_bifold (wallet_listings) [V-cit]",
+    "ISO/IEC 7810 ID-1 card [V-cit]",
+    "US notes 156 x 66.3 mm, ~1 g (BEP) [V-cit]"
+   ]
+  },
+  "card": {
+   "entity": "card",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "card_id1",
+   "mass": 0.0052,
+   "material": "pvc",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "card",
+     "primitive": "box",
+     "size": [
+      0.0428,
+      0.02699,
+      0.00038
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00038
+     ],
+     "material": "pvc",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0428,
+     -0.02699,
+     0.0
+    ],
+    [
+     0.0428,
+     0.02699,
+     0.00076
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.0856,
+     0.05398,
+     0.00076
+    ],
+    "largest": 0.0856,
+    "smallest": 0.00076,
+    "height": 0.00076
+   }
+  },
+  "bills": {
+   "entity": "bills",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bills_folded_2",
+   "mass": 0.002,
+   "material": "paper",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "notes",
+     "primitive": "box",
+     "size": [
+      0.039,
+      0.03315,
+      0.0005
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0005
+     ],
+     "material": "paper",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.039,
+     -0.03315,
+     0.0
+    ],
+    [
+     0.039,
+     0.03315,
+     0.001
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.078,
+     0.0663,
+     0.001
+    ],
+    "largest": 0.078,
+    "smallest": 0.001,
+    "height": 0.001
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

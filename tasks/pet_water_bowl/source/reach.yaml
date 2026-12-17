@@ -1,0 +1,25 @@
+# pet_water_bowl reach contacts. Scene numbers from the builders: kettle_fill's faucet unchanged (mount
+# (-0.13, 0.36) on the 0.74 m deck, lever grip from (-0.13, 0.298, 0.87) toward the person, outlet (-0.05, 0.15, 0.968));
+# the bowl on the mat at (0.32, 0.19): base z 0.743, inner rim radius 66 mm, outer 69 mm, rim z 0.790. Roles: the right
+# hand holds the bowl (it stands on the right), the left works the lever (either assignment is allowed by the text; this
+# one is checked). Grip points are the rim on the near-right side (45 deg between the person and the right).
+boxes:
+  - {name: faucet_plate, lo: [-0.25, 0.36, 0.74], hi: [-0.01, 0.40, 1.04]}
+  - {name: faucet_post, lo: [-0.152, 0.288, 0.74], hi: [-0.108, 0.332, 0.852]}
+  - {name: spout_column, lo: [-0.066, 0.294, 0.74], hi: [-0.034, 0.326, 1.022]}
+  - {name: spout_arm, lo: [-0.062, 0.138, 0.998], hi: [-0.038, 0.322, 1.022]}
+  - {name: bowl_start, lo: [0.251, 0.121, 0.743], hi: [0.389, 0.259, 0.790]}
+  - {name: mat, lo: [0.17, 0.09, 0.74], hi: [0.47, 0.31, 0.743]}
+contacts:
+  - {cid: rim_start, side: R, kind: pinch, p: [0.369, 0.141, 0.785], n: [-0.707, 0.707, 0], f: [0, 0, -1],
+     touch: [bowl_start], note: "thumb inside, fingers outside the rim on the near-right side, bowl on the mat"}
+  - {cid: rim_dump, side: R, kind: pinch, p: [0.049, 0.20, 0.85], n: [-0.707, 0.707, 0], f: [0, 0, -1],
+     note: "the bowl over the basin's centre (0.0, 0.20, 0.84), rim grip before tipping it toward -x"}
+  - {cid: rim_under_spout, side: R, kind: pinch, p: [-0.001, 0.101, 0.903], n: [-0.707, 0.707, 0], f: [0, 0, -1],
+     note: "the bowl's rim 6 cm under the outlet (bowl centre (-0.05, 0.15))"}
+  - {cid: lever_lift, side: L, kind: power, p: [-0.13, 0.20, 0.87], n: [0, 0, 1], t: [0, -1, 0], r: 0.0095,
+     free: [-90, -45, 0, 45, 90], note: "kettle_fill's lever contact (B there): lifted by its free end from below"}
+  - {cid: lever_push_down, side: L, kind: palm, p: [-0.13, 0.233, 0.885], n: [0, 0, -1], f: [0, 1, 0],
+     note: "turning off: the palm or fingers press the lever down from above (B in kettle_fill)"}
+  - {cid: rim_return, side: R, kind: pinch, p: [0.369, 0.141, 0.80], n: [-0.707, 0.707, 0], f: [0, 0, -1],
+     note: "setting the full bowl down on the mat"}

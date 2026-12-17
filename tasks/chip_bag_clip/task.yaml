@@ -1,0 +1,77 @@
+# Benchmark scenario ADL-077 (tasks/adl_library.csv row 78): "Close a chip bag with a bag clip". Drafted 2026-11-14.
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md,
+# an authoring sources note (sections 1 and 6) for every scene number.
+# STATUS pending_physics: the chip bag is a 2D flex film (`a4_bag`, style envelope) that needs MuJoCo >= 4.0.1 (the
+# builder refuses to build on 3.14). scene.objects = what builds on 3.14 today (the table, the chair, the spring clip);
+# scene.pending_objects = the planned bag (scene.py ignores the key; hoigenbench.taskkit.perturb moves it too).
+id: chip_bag_clip
+adl_id: ADL-077
+title: Close a chip bag with a bag clip
+status: implemented           # draft | pending_physics | implemented
+version: 8                    # v8 2026-12-06 (rubric only: E3 `rolled` needs the bag on the table; layers per column at its own probe).
+                              # v7: v7 2026-12-04 (a light long-lever clip on the LEFT: spring k 0.25 -> 0.07 N m/rad (~3.8-4.8 N at the lever to open 0.23 rad, ~3 N clamp at the roll line; CanDo X-light graded pinch pin 1 lb = 4.45 N at a 3/8 in opening), levers 30 -> 40 mm, on_table [0.17, 0.005] -> [-0.17, 0.005] so the L hand opens it while the R hand holds the fold; rubric unchanged). v6 2026-12-04 (overhang 6 -> 9 cm: bag pos y 0.27 -> 0.24; the clip at the table's front edge, levers overhanging: on_table [0.18, 0.20] -> [0.17, 0.005]; rubric unchanged). v5 2026-12-04 (the bag's open top hangs 6 cm over the table's front edge: pos y 0.49 -> 0.27; E3 = folded over at least once, shortening vs the flat length). v4 2026-11-30 (E2 press = hand force on the film + on the table under the film, 2 N kept). v3 2026-11-22 (hand-film touch 0.01 N). v2 (2026-11-21): the bag is built; clip jaw stop; iterations 300; + clamped = jaw-film force >= 1 N
+posture: seated               # triage seated_variant: yes (drink_water's table and chair)
+tags: [seated, bimanual, deformable, film, roll, spring-clip, squeeze, adl-077]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 40, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x the 10-15 s estimate (rubric.md M3)
+requires: {mujoco: ">=4.0.1"}  # the bag (a 2D flex); the clip and furniture build on 3.14
+physics: {noslip_iterations: 10, iterations: 300}   # a flex scene diverges at 100 (the clamp rig, source/feasibility.md)
+scene:
+  furniture:
+    # support_friction: sourced object-on-support friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A plastic spring chip clip (a4_hinged, free base), lying flat to the right of the bag, jaw tips pointing away from
+    # the person (yaw 90: clip x = world +y). Clip frame: pivot at x = 0, jaws x 0..0.065 (tips at +x), levers x
+    # -0.030..0; base = the lower jaw + lower lever as one flat plate; the moving part = the upper jaw + upper lever
+    # (angled 25 deg up behind the pivot, so squeezing the levers together opens the jaws up to 25 deg). Torsion
+    # spring: tau = k (q - q_ref), k 0.25 N m/rad, q_ref -1.5 rad (preloaded): ~12 N at the jaw (35 mm from the pivot)
+    # on a 6 mm roll, ~17 N on the lever (25 mm behind it) to open 0.23 rad (estimates inside the
+    # "5-20 N clamp, 10-25 N to open" estimate; rig: source/feasibility.md section 2). 95 x 80 x 8 mm, 12 g
+    # (catalog bag_clip_spring's 90 x 20 x 18 mm, 12 g estimate, widened to a common 80 mm jaw).
+    - name: clip
+      type: a4_hinged
+      on_table: [-0.17, 0.005]     # v7: on the LEFT (L hand opens it; R holds the fold). v6: pivot 5 mm in from the front edge, levers (x -0.030..0) overhang 2.5 cm (was [0.18, 0.20])
+      yaw_deg: 90
+      params:
+        kind: bag_clip
+        base: {free: true, mass: 0.007,
+               parts: [{name: plate, type: box, size: [0.0545, 0.04, 0.002], pos: [0.0105, 0.0, 0.002]}]}   # v7: lower lever 30 -> 44 mm (x -0.044..0.065)
+        # v2: JAW STOP at the folded film's real thickness: lower limit 0.393 deg = a 0.24 mm gap at the
+        # roll line (35 mm from the pivot) = 6 layers x 40 um (the laminate estimate below), stiff limit. It
+        # stands in for the film's incompressibility, which MuJoCo's soft contact lacks (a 12 mg vertex has no thickness
+        # stiffness: the clamp rig and a contact probe); the clip's OWN joint limit, no weld / equality to the bag (rig runs s1, i2).
+        hinge: {axis: [0, -1, 0], pos: [0.0, 0.0, 0.006], range_deg: [0.393, 25.0], stiffness: 0.07,   # v7 (was 0.25)
+                springref_deg: -85.94, damping: 0.0005, armature: 0.0004,
+                solreflimit: [0.004, 1], solimplimit: [0.95, 0.99, 0.001]}
+        part: {mass: 0.005,
+               parts: [{name: jaw, type: box, size: [0.0325, 0.04, 0.002], pos: [0.0325, 0.0, 0.0]},
+                       {name: lever, type: box, size: [0.021, 0.04, 0.002], pos: [-0.01903, 0.0, 0.00887],   # v7: 30 -> 42 mm, same 25 deg
+                        quat: [0.976296, 0.0, 0.21644, 0.0]}]}
+        rgba: [0.2, 0.45, 0.85, 1.0]
+        constants:
+          jaw: {x: [0.005, 0.065], half_width: 0.04, z_lower_top: 0.004, hinge: [0.0, 0.0, 0.006], roll_x: 0.035}
+          lever: {x: [-0.044, -0.004], press_x: -0.032}
+          spring: {k_Nm_per_rad: 0.07, q_ref_rad: -1.5, note: "v7: 0.105 N m closed (3.0 N at the roll line), 0.121 N m at 0.23 rad (3.8 N at press_x, 4.8 N at 25 mm); CanDo X-light pinch pin (Fabrication Enterprises 10-0841) 1 lb = 4.45 N at 3/8 in, 2 lb at 1 in"}
+    # The opened chip bag: a Lay's Classic 8 oz pillow pack with its top seal torn off, nearly empty (chips not
+    # modelled), lying flat on its back, the open top toward the person. a4_bag style envelope (two panels sharing the
+    # side and bottom seams, open at the top), bag frame: x across, y from the bottom seam (0) to the open top (L).
+    # Placed with yaw 180 so the top points -y: bottom seam at y = 0.49, open top at y = 0.16 (16 cm onto the table,
+    # both top corners inside both hands' seated reach: feasibility.md). Size 0.20 x 0.33 m (estimate derived from the
+    # filled bag's 345 x 192 x 78 mm, Target A-47085532 V: flat width ~ filled width + 78/8; length minus the ~2 cm
+    # torn-off seal); film ~4.5 g (estimate derived: ship weight - net weight); a 40 um two-ply OPP
+    # laminate (estimate). Mesh 9 x 23 (2.5 cm across, 1.5 cm along: a fold >= 1.5 cm wide can form;
+    # 361 vertices). Vertex radius 0.5 mm (6 film layers make a ~6 mm roll, the clip rig's roll stand-in).
+    - name: chip_bag
+      type: a4_bag
+      pos: [0.0, 0.24, 0.74]       # v6: bottom seam y 0.24, open top y -0.09 (9 cm over the front edge; drapes in the settle; v5 0.27 = 6 cm)
+      yaw_deg: 180
+      params: {style: envelope, size: [0.20, 0.33], count: [9, 23], mass: 0.0045, radius: 0.0005, friction: 0.5,
+               selfcollide: auto, kind: chip_bag, rgba: [0.95, 0.80, 0.15, 1.0],
+               object_frame: true}   # register the bag as an object (audit attributes its vertex bodies to it)

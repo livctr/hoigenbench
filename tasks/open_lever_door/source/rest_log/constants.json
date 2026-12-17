@@ -1,0 +1,334 @@
+{
+ "task": "open_lever_door",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "door": {
+   "entity": "door",
+   "kind": "room_door",
+   "fixture": "room_door",
+   "mass": 13.0,
+   "radius": 0.0095,
+   "height": 2.032,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "lever",
+    "radius": 0.0095,
+    "length": 0.11800000000000001,
+    "projection": 0.068,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.049
+   },
+   "joint": {
+    "name": "door_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     1.6580627893946132
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.4,
+    "damping": 0.2,
+    "stiffness": 0.0,
+    "direction": "+ = opens away from the subject (push side)",
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_world": [
+     -0.4065,
+     0.0175,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.3344999999999999,
+     -0.07600000000000001,
+     0.914
+    ],
+    "quat": [
+     0.0,
+     0.7071067811865476,
+     0.0,
+     -0.7071067811865475
+    ]
+   },
+   "mount": {
+    "entity": "door_frame",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.0,
+      0.0,
+      1.016
+     ],
+     "half": [
+      0.4345,
+      0.0575,
+      1.016
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "door",
+    "mass": 13.0
+   },
+   "parts": [
+    "door",
+    "door_lever",
+    "door_frame"
+   ],
+   "model": {},
+   "refs": [
+    "hollow_core_listings",
+    "hinge_friction_derived"
+   ],
+   "width": 0.813,
+   "thickness": 0.035,
+   "leaf_mass": 13.0,
+   "hinge_side": "left",
+   "stop_deg": 95.0,
+   "leaf_frame": "origin on the hinge axis at floor level; yaw about the hinge axis = opening angle",
+   "push_face_normal_world": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "latch_edge_world": [
+    0.4065,
+    0.0,
+    0.0
+   ],
+   "lever": "door_lever",
+   "latch": {
+    "type": "rotary tongue on the spindle",
+    "throw_m": 0.01,
+    "gap_m": 0.003,
+    "backset_m": 0.06,
+    "release_deg": 26.835321646716988,
+    "lever_range_deg": 40.0
+   },
+   "params": {
+    "width": 0.813,
+    "height": 2.032,
+    "thickness": 0.035,
+    "mass": 13.0,
+    "hinge_side": "left",
+    "gap": 0.003,
+    "stop_deg": 95.0,
+    "hinge_frictionloss": 0.4,
+    "hinge_damping": 0.2,
+    "lever_height": 0.914,
+    "backset": 0.06,
+    "lever_length": 0.13,
+    "lever_grip_radius": 0.0095,
+    "lever_projection": 0.068,
+    "rose_radius": 0.026,
+    "lever_range_deg": 40.0,
+    "lever_preload_Nm": 0.5,
+    "lever_end_Nm": 1.0,
+    "lever_frictionloss": 0.2,
+    "lever_damping": 0.005,
+    "lever_mass": 0.15,
+    "latch_throw": 0.01,
+    "tongue_radius": 0.005,
+    "pocket_half_height": 0.05,
+    "latch_mu": 0.2,
+    "jamb": 0.025,
+    "wall_thickness": 0.115,
+    "wall_extent": 1.2,
+    "wall_height": 2.4
+   }
+  },
+  "door_lever": {
+   "entity": "door_lever",
+   "kind": "fixture",
+   "fixture": "lever",
+   "mass": 0.15,
+   "radius": 0.0095,
+   "height": 0.11800000000000001,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "lever",
+    "radius": 0.0095,
+    "length": 0.11800000000000001,
+    "projection": 0.068,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.049
+   },
+   "joint": {
+    "name": "door_lever_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     0.6981317007977318
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.2,
+    "damping": 0.005,
+    "stiffness": 0.716197243913529,
+    "springref": -0.6981317007977318,
+    "direction": "+ = free end pushed down",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "pivot_world": [
+     0.3464999999999999,
+     0.0,
+     0.914
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.3344999999999999,
+     -0.07600000000000001,
+     0.914
+    ],
+    "quat": [
+     0.0,
+     0.7071067811865476,
+     0.0,
+     -0.7071067811865475
+    ]
+   },
+   "mount": {
+    "entity": "door",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.0,
+      0.0,
+      1.016
+     ],
+     "half": [
+      0.4065,
+      0.0175,
+      1.016
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "door_lever",
+    "mass": 0.32999999999999996
+   },
+   "parts": [
+    "door_lever",
+    "door"
+   ],
+   "model": {
+    "return_spring": {
+     "preload_Nm": 0.5,
+     "end_Nm": 1.0
+    }
+   },
+   "refs": [
+    "en1906",
+    "tuv_lever",
+    "hafele_lever",
+    "ada2010",
+    "jain2010"
+   ],
+   "note": "the lever's pose at q = 0 holds with the door closed; it rides on the leaf when it opens"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

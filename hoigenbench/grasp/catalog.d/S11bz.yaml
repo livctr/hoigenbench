@@ -1,0 +1,66 @@
+# Catalog extension: a T10 tubular LED filament bulb with an E26 base, for the bare-bulb lamp
+# of tasks/lamp_bulb v4. Same schema as ../catalog.yaml (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions
+# w x y z. Loaded by api.load_catalog() after catalog.yaml. New name only: no existing object changes.
+version: 1
+refs:
+  ansi_t10:
+    cite: 'ANSI bulb shape code: the number is the maximum diameter in eighths of an inch (T10 = 10/8 in = 31.75 mm; A19 = 19/8 in);
+      T10 E26 LED filament listings give 1-1/4 in diameter and 4.8-5 in length (Sunlite LED T10 filament E26 6 W: 4.8 in long;
+      Satco S21345 / S21352 T10 filament: ~5 in; Feit T10L/S/CL E26; Westinghouse 45185 T10 E26)'
+    url: https://www.globalindustrial.com/p/led-t10-filament-light-bulb-e26-base-6w-570-lumens-2700k-soft-white-pack-of-10
+    verified: search
+    note: search-result summaries read 2026-12-03; product pages not opened. Mass ~30 g is an estimate (A19 LED 45 g, ansi_a19).
+objects:
+- name: light_bulb_t10
+  label: T10 tubular LED filament bulb, E26 base (31.75 mm x 122 mm)
+  kind: free
+  triage_names: [light bulb (threaded)]
+  geometry_class: cylinder_round
+  family: precision
+  alt_families: [power]
+  needs: the E26 thread (thread.py preset E26, as light_bulb_a19)
+  tasks:
+  - {id: ADL-083, step: 'unscrew the old bulb from the bare-bulb lamp, set it down, take the new bulb from its carton, screw it in until snug'}
+  frame: origin at the base contact (standing on its screw base), z up
+  parts:
+  - name: base
+    primitive: cylinder
+    size: [0.0133, 0.0125]
+    pos: [0.0, 0.0, 0.0125]
+    material: aluminium
+    graspable: false
+    role: base
+  - name: neck
+    primitive: cylinder
+    size: [0.014, 0.004]
+    pos: [0.0, 0.0, 0.029]
+    material: abs
+    graspable: false
+    role: neck
+  - name: globe
+    primitive: capsule
+    size: [0.015875, 0.031125]
+    pos: [0.0, 0.0, 0.075]
+    material: glass
+    graspable: true
+    role: body
+  mass: 0.03
+  material: glass
+  support: {pose: upright, 'on': table, yaw_deg: 0.0, note: in its carton or screwed into the lamp socket (base down)}
+  intents: [lift-hold-place, insert, actuate]
+  grasps:
+  - feix: 14
+    at: tripod on the glass tube near its top, to screw
+    source: [o_judgment]
+    name: Tripod
+  - feix: 9
+    at: palmar pinch on the tube
+    source: [o_judgment]
+    name: Palmar Pinch
+  size_range:
+    diameter: [0.030, 0.033]
+    length: [0.114, 0.127]
+  mass_range: [0.02, 0.045]
+  dims_refs: [ansi_t10]
+  mass_refs: [ansi_a19]
+  estimates: [base / neck split as light_bulb_a19 (E26 shell 25 mm); glass tube from 28 mm to 122 mm; mass]

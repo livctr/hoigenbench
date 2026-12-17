@@ -1,0 +1,37 @@
+# bottle_backpack reach contacts. Scene numbers from the builders (source/feasibility.md s.1): faucet as
+# kettle_fill (mount (-0.13, 0.36) on the 0.74 m deck; lever grip from (-0.13, 0.298, 0.87) toward the person; outlet
+# (-0.05, 0.15, 0.968)); bottle on the counter at (0.24, 0.15): body r 34 mm to 0.10 m, shoulder to 0.13, cap 0.134-0.150
+# over its base (mouth 0.148); backpack at (0.42, 0.40): pack x 0.345-0.495, y 0.26-0.54, z 0.74-1.14; pocket axis
+# (0.42, 0.219), floor top z 0.764, rim z 0.864, r_in 38 mm. "Under the spout": the mouth 5 cm under the outlet (bottle
+# base at z 0.77). "Into the pocket": the bottle's base 1 cm over the rim (base z 0.874), held on its upper body.
+boxes:
+  - {name: faucet_plate, lo: [-0.25, 0.36, 0.74], hi: [-0.01, 0.40, 1.04]}
+  - {name: faucet_post, lo: [-0.152, 0.288, 0.74], hi: [-0.108, 0.332, 0.852]}
+  - {name: spout_column, lo: [-0.066, 0.294, 0.74], hi: [-0.034, 0.326, 1.022]}
+  - {name: spout_arm, lo: [-0.062, 0.138, 0.998], hi: [-0.038, 0.322, 1.022]}
+  - {name: bottle_start, lo: [0.206, 0.116, 0.74], hi: [0.274, 0.184, 0.89]}
+  - {name: backpack, lo: [0.345, 0.26, 0.74], hi: [0.495, 0.54, 1.14]}
+  - {name: pocket, lo: [0.379, 0.178, 0.744], hi: [0.461, 0.26, 0.864]}
+contacts:
+  - {cid: bottle_grasp_start, side: R, kind: power, p: [0.274, 0.15, 0.80], n: [-1, 0, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], touch: [bottle_start]}
+  - {cid: cap_pinch_start_R, side: R, kind: pinch, p: [0.24, 0.15, 0.89], n: [0, 0, -1], f: [0, 1, 0], touch: [bottle_start],
+     note: "the cap turned from above with the thumb and fingers, the bottle on the counter steadied by the other hand"}
+  - {cid: cap_pinch_start_L, side: L, kind: pinch, p: [0.24, 0.15, 0.89], n: [0, 0, -1], f: [0, 1, 0], touch: [bottle_start]}
+  - {cid: bottle_steady_L, side: L, kind: power, p: [0.206, 0.15, 0.80], n: [1, 0, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], touch: [bottle_start], note: "the other hand holds the bottle while the right turns the cap"}
+  - {cid: lever_lift_L, side: L, kind: power, p: [-0.13, 0.20, 0.87], n: [0, 0, 1], t: [0, -1, 0], r: 0.0095,
+     free: [-90, -45, 0, 45, 90], note: "kettle_fill's contact: the lever lifted by its free end from below"}
+  - {cid: lever_push_down_L, side: L, kind: palm, p: [-0.13, 0.233, 0.885], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: bottle_under_spout_R, side: R, kind: power, p: [-0.016, 0.15, 0.82], n: [-1, 0, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], note: "the open bottle held with its mouth 5 cm under the outlet"}
+  - {cid: bottle_in_basin_R, side: R, kind: power, p: [-0.016, 0.15, 0.65], n: [-1, 0, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], note: "OPTIONAL: held on the basin floor",
+     decided: "class D accepted: not required; text.md tells the person to hold the open bottle in the stream (bottle_under_spout_R, class A)"}
+  - {cid: pocket_insert_R, side: R, kind: power, p: [0.454, 0.219, 0.95], n: [-1, 0, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], note: "the capped bottle held on its upper body, its base 1 cm over the pocket rim"}
+  - {cid: pocket_insert_front_R, side: R, kind: power, p: [0.42, 0.185, 0.95], n: [0, 1, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], note: "the same, the hand in front of the bottle"}
+  - {cid: pack_steady_L, side: L, kind: palm, p: [0.345, 0.36, 0.95], n: [1, 0, 0], f: [0, 0, 1],
+     note: "OPTIONAL: the other hand steadies the backpack on its near side panel",
+     decided: "class D accepted: not required; the pack stands on its own while the bottle goes in (pocket rig: <= 0.01 mm, 0.01 deg)"}

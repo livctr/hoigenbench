@@ -1,0 +1,12 @@
+# toothpaste_brush reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Cup at [-0.20, 0.24] (rim
+# z 0.84) with the brush leaning in it (handle top ~ (-0.21, 0.29, 0.92)); tube at [0.12, 0.20] (cap end +x). Contacts:
+# take the brush near its top (left tripod), hold it level in front, bristles up (head at (0.02, 0.16, 0.88)); take the
+# tube (right wrap), flip the lid with the thumb on the lifted tube, squeeze with the nozzle 1.5 cm over the bristles,
+# set the tube down.
+contacts:
+  - {cid: take_brush, side: L, kind: pinch, p: [-0.205, 0.255, 0.885], n: [1, 0, 0], f: [0, 0.47, 0.88]}
+  - {cid: hold_brush_level, side: L, kind: pinch, p: [-0.06, 0.16, 0.88], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: take_tube, side: R, kind: power, p: [0.12, 0.20, 0.77], n: [0, 0, -1], t: [-1, 0, 0], r: 0.014}
+  - {cid: flip_lid, side: R, kind: pinch, p: [0.208, 0.12, 0.845], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: squeeze_over_brush, side: R, kind: power, p: [0.08, 0.16, 0.95], n: [-1, 0, 0], t: [-0.5, 0, -0.85], r: 0.014}
+  - {cid: set_tube_down, side: R, kind: power, p: [0.12, 0.20, 0.77], n: [0, 0, -1], t: [-1, 0, 0], r: 0.014}

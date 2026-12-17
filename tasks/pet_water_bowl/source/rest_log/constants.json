@@ -1,0 +1,534 @@
+{
+ "task": "pet_water_bowl",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.24,
+     0.09,
+     0.59
+    ],
+    [
+     0.13999999999999999,
+     0.35,
+     0.74
+    ]
+   ],
+   "depth": 0.15,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.24,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.35
+    ],
+    [
+     -0.24,
+     0.35
+    ]
+   ]
+  }
+ },
+ "sink": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.24,
+     0.09,
+     0.59
+    ],
+    [
+     0.13999999999999999,
+     0.35,
+     0.74
+    ]
+   ],
+   "depth": 0.15,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.24,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.35
+    ],
+    [
+     -0.24,
+     0.35
+    ]
+   ]
+  }
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "water",
+  "N": 400,
+  "radius": 0.006,
+  "v_p": 1.37e-06,
+  "mass_each": 0.00137,
+  "start_container": "faucet_reservoir",
+  "in_scene": false,
+  "source": "faucet_emitter faucet (parked out of reach until released)",
+  "total_volume": 0.000548,
+  "N_total": 428,
+  "old_water": {
+   "first": 400,
+   "count": 28
+  }
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "faucet": {
+   "entity": "faucet",
+   "kind": "fixture",
+   "fixture": "lever",
+   "mass": 0.11249999999999999,
+   "radius": 0.0095,
+   "height": 0.11800000000000001,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "lever",
+    "radius": 0.0095,
+    "length": 0.11800000000000001,
+    "projection": 0.068,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0651
+    ],
+    "out_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_radius": 0.012
+   },
+   "joint": {
+    "name": "faucet_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     0.4363323129985824
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.3,
+    "damping": 0.005,
+    "stiffness": 0.0,
+    "springref": 0.0,
+    "armature": 0.0002,
+    "variant": "faucet",
+    "direction": "free end up",
+    "axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "pivot_world": [
+     -0.13,
+     0.31,
+     0.87
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.13,
+     0.298,
+     0.87
+    ],
+    "quat": [
+     0.5,
+     0.5,
+     -0.5,
+     0.5
+    ]
+   },
+   "mount": {
+    "entity": "faucet_mount",
+    "pos": [
+     -0.13,
+     0.36,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      -0.13,
+      0.38,
+      0.89
+     ],
+     "half": [
+      0.12,
+      0.02,
+      0.15
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "faucet_lever",
+    "mass": 0.15
+   },
+   "parts": [
+    "faucet_lever",
+    "faucet_mount",
+    "faucet_spout",
+    "faucet_reservoir"
+   ],
+   "model": {},
+   "params": {
+    "variant": "faucet",
+    "plate_width": 0.24,
+    "plate_height": 0.3,
+    "plate_thickness": 0.04,
+    "axis_height": 0.95,
+    "point": 1,
+    "length": 0.13,
+    "grip_radius": 0.0095,
+    "projection": 0.068,
+    "rose_radius": 0.026,
+    "mass": 0.15,
+    "range_deg": 40.0,
+    "return_preload_Nm": 0.5,
+    "return_end_Nm": 1.0,
+    "frictionloss": 0.2,
+    "damping": 0.005,
+    "faucet_frictionloss": 0.3,
+    "faucet_range_deg": 25.0,
+    "faucet_rest_deg": 0.0,
+    "faucet_v2": true,
+    "handle_dz": 0.0,
+    "axis_z": 0.13
+   },
+   "refs": [
+    "sedal_en35",
+    "genebre_d35",
+    "ada2010"
+   ],
+   "emitter": {
+    "type": "faucet_emitter",
+    "approved": "declared plumbing mechanism (2026-11-14)",
+    "valve_joint": "faucet_hinge",
+    "flow_curve": "linear between q_dead and q_full",
+    "flow_full_m3s": 0.00011399999999999999,
+    "q_dead": 0.03490658503988659,
+    "q_full": 0.4363323129985824,
+    "outlet": [
+     -0.05,
+     0.15,
+     0.968
+    ],
+    "bore_top": [
+     -0.05,
+     0.15,
+     0.998
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "outlet_radius": 0.011,
+    "nozzle_length": 0.03,
+    "spawn_speed_min": 1.0,
+    "backlog_max": 3,
+    "temp_c": 15.0,
+    "spout": {
+     "entity": "faucet_spout",
+     "column": [
+      [
+       -0.05,
+       0.31,
+       0.74
+      ],
+      [
+       -0.05,
+       0.31,
+       1.01
+      ],
+      0.016
+     ],
+     "arm": [
+      [
+       -0.05,
+       0.31,
+       1.01
+      ],
+      [
+       -0.05,
+       0.15,
+       1.01
+      ],
+      0.012
+     ]
+    },
+    "reservoir": {
+     "entity": null,
+     "body": "faucet_reservoir",
+     "box_world": [
+      [
+       -0.135,
+       1.855,
+       0.0
+      ],
+      [
+       0.195,
+       2.185,
+       0.04
+      ]
+     ],
+     "cells": 400,
+     "cell": 0.016
+    },
+    "extra_keys": [
+     "faucet_q",
+     "faucet_flow_mlps",
+     "faucet_supplied_ml",
+     "faucet_released",
+     "faucet_dry",
+     "faucet_waits"
+    ],
+    "refs": [
+     "ca_title20_2016 (1.8 gpm kitchen) [U]",
+     "10 CFR 430.32(o) (2.2 gpm) [U]",
+     "WaterSense lavatory 1.5 gpm [U]",
+     "sedal_en35 / genebre_d35 (fixtures.py) [V]",
+     "v_p from an offline calibration rig"
+    ]
+   },
+   "particles": {
+    "entity": "water",
+    "N": 400,
+    "radius": 0.006,
+    "v_p": 1.37e-06,
+    "source": "faucet_emitter"
+   },
+   "builder": "a15_faucet_old_water",
+   "old_water": {
+    "first": 400,
+    "count": 28,
+    "names": [
+     "water_old_p000",
+     "water_old_p027"
+    ],
+    "xy": [
+     0.32,
+     0.19
+    ],
+    "z": 0.7545,
+    "volume_ml": 38.36,
+    "note": "not the emitter's: resting in the bowl at the start, never moved by the hook"
+   }
+  },
+  "mat": {
+   "entity": "mat",
+   "kind": "mat",
+   "builder": "a15_pet_mat",
+   "size": [
+    0.3,
+    0.22,
+    0.003
+   ],
+   "mass": 0.2,
+   "half_extents": [
+    0.15,
+    0.11,
+    0.0015
+   ],
+   "top_z_local": 0.0015,
+   "refs": [
+    "pet feeding mats ~30-48 x 20-30 cm, 0.15-0.4 kg (listings) [U]"
+   ]
+  },
+  "bowl": {
+   "entity": "bowl",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "outer_radius": 0.06921,
+   "rim_z": 0.047,
+   "inner_height": 0.042,
+   "interior_profile": [
+    [
+     0.005,
+     0.05
+    ],
+    [
+     0.047,
+     0.066
+    ]
+   ],
+   "V_cup": 0.00044668421,
+   "mass": 0.15,
+   "hollow": true,
+   "kind": "pet_bowl",
+   "builder": "a15_pet_bowl",
+   "V_brim": 0.00044668421,
+   "inner_radius_top": 0.066,
+   "inner_radius_bottom": 0.05,
+   "floor_z": 0.005,
+   "refs": [
+    "small stainless pet bowls 8-16 oz, 14-18 cm across (retail listings) [U]",
+    "mass 0.12-0.18 kg (listings) [U]"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

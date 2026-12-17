@@ -1,0 +1,20 @@
+# v9: box start (0.20, 0.12): flap / bag-top lift and box hold moved with it; the closes happen where the plan sets the box down after the pour (0.22, 0.20).
+# Contacts the text implies (world frame, m). Bowl (0, 0.22), rim 0.795; cereal box (0.24, 0.30), 0.195 x 0.08 x 0.295
+# (top 1.035, flap's free edge at y 0.26); jug (-0.25, 0.30), handle at x -0.30, neck top ~0.99.
+# v2: the built scene: flap top 1.0415 (hinge raised); the bag top's free edge y 0.335, z 1.038; jug handle grip
+# x -0.322, z 0.80-0.905; cap top 0.960.
+# Grippable edges: the flap's tuck edge overhangs the front wall by 20 mm (edge y 0.240,
+# underside z 1.0395); the bag top hinges at the back (y 0.335) and folds over the front wall, its 8 mm down-turned lip
+# at y 0.249-0.250, z 1.0285-1.038. Opened: the flap hangs behind the box at 200 deg (crease end y ~0.37, z ~1.03),
+# the bag top leans back at <= 125 deg (free end at 120 deg: y ~0.377, z ~1.11). The lid rig (cm_lid_rig.py) moves all
+# four by a skin pad's contact.
+contacts:
+  - {cid: flap_lift, side: L, kind: pinch, p: [0.20, 0.062, 1.0405], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: bag_top_lift, side: R, kind: pinch, p: [0.20, 0.069, 1.033], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: bag_top_close, side: R, kind: pinch, p: [0.22, 0.274, 1.11], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: flap_close, side: L, kind: pinch, p: [0.22, 0.27, 1.028], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: box_hold, side: R, kind: power, p: [0.26, 0.12, 0.90], n: [-1, 0, 0], t: [0, 0, 1], r: 0.04}
+  - {cid: box_pour_over_bowl, side: R, kind: power, p: [0.08, 0.24, 0.95], n: [-1, 0, 0], t: [0, 0, 1], r: 0.04}
+  - {cid: jug_handle, side: L, kind: power, p: [-0.322, 0.30, 0.86], n: [1, 0, 0], t: [0, 0, 1], r: 0.011}
+  - {cid: cap_turn, side: R, kind: pinch, p: [-0.25, 0.30, 0.962], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: jug_pour_over_bowl, side: L, kind: power, p: [-0.10, 0.24, 0.95], n: [1, 0, 0], t: [0, 0, 1], r: 0.011}

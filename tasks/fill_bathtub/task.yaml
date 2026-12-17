@@ -1,0 +1,48 @@
+# Benchmark scenario ADL-041 (tasks/adl_library.csv row 41: "Plug the tub and fill it with warm water"). Drafted
+# 2026-11-14. Sources: source/rubric.md, source/feasibility.md, the builder's docstring
+# (hoigenbench/sim/objects/bathtub.py).
+id: fill_bathtub
+adl_id: ADL-041
+title: Plug the tub and fill it with warm water
+status: implemented           # draft | pending_physics | implemented
+# v2 (2026-11-22; option B, standing; source/rubric.md section 10): a standing person (balance v2) at the
+# apron; a trip-lever waste-and-overflow drain (sourced trip lever: Newport Brass 267 / Central Brass 1655 / Watco 501 /
+# Kohler K-7160-TF) instead of the lift-and-turn stopper; the faucet at the ADA 2010 s.607.5 / 609.4 offset (z 0.80,
+# y 0.26). The old pending items (1) kneeling and (3) the stopper's bayonet are gone with the adaptation; (2) the water
+# was done (2026-11-14: the bathtub builder's BathWaterHook, a plumbing mechanism).
+# The rubric recomputes the water from the two joints' poses and checks the logged level against it.
+version: 2
+posture: standing
+tags: [standing, unimanual, turn, lever, monitor, water, whole-body, adl-041]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+# v2: standing at the apron near the tub's left end, balance v2 (the low reach over the rim with a hand propped on
+# it). Feet (-0.47, -0.25): 12 cm left of v1's (-0.35, -0.45) and toes ~10 cm behind the apron
+# face; from v1's feet the drain control is out of reach (D) and the standing body cannot step (source/rubric.md section 10).
+body: {preset: v3, stance: standing, balance: v2}
+initial_pose: standing
+initial_pose_args: {feet_xy: [-0.47, -0.25]}
+
+episode:
+  duration_s: 720            # 15 cm at 18 L/min takes ~8.5 min (bathtub.py flow model) + plugging and checking
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10, iterations: 300}   # v2: 300 = the solver of the v2 evidence (balance-rig env)
+
+# World frame: z up, origin on the floor under the middle of the tub's apron (front) face, +y into the tub, +x along
+# it to the person's right. The faucet and the drain are at the left end.
+scene:
+  furniture: []
+  objects:
+    # v2: drain overflow_lever (trip lever on the overflow plate, 0.06 m below the rim, up = closed; trip_len 0.022
+    # = lever end ~50 mm out from the wall: Newport Brass 267 52 mm, Central Brass 1655 44 mm; plate r 0.042 = 84 mm:
+    # Newport 80.8 mm, Central Brass 86 mm; travel 40 deg and hinge friction [E/U]); faucet on the left end wall at
+    # y 0.26 (between the open side and the centreline, ADA 2010 s.607.5), z 0.80 (between the rim and the 33-36 in grab
+    # bar, s.609.4; the builder default), a 270-deg Posi-Temp arc (Moen [V]).
+    - {name: tub, type: bathtub, pos: [0.0, 0.0, 0.0], params: {drain: overflow_lever, trip_len: 0.022,
+                                                                  overflow_plate_r: 0.042, faucet_y: 0.26,
+                                                                  faucet_range_deg: 270.0}}

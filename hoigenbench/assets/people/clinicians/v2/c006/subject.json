@@ -1,0 +1,114 @@
+{
+  "subject_id": "c006",
+  "who": {
+    "location": "Indonesia",
+    "iso3": "IDN",
+    "region": "Southeast Asia",
+    "super_region": "Southeast Asia, east Asia, and Oceania"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 55.974,
+    "height_cm": 159.172,
+    "weight_kg": 75.618,
+    "bmi": 29.847,
+    "young_height_cm": 161.089,
+    "hand_length_cm": 17.687,
+    "hand_breadth_cm": 7.678,
+    "palm_length_cm": 10.496
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.81953,
+      "muscle": 0.00959,
+      "weight": 0.87174,
+      "height": 0.32525,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.58332,
+      "r-hand-fingers-length-incr": 0.58332,
+      "l-hand-scale-incr": -0.59441,
+      "r-hand-scale-incr": -0.59441
+    }
+  },
+  "achieved": {
+    "stature_cm": 159.172,
+    "shape_mass_kg": 75.618,
+    "model_mass_kg": 75.618,
+    "density_kg_m3": 980.0,
+    "waist_cm": 99.647,
+    "humerus_cm": 24.337,
+    "femur_cm": 38.497,
+    "hand_length_cm": 17.687,
+    "hand_breadth_cm": 7.678
+  },
+  "appearance": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "joepal_crude_t-shirt_female",
+        "colour": "maroon"
+      },
+      {
+        "item": "toigo_long_full_skirt",
+        "colour": null
+      },
+      {
+        "item": "dressupdoc_sandals1",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

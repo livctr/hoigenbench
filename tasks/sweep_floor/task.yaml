@@ -1,0 +1,125 @@
+# Benchmark scenario ADL-065 (tasks/adl_library.csv row 65: "Sweep the kitchen floor"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/objects/
+# sweep_set.py) for every scene number.
+id: sweep_floor
+adl_id: ADL-065
+title: Sweep the kitchen floor
+status: implemented                 # draft | pending_physics | implemented
+version: 16    # v16 (2026-12-06, scene: debris patch centre (0.35, -0.08) -> (0.32, -0.14), 3 cm toward the pan and 6 cm toward the person; size, pieces, seed unchanged; the far stroke start is now reached with a bent elbow, see the debris comment). | v15 (2026-12-06, scene: the bin is the Rubbermaid 2955 small deskside wastebasket (rim 0.308 m, 0.289 x 0.21 m) with its long side along y at [-0.42, 0.04], under the pour of the lower, forearm-friendly tip; see the bin comment). | v14 (2026-12-06, scene: debris patch 0.22 x 0.34 at (0.35, -0.08) in line with the pan mouth, pieces 12 x 12 x 6 mm dry-cereal size; see the debris comment). | v13 (2026-12-05, scene: authoring defect, the v12 dustpan started under the right toe and was pinned; pan moved 7 cm toward +y, see the dustpan comment; debris patch 0.22 x 0.40 at (0.36, -0.08), inside the right arm's sweep range). | v12 (2026-12-05, scene): dustpan handle 0.92 -> 1.00 m (lobby pans 39.5-40 in overall), start yaw 150 -> 100 about its handle (mouth to the person's right), debris patch (0.26 x 0.40 m) to the right of the pan, bin = 2956 deskside wastebasket turned long side along y at [-0.40, -0.12] beside the left foot, left wall x -0.60 -> -0.85. See the v12 comments below. | v11 (2026-12-03, scene): the dustpan's lip strip runs 2 cm past the pan's front edge, flush on the floor (lip_ext 0.02: a flexible rubber lip, OXO Good Grips Upright Sweep Set class), so the last swept pieces rest on the lip and ride in on the lift; the v9 bin moves 9 cm toward +x (x -0.43 -> -0.34) to clear the left wall during the tip; level unchanged. v10 (2026-12-03, rubric: X3 "floor clear" full credit at <= 20 % of the pieces not in the bin, was 10 %; E5 / X4 unchanged; level unchanged). v9 (2026-12-03, scene: the bin is a small deskside wastebasket, rim 0.308 m, 0.289 x 0.21 m, Rubbermaid Commercial 2955, on the floor front-left by the counter at [-0.43, 0.40]; level unchanged). v8 (2026-11-30, rubric: X3 counts a piece as cleared only in the bin at the end; a full dustpan stood back is not cleared; level unchanged). v7 (2026-11-26, scene): the bin is a medium room wastebasket (rim 0.381 m, 0.366 x 0.26 m: Rubbermaid Commercial 2956, 28 1/8 qt, 14.4 x 10.25 x 15.0 in) against the left wall beside / front-left of the left foot at [-0.41, -0.35] (was a 0.65 m tall kitchen can, 0.32 x 0.32 m, at [-0.43, 0.03]): the left wrist tips the pan over it at 1.20 m instead of 1.33-1.53 m. Rubric unchanged (the bin box is read from the built scene). v6 (2026-11-26, scene): the dustpan start yawed 30 deg toward the broom side about its handle (pos [0.045, -0.142], yaw_deg 150; handle stays at (0, -0.22)) and a lobby broom head 0.28 -> 0.23 m (upright_broom head_w; lobby broom heads are sold at 7.5-10 in). Rubric unchanged. v5 (2026-11-26, scene): the lobby dustpan starts standing in front of the feet, mouth toward the debris (was beside the left foot), and the debris patch is 0.50 x 0.24 m just beyond its lip (was 0.50 x 0.40 m). v4 (2026-11-25): body: `balance: v2` added (every standing task declares it since 2026-11-14; it was missing); the weight-bearing ankle opt-in was not added (no crouch in this task). v3 (2026-11-25): scene (broom start pose fixed: it now rests on the right wall, not on the forearm; source/rubric.md s.13). v2 (2026-11-25): scene (dustpan: feathered lip strip, lip_bevel 0.03 m, rule (a); the pan box starts 6 mm past the edge); source/rubric.md s.12
+posture: standing
+tags: [standing, bimanual, long-tool, granular, sweep, whole-body, adl-065]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# SMPL-X v1.1 neutral, betas 0 (healthy adult), body v3, STANDING (static stance: no stepping; a lost stance ends the
+# episode). The person stands in a kitchen corner facing the counter, the debris on the floor in front of their feet.
+subject: {set: smplx, version: v1_1, id: neutral}
+# v4: balance v2, as every standing task since 2026-11-14; no `ankle: wb`
+# (the lobby dustpan removes the crouch, text.md adaptation 2; every hand contact is >= 0.75 m up)
+body: {preset: v3, stance: standing, balance: v2}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.0, -0.55]}
+
+episode:
+  duration_s: 90             # ~3x a person's time (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10, iterations: 300}
+
+# World frame: z up, origin on the floor under the middle of the counter's front edge... the counter is placed at
+# y = +0.55 (pos below); +y toward the counter, +x to the person's right. Walls on both sides at x = +-0.60.
+scene:
+  furniture:
+    - {name: table, type: table, pos: [0.0, 0.55, 0.0], params: {width: 1.2, depth: 0.6, height: 0.91, top_thickness: 0.04}}
+  objects:
+    # v12: left wall x -0.60 -> -0.85 (a wider kitchen floor; the wall has no role in the ADL): the dustpan's
+    # pronation tip swings the pan's back edge to x ~-0.72 (grip x -0.12, tilt 40 deg about the grip). Was x_left -0.60.
+    - {name: walls, type: corner_walls, pos: [0.0, 0.0, 0.0], params: {x_left: -0.85, x_right: 0.60, y0: -1.2, y1: 0.55}}
+    # broom leaning on the right wall, its head on the floor beside the right foot
+    # v3 (2026-11-25, authoring defect): the pose is derived from the wall and the broom so the handle top
+    # touches the wall face at t = 0: x = x_right - L sin(lean) - r cos(lean) = 0.600 - 1.35 sin 8 - 0.012 cos 8 = 0.4002 -> 0.40;
+    # z = (head_d / 2) sin(lean) = 0.03 sin 8 = 0.0042 (the tilted head rests on its lower edge). Was [0.42, -0.45, 0.0]: the
+    # handle top started 20 mm inside the wall, the settle threw the broom onto the person's right forearm.
+    # v6: head_w 0.28 -> 0.23 m (9 in; lobby broom heads 7.5-10 in: Rubbermaid Executive lobby broom
+    # 7.5 in, O-Cedar Commercial lobby broom 8 in, Remco ColorCore 9 13/16 in, Libman 915 10 in; listing titles);
+    # mass, handle and head depth unchanged. Margin in the 0.294 m pan mouth +-7 -> +-32 mm (measured head lag 5-16 mm).
+    - {name: broom, type: upright_broom, pos: [0.40, -0.45, 0.0042], params: {lean_deg: 8, lean_toward: [1, 0], head_yaw_deg: 90, head_w: 0.23}}
+    # lobby dustpan standing on its pan beside the left foot, open toward the middle (CHOICE SF-1: 3 cm back, clear
+    # of the bin)
+    # v2 (2026-11-25, rule (a)): lip_bevel 0.03 = the front 30 mm of the 3 mm floor plate is a
+    # flat strip 0.5 mm thick (builder default lip_edge) lying on the floor at the mouth, as a lobby pan's feathered /
+    # rubber lip [product class; both values chosen, no source]. With the 3 mm square edge 0-4 of 30 pieces entered (rig).
+    # v5: the pan stands where it will be used: origin (0.00, -0.13), mouth toward +y (the counter), lip
+    # edge at y -0.02 over x -0.15..0.15, inside the measured one-hand broom reach (pull toward the person: head at
+    # x 0..0.25, y >= -0.04). Was [-0.30, -0.32], yaw 90 (beside the left foot, to be carried 0.3 m and set down one-handed).
+    # v6: yawed 30 deg toward the broom side about its handle (handle stays at (0, -0.22)): mouth
+    # direction (0.5, 0.866), lip centre (0.10, -0.047), so one trunk ramp serves the right-hand sweep-in and the left hand
+    # on the handle (plan-time IK). Was pos [0.0, -0.13], yaw_deg 180.
+    # v11 (2026-12-03): lip_ext 0.02 = the 0.5 mm lip strip starts 2 cm in front of the plate's front edge (lying on the
+    # floor), as a flexible rubber dustpan lip (OXO Good Grips Upright Sweep Set: "flexible lip"; oxo.com upright-sweep-set page and
+    # WebstaurantStore item 1335280 listing; the 2 cm is chosen, no source). Blocker (from t 0): after the sweep-in 3-5 pieces
+    # stall on the floor at the plate's front edge (pan frame y -0.110..-0.118) and every lift leaves them behind. Interior box unchanged.
+    # v12 (2026-12-05): handle_len 0.92 -> 1.00 m (overall height of lobby dustpans: Impact IMP22600CS 39.5 in L x 12 in
+    # [staples.com / quill.com listings], Imperial Dade lobby dust pan '40in' [imperialdade.com]); yaw 150 -> 100 about the handle (handle stays at
+    # (0.0, -0.22)): mouth az 10, toward the person's right, so a thumb-up left-hand grip with the forearm forward holds it while sweeping AND
+    # tips it by forearm pronation (plan-time gate). Was pos [0.045, -0.142], yaw 150, handle 0.92.
+    # v13 (2026-12-05, scene, authoring defect): the v12 pan started UNDER the person's right toe (RightToeBase-dustpan
+    # 186-200 N from t 0.5 s), so the pan could not be lifted (the hand slid off the handle at 50 s). Moved 7 cm toward
+    # +y (the counter) along its own lip line; yaw, size and handle unchanged; handle now at (0.0, -0.15). Was pos [0.089, -0.204].
+    - {name: dustpan, type: lobby_dustpan, pos: [0.089, -0.134, 0.0], params: {yaw_deg: 100, lip_bevel: 0.03, lip_ext: 0.02, handle_len: 1.00}}
+    # CHOICE SF-1: a tall kitchen bin (rim 0.65 m, 0.32 x 0.32 m; estimate: 13-gallon tall kitchen cans are ~0.6-0.7 m
+    # tall) against the left wall, front-left of the left foot, so the left hand can hold the pan over it and tip it
+    # (source/feasibility.md 1b). Was a 0.45 m bin at (-0.42, 0.38), out of reach for the emptying.
+    # wall 2 cm (chosen): a 6 mm floor let crumbs falling 0.7 m tunnel through it in the tip rig.
+    # v7 (2026-11-26): a medium room wastebasket, rim 0.381 m, top 0.366 x 0.260 m
+    # (Rubbermaid Commercial deskside wastebasket 2956, 28 1/8 qt: 14.4 x 10.25 x 15.0 in; the same line's 13 5/8 qt is
+    # 12.1 in and its 41 1/4 qt 19.9 in tall; search-result summary of the maker's spec sheet and retailer listings, the
+    # spec sheet itself was not opened (HTTP 403)); straight walls (the builder has no taper), wall 2 cm kept (see below).
+    # Place: against the left wall (x -0.593..-0.227), y -0.48..-0.22: 45 mm left of the left foot, behind every debris
+    # start (patch y >= 0.0 at dy -0.05) and 0.13 m from the pan. Blocker: with the 0.65 m rim the only
+    # reachable tip pose had the left wrist at 1.33-1.53 m beside the ear. Plan-time probe, lip 5 cm over the new rim,
+    # mouth azimuth -90, tip 45: wrist 1.20 m, trunk upright, IK 0.1 mm; pan level on the way (wrist 1.30-1.33 m).
+    # Was: pos [-0.43, 0.03, 0.0], width 0.32, depth 0.32, height 0.65.
+    # v9 (2026-12-03): a small wastebasket, rim 0.308 m, top 0.289 (x) x 0.21 (y) m (Rubbermaid
+    # Commercial 2955 small deskside wastebasket, 13 5/8 qt: 11 3/8 x 8 1/4 x 12 1/8 in; retailer listings KaTom /
+    # WebstaurantStore / Zanduco, M.E. Campbell spec sheet 11.4 x 8.25 x 12.1 in), on the floor front-left by the counter
+    # (x -0.575..-0.286, y 0.295..0.505: 2.6 cm from the left wall, 4.5 cm in front of the counter, beyond the debris patch's
+    # far edge y 0.29 and left of its left edge x -0.20). Blocker: over the 0.381 m rim beside the left foot no tip pose
+    # was reachable inside the trunk limits (best 41 mm). Plan-time map: with the pan held
+    # thumb-up at the handle top, the lip 3.5 cm inside this bin's near wall, mouth toward the person, tip 45 deg: wrist
+    # (-0.22, -0.08, 1.21), trunk flex 10 / rot -10, IK 0 mm, no joint outside its ADL zone. Was: pos [-0.41, -0.35, 0.0],
+    # width 0.366, depth 0.26, height 0.381.
+    # v11 (2026-12-03): moved 9 cm toward +x, x -0.43 -> -0.34 (x -0.4845..-0.1955, 11.6 cm from the left wall; same y,
+    # still in front of the counter beyond the debris patch's far edge). Blocker: with the tip pose over the old place the pan's
+    # back-left corner met the left wall (8-38 N) and one run lost the stance.
+    # v12: the Rubbermaid Commercial 2956 deskside wastebasket of v7 (rim 0.381 m, 0.366 x 0.26 m, sources in the v7
+    # note) turned with its long side along y (along the pan's lip: interior 0.326 > the 0.294 pan), beside the left foot: x -0.53..-0.27,
+    # y -0.303..0.063, so the lip is over the interior from tilt ~25 to ~37 deg of the about-grip pronation tip (grip ~(-0.12, -0.12, 1.33)).
+    # The small 2955 (interior 0.249 along the lip) is narrower than the pan. Was pos [-0.34, 0.40], width 0.289, depth 0.21, height 0.308.
+    # v15 (2026-12-06): back to the Rubbermaid Commercial 2955 of v9 (rim 0.308 m, 11 3/8 x 8 1/4 x 12 1/8 in, sources in the
+    # v9 note), long side along y, at [-0.42, 0.04] (x -0.525..-0.315, y -0.105..0.185), under the measured pour of the v15 tip. Blocker
+    # (MEASURED, a run + plan-time gate): with the left hand's take grip the old lift top (grip 1.28 m, handle upright)
+    # already needs ~60 deg forearm supination (limit 50); a grip at 1.18 m with the tip about an axis turned toward the forearm keeps it
+    # <= 40, but then the upright pan's base is at ~0.34 m and the swinging pan passes the bin's near wall at 0.31-0.36 m: below the 2956's
+    # 0.381 m rim, above the 2955's. Was pos [-0.40, -0.12], width 0.26, depth 0.366, height 0.381 (2956, long side along y).
+    - {name: bin, type: trash_bin, pos: [-0.42, 0.04, 0.0], params: {width: 0.21, depth: 0.289, height: 0.308, wall: 0.02}}
+    # 30 dry pieces scattered over 0.50 x 0.40 m in front of the toes
+    # v5: patch 0.50 x 0.24 m at y 0.05..0.29 (was 0.50 x 0.40 at y -0.10..0.30): same far edge and width, its near edge
+    # 7 cm beyond the pan's lip (2 cm at the -5 cm perturbation), so no piece starts in or under the pan
+    # v12: patch 0.26 x 0.40 m at (0.42, -0.08) (x 0.29..0.55, y -0.28..0.12), to the right of the pan's mouth
+    # (lip x <= 0.243), clear of the broom head (y <= -0.335) at dy -5 cm and of the right wall at dx +4.5 cm; spread so it does not start
+    # as a pile (E2: ~64 % within 15 cm of the median for a uniform patch); right-to-left strokes sweep it in. Was 0.50 x 0.24 at (0.05, 0.17).
+    # v13: patch 0.26 x 0.40 at (0.42, -0.08) -> 0.22 x 0.40 at (0.36, -0.08): x 0.25-0.47, the band where the right arm
+    # sweeps toward the mouth with joints off their stops (probe: knots right of x ~0.45 put shoulder rot 64 / pronation 73 on their stops);
+    # centred on the moved pan's mouth axis; ~68 % of the pieces start within 15 cm of their median (E2 stays live, needs 80 %).
+    # v14 (2026-12-06): patch 0.22 x 0.40 at (0.36, -0.08) -> 0.22 x 0.34 at (0.35, -0.08) (x 0.24-0.46, y -0.25..0.09): the far
+    # +y 6 cm (outside the 0.29 m mouth corridor along the measured mouth axis) dropped, 1 cm toward the pan; pieces 8 x 8 x 5 -> 12 x 12 x 6 mm (dry
+    # cereal size: O-shaped oat cereal pieces ~12-13 mm across and ~5-6 mm thick, estimate from the product class; mass 0.25 g unchanged). Measured
+    # (runs from the official start): with 5 mm pieces the rigid bristle box rode over them and pieces slid under the held pan (lip up to
+    # ~9 mm off the floor); 20-22 of 30 reached the pan at best (E4 needs 24). Start pile 19 of 30 within 15 cm (E2 still needs a sweep; v13: 18).
+    # v16 (2026-12-06): centre (0.35, -0.08) -> (0.32, -0.14) (same size / seed, so the same spill 6.7 cm nearer). Blocker
+    # (a run): the far corner stroke start (0.42, 0.13) was at full arm reach (hand 0.521 m from the shoulder, R elbow 4-5 deg for 5.9 s, servo IK
+    # err 113 mm at trunk flex 26); a person steps closer or the spill is nearer. Now: elbow >= ~30 at the stroke starts. Start pile 19 of 30.
+    - {name: debris, type: debris_patch, pos: [0.32, -0.14, 0.0], params: {n: 30, size: [0.22, 0.34], piece: [0.012, 0.012, 0.006]}}

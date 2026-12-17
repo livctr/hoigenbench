@@ -1,0 +1,49 @@
+# shoes_on_rack: contacts the text implies. Same contacts as the authoring reach check
+# (feasibility.md section 1). Alternatives: the best member is required,
+# the others required: false. taskcheck classifies them (hoigenbench/taskkit/reach.py).
+contacts:
+- cid: shoeR_pick
+  side: R
+  kind: palm
+  p: [0.3495, 0.1395, 0.835]
+  n: [0.0, 0.0, -1.0]
+  f: [0.7071, 0.7071, 0.0]
+  free: [-45, 0, 45]
+  note: palm over the right shoe's instep, fingers along it
+- cid: shoeR_on_rack
+  side: R
+  kind: palm
+  p: [0.07, 0.22, 0.885]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  touch: [shoe_rack]
+  note: right shoe on the rack, toes to the back edge
+- cid: shoeL_pick
+  side: L
+  kind: palm
+  p: [-0.3495, 0.1395, 0.835]
+  n: [0.0, 0.0, -1.0]
+  f: [-0.7071, 0.7071, 0.0]
+  free: [-45, 0, 45]
+- cid: shoeL_on_rack
+  side: L
+  kind: palm
+  p: [-0.07, 0.22, 0.885]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  touch: [shoe_rack]
+- cid: shoeR_side_pinch
+  side: R
+  kind: pinch
+  p: [0.3495, 0.1395, 0.8]
+  n: [0.7071, -0.7071, -0.0]
+  f: [0.0, 0.0, -1.0]
+  free: [-45, 0, 45]
+  required: false
+  note: 'alternative: thumb and fingers on the side walls'
+boxes:
+- name: shoe_rack
+  lo: [-0.18, 0.13, 0.74]
+  hi: [0.18, 0.45, 0.79]

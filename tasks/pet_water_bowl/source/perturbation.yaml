@@ -1,0 +1,29 @@
+# pet_water_bowl perturbation protocol (docs/AUTHORING.md section 10; tasks/pet_water_bowl/perturb.py applies it).
+# The OFFICIAL score is the fixed start of task.yaml (bowl at [0.32, 0.19] on the mat at [0.32, 0.20]). Next to it a run
+# reports the PERTURBED score: mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes
+# on the scoring ones. What moves: the bowl WITH its old water (perturb.py moves the faucet item's old_water.xy by the same
+# dx, dy), dx, dy in [-2, +2] cm, yaw in [-30, +30] deg (the bowl is round: yaw only turns its wall facets). Ranges chosen
+# so the bowl's foot (r 53 mm) stays wholly on the mat (margins >= 7.7 cm in x, >= 3.7 cm in y) and its rim (r 69 mm)
+# >= 6 cm from the basin; the mat and the faucet do not move. Fixed numbers drawn once with numpy default_rng(90) (scoring)
+# and default_rng(190) (held out): dx = uniform(-0.02, 0.02), dy = uniform(-0.02, 0.02), dyaw = uniform(-30, 30).
+official: {bowl: {on_table: [0.32, 0.19], yaw_deg: 0}}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-30, 30]}
+object: bowl
+scoring:
+  - {id: s1, dx: -0.005, dy: +0.007, dyaw_deg: +1.1}
+  - {id: s2, dx: -0.003, dy: +0.008, dyaw_deg: -22.5}
+  - {id: s3, dx: +0.008, dy: +0.014, dyaw_deg: -5.1}
+  - {id: s4, dx: -0.020, dy: -0.015, dyaw_deg: +20.2}
+  - {id: s5, dx: +0.000, dy: +0.007, dyaw_deg: +11.3}
+  - {id: s6, dx: -0.009, dy: +0.013, dyaw_deg: -26.3}
+  - {id: s7, dx: +0.017, dy: -0.015, dyaw_deg: -11.2}
+  - {id: s8, dx: -0.005, dy: +0.002, dyaw_deg: +24.3}
+held_out:
+  - {id: h1, dx: +0.001, dy: -0.017, dyaw_deg: +29.4}
+  - {id: h2, dx: +0.006, dy: +0.004, dyaw_deg: +23.4}
+  - {id: h3, dx: +0.005, dy: -0.015, dyaw_deg: +14.7}
+  - {id: h4, dx: +0.020, dy: -0.011, dyaw_deg: +24.4}
+  - {id: h5, dx: +0.005, dy: +0.019, dyaw_deg: +9.1}
+  - {id: h6, dx: -0.008, dy: -0.016, dyaw_deg: -1.2}
+  - {id: h7, dx: -0.001, dy: -0.018, dyaw_deg: +14.0}
+  - {id: h8, dx: -0.017, dy: +0.007, dyaw_deg: -8.5}

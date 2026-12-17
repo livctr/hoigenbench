@@ -1,0 +1,37 @@
+# hang_coat: the perturbation protocol (docs/AUTHORING.md section 10). Applied by tasks/hang_coat/perturb.py.
+#
+# The OFFICIAL score is the fixed start of task.yaml (v2: the console table at [0.76, -0.04], the coat
+# lying on it with its collar band over the table's near end at x 0.36; v1 had a chair at [0.59, 0.0] with the coat
+# over its back). The PERTURBED score is the mean (and the minimum) of the rubric totals over the 8 "scoring" starts;
+# the 8 "held_out" starts are for whoever tunes on the scoring ones.
+#
+# What moves: the table AND the coat on it together by dx, dy uniform in [-3, +3] cm (chosen: furniture "in the
+# entryway" stands within a few cm of where it stood). -3 cm in x keeps the hanging collar band (x ~0.35 - 0.03) 9 cm
+# clear of the resting right wrist (x 0.232); +3 cm in y keeps the table's far edge (y 0.28 + 0.03) 1 cm short of the
+# wall face (y 0.32). No yaw (dyaw 0): perturb.py shifts only. The wall and its hooks (the target), the body and the
+# floor never move. The fixed numbers are v1's (drawn once with numpy default_rng(74) (scoring) and
+# default_rng(1074) (held out), dxy 0.03, dyaw 0, rounded to mm): the same shifts
+# now move the table and coat.
+official: {table: [0.76, -0.04], coat: [0.36, -0.04, 0.862]}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [0, 0]}
+scoring:
+  - {id: s1, dx: +0.024, dy: +0.001, dyaw_deg: +0.0}
+  - {id: s2, dx: +0.010, dy: +0.004, dyaw_deg: +0.0}
+  - {id: s3, dx: -0.030, dy: +0.015, dyaw_deg: +0.0}
+  - {id: s4, dx: +0.017, dy: +0.001, dyaw_deg: +0.0}
+  - {id: s5, dx: +0.007, dy: +0.029, dyaw_deg: +0.0}
+  - {id: s6, dx: -0.029, dy: -0.021, dyaw_deg: +0.0}
+  - {id: s7, dx: -0.024, dy: -0.018, dyaw_deg: +0.0}
+  - {id: s8, dx: -0.009, dy: -0.007, dyaw_deg: +0.0}
+held_out:
+  - {id: h1, dx: +0.030, dy: -0.009, dyaw_deg: +0.0}
+  - {id: h2, dx: +0.020, dy: +0.001, dyaw_deg: +0.0}
+  - {id: h3, dx: -0.013, dy: -0.015, dyaw_deg: +0.0}
+  - {id: h4, dx: +0.008, dy: -0.009, dyaw_deg: +0.0}
+  - {id: h5, dx: -0.016, dy: +0.001, dyaw_deg: +0.0}
+  - {id: h6, dx: -0.020, dy: +0.008, dyaw_deg: +0.0}
+  - {id: h7, dx: +0.023, dy: -0.009, dyaw_deg: +0.0}
+  - {id: h8, dx: +0.026, dy: +0.024, dyaw_deg: +0.0}
+# v3 note (2026-12-12): the moved entity `table` is now the ledge PARTITION in front of the person (top y
+# 0.11..0.19, top z 1.35); dx / dy and the start ids are unchanged. dy +0.015 (s3) leaves 2.5 cm between the partition's far
+# top edge and the hook tips (y 0.23); the header's "console table at [0.76, -0.04]" text describes v2.

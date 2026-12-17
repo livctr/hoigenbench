@@ -1,0 +1,73 @@
+# Benchmark scenario ADL-075 (tasks/adl_library.csv row 75): "Fold a throw blanket and drape it on the couch". Drafted
+# 2026-11-14. Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md,
+# the builders' docstrings (hoigenbench/sim/objects/a4_props.py a4_static, a4_flex.py a4_cloth) and
+# an authoring source list for every scene number.
+# STATUS pending_physics: the throw is a MuJoCo 4.0.1 2D flex (a4_cloth: inextensible, no bending, self-collision);
+# the repo runs 3.14, where a 2D flex falls through its support. scene.objects holds what builds on 3.14 today (the
+# couch); scene.pending_objects holds the planned throw.
+id: fold_blanket
+adl_id: ADL-075
+title: Fold a throw blanket and drape it on the couch
+status: pending_physics       # draft | pending_physics | implemented
+version: 1
+posture: standing             # tasks/adl_triage.csv seated_variant "no": shaking out a 1.3 x 1.5 m throw needs the arm span
+tags: [standing, bimanual, cloth, pinch, shake, fold, drape, adl-075]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}         # pending_physics: the flex throw needs the 4.0.1 flip
+# SMPL-X v1.1 neutral, betas 0 (healthy adult), body v3, STANDING (static stance: feet planted, no stepping).
+# hoigenbench.taskkit.scenes.floor(): heels' midpoint at (0, -0.30), facing +y; free floor in front for the shake-out.
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.0, -0.30]}
+body: {preset: v3, stance: standing}
+episode: {duration_s: 90, settle_s: 1.5, control_hz: 60, sim_dt: 0.002}   # ~3x the 15-30 s estimate (rubric.md M3)
+physics: {noslip_iterations: 10}
+# World frame (CONTRACT section 3): z up, origin on the floor, +y away from the person, +x to the person's right.
+scene:
+  furniture: []
+  objects:
+    # A couch beside the person on the right, its seat front along x = 0.28 facing the person's right side: a two-seat
+    # section 1.40 m long along y (estimate), 0.90 m deep (35.5 in, Herman Miller
+    # Lispenard sofa, V), seat 0.41 m (inside Lispenard's 15-17 in, V), arms 0.61 m high (inside
+    # Lispenard's 23-25 in, V) and 0.20 m wide (estimate), back rest 0.18 m thick rising to 0.80 m (estimate). Rigid
+    # blocks (the cushions' softness is not modelled: a stand-in). Origin at the floor under the couch's front corner on
+    # the person's side; x' along the depth (+x world), y' along the length (+y world). The near arm (y -0.25..-0.05,
+    # x 0.28..1.18, top 0.61) stands at the person's right hip; the seat runs y -0.05..0.95.
+    - name: couch
+      type: a4_static
+      pos: [0.28, -0.25, 0.0]
+      yaw_deg: 0
+      params:
+        kind: couch
+        rgba: [0.45, 0.50, 0.58, 1.0]
+        parts:
+          - {name: cushion, type: box, size: [0.45, 0.50, 0.205], pos: [0.45, 0.70, 0.205]}
+          - {name: back, type: box, size: [0.09, 0.50, 0.195], pos: [0.81, 0.70, 0.605]}
+          - {name: arm_near, type: box, size: [0.45, 0.10, 0.305], pos: [0.45, 0.10, 0.305]}
+          - {name: arm_far, type: box, size: [0.45, 0.10, 0.305], pos: [0.45, 1.30, 0.305]}
+        regions:
+          arm_near: {box: [[0.0, 0.0, 0.0], [0.90, 0.20, 0.61]]}
+          arm_far: {box: [[0.0, 1.20, 0.0], [0.90, 1.40, 0.61]]}
+          seat_top: {box: [[0.0, 0.20, 0.41], [0.72, 1.20, 0.41]]}
+          back_top: {box: [[0.72, 0.20, 0.80], [0.90, 1.20, 0.80]]}
+  # Planned parts (pending_physics: not built on 3.14; the fakes graft them onto the rest log).
+  pending_objects:
+    # A 50 x 60 in polyester fleece throw (1.27 x 1.524 m, 180 g/m2: Target / Lexi Home A-90414367, V)
+    # of 0.35 kg (1.935 m2 x 180 g/m2: estimate, derived). Planned builder: a4_cloth 21 x 25 (6.35 cm square
+    # cells: 525 vertices; nx - 1 and ny - 1 divisible by 4 so the halvings fall on grid lines), edge equality, no
+    # bending, selfcollide "auto" (folding stacks it on itself), friction 0.3 (builder default, unverified). Its start:
+    # NOT a crumple (a true crumple cannot be generated isometrically on a coarse grid): the flat throw folded over on
+    # itself twice off-centre (along grid column 9 and grid row 9, so that it does not read as "folded in half"), lying
+    # on the seat cushion, turned 180 deg so that its corners lie near the person. "shape: folds" (a4_cloth, 2026-11-14)
+    # extension: apply the listed isometric folds to the flat grid (convention: the vertices left of
+    # the line through p along d, left = z x d, rotate about it by angle_deg, rising first; each fold lands one layer =
+    # fold_lift higher) before the pose is applied; the fakes use the same recipe (fakes.py folded_start).
+    - name: blanket
+      type: a4_cloth
+      pos: [0.922, 0.736, 0.4115]
+      yaw_deg: 180
+      params: {kind: throw_blanket, size: [1.27, 1.524], count: [21, 25], mass: 0.35, shape: folds,
+               folds: [{p: [-0.0635, 0.0], d: [0, 1], angle_deg: 180}, {p: [0.0, -0.1905], d: [-1, 0], angle_deg: 180}],
+               fold_lift: 0.0035, selfcollide: auto, rgba: [0.62, 0.30, 0.28, 1.0]}

@@ -1,0 +1,12 @@
+# Reach declarations for baby_bottle (hoigenbench/taskkit/reach.py; hgb taskcheck classifies them). World frame, m.
+# Bottle base at (-0.03, 0.24) on the 0.74 m table; ring rim plane at z 0.74 + 0.158 (seated) .. + 0.1622 (finger-loose);
+# cap at (0.15, 0.20), 44 mm tall, 52 mm wide.
+contacts:
+  # left hand: power grasp around the bottle body at mid-height, from the front-left (palm toward the bottle)
+  - {cid: hold_bottle_L, side: L, kind: power, p: [-0.03, 0.24, 0.81], n: [0.6, 0.8, 0], t: [0, 0, 1], r: 0.029}
+  # right hand: fingertip grip on the ring's rim from above-front (palm down, fingers forward)
+  - {cid: turn_ring_R, side: R, kind: pinch, p: [-0.03, 0.24, 0.895], n: [0, 0, -1], f: [0, 1, 0]}
+  # right hand: pick the cap up off the table (fingertips around the dome, from above)
+  - {cid: grasp_cap_R, side: R, kind: pinch, p: [0.15, 0.20, 0.775], n: [0, 0, -1], f: [0, 1, 0]}
+  # right hand: press the cap down onto the ring (fingers / thumb on its top)
+  - {cid: press_cap_R, side: R, kind: press, p: [-0.03, 0.24, 0.94], n: [0, 0, -1], f: [0, 1, 0]}

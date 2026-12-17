@@ -1,0 +1,248 @@
+{
+ "task": "sweep_crumbs",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "debris": {
+  "entity": "crumbs",
+  "n": 20,
+  "piece": [
+   0.008,
+   0.008,
+   0.005
+  ],
+  "mass": 0.00025,
+  "mu": 0.5,
+  "patch": {
+   "centre": [
+    0.235,
+    0.245,
+    0.74
+   ],
+   "size": [
+    0.2,
+    0.12
+   ]
+  },
+  "refs": [
+   "estimate"
+  ]
+ },
+ "trash": {
+  "entity": "trash",
+  "kind": "trash_bin",
+  "interior_world": {
+   "lo": [
+    -0.63,
+    -0.38,
+    0.02
+   ],
+   "hi": [
+    -0.37,
+    -0.12000000000000001,
+    0.45
+   ]
+  },
+  "rim_z": 0.45
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "brush": {
+   "entity": "brush",
+   "kind": "brush",
+   "mass": 0.12,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "bristles": {
+    "centre_local": [
+     0.0,
+     0.0,
+     0.015
+    ],
+    "half": [
+     0.08,
+     0.02,
+     0.015
+    ]
+   },
+   "handle": {
+    "from": [
+     0.085,
+     0.0,
+     0.036
+    ],
+    "to": [
+     0.21500000000000002,
+     0.0,
+     0.036
+    ],
+    "radius": 0.012
+   },
+   "aabb": [
+    [
+     -0.085,
+     -0.025,
+     0.0
+    ],
+    [
+     0.22700000000000004,
+     0.025,
+     0.041999999999999996
+    ]
+   ],
+   "refs": [
+    "0.30 m, 0.12 kg hand brush: estimate (retail hand-brush sets)",
+    "rigid bristle block: stand-in"
+   ]
+  },
+  "pan": {
+   "entity": "pan",
+   "kind": "dustpan",
+   "mass": 0.12,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "open_side": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "interior": {
+    "lo": [
+     -0.112,
+     -0.08,
+     0.002
+    ],
+    "hi": [
+     0.112,
+     0.077,
+     0.045
+    ]
+   },
+   "lip_local": [
+    0.0,
+    -0.08,
+    0.002
+   ],
+   "handle": {
+    "from": [
+     0.0,
+     0.08,
+     0.034
+    ],
+    "to": [
+     0.0,
+     0.2,
+     0.034
+    ],
+    "radius": 0.011
+   },
+   "aabb": [
+    [
+     -0.115,
+     -0.08,
+     0.0
+    ],
+    [
+     0.115,
+     0.21100000000000002,
+     0.045
+    ]
+   ],
+   "refs": [
+    "0.23 x 0.16 m, 0.12 kg hand dustpan: estimate",
+    "contact: PAN_CONTACT (sweep_set.py)"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

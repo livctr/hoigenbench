@@ -1,0 +1,67 @@
+# Benchmark scenario ADL-051 "Measure a cup of rice into a pot" (tasks/adl_library.csv row 51), seated at the table
+# (triage: seated variant yes, "stovetop pot on the table"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/objects/a22_rice.py
+# a22_rice_canister + a22_pot; lidded_box.py; a2_stove.py cooktop).
+id: rice_to_pot
+adl_id: ADL-051
+title: Measure a cup of rice into a pot
+status: implemented                 # draft | pending_physics | implemented
+version: 7                    # v7 2026-12-10: bar-handled cup at the table edge (power wrap), bin 0.25 x 0.137 m 2300 grains, lid stay 68 deg, held() thumb_or_palm; v6 2026-12-04: a squarer, deeper bin (0.18 x 0.19 m, 3000 grains, same fill height), 5 cm right, the cup at (0.10, 0.05); v5 2026-12-04: a full bin (2800 grains, rice ~1.2 cm under the rim), the cup returned to the table; v4: the lid starts open 88 deg (opening dropped, closing kept); v3: taller, narrower handle-less cup (same 237 mL), power wrap; v2
+posture: seated
+tags: [seated, bimanual, lid, scoop, level, pouring, granular, adl-051]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 60             # v7: 150 -> 60 s (the chain ends ~45 s; 2300 grains run at 0.025x real time); v2: 60 -> 150 s, 10 events (cereal_milk 170 s); M3's pace bands unchanged
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+# contact v3 needs the noslip pass (also the lid's hold-position friction); particles need CG iterations 300
+physics: {noslip_iterations: 10, iterations: 300}
+
+# World frame (CONTRACT.md section 3): z up, origin on the floor under the midpoint of the table's near edge, +y away
+# from the subject, +x to the subject's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+    # A cooktop slab on the table (top 0.78 m; a2_stove.py's builder, as burner_off_pot), right of the midline; its front-left
+    # burner at (0.15, 0.20). (Layout v2: 3 cm further right than v1, to keep the nearer canister clear of it.)
+    - {name: cooktop, type: cooktop, on_table: [0.36, 0.30], params: {}}
+  objects:
+    # The rice canister just left of the midline, its front face at y 0.14: 0.162 x 0.137 x 0.11 m (a shallow rice
+    # box), lid closed, 1000 rice stand-ins (10 mm) in a ~5.5 cm bed, the 1-cup measuring cup resting on the bed in the
+    # back-left corner, its handle pointing at the front-right corner. (Layout v2: v1 had it at [-0.14, 0.22] and
+    # 0.15 m tall, which put the right hand's in-canister contacts at reach class D; source/feasibility.md section 1.)
+    # v2: a LONGER rice bin, 0.25 x 0.137 x 0.11 m outer (was 0.162
+    # wide), 1590 grains so the bed stays ~5.5 cm deep, the right hand's cup drags 10-13 cm along x; a rice-cooker style
+    # 1-cup measure WITHOUT a handle (same bowl and interior: LEVEL_N 222 kept) standing upright on the table in front
+    # of the bin's right end (world (-0.03, 0.07)), to be held around its body.
+    - {name: canister, type: a22_rice_canister, on_table: [-0.02, 0.06], yaw_deg: 0,
+       params: {height: 0.11, width: 0.25, depth: 0.137, count: 2300, cup_handle: {kind: bar, length: 0.12}, cup_start: {xy: [0.28, -0.015], yaw_deg: -45},
+               lid_start_deg: 68, max_open_deg: 68}}
+    # v7: the cup = the catalog 1-cup measure (bowl) with
+    # the opt-in bar handle 0.12 m, standing at the table's front edge (world (0.26, 0.045)) with the handle over the edge (yaw -45),
+    # taken in a power wrap; the bin back to 0.25 x 0.137 m, front-face middle (-0.02, 0.06), 2300 grains (a bin in use, rice 3.3 cm
+    # under the rim: a brim-full bin spills over the rim when scooped); the lid on a friction lid stay that holds it at 68 deg (its
+    # open stop; was 95), so the closing hand can reach its outer face; the cup returned to the table edge.
+    # v3: the bin 8 cm nearer the person (front face y 0.14 -> 0.06: the left hand reaches the
+    # lid's lip over its whole arc and the open lid's top edge to shut it), the cup on the table to the bin's right
+    # (world (0.06, 0.07)), the cooktop and pot 9 cm further right to leave the cup room.
+    # v4: the lid starts OPEN at 88 deg, about upright (a person finds the bin open; opening is not a success
+    # item); the closing at the end stays (success criterion 2).
+    # v5: a FULL bin as normally filled: 1590 -> 2800 grains (2.1 kg, about a 5 lb bag), the bed
+    # top ~1.2 cm under the rim (was ~5 cm), so the held cup's mouth reaches into the rice with the hand near the rim; the
+    # empty cup goes back to the table (a cup standing on a full bed would keep the lid from closing).
+    # v6: the bin 0.25 x 0.137 -> 0.18 x 0.19 m (front to back 5 cm deeper, 7 cm narrower; 3000 grains keep
+    # the bed ~1.2 cm under the rim), its right wall 5 cm further right (front-face middle (-0.068, 0.06)) and the cup on the table at
+    # world (0.10, 0.05): the right hand's wrap around the tilted cup (12-13 cm across) now fits between the front and back walls.
+    # An empty 2 qt saucepan (catalog saucepan_2qt) on the front-left burner, its stick handle to the right.
+    - {name: pot, type: a22_pot, pos: [0.24, 0.20, 0.78], yaw_deg: 0, params: {}}

@@ -1,0 +1,36 @@
+# Benchmark scenario ADL-085 "Reset a tripped GFCI outlet" (tasks/adl_library.csv row 85), seated variant
+# (seated relocation in tasks/adl_triage.csv: side wall). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, hoigenbench/sim/objects/a2_wall.py.
+id: reset_gfci
+adl_id: ADL-085
+title: Reset a tripped GFCI outlet
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, unimanual, press, button, latch, wall, adl-085]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table      # the hands on the thighs; with the chair alone the pose is drink_water's
+body: {preset: v3}
+
+episode:
+  duration_s: 20             # ~3-4x a person's ~5 s (source/rubric.md M4)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10}
+
+# World frame (CONTRACT.md section 3). No table: a wall stands beside the chair on the person's right.
+scene:
+  furniture:
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+    # The wall's face in the plane x = 0.45 (ADA 604.2: a toilet's centre line 0.405-0.455 m from its side wall)
+    - {name: wall, type: wall_panel, pos: [0.45, 0.0, 0.0], params: {}}
+  objects:
+    # The GFCI receptacle on the wall, its centre 0.85 m above the floor and 0.05 m in front of the table-edge line
+    # (reach class A for the right index), tripped (the Reset button 3.5 mm out).
+    - {name: outlet, type: gfci_outlet, pos: [0.45, 0.05, 0.85], params: {face: "-x"}}

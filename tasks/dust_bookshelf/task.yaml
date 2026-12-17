@@ -1,0 +1,50 @@
+# Benchmark scenario ADL-066 "Dust a bookshelf" (tasks/adl_library.csv row 67), seated (adl_triage: relocate-approved,
+# a small shelf unit within seated reach). Drafted 2026-11-15 (scaffold, then the
+# short hand duster, text, rubric, fakes, tests, starts).
+# Sources: hoigenbench/sim/objects/a1_shelf.py (book_hutch), a1_kitchen.py (holder_cup), the catalog's feather_duster,
+# mug_ceramic_11oz, food_can_soup, drinking_glass.
+id: dust_bookshelf
+adl_id: ADL-066
+title: Dust a bookshelf
+status: implemented           # draft | pending_physics | implemented. Corridor reach not shown
+                              # (source/feasibility.md s.7), so pending_physics, L0
+version: 4                    # v4 2026-11-23: grasp opposer thumb or palm. v3 2026-11-22: between-items band. v2 2026-11-22: bookcase 24 -> 20 cm deep (feasibility s.8.4; items unchanged in the world)
+posture: seated
+tags: [seated, unimanual, tool-use, wipe, around-objects, place, adl-066]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 60             # ~3x a person's ~15-20 s (estimate)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A two-tier open tabletop bookcase (book_hutch: 0.50 wide, 0.20 deep, two 0.22 m tiers; boards' tops 0.758
+    # and 0.996 m), centred, its front edge 18 cm onto the table. v2 (scene change by AUTHORING s.3, feasibility
+    # s.8.4): depth 0.24 -> 0.20 (back panel at y 0.38; small tabletop / desktop bookshelves are ~15-20 cm deep, retail
+    # listings [E]): at 0.24 the lower shelf's corridor behind the items (head y >= 0.355) is reach class C / D for the
+    # seated body in every layout tried (feasibility s.8.2); at 0.20 it reads A / B. Items keep their world positions.
+    - {name: hutch, type: book_hutch, on_table: [0.0, 0.18], yaw_deg: 0, params: {width: 0.50, depth: 0.20, tiers: [0.22, 0.22]}}
+    # Items on the boards, toward the back corners (the free board is in front and between them).
+    - {name: mug, type: grasp_object, pos: [-0.14, 0.33, 0.758], yaw_deg: 180, params: {catalog: mug_ceramic_11oz}}
+    - {name: can, type: grasp_object, pos: [0.15, 0.33, 0.758], yaw_deg: 0, params: {catalog: food_can_soup}}
+    - {name: glass, type: grasp_object, pos: [-0.14, 0.33, 0.996], yaw_deg: 0, params: {catalog: drinking_glass}}
+    - {name: can_2, type: grasp_object, pos: [0.15, 0.33, 0.996], yaw_deg: 0, params: {catalog: food_can_soup}}
+    # The duster's holder right of the bookcase: a static tube, 23 mm inside, 8 cm tall, 8 mm floor (estimates).
+    - {name: holder, type: holder_cup, on_table: [0.36, 0.20], params: {radius: 0.0115, height: 0.08, floor: 0.008, n_seg: 16}}
+    # A short hand duster (catalog.d/A11 hand_duster_short: 0.33 m, 60 g, rigid head; used instead of the
+    # 0.57 m feather duster, the reach check passing) standing in it, handle down; 10 cm of handle above the tube.
+    - {name: duster, type: grasp_object, pos: [0.36, 0.20, 0.748], yaw_deg: 0, params: {catalog: hand_duster_short}}

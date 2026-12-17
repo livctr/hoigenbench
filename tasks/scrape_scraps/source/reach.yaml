@@ -1,0 +1,22 @@
+# scrape_scraps reach contacts. Bin (lidded_box 0.20 x 0.20 x 0.17) x 0.24..0.44, y 0.06..0.26, rim 0.91;
+# lid hinged at the back (y 0.26, z 0.91), stop at 80 deg; its finger tab at (0.34, 0.053, 0.915) closed and at
+# (0.34, 0.229, 1.115) open. Plate (258 mm, top 24 mm) at (0.0, 0.22); held over the bin with its base at
+# (0.18, 0.11, 0.98) tipped 25 deg to the right (its left rim up at (0.063, 0.11, 1.058); in front of the open lid); set down on the mat at
+# (-0.24, 0.14). Fork on the counter at (0.185, 0.12), yaw 90 (handle near: its middle at y 0.073).
+boxes:
+  - {name: bin, lo: [0.24, 0.06, 0.74], hi: [0.44, 0.26, 0.91]}
+contacts:
+  - {cid: lid_tab_closed, side: R, kind: pinch, p: [0.34, 0.053, 0.915], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], touch: [bin]}
+  - {cid: lid_tab_open80, side: R, kind: pinch, p: [0.34, 0.229, 1.115], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], note: "pulling the open lid shut by its tab"}
+  - {cid: fork_on_counter, side: R, kind: pinch, p: [0.185, 0.073, 0.752], n: [0, 0.5, -0.866], f: [0, 0.866, 0.5],
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: plate_rim_rest, side: L, kind: pinch, p: [-0.12, 0.22, 0.762], n: [0.707, 0, -0.707], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: plate_over_bin, side: L, kind: pinch, p: [0.063, 0.11, 1.058], n: [0.707, 0, -0.707], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "the left hand holds the tipped plate's raised left rim over the bin"}
+  - {cid: fork_scraping, side: R, kind: pinch, p: [0.13, 0.07, 1.03], n: [0, 0.5, -0.866], f: [1, 0, 0],
+     free: [-90, -45, 0, 45, 90], note: "the fork's handle in a tripod grip, tines to the right over the plate"}
+  - {cid: plate_on_mat, side: L, kind: pinch, p: [-0.36, 0.14, 0.762], n: [0.707, 0, -0.707], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90]}

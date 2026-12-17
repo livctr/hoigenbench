@@ -1,0 +1,11 @@
+# Contacts the text implies (world frame, m), for hoigenbench.taskkit.reach (seated_reach.Contact fields).
+# Bag (planned): bottom seam y 0.49, open top y 0.16 (x -0.10..0.10), lying flat on the table (top 0.74); after two
+# 3 cm folds the roll lies at y 0.22-0.25. Clip: on_table [0.18, 0.20], yaw 90 (jaw tips toward +y), levers at y ~0.18.
+contacts:
+  - {cid: press_start, side: R, kind: palm, p: [0.0, 0.255, 0.745], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: press_end_near_top, side: R, kind: palm, p: [0.0, 0.20, 0.745], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: roll_right_corner, side: R, kind: pinch, p: [0.075, 0.18, 0.75], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: roll_left_corner, side: L, kind: pinch, p: [-0.075, 0.18, 0.75], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: clip_levers_pickup, side: L, kind: pinch, p: [-0.17, -0.025, 0.75], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}   # v7: the clip on the left, levers over the front edge
+  - {cid: clip_onto_roll, side: R, kind: pinch, p: [0.0, 0.17, 0.77], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: lift_rolled_end, side: L, kind: pinch, p: [-0.03, 0.235, 0.76], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}

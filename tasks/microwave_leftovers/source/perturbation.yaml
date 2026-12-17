@@ -1,0 +1,31 @@
+# microwave_leftovers: the perturbation protocol (docs/AUTHORING.md section 10). DRAFT (2026-11-14).
+# Applied by tasks/microwave_leftovers/perturb.py: overrides(start_id) -> task overrides (env overrides["scene"]).
+#
+# The OFFICIAL score is the fixed start of task.yaml; the PERTURBED score is the mean (and minimum) over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: the covered bowl, dx, dy in [-3, +3] cm and yaw in [-30, +30] deg (chosen, as tv_remote: an object set
+# down beside the oven lands anywhere within a few cm; the round bowl's yaw only turns its contact pattern). The
+# microwave (its keys and door define the task's fixed mechanism), the furniture and the body never move.
+# Fixed numbers drawn once with numpy default_rng(52) (scoring) and default_rng(1052) (held out), not seeds.
+official: {bowl: {on_table: [0.10, 0.20], yaw_deg: 0}}
+group: {}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-30, 30]}
+scoring:
+  - {id: s1, moves: {bowl: {dx: +0.007, dy: +0.004, dyaw_deg: +1.2}}}
+  - {id: s2, moves: {bowl: {dx: -0.030, dy: +0.003, dyaw_deg: +28.1}}}
+  - {id: s3, moves: {bowl: {dx: -0.006, dy: -0.029, dyaw_deg: -15.4}}}
+  - {id: s4, moves: {bowl: {dx: +0.027, dy: +0.024, dyaw_deg: -1.6}}}
+  - {id: s5, moves: {bowl: {dx: -0.023, dy: -0.025, dyaw_deg: +29.0}}}
+  - {id: s6, moves: {bowl: {dx: -0.026, dy: -0.001, dyaw_deg: -5.5}}}
+  - {id: s7, moves: {bowl: {dx: +0.016, dy: -0.026, dyaw_deg: -0.1}}}
+  - {id: s8, moves: {bowl: {dx: +0.022, dy: -0.005, dyaw_deg: +16.6}}}
+held_out:
+  - {id: h1, moves: {bowl: {dx: -0.013, dy: -0.001, dyaw_deg: -5.0}}}
+  - {id: h2, moves: {bowl: {dx: +0.026, dy: +0.024, dyaw_deg: -20.7}}}
+  - {id: h3, moves: {bowl: {dx: +0.001, dy: -0.030, dyaw_deg: -19.2}}}
+  - {id: h4, moves: {bowl: {dx: -0.015, dy: -0.006, dyaw_deg: -4.7}}}
+  - {id: h5, moves: {bowl: {dx: -0.017, dy: +0.023, dyaw_deg: -19.1}}}
+  - {id: h6, moves: {bowl: {dx: -0.027, dy: +0.028, dyaw_deg: +1.1}}}
+  - {id: h7, moves: {bowl: {dx: +0.004, dy: +0.007, dyaw_deg: +9.2}}}
+  - {id: h8, moves: {bowl: {dx: +0.012, dy: -0.009, dyaw_deg: -19.6}}}

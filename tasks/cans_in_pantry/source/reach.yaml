@@ -1,0 +1,33 @@
+# cans_in_pantry: contacts the text implies; classes from `hgb taskcheck`.
+# Geometry from the built scene: pantry hinge pivot (-0.27, 0.14), bar centre at q = 0 (-0.005, 0.093, 0.922), its
+# offset from the pivot (0.265, -0.047) turned about -z by the door angle; tote walls 0.12 m (top 0.86); can mid 0.79.
+# Alternatives the text allows but does not need: required: false (the best member of each group is required).
+contacts:
+  - {cid: bar_closed_R, side: R, kind: hook, p: [-0.005, 0.093, 0.922], n: [-1, 0, 0], t: [0, 0, 1], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [pantry], note: 'the pull of the closed door, handshake hold: palm on the bar''s right side, fingers hooked behind it'}
+  - {cid: bar_closed_L, side: L, kind: hook, p: [-0.005, 0.093, 0.922], n: [1, 0, 0], t: [0, 0, 1], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [pantry], required: false, note: either hand may open it}
+  - {cid: bar_closed_R_front, side: R, kind: hook, p: [-0.005, 0.093, 0.922], n: [0, 1, 0], t: [0, 0, 1], r: 0.005, free: [-30, 0, 30], touch: [pantry], required: false, note: palm facing the door (class D in the first check)}
+  - {cid: bar_45_L, side: L, kind: hook, p: [-0.116, -0.081, 0.922], n: [0.7071, 0.7071, 0], t: [0, 0, 1], r: 0.005, free: [-30, 0, 30], note: door opened 45 deg (the open threshold), or swung shut from there}
+  - {cid: bar_45_R, side: R, kind: hook, p: [-0.116, -0.081, 0.922], n: [-0.7071, 0.7071, 0], t: [0, 0, 1], r: 0.005, free: [-45, -20, 0, 20, 45], required: false, note: handshake hold turned with the door}
+  - {cid: bar_90_L, side: L, kind: hook, p: [-0.317, -0.125, 0.922], n: [1, 0, 0], t: [0, 0, 1], r: 0.005, free: [-30, 0, 30], required: false, note: door opened 90 deg (not needed)}
+  - {cid: door_push_45_L, side: L, kind: palm, p: [-0.178, 0.020, 0.92], n: [0.7071, 0.7071, 0], f: [0, 0, 1], free: [-45, 0, 45], required: false, note: closing by a palm on the leaf's outer face}
+  - {cid: pick_can_a, side: R, kind: power, p: [0.1408, 0.18, 0.813], n: [0, 0.866, -0.5], t: [0, 0.5, 0.866], r: 0.033, free: [-45, 0, 45], touch: [tote], required: false, note: can in the tote, wrapped high from the front-above (C* / C in the first check)}
+  - {cid: pick_can_b, side: R, kind: power, p: [0.2408, 0.18, 0.813], n: [0, 0.866, -0.5], t: [0, 0.5, 0.866], r: 0.033, free: [-45, 0, 45], touch: [tote], required: false}
+  - {cid: pick_can_b_top, side: R, kind: pinch, p: [0.2408, 0.18, 0.844], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], note: from above (fingers around the top rim, a disk grasp)}
+  - {cid: pick_can_c, side: R, kind: power, p: [0.3407, 0.18, 0.813], n: [0, 0.866, -0.5], t: [0, 0.5, 0.866], r: 0.033, free: [-45, 0, 45], touch: [tote], required: false}
+  - {cid: pick_can_c_top, side: R, kind: pinch, p: [0.3407, 0.18, 0.844], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], note: from above (fingers around the top rim, a disk grasp)}
+  - {cid: pick_can_a_top, side: R, kind: pinch, p: [0.1408, 0.18, 0.844], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], note: from above (fingers around the top rim, a disk grasp)}
+  - {cid: place_mid_top, side: R, kind: pinch, p: [-0.12, 0.25, 0.856], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [pantry], required: false, note: set down with the same grasp from above}
+  - {cid: place_left, side: R, kind: power, p: [-0.21, 0.25, 0.805], n: [-0.5, 0.866, 0], t: [0, 0, 1], r: 0.033, free: [-45, 0, 45], touch: [pantry], note: a can stood at the shelf's left}
+  - {cid: place_mid, side: R, kind: power, p: [-0.12, 0.25, 0.805], n: [-0.5, 0.866, 0], t: [0, 0, 1], r: 0.033, free: [-45, 0, 45], touch: [pantry]}
+  - {cid: place_right, side: R, kind: power, p: [-0.03, 0.22, 0.805], n: [-0.5, 0.866, 0], t: [0, 0, 1], r: 0.033, free: [-45, 0, 45], touch: [pantry]}
+  - {cid: place_left_L, side: L, kind: power, p: [-0.21, 0.25, 0.805], n: [0.5, 0.866, 0], t: [0, 0, 1], r: 0.033, free: [-45, 0, 45], touch: [pantry], required: false}
+boxes:
+  - {name: pantry_bottom, lo: [-0.272, 0.14, 0.74], hi: [0.032, 0.44, 0.755]}
+  - {name: pantry_top, lo: [-0.272, 0.14, 1.089], hi: [0.032, 0.44, 1.104]}
+  - {name: pantry_left, lo: [-0.272, 0.14, 0.74], hi: [-0.257, 0.44, 1.104]}
+  - {name: pantry_right, lo: [0.017, 0.14, 0.74], hi: [0.032, 0.44, 1.104]}
+  - {name: pantry_back, lo: [-0.272, 0.425, 0.74], hi: [0.032, 0.44, 1.104]}
+  - {name: tote_near, lo: [0.062, 0.07, 0.74], hi: [0.422, 0.073, 0.86]}
+  - {name: tote_far, lo: [0.062, 0.287, 0.74], hi: [0.422, 0.29, 0.86]}
+  - {name: tote_left, lo: [0.062, 0.07, 0.74], hi: [0.065, 0.29, 0.86]}
+  - {name: tote_right, lo: [0.419, 0.07, 0.74], hi: [0.422, 0.29, 0.86]}

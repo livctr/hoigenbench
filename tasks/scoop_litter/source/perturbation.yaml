@@ -1,0 +1,29 @@
+# scoop_litter: the perturbation protocol (docs/AUTHORING.md section 10), applied by hoigenbench.taskkit.perturb.
+#
+# The OFFICIAL score is the fixed start of task.yaml. The PERTURBED score is the mean (and the minimum) over the 8
+# "scoring" starts; the 8 "held_out" starts are for whoever tunes on them.
+#
+# What moves: the three clumps, each independently, dx, dy uniform in [-3, +3] cm on the box floor (chosen: clumps lie
+# anywhere in the litter; +-3 cm keeps them >= 2 cm from the walls and apart). The box, flap, scoop, mat, the planned
+# litter and bag, the furniture and the body do not move. Fixed numbers drawn once with numpy default_rng(91) (scoring)
+# and default_rng(1091) (held out), generated in the `moves` form (several objects per start).
+official: {clump1: [-0.08, 0.30], clump2: [0.05, 0.36], clump3: [0.10, 0.25]}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03]}
+scoring:
+  - {id: s1, moves: {clump1: {dx: -0.013, dy: +0.025}, clump2: {dx: +0.019, dy: -0.012}, clump3: {dx: +0.020, dy: +0.024}}}
+  - {id: s2, moves: {clump1: {dx: -0.013, dy: +0.024}, clump2: {dx: -0.006, dy: +0.004}, clump3: {dx: -0.019, dy: +0.020}}}
+  - {id: s3, moves: {clump1: {dx: +0.023, dy: -0.001}, clump2: {dx: +0.003, dy: -0.017}, clump3: {dx: +0.018, dy: -0.026}}}
+  - {id: s4, moves: {clump1: {dx: +0.026, dy: -0.007}, clump2: {dx: -0.005, dy: -0.014}, clump3: {dx: +0.029, dy: +0.003}}}
+  - {id: s5, moves: {clump1: {dx: -0.012, dy: -0.007}, clump2: {dx: +0.017, dy: +0.012}, clump3: {dx: +0.003, dy: -0.005}}}
+  - {id: s6, moves: {clump1: {dx: -0.024, dy: +0.003}, clump2: {dx: +0.002, dy: +0.030}, clump3: {dx: -0.005, dy: +0.018}}}
+  - {id: s7, moves: {clump1: {dx: +0.006, dy: +0.018}, clump2: {dx: +0.009, dy: -0.019}, clump3: {dx: -0.005, dy: -0.002}}}
+  - {id: s8, moves: {clump1: {dx: +0.006, dy: -0.014}, clump2: {dx: +0.026, dy: +0.027}, clump3: {dx: +0.004, dy: +0.028}}}
+held_out:
+  - {id: h1, moves: {clump1: {dx: -0.025, dy: -0.021}, clump2: {dx: +0.002, dy: -0.026}, clump3: {dx: +0.020, dy: +0.024}}}
+  - {id: h2, moves: {clump1: {dx: +0.013, dy: -0.017}, clump2: {dx: -0.010, dy: -0.018}, clump3: {dx: +0.011, dy: +0.003}}}
+  - {id: h3, moves: {clump1: {dx: +0.002, dy: -0.007}, clump2: {dx: -0.029, dy: -0.006}, clump3: {dx: -0.029, dy: +0.027}}}
+  - {id: h4, moves: {clump1: {dx: -0.020, dy: -0.026}, clump2: {dx: +0.008, dy: +0.029}, clump3: {dx: -0.017, dy: +0.028}}}
+  - {id: h5, moves: {clump1: {dx: -0.005, dy: -0.021}, clump2: {dx: +0.030, dy: -0.024}, clump3: {dx: +0.017, dy: +0.030}}}
+  - {id: h6, moves: {clump1: {dx: +0.002, dy: +0.017}, clump2: {dx: +0.018, dy: +0.010}, clump3: {dx: +0.008, dy: +0.006}}}
+  - {id: h7, moves: {clump1: {dx: -0.012, dy: -0.010}, clump2: {dx: +0.017, dy: -0.008}, clump3: {dx: +0.027, dy: -0.016}}}
+  - {id: h8, moves: {clump1: {dx: -0.027, dy: +0.015}, clump2: {dx: -0.020, dy: -0.015}, clump3: {dx: +0.012, dy: -0.025}}}

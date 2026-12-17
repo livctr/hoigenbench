@@ -1,0 +1,29 @@
+# sweep_crumbs: the perturbation protocol (2026-11-15; layout v3). Applied by
+# hoigenbench.taskkit.perturb. The OFFICIAL score is task.yaml's start; PERTURBED = mean / min over the 8 scoring starts.
+# What moves: the brush (dx, dy in [-2, +2] cm, yaw in [-15, +15] deg) and the pan (dx in [-1.5, +1.5] cm, dy in
+# [-2, +2] cm, yaw in [-8, +8] deg). Gaps (analytic, hole 6), layout v3: the pan's lip x <= 0.08 + 0.015 + 0.115 sin 8
+# deg = 0.111 vs the crumbs' patch edge 0.135 (2.4 cm); the brush x >= 0.47 - 0.02 - 0.08 sin 15 deg - 0.025 = 0.404
+# vs the patch's right edge 0.335; the pan (y 0.13-0.36) and the brush (x >= 0.40) never meet. The crumbs, trash,
+# table, chair and body never move. The offsets are fixed draws (numpy default_rng(62) / default_rng(1062)),
+# unchanged: layout v3 keeps or widens every gap of v1.
+official: {brush: {on_table: [0.47, 0.22], yaw_deg: -90}, pan: {on_table: [0.0, 0.245], yaw_deg: 90}}
+ranges: {brush: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-15, 15]},
+         pan: {dx_m: [-0.015, 0.015], dy_m: [-0.02, 0.02], dyaw_deg: [-8, 8]}}
+scoring:
+  - {id: s1, moves: {brush: {dx: +0.004, dy: +0.010, dyaw_deg: +8}, pan: {dx: -0.006, dy: +0.008, dyaw_deg: +7}}}
+  - {id: s2, moves: {brush: {dx: +0.001, dy: +0.015, dyaw_deg: +10}, pan: {dx: -0.008, dy: +0.013, dyaw_deg: -8}}}
+  - {id: s3, moves: {brush: {dx: -0.011, dy: -0.008, dyaw_deg: -11}, pan: {dx: -0.002, dy: +0.005, dyaw_deg: -1}}}
+  - {id: s4, moves: {brush: {dx: +0.013, dy: +0.006, dyaw_deg: +11}, pan: {dx: -0.005, dy: +0.004, dyaw_deg: -8}}}
+  - {id: s5, moves: {brush: {dx: -0.016, dy: +0.003, dyaw_deg: +4}, pan: {dx: -0.002, dy: -0.012, dyaw_deg: +3}}}
+  - {id: s6, moves: {brush: {dx: +0.013, dy: +0.012, dyaw_deg: +9}, pan: {dx: -0.003, dy: -0.014, dyaw_deg: +6}}}
+  - {id: s7, moves: {brush: {dx: +0.008, dy: +0.004, dyaw_deg: -12}, pan: {dx: -0.010, dy: +0.018, dyaw_deg: -4}}}
+  - {id: s8, moves: {brush: {dx: +0.010, dy: +0.001, dyaw_deg: +13}, pan: {dx: -0.013, dy: -0.002, dyaw_deg: -3}}}
+held_out:
+  - {id: h1, moves: {brush: {dx: +0.006, dy: -0.013, dyaw_deg: +8}, pan: {dx: -0.004, dy: +0.016, dyaw_deg: -7}}}
+  - {id: h2, moves: {brush: {dx: +0.020, dy: -0.016, dyaw_deg: +8}, pan: {dx: -0.005, dy: -0.008, dyaw_deg: -8}}}
+  - {id: h3, moves: {brush: {dx: -0.011, dy: -0.004, dyaw_deg: +5}, pan: {dx: +0.005, dy: -0.018, dyaw_deg: +5}}}
+  - {id: h4, moves: {brush: {dx: -0.004, dy: -0.001, dyaw_deg: -14}, pan: {dx: -0.007, dy: -0.001, dyaw_deg: +4}}}
+  - {id: h5, moves: {brush: {dx: +0.001, dy: -0.007, dyaw_deg: -11}, pan: {dx: +0.007, dy: +0.010, dyaw_deg: -7}}}
+  - {id: h6, moves: {brush: {dx: -0.011, dy: -0.004, dyaw_deg: +13}, pan: {dx: -0.002, dy: -0.013, dyaw_deg: +7}}}
+  - {id: h7, moves: {brush: {dx: -0.001, dy: -0.018, dyaw_deg: +9}, pan: {dx: -0.009, dy: -0.004, dyaw_deg: +7}}}
+  - {id: h8, moves: {brush: {dx: +0.007, dy: +0.004, dyaw_deg: +4}, pan: {dx: +0.010, dy: -0.011, dyaw_deg: +8}}}

@@ -1,0 +1,27 @@
+# burner_off_pot: the perturbation protocol. DRAFT (2026-11-14). Applied by tasks/burner_off_pot/perturb.py.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts;
+# the 8 held-out starts are for whoever tunes on them. What moves: only the pan, dx, dy in [-2, +2] cm on its burner and
+# its yaw in [-15, +15] deg (the handle's end stays past the front edge at every start: its overhang is 8 cm at yaw
+# -45 deg and >= 4 cm at -30 deg). Chosen ranges: a pan is set down on a burner within a few cm and tens of degrees.
+# The cooktop and the knob stay (the knob's start angle is fixed at 150 deg). Fixed numbers drawn once with numpy
+# default_rng(86) (scoring) and default_rng(1086) (held out).
+official: {pot: {pos: [0.08, 0.20, 0.78], yaw_deg: -45}}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, moves: {pot: {dx: +0.005, dy: -0.013, dyaw_deg: +3.5}}}
+  - {id: s2, moves: {pot: {dx: -0.005, dy: -0.005, dyaw_deg: +8.8}}}
+  - {id: s3, moves: {pot: {dx: +0.018, dy: -0.015, dyaw_deg: -2.9}}}
+  - {id: s4, moves: {pot: {dx: -0.006, dy: -0.014, dyaw_deg: -6.8}}}
+  - {id: s5, moves: {pot: {dx: -0.006, dy: -0.005, dyaw_deg: +13.8}}}
+  - {id: s6, moves: {pot: {dx: +0.005, dy: +0.015, dyaw_deg: +7.6}}}
+  - {id: s7, moves: {pot: {dx: -0.012, dy: +0.013, dyaw_deg: +8.0}}}
+  - {id: s8, moves: {pot: {dx: +0.014, dy: -0.008, dyaw_deg: -11.1}}}
+held_out:
+  - {id: h1, moves: {pot: {dx: +0.013, dy: -0.014, dyaw_deg: +8.9}}}
+  - {id: h2, moves: {pot: {dx: +0.019, dy: +0.004, dyaw_deg: +10.2}}}
+  - {id: h3, moves: {pot: {dx: -0.019, dy: +0.003, dyaw_deg: -0.2}}}
+  - {id: h4, moves: {pot: {dx: -0.018, dy: +0.008, dyaw_deg: -3.4}}}
+  - {id: h5, moves: {pot: {dx: -0.007, dy: +0.003, dyaw_deg: -9.8}}}
+  - {id: h6, moves: {pot: {dx: +0.000, dy: -0.009, dyaw_deg: +1.0}}}
+  - {id: h7, moves: {pot: {dx: +0.009, dy: -0.018, dyaw_deg: -2.4}}}
+  - {id: h8, moves: {pot: {dx: -0.000, dy: +0.016, dyaw_deg: -13.9}}}

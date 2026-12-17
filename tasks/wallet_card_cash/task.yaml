@@ -1,0 +1,28 @@
+# Benchmark scenario ADL-081 (tasks/adl_library.csv row 81). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring (hoigenbench/sim/objects/a7_desk.py
+# a7_wallet), the catalog entries card_id1 (catalog.yaml) and bills_folded_2 (catalog.d/A7.yaml).
+id: wallet_card_cash
+adl_id: ADL-081
+title: Put a card and cash into a wallet
+status: implemented                 # draft | pending_physics | implemented
+version: 7                    # v7 (2026-12-14): C3 allows a hand on any face of the table (was top only; the overhang pinch touches the lip). v6 (2026-12-12): episode 45 -> 75 s (time item M3 unchanged). v5 (2026-12-12): the folded notes at the front centre (22 mm over the edge, at the body midline) and the key pinch counts as a grasp for the notes too. v4 (2026-12-12): wallet at the right front edge + looser card slot, card left of it, key pinch counts as a grasp. v3 (2026-12-08): wallet sprung open 30 deg + 7 cm nearer. v2 (2026-11-21): the edge pinch's thumb on either side (text.md)
+posture: seated
+tags: [seated, bimanual, hold-and-act, insert, fold]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 75, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # v6: 75 s (rubric M3 unchanged: full credit 30 s, zero 60 s)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the closed wallet right of centre at the front edge (slot mouth 7 mm over it), its spine on the left (text.md "Scene", Adaptation 8)
+    - {name: wallet, type: a7_wallet, on_table: [0.28, 0.040], yaw_deg: 0, params: {closed: true, start_open_deg: 30, mass_right: 0.075, card_y: [-0.047, -0.001], card_gap: 0.0028}}
+    # the card left of it (22 mm over the edge) and the folded bills left of the card at the front centre (22 mm over the edge; v5, Adaptation 9)
+    - {name: card, type: grasp_object, on_table: [0.10, 0.005], yaw_deg: 0, params: {catalog: card_id1}}
+    - {name: bills, type: grasp_object, on_table: [-0.01, 0.011], yaw_deg: 0, params: {catalog: bills_folded_2}}

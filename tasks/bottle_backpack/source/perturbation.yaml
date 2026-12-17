@@ -1,0 +1,29 @@
+# bottle_backpack perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is the fixed start of task.yaml (bottle at [0.24, 0.15]; backpack at [0.42, 0.40], yaw 0). Next to
+# it a run reports the PERTURBED score: mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for
+# whoever tunes on the scoring ones. What moves: the bottle dx, dy in [-2, +2] cm (no yaw: it is round); the backpack
+# dx, dy in [-2, +2] cm and yaw in [-10, +10] deg (chosen: tv_remote's +-3 cm narrowed so the bottle stays >= 3 cm from
+# the basin rim and the pack inside the counter's back and right edges). The faucet is plumbing and does not move.
+# Fixed numbers drawn once with numpy default_rng(89): per start bottle dx, dy = uniform(-0.02, 0.02), then backpack dx,
+# dy = uniform(-0.02, 0.02), dyaw = uniform(-10, 10); the first 8 score, the next 8 are held out. Gaps (computed before
+# the runs, hole 6): bottle to pocket ring >= 8.3 cm, bottle to basin rim >= 3.6 cm.
+official: {bottle: {on_table: [0.24, 0.15]}, backpack: {on_table: [0.42, 0.40], yaw_deg: 0}}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-10, 10]}
+scoring:
+  - {id: s1, moves: {bottle: {dx: +0.003, dy: +0.011}, backpack: {dx: +0.009, dy: -0.019, dyaw_deg: +0.8}}}
+  - {id: s2, moves: {bottle: {dx: +0.016, dy: +0.011}, backpack: {dx: +0.006, dy: -0.008, dyaw_deg: -6.5}}}
+  - {id: s3, moves: {bottle: {dx: -0.000, dy: +0.018}, backpack: {dx: +0.016, dy: -0.010, dyaw_deg: +8.4}}}
+  - {id: s4, moves: {bottle: {dx: -0.014, dy: +0.010}, backpack: {dx: -0.007, dy: -0.009, dyaw_deg: -3.9}}}
+  - {id: s5, moves: {bottle: {dx: +0.010, dy: -0.007}, backpack: {dx: -0.006, dy: -0.005, dyaw_deg: -4.1}}}
+  - {id: s6, moves: {bottle: {dx: +0.002, dy: -0.016}, backpack: {dx: +0.016, dy: -0.001, dyaw_deg: +2.3}}}
+  - {id: s7, moves: {bottle: {dx: -0.019, dy: -0.004}, backpack: {dx: -0.016, dy: -0.010, dyaw_deg: -6.9}}}
+  - {id: s8, moves: {bottle: {dx: +0.017, dy: +0.006}, backpack: {dx: +0.001, dy: +0.014, dyaw_deg: +6.1}}}
+held_out:
+  - {id: h1, moves: {bottle: {dx: -0.006, dy: +0.016}, backpack: {dx: +0.001, dy: -0.014, dyaw_deg: -1.8}}}
+  - {id: h2, moves: {bottle: {dx: -0.008, dy: +0.016}, backpack: {dx: -0.012, dy: -0.002, dyaw_deg: +7.9}}}
+  - {id: h3, moves: {bottle: {dx: +0.017, dy: -0.003}, backpack: {dx: -0.016, dy: -0.008, dyaw_deg: -0.1}}}
+  - {id: h4, moves: {bottle: {dx: +0.012, dy: -0.019}, backpack: {dx: +0.011, dy: -0.017, dyaw_deg: +5.1}}}
+  - {id: h5, moves: {bottle: {dx: +0.014, dy: -0.017}, backpack: {dx: +0.012, dy: -0.012, dyaw_deg: +7.7}}}
+  - {id: h6, moves: {bottle: {dx: +0.005, dy: -0.007}, backpack: {dx: -0.007, dy: -0.006, dyaw_deg: +6.1}}}
+  - {id: h7, moves: {bottle: {dx: +0.017, dy: -0.002}, backpack: {dx: +0.011, dy: -0.002, dyaw_deg: -2.8}}}
+  - {id: h8, moves: {bottle: {dx: -0.020, dy: -0.017}, backpack: {dx: -0.018, dy: -0.015, dyaw_deg: +1.3}}}

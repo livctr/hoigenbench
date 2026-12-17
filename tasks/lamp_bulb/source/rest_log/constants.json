@@ -1,0 +1,474 @@
+{
+ "task": "lamp_bulb",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    -0.1
+   ],
+   [
+    0.6,
+    -0.1
+   ],
+   [
+    0.6,
+    0.7000000000000001
+   ],
+   [
+    -0.6,
+    0.7000000000000001
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "lamp": {
+   "entity": "lamp",
+   "kind": "table_lamp",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "mass": 1.6,
+   "base_radius": 0.075,
+   "radius": 0.075,
+   "height": 0.12,
+   "socket": {
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "rim_local": [
+     0.0,
+     0.0,
+     0.12
+    ],
+    "seat_local": [
+     0.0,
+     0.0,
+     0.098
+    ],
+    "bore_radius": 0.014,
+    "depth": 0.024,
+    "outer_radius": 0.0175
+   },
+   "harp": {
+    "top_local": [
+     0.0,
+     0.0,
+     0.201761
+    ],
+    "stud_top_local": [
+     0.0,
+     0.0,
+     0.201761
+    ],
+    "washer_radius": 0.0075,
+    "stud_radius": 0.004,
+    "half_width": 0.07,
+    "present": false,
+    "clip_rest": true
+   },
+   "thread": {
+    "mechanism": "lamp_socket",
+    "base": "lamp",
+    "base_entity": "lamp",
+    "parts": [
+     "old_bulb",
+     "new_bulb"
+    ],
+    "seat_pos": [
+     0.0,
+     0.0,
+     0.098
+    ],
+    "seat_quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pitch": 0.0036285714285714285,
+    "turns": 2.75,
+    "phi_eng": 17.27875959474386,
+    "h_start": 0.009978571428571427,
+    "seat_torque": 0.3,
+    "seat_deg": 30.0,
+    "running": 0.02,
+    "radius": 0.013,
+    "hand": "right",
+    "engaged_at_start": "old_bulb",
+    "preset": "E26",
+    "catch": {
+     "offset": 0.002,
+     "tilt_deg": 8.0,
+     "dh_down": 0.002,
+     "dh_up": 0.001,
+     "angle_deg": 8.0,
+     "press_N": 0.1
+    },
+    "sources": "pitch 1/7 in = 3.6286 mm, major diameter 26 mm (ANSI C81.61 / IEC 60061-1 sheet 7004-21A, via Wikipedia 'Edison screw' [V-cit]); turns 2.75 (thread start to seat) ESTIMATE (no published engagement length read); seat_torque 0.30 N m ESTIMATE (IEC 60238 Tables 7-8 give insertion / removal torques but the values were not readable [U]); running 0.02 N m ESTIMATE",
+    "part_inertia_min": 1e-05,
+    "part_inertia_note": "each part declares principal inertia >= part_inertia_min in its own MJCF: a numerical necessity (MuJoCo's weld carries torque in proportion to the part's inertia; a 3 g screw spun in its weld; threaded_bottle's cap declares the same 1e-5 kg m^2)"
+   },
+   "aabb": [
+    [
+     -0.075,
+     -0.075,
+     0.0
+    ],
+    [
+     0.075,
+     0.075,
+     0.12
+    ]
+   ],
+   "parts": [
+    "lamp"
+   ]
+  },
+  "old_bulb": {
+   "entity": "old_bulb",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "light_bulb_t10",
+   "mass": 0.03,
+   "material": "glass",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "in its carton or screwed into the lamp socket (base down)"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "base",
+     "primitive": "cylinder",
+     "size": [
+      0.0133,
+      0.0125
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0125
+     ],
+     "material": "aluminium",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "neck",
+     "primitive": "cylinder",
+     "size": [
+      0.014,
+      0.004
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.029
+     ],
+     "material": "abs",
+     "graspable": false,
+     "role": "neck"
+    },
+    {
+     "name": "globe",
+     "primitive": "capsule",
+     "size": [
+      0.015875,
+      0.031125
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.075
+     ],
+     "material": "glass",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.015875,
+     -0.015875,
+     0.0
+    ],
+    [
+     0.015875,
+     0.015875,
+     0.122
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.03175,
+     0.03175,
+     0.122
+    ],
+    "largest": 0.122,
+    "smallest": 0.03175,
+    "height": 0.122
+   },
+   "radius": 0.015875,
+   "height": 0.122,
+   "round_part": "globe",
+   "inertia_floor": {
+    "floored": true,
+    "inertia_before": [
+     3.3699272260694604e-05,
+     3.3699272260694604e-05,
+     3.397681600194e-06
+    ],
+    "inertia": [
+     3.3699272260694604e-05,
+     3.3699272260694604e-05,
+     1e-05
+    ]
+   }
+  },
+  "box": {
+   "entity": "box",
+   "kind": "bulb_box",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "inner": [
+    0.019,
+    0.019,
+    0.06
+   ],
+   "wall_height": 0.06,
+   "floor_z": 0.0015,
+   "mass": 0.02,
+   "aabb": [
+    [
+     -0.0205,
+     -0.0205,
+     0.0
+    ],
+    [
+     0.0205,
+     0.0205,
+     0.06
+    ]
+   ],
+   "parts": [
+    "box"
+   ]
+  },
+  "new_bulb": {
+   "entity": "new_bulb",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "light_bulb_t10",
+   "mass": 0.03,
+   "material": "glass",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "in its carton or screwed into the lamp socket (base down)"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "base",
+     "primitive": "cylinder",
+     "size": [
+      0.0133,
+      0.0125
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0125
+     ],
+     "material": "aluminium",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "neck",
+     "primitive": "cylinder",
+     "size": [
+      0.014,
+      0.004
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.029
+     ],
+     "material": "abs",
+     "graspable": false,
+     "role": "neck"
+    },
+    {
+     "name": "globe",
+     "primitive": "capsule",
+     "size": [
+      0.015875,
+      0.031125
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.075
+     ],
+     "material": "glass",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.015875,
+     -0.015875,
+     0.0
+    ],
+    [
+     0.015875,
+     0.015875,
+     0.122
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.03175,
+     0.03175,
+     0.122
+    ],
+    "largest": 0.122,
+    "smallest": 0.03175,
+    "height": 0.122
+   },
+   "radius": 0.015875,
+   "height": 0.122,
+   "round_part": "globe",
+   "inertia_floor": {
+    "floored": true,
+    "inertia_before": [
+     3.3699272260694604e-05,
+     3.3699272260694604e-05,
+     3.397681600194e-06
+    ],
+    "inertia": [
+     3.3699272260694604e-05,
+     3.3699272260694604e-05,
+     1e-05
+    ]
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

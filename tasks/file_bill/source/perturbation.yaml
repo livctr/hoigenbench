@@ -1,0 +1,31 @@
+# file_bill perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start. Next to it a run reports the PERTURBED score: mean and minimum over the
+# 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves, independently and
+# uniformly:
+#   file_drawer dx, dy in [-2, +2] cm, dyaw in [-8, +8] deg (chosen: a desktop unit pushed back against a wall / turned);
+#   bill dx in [-1.5, +1.5] cm, dy in [-0.5, +0.5] cm (keeps the near-edge overhang at 15-25 mm, text.md adaptation 3),
+#   dyaw in [-8, +8] deg (chosen).
+# Gaps: the bill (x <= -0.097 m at any draw, y <= 0.08) and the drawer unit (x >= -0.11, y >= 0.25 at any draw incl.
+# yaw) never overlap (>= 17 cm apart in y). Fixed numbers drawn once with numpy default_rng(82) (scoring) and
+# default_rng(1082) (held out): per start file_drawer dx, dy, dyaw, then bill dx, dy, dyaw.
+official: {file_drawer: {on_table: [0.14, 0.30], yaw_deg: 0}, bill: {on_table: [-0.22, 0.0265], yaw_deg: 0}}
+ranges: {file_drawer: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-8, 8]},
+         bill: {dx_m: [-0.015, 0.015], dy_m: [-0.005, 0.005], dyaw_deg: [-8, 8]}}
+scoring:
+  - {id: s1, moves: {file_drawer: {dx: +0.020, dy: +0.014, dyaw_deg: -4.5}, bill: {dx: +0.014, dy: -0.001, dyaw_deg: +7.0}}}
+  - {id: s2, moves: {file_drawer: {dx: -0.011, dy: -0.008, dyaw_deg: +7.2}, bill: {dx: -0.011, dy: +0.000, dyaw_deg: -2.2}}}
+  - {id: s3, moves: {file_drawer: {dx: +0.015, dy: -0.017, dyaw_deg: -6.3}, bill: {dx: -0.000, dy: +0.003, dyaw_deg: -5.8}}}
+  - {id: s4, moves: {file_drawer: {dx: +0.004, dy: -0.004, dyaw_deg: +3.8}, bill: {dx: -0.001, dy: -0.002, dyaw_deg: +0.1}}}
+  - {id: s5, moves: {file_drawer: {dx: +0.012, dy: -0.007, dyaw_deg: +3.5}, bill: {dx: +0.005, dy: -0.001, dyaw_deg: +1.8}}}
+  - {id: s6, moves: {file_drawer: {dx: -0.014, dy: +0.012, dyaw_deg: -7.4}, bill: {dx: -0.007, dy: +0.001, dyaw_deg: -5.5}}}
+  - {id: s7, moves: {file_drawer: {dx: -0.013, dy: +0.010, dyaw_deg: -0.0}, bill: {dx: -0.012, dy: +0.000, dyaw_deg: +3.6}}}
+  - {id: s8, moves: {file_drawer: {dx: -0.012, dy: +0.014, dyaw_deg: -7.7}, bill: {dx: -0.001, dy: +0.001, dyaw_deg: +6.4}}}
+held_out:
+  - {id: h1, moves: {file_drawer: {dx: +0.008, dy: -0.006, dyaw_deg: -2.0}, bill: {dx: +0.008, dy: -0.000, dyaw_deg: -4.2}}}
+  - {id: h2, moves: {file_drawer: {dx: -0.017, dy: +0.012, dyaw_deg: +5.1}, bill: {dx: +0.011, dy: +0.005, dyaw_deg: -3.6}}}
+  - {id: h3, moves: {file_drawer: {dx: -0.009, dy: -0.007, dyaw_deg: +6.6}, bill: {dx: -0.005, dy: -0.000, dyaw_deg: +5.8}}}
+  - {id: h4, moves: {file_drawer: {dx: +0.016, dy: +0.001, dyaw_deg: -4.3}, bill: {dx: -0.008, dy: -0.001, dyaw_deg: -2.3}}}
+  - {id: h5, moves: {file_drawer: {dx: +0.018, dy: +0.008, dyaw_deg: -4.8}, bill: {dx: +0.001, dy: -0.005, dyaw_deg: -4.0}}}
+  - {id: h6, moves: {file_drawer: {dx: -0.001, dy: -0.017, dyaw_deg: +0.9}, bill: {dx: +0.014, dy: +0.000, dyaw_deg: -4.8}}}
+  - {id: h7, moves: {file_drawer: {dx: -0.008, dy: -0.014, dyaw_deg: -4.8}, bill: {dx: -0.006, dy: -0.003, dyaw_deg: -3.9}}}
+  - {id: h8, moves: {file_drawer: {dx: +0.017, dy: -0.003, dyaw_deg: +7.8}, bill: {dx: -0.012, dy: -0.000, dyaw_deg: +6.3}}}

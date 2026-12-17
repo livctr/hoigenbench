@@ -1,0 +1,32 @@
+# cabinet_knob perturbation protocol (docs/AUTHORING.md section 10; the kit's single-object form). The OFFICIAL score is
+# the fixed start of task.yaml. Next to it a run reports the PERTURBED score: mean and minimum over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves: the screwdriver in the drawer
+# (the grasp target; the cabinet and drawer are furniture-like fixtures), dx, dy in [-2, +2] cm, yaw in [-15, +15] deg
+# about its tip (chosen; the screwdriver stays >= 4 cm inside the drawer box's walls: box interior x 0.05-0.39,
+# y 0.27-0.61; the driver spans x 0.09-0.35 at most). Drawn once with numpy default_rng(84) (scoring) and
+# default_rng(184) (held out): dx = uniform(-0.02, 0.02), dy = uniform(-0.02, 0.02), dyaw = uniform(-15, 15).
+# v3 (2026-12-09): the driver rests in the drawer's raised holder (walls 5 mm clear of the handle each side, an end stop
+# 9 mm in front of its butt): the v2 draws are rescaled to the holder's play: dx x 0.2, dy x 0.5, dyaw x 0.2 (same seeds).
+# v4 (2026-12-10): drawer narrowed + holder shifted with it: official driver x 0.53 -> 0.5087; draws unchanged.
+# v5 (2026-12-10): unit faces the midline, driver yawed 35 deg in a two-post holder: official driver (0.51, 0.1727); draws unchanged.
+official: {driver: {pos: [0.51, 0.1727, 0.87], yaw_deg: 0}}
+ranges: {dx_m: [-0.004, 0.004], dy_m: [-0.01, 0.01], dyaw_deg: [-3, 3]}
+object: driver
+scoring:
+  - {id: s1, dx: +0.0018, dy: +0.0080, dyaw_deg: +1.50}
+  - {id: s2, dx: +0.0030, dy: -0.0055, dyaw_deg: +1.42}
+  - {id: s3, dx: +0.0012, dy: -0.0045, dyaw_deg: -1.30}
+  - {id: s4, dx: +0.0028, dy: -0.0055, dyaw_deg: -0.70}
+  - {id: s5, dx: -0.0006, dy: -0.0040, dyaw_deg: -0.88}
+  - {id: s6, dx: +0.0020, dy: -0.0035, dyaw_deg: +0.28}
+  - {id: s7, dx: -0.0030, dy: -0.0015, dyaw_deg: +1.62}
+  - {id: s8, dx: +0.0026, dy: -0.0030, dyaw_deg: -1.46}
+held_out:
+  - {id: h1, dx: -0.0038, dy: +0.0015, dyaw_deg: +2.28}
+  - {id: h2, dx: +0.0018, dy: +0.0060, dyaw_deg: -1.58}
+  - {id: h3, dx: -0.0008, dy: -0.0020, dyaw_deg: -1.60}
+  - {id: h4, dx: +0.0016, dy: +0.0030, dyaw_deg: +0.74}
+  - {id: h5, dx: -0.0040, dy: -0.0060, dyaw_deg: -1.26}
+  - {id: h6, dx: +0.0006, dy: +0.0050, dyaw_deg: +0.10}
+  - {id: h7, dx: +0.0018, dy: -0.0085, dyaw_deg: +2.84}
+  - {id: h8, dx: -0.0002, dy: +0.0055, dyaw_deg: -2.10}

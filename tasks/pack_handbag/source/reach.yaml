@@ -1,0 +1,56 @@
+# pack_handbag reach contacts. Numbers from the builders: handbag (a33_latch_bag, inner 0.26 x 0.10 x 0.17,
+# wall 8 mm) at (0, 0.25) on the 0.74 m table: outer x -0.138..0.138, y 0.192..0.308; floor z 0.740..0.748; walls to
+# z 0.918; interior x -0.130..0.130, y 0.200..0.300; lid 8 mm, hinged on the back top edge (y 0.308, z 0.918), 0.116 m
+# deep: open at ~100 deg its edge is at (y 0.328, z 1.032); slider on the front face (y 0.192): closed at x +0.1125, open
+# at x -0.1075, pull tab centre at (y 0.182, z 0.888). Key holder (a36_key_stand) at (-0.25, 0.32): base y 0.285..0.355,
+# board y 0.343..0.355 to z 0.96, peg y 0.308..0.343 at z 0.91 (lip at y 0.308 to z 0.916); keys (a36_key_ring) hanging on
+# it: ring centre (-0.25, 0.3255, 0.9015), fob centre z 0.866. Wallet (0.25, 0.14) 0.114 x 0.094 x 0.020 m; phone
+# (-0.24, 0.13) 0.148 x 0.072 x 0.0078 m. "Into the bag": the item held over the opening, its hand ~4 cm over the rim
+# (the release the rubric accepts: within 5 cm over the rim).
+boxes:
+  - {name: bag_floor, lo: [-0.138, 0.192, 0.74], hi: [0.138, 0.308, 0.748]}
+  - {name: bag_wall_front, lo: [-0.138, 0.192, 0.74], hi: [0.138, 0.200, 0.918]}
+  - {name: bag_wall_back, lo: [-0.138, 0.300, 0.74], hi: [0.138, 0.308, 0.918]}
+  - {name: bag_wall_left, lo: [-0.138, 0.192, 0.74], hi: [-0.130, 0.308, 0.918]}
+  - {name: bag_wall_right, lo: [0.130, 0.192, 0.74], hi: [0.138, 0.308, 0.918]}
+  - {name: bag_lid_open, lo: [-0.138, 0.308, 0.918], hi: [0.138, 0.36, 1.04]}
+  - {name: hook_base, lo: [-0.30, 0.285, 0.74], hi: [-0.20, 0.355, 0.75]}
+  - {name: hook_board, lo: [-0.30, 0.343, 0.74], hi: [-0.20, 0.355, 0.96]}
+  - {name: hook_peg, lo: [-0.253, 0.308, 0.907], hi: [-0.247, 0.343, 0.916]}
+  - {name: wallet, lo: [0.193, 0.093, 0.74], hi: [0.307, 0.187, 0.76]}
+  - {name: phone, lo: [-0.314, 0.094, 0.74], hi: [-0.166, 0.166, 0.748]}
+contacts:
+  # --- the slider (zipper): opened toward -x, closed toward +x; the pull tab pinched from the front
+  - {cid: slider_pinch_closed_R, side: R, kind: pinch, p: [0.1125, 0.180, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag]}
+  - {cid: slider_pinch_open_R, side: R, kind: pinch, p: [-0.1075, 0.180, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag],
+     note: "the slider pulled across to the open end (right hand, pulling leftward)"}
+  - {cid: slider_pinch_open_L, side: L, kind: pinch, p: [-0.1075, 0.180, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag],
+     required: false, note: "alternative: the left hand at the open end"}
+  - {cid: slider_pinch_closed_L, side: L, kind: pinch, p: [0.1125, 0.180, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag],
+     required: false, note: "alternative: the left hand at the closed end"}
+  # --- the other hand steadies the closed bag (manner): the palm on the lid's top
+  - {cid: bag_steady_lid_L, side: L, kind: palm, p: [-0.06, 0.25, 0.926], n: [0, 0, -1], f: [0, 1, 0], touch: [bag]}
+  # --- the lid: lifted by its front edge, folded back; closed by pulling its top edge forward
+  - {cid: lid_lift_L, side: L, kind: pinch, p: [-0.03, 0.190, 0.926], n: [0, 1, 0], f: [0, 0, -1], touch: [bag]}
+  - {cid: lid_close_R, side: R, kind: pinch, p: [0.03, 0.328, 1.03], n: [0, 1, 0], f: [0, 0, 1], touch: [bag],
+     note: "the open lid (~100 deg) taken by its top edge and folded forward onto the walls"}
+  # --- the keys: taken off the peg by the fob (lifted up and toward the person), held over the opening
+  - {cid: keys_grasp_L, side: L, kind: pinch, p: [-0.25, 0.3255, 0.87], n: [0, 1, 0], f: [0, 0, 1], touch: [hook],
+     note: "the fob pinched from the front (thumb on the near face, index behind), then lifted 16 mm and drawn off the tip"}
+  - {cid: keys_off_tip_L, side: L, kind: pinch, p: [-0.25, 0.27, 0.886], n: [0, 1, 0], f: [0, 0, 1],
+     note: "the ring drawn 6 cm toward the person, clear of the peg's tip"}
+  - {cid: keys_over_bag_L, side: L, kind: pinch, p: [-0.05, 0.25, 0.94], n: [0, 1, 0], f: [0, 0, 1], touch: [bag],
+     note: "the keys held over the opening (the fob ~2 cm over the rim) and let go"}
+  - {cid: keys_grasp_R, side: R, kind: pinch, p: [-0.25, 0.3255, 0.87], n: [0, 1, 0], f: [0, 0, 1], touch: [hook],
+     required: false, note: "alternative: the right hand reaches across"}
+  # --- the wallet (right) and the phone (left): picked from the table, held over the opening, let go
+  - {cid: wallet_pick_R, side: R, kind: pinch, p: [0.25, 0.14, 0.76], n: [0, 0, -1], f: [0, 1, 0], touch: [wallet],
+     note: "a pinch from above across its 94 mm width"}
+  - {cid: wallet_over_bag_R, side: R, kind: pinch, p: [0.06, 0.25, 0.96], n: [0, 0, -1], f: [1, 0, 0], touch: [bag],
+     note: "held by its top edge over the opening, standing on its long edge (fingers along x), and let go"}
+  - {cid: phone_pick_L, side: L, kind: pinch, p: [-0.24, 0.13, 0.748], n: [0, 0, -1], f: [0, 1, 0], touch: [phone],
+     note: "a pinch from above across its 72 mm width (the fingertips at its long edges)"}
+  - {cid: phone_over_bag_L, side: L, kind: pinch, p: [-0.06, 0.25, 0.96], n: [0, 0, -1], f: [1, 0, 0], touch: [bag],
+     note: "held by its top edge over the opening, standing on its long edge, and let go"}
+  - {cid: phone_pick_R, side: R, kind: pinch, p: [-0.24, 0.13, 0.748], n: [0, 0, -1], f: [0, 1, 0], touch: [phone],
+     required: false, note: "alternative: the right hand reaches across"}

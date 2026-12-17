@@ -1,0 +1,15 @@
+# staple_papers reach contacts. Stack (half letter, 1 mm) centred at (0.10, 0.083) on the table (top 0.74),
+# its near edge 25 mm over the front edge; stapler at (-0.10, 0.33), head toward the subject: head centre (-0.10,
+# 0.2635), arm top 0.802, driver point on the anvil (-0.10, 0.2635, 0.758). In the throat the stack's centre is at
+# (-0.040, 0.1655) with its corner on the anvil (driver 10 mm in from the top and left edges).
+boxes:
+  - {name: stapler, lo: [-0.1215, 0.2365, 0.74], hi: [-0.0785, 0.4235, 0.802]}
+contacts:
+  - {cid: pinch_stack_start, side: R, kind: pinch, p: [0.12, -0.012, 0.741], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: "thumb on top, fingers under the 25 mm overhang"}
+  - {cid: hold_stack_in_throat, side: R, kind: pinch, p: [0.01, 0.06, 0.76], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: "the stack's bottom-right region while its corner is on the anvil"}
+  - {cid: press_stapler_head, side: L, kind: press, p: [-0.10, 0.2635, 0.802], n: [0, 0, -1], f: [0.5, 0.866, 0],
+     free: [-60, -30, 0, 30, 60], touch: [stapler], note: "the left palm / fingers on the arm over the head"}
+  - {cid: setdown_stack, side: R, kind: pinch, p: [0.12, 0.03, 0.742], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: "laying the stack back down right of the stapler"}

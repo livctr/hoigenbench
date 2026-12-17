@@ -1,0 +1,425 @@
+{
+ "task": "wash_basin",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.18,
+     0.060000000000000005,
+     0.62
+    ],
+    [
+     0.18,
+     0.3,
+     0.74
+    ]
+   ],
+   "depth": 0.12,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.18,
+     0.060000000000000005
+    ],
+    [
+     0.18,
+     0.060000000000000005
+    ],
+    [
+     0.18,
+     0.3
+    ],
+    [
+     -0.18,
+     0.3
+    ]
+   ]
+  }
+ },
+ "sink": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.18,
+     0.060000000000000005,
+     0.62
+    ],
+    [
+     0.18,
+     0.3,
+     0.74
+    ]
+   ],
+   "depth": 0.12,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.18,
+     0.060000000000000005
+    ],
+    [
+     0.18,
+     0.060000000000000005
+    ],
+    [
+     0.18,
+     0.3
+    ],
+    [
+     -0.18,
+     0.3
+    ]
+   ]
+  }
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "water",
+  "N": 900,
+  "radius": 0.008,
+  "v_p": 3.46e-06,
+  "mass_each": 0.00346,
+  "start_container": "faucet_reservoir",
+  "in_scene": false,
+  "source": "a23_mixing_faucet faucet (parked out of reach until released)",
+  "total_volume": 0.003114
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "faucet": {
+   "kind": "mixing_faucet",
+   "entity": "faucet",
+   "mount": {
+    "pos": [
+     0.0,
+     0.33,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "valves": {
+    "hot": {
+     "object": "faucet_hot",
+     "joint": "faucet_hot_valve",
+     "units": "rad",
+     "range": [
+      0.0,
+      1.5707963267948966
+     ],
+     "q_closed": 0.0,
+     "axis_world": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "pivot_world": [
+      -0.051,
+      0.33,
+      0.787
+     ],
+     "lever_tip_world_closed": [
+      -0.051,
+      0.265,
+      0.7969999999999999
+     ],
+     "direction": "+ = open: the lever's free end turns left (outward)",
+     "frictionloss_Nm": 0.3,
+     "supply_c": 49.0
+    },
+    "cold": {
+     "object": "faucet_cold",
+     "joint": "faucet_cold_valve",
+     "units": "rad",
+     "range": [
+      0.0,
+      1.5707963267948966
+     ],
+     "q_closed": 0.0,
+     "axis_world": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pivot_world": [
+      0.051,
+      0.33,
+      0.787
+     ],
+     "lever_tip_world_closed": [
+      0.051,
+      0.265,
+      0.7969999999999999
+     ],
+     "direction": "+ = open: the lever's free end turns right (outward)",
+     "frictionloss_Nm": 0.3,
+     "supply_c": 15.0
+    }
+   },
+   "emitter": {
+    "type": "a23_mixing_faucet (two-valve variant of faucet_emitter)",
+    "approved": "two-valve mixing faucet (2026-11-15)",
+    "flow_law": "per valve faucet_emitter.flow_m3s (linear between q_dead and q_full); stream = sum",
+    "flow_valve_full_m3s": 4.7499999999999996e-05,
+    "q_dead": 0.08726646259971647,
+    "q_full": 1.5707963267948966,
+    "t_hot_c": 49.0,
+    "t_cold_c": 15.0,
+    "mix_label": "T_mix = (Q_hot T_hot + Q_cold T_cold) / (Q_hot + Q_cold) at each particle's release",
+    "outlet": [
+     0.0,
+     0.21,
+     0.854
+    ],
+    "bore_top": [
+     0.0,
+     0.21,
+     0.879
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "outlet_radius": 0.011,
+    "reservoir": {
+     "entity": null,
+     "body": "faucet_reservoir",
+     "box_world": [
+      [
+       -0.005,
+       1.825,
+       0.0
+      ],
+      [
+       0.605,
+       2.435,
+       0.044
+      ]
+     ],
+     "cells": 900,
+     "cell": 0.02
+    },
+    "extra_keys": [
+     "faucet_q_hot",
+     "faucet_q_cold",
+     "faucet_flow_mlps",
+     "faucet_hot_ml",
+     "faucet_cold_ml",
+     "faucet_supplied_ml",
+     "faucet_mix_c",
+     "faucet_released",
+     "faucet_released_warm_c",
+     "faucet_dry",
+     "faucet_waits"
+    ]
+   },
+   "particles": {
+    "entity": "water",
+    "N": 900,
+    "radius": 0.008,
+    "v_p": 3.46e-06,
+    "source": "a23_mixing_faucet"
+   },
+   "parts": [
+    "faucet",
+    "faucet_reservoir"
+   ],
+   "refs": [
+    "watersense_lavatory_1.5gpm [U]",
+    "doe_cpsc_120F [U]",
+    "sedal_en35 / genebre_d35 (fixtures.py) [V]",
+    "v_p from an offline calibration rig"
+   ]
+  },
+  "faucet_hot": {
+   "kind": "faucet_handle",
+   "entity": "faucet_hot",
+   "mass": 0.08,
+   "radius": 0.007,
+   "height": 0.065,
+   "parts": [
+    "faucet_hot"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "faucet_cold": {
+   "kind": "faucet_handle",
+   "entity": "faucet_cold",
+   "mass": 0.08,
+   "radius": 0.007,
+   "height": 0.065,
+   "parts": [
+    "faucet_cold"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "wash_basin": {
+   "entity": "wash_basin",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "outer_radius": 0.108059,
+   "rim_z": 0.105,
+   "inner_height": 0.1,
+   "interior_profile": [
+    [
+     0.005,
+     0.085
+    ],
+    [
+     0.105,
+     0.105
+    ]
+   ],
+   "V_cup": 0.002845759345,
+   "mass": 0.3,
+   "smooth_walls": true,
+   "kind": "wash_basin",
+   "builder": "a23_wash_basin",
+   "material": "pp",
+   "V_brim": 0.002845759345,
+   "inner_radius_top": 0.105,
+   "inner_radius_bottom": 0.085,
+   "floor_z": 0.005,
+   "refs": [
+    "round plastic wash basins 20-35 cm across, 8-12 cm deep (retail listings) [U]",
+    "size at the small end for a feasible particle count [C]",
+    "mass 0.30 kg [E]"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

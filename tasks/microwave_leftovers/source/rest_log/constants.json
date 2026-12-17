@@ -1,0 +1,788 @@
+{
+ "task": "microwave_leftovers",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "microwave": {
+   "entity": "microwave",
+   "kind": "microwave",
+   "housing_entity": "microwave_housing",
+   "turntable_entity": "microwave_turntable",
+   "parts": [
+    "microwave",
+    "microwave_turntable",
+    "microwave_btn_door",
+    "microwave_btn_min",
+    "microwave_btn_stop",
+    "microwave_housing"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "door": {
+    "entity": "microwave",
+    "joint": "microwave_door_hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     1.7453292519943295
+    ],
+    "q_closed": 0.0,
+    "axis_world": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pivot_world": [
+     -0.399935104606042,
+     0.018975004740843987,
+     0.75
+    ],
+    "width": 0.35100000000000003,
+    "height": 0.262,
+    "thickness": 0.03,
+    "free_edge_local": [
+     0.35100000000000003,
+     0.0,
+     0.131
+    ],
+    "mass": 1.0,
+    "latch_play_rad": 0.017453292519943295,
+    "pop_Nm": 0.4,
+    "pop_end_rad": 0.20943951023931956
+   },
+   "buttons": {
+    "door": {
+     "entity": "microwave_btn_door",
+     "joint": "microwave_btn_door_slide",
+     "centre_world": [
+      -6.719651373740532e-05,
+      0.12042526880104391,
+      0.795
+     ],
+     "push_dir_world": [
+      -0.25881904510252074,
+      0.9659258262890683,
+      0.0
+     ],
+     "size": [
+      0.06,
+      0.02
+     ],
+     "F0": 1.0,
+     "F1": 5.0,
+     "F2": 3.0,
+     "F3": 8.0,
+     "travel": 0.004,
+     "S1": 0.0022,
+     "S2": 0.00344,
+     "S_rel": 0.0016,
+     "k1": 1818.181818181818
+    },
+    "min": {
+     "entity": "microwave_btn_min",
+     "joint": "microwave_btn_min_slide",
+     "centre_world": [
+      -0.0008954174580654561,
+      0.12351623144516893,
+      0.88
+     ],
+     "push_dir_world": [
+      -0.25881904510252074,
+      0.9659258262890683,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.015
+     ],
+     "F0": 0.5,
+     "F1": 3.0,
+     "F2": 1.5,
+     "F3": 4.0,
+     "travel": 0.0008,
+     "S1": 0.00044000000000000007,
+     "S2": 0.000688,
+     "S_rel": 0.00032,
+     "k1": 5681.818181818181
+    },
+    "stop": {
+     "entity": "microwave_btn_stop",
+     "joint": "microwave_btn_stop_slide",
+     "centre_world": [
+      -0.0008954174580654561,
+      0.12351623144516893,
+      0.925
+     ],
+     "push_dir_world": [
+      -0.25881904510252074,
+      0.9659258262890683,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.015
+     ],
+     "F0": 0.5,
+     "F1": 3.0,
+     "F2": 1.5,
+     "F3": 4.0,
+     "travel": 0.0008,
+     "S1": 0.00044000000000000007,
+     "S2": 0.000688,
+     "S_rel": 0.00032,
+     "k1": 5681.818181818181
+    }
+   },
+   "cavity": {
+    "centre_world": [
+     -0.2762954434295776,
+     0.2394891407597603,
+     0.8865000000000001
+    ],
+    "half": [
+     0.1665,
+     0.15,
+     0.1155
+    ],
+    "quat": [
+     0.9914448613738104,
+     0.0,
+     0.0,
+     0.13052619222005157
+    ],
+    "opening_y_world": 0.11
+   },
+   "turntable": {
+    "centre_world": [
+     -0.2762954434295776,
+     0.2394891407597603,
+     0.786
+    ],
+    "radius": 0.1346,
+    "top_z_world": 0.789
+   },
+   "housing": {
+    "pos": [
+     -0.18,
+     0.11,
+     0.74
+    ],
+    "quat": [
+     0.9914448613738104,
+     0.0,
+     0.0,
+     0.13052619222005157
+    ],
+    "outer": [
+     0.472,
+     0.335,
+     0.272
+    ]
+   },
+   "run_add_s": 60.0,
+   "params": {
+    "width": 0.472,
+    "depth": 0.335,
+    "height": 0.272,
+    "cavity_w": 0.333,
+    "cavity_d": 0.3,
+    "cavity_h": 0.231,
+    "wall": 0.01,
+    "feet": 0.01,
+    "door_t": 0.03,
+    "door_mass": 1.0,
+    "turntable_r": 0.1346,
+    "turntable_t": 0.006,
+    "turntable_lift": 0.012,
+    "max_open_deg": 100.0,
+    "frictionloss": 0.15,
+    "damping": 0.05,
+    "pop_Nm": 0.4,
+    "pop_end_deg": 12.0,
+    "latch_play_deg": 1.0,
+    "button_mass": 0.002,
+    "button_armature": 0.02,
+    "button_damping": 2.0,
+    "button_proud": 0.002,
+    "run_add_s": 60.0
+   }
+  },
+  "bowl": {
+   "entity": "bowl",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bowl_covered_small",
+   "mass": 0.32,
+   "material": "ceramic",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "foot",
+     "primitive": "cylinder",
+     "size": [
+      0.03,
+      0.00225
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00225
+     ],
+     "graspable": false,
+     "role": "base",
+     "material": "ceramic"
+    },
+    {
+     "name": "floor",
+     "primitive": "cylinder",
+     "size": [
+      0.0345,
+      0.00187
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00487
+     ],
+     "graspable": false,
+     "role": "base",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_0",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.04615,
+      0.0,
+      0.02278
+     ],
+     "quat": [
+      0.95245,
+      0.0,
+      0.3047,
+      0.0
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_1",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.04263,
+      0.01766,
+      0.02278
+     ],
+     "quat": [
+      0.93415,
+      -0.05944,
+      0.29884,
+      0.18581
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_2",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.03263,
+      0.03263,
+      0.02278
+     ],
+     "quat": [
+      0.87995,
+      -0.1166,
+      0.2815,
+      0.36449
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_3",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.01766,
+      0.04263,
+      0.02278
+     ],
+     "quat": [
+      0.79193,
+      -0.16928,
+      0.25335,
+      0.52915
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_4",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.0,
+      0.04615,
+      0.02278
+     ],
+     "quat": [
+      0.67348,
+      -0.21545,
+      0.21545,
+      0.67348
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_5",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      -0.01766,
+      0.04263,
+      0.02278
+     ],
+     "quat": [
+      0.52915,
+      -0.25335,
+      0.16928,
+      0.79193
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_6",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      -0.03263,
+      0.03263,
+      0.02278
+     ],
+     "quat": [
+      0.36449,
+      -0.2815,
+      0.1166,
+      0.87995
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_7",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      -0.04263,
+      0.01766,
+      0.02278
+     ],
+     "quat": [
+      0.18581,
+      -0.29884,
+      0.05944,
+      0.93415
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_8",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      -0.04615,
+      0.0,
+      0.02278
+     ],
+     "quat": [
+      0.0,
+      -0.3047,
+      0.0,
+      0.95245
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_9",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      -0.04263,
+      -0.01766,
+      0.02278
+     ],
+     "quat": [
+      -0.18581,
+      -0.29884,
+      -0.05944,
+      0.93415
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_10",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      -0.03263,
+      -0.03263,
+      0.02278
+     ],
+     "quat": [
+      -0.36449,
+      -0.2815,
+      -0.1166,
+      0.87995
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_11",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      -0.01766,
+      -0.04263,
+      0.02278
+     ],
+     "quat": [
+      -0.52915,
+      -0.25335,
+      -0.16928,
+      0.79193
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_12",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.0,
+      -0.04615,
+      0.02278
+     ],
+     "quat": [
+      -0.67348,
+      -0.21545,
+      -0.21545,
+      0.67348
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_13",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.01766,
+      -0.04263,
+      0.02278
+     ],
+     "quat": [
+      -0.79193,
+      -0.16928,
+      -0.25335,
+      0.52915
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_14",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.03263,
+      -0.03263,
+      0.02278
+     ],
+     "quat": [
+      -0.87995,
+      -0.1166,
+      -0.2815,
+      0.36449
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "wall_15",
+     "primitive": "box",
+     "size": [
+      0.00113,
+      0.01245,
+      0.02165
+     ],
+     "pos": [
+      0.04263,
+      -0.01766,
+      0.02278
+     ],
+     "quat": [
+      -0.93415,
+      -0.05944,
+      -0.29884,
+      0.18581
+     ],
+     "graspable": true,
+     "role": "body",
+     "material": "ceramic"
+    },
+    {
+     "name": "cover",
+     "primitive": "cylinder",
+     "size": [
+      0.06075,
+      0.00113
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.04215
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "lid"
+    },
+    {
+     "name": "food",
+     "primitive": "cylinder",
+     "size": [
+      0.03375,
+      0.009
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.01575
+     ],
+     "material": "food",
+     "graspable": false,
+     "role": "contents"
+    }
+   ],
+   "aabb": [
+    [
+     -0.06075,
+     -0.06075,
+     0.0
+    ],
+    [
+     0.06075,
+     0.06075,
+     0.04328
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1215,
+     0.1215,
+     0.04328
+    ],
+    "largest": 0.1215,
+    "smallest": 0.04328,
+    "height": 0.04328
+   },
+   "radius": 0.06075,
+   "height": 0.04328,
+   "round_part": "cover"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

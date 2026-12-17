@@ -1,0 +1,25 @@
+# Benchmark scenario ADL-087 (tasks/adl_library.csv row 87). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring (hoigenbench/sim/objects/a12_window.py).
+id: close_window
+adl_id: ADL-087
+title: Close and lock a window
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: standing
+tags: [standing, unimanual, slide, cam-lock, push, turn, adl-087]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+# standing body with balance v2 (every standing task declares it)
+body: {preset: v3, stance: standing, balance: v2}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.0, 0.0]}     # facing the window (+y), centred on it (feasibility.md)
+episode: {duration_s: 25, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # 1.67x the 15 s time band's full credit (M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture: []
+  objects:
+    # a single-hung window in the wall in front of the person: the wall's interior face 0.40 m ahead of the feet, the
+    # sill at 0.80 m, the lower sash raised 0.15 m (meeting rail top at 1.59 m; 1.44 m closed), the cam lock open
+    - {name: window, type: a12_window, pos: [0.0, 0.40, 0.0], yaw_deg: 0, params: {start_q: 0.15}}

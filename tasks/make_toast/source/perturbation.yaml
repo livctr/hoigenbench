@@ -1,0 +1,37 @@
+# make_toast: the perturbation protocol (docs/AUTHORING.md section 10). Applied by tasks/make_toast/perturb.py (the
+# bread bag, the two slices inside it and the clip on its neck move together; the toaster stays).
+#
+# The OFFICIAL score is the fixed start of task.yaml (slices at [-0.12, 0.22], the clip at [0.015, 0.22], the bag's
+# bottom seam at [-0.21, 0.22] along +x; the toaster at [0.20, 0.27], yaw -90). The PERTURBED score is the mean (and
+# the minimum) of the rubric totals over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the
+# scoring ones.
+#
+# What moves: the bag group, dx, dy uniform in [-2, +2] cm and yaw in [-10, +10] deg about slice1's spot (chosen: a
+# bread bag "lying on the counter" lands within a few cm; +-2 cm, not 3, because the slice's end inside the bag is a
+# class B reach at the official start and the opened mouth must stay clear of the toaster: 2.5 cm at the official
+# start). The toaster, the furniture and the body never move. Fixed numbers drawn once with draw_starts.py: numpy
+# default_rng(8) (scoring) and default_rng(1008) (held out), `python draw_starts.py perturbation.yaml 8 0.02 10`,
+# rounded to mm / 0.1 deg. The bag is pending: `hgb taskcheck --starts` builds the 3.14 part (slices, clip, toaster).
+# v2 (2026-12-07): the group is the bread board + loaf + two leaning slices (no bag / clip); same draws.
+# v3: the group 5 cm left, the toaster at (0.30, 0.20).
+# v4: toaster lever knob 45 mm out, top 5 mm below the housing top (a4_toaster knob_out / knob_top_down).
+official: {slice1: {pos: [-0.09, 0.1999, 0.8094]}, toaster: {on_table: [0.30, 0.20], yaw_deg: 180}}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-10, 10]}
+scoring:
+  - {id: s1, dx: -0.007, dy: +0.019, dyaw_deg: -3.6}
+  - {id: s2, dx: +0.012, dy: +0.015, dyaw_deg: -2.2}
+  - {id: s3, dx: -0.002, dy: -0.005, dyaw_deg: -7.9}
+  - {id: s4, dx: -0.001, dy: -0.010, dyaw_deg: -4.9}
+  - {id: s5, dx: -0.013, dy: -0.012, dyaw_deg: +6.3}
+  - {id: s6, dx: -0.003, dy: -0.010, dyaw_deg: +1.8}
+  - {id: s7, dx: +0.004, dy: +0.006, dyaw_deg: +8.2}
+  - {id: s8, dx: -0.014, dy: -0.005, dyaw_deg: -4.3}
+held_out:
+  - {id: h1, dx: -0.013, dy: +0.013, dyaw_deg: -5.7}
+  - {id: h2, dx: +0.019, dy: +0.019, dyaw_deg: +6.9}
+  - {id: h3, dx: -0.004, dy: -0.019, dyaw_deg: -4.6}
+  - {id: h4, dx: -0.005, dy: -0.012, dyaw_deg: -6.0}
+  - {id: h5, dx: -0.003, dy: +0.014, dyaw_deg: -1.0}
+  - {id: h6, dx: +0.015, dy: -0.003, dyaw_deg: -3.5}
+  - {id: h7, dx: -0.009, dy: +0.012, dyaw_deg: +4.5}
+  - {id: h8, dx: +0.008, dy: -0.010, dyaw_deg: -2.8}

@@ -1,0 +1,26 @@
+# hang_wet_shirt: perturbation protocol (draft 2026-11-14; heap moved to x -0.25; 2026-11-15: the shirt is
+# now a real flat stand-in sheet, OFFICIAL = task.yaml (centre [-0.20, 0.27], yaw 180 deg); `object: shirt` added: without
+# it the kit moved the first object, the rack, which never moves). What moves: only the shirt (dx, dy in [-4, +4] cm,
+# yaw in [-30, +30] deg; crumple_seed is kept for the record but unused: the sheet starts flat); the rack, counter and
+# body never move. Chosen as fold_towel. Fixed numbers from numpy default_rng(69) / (1069).
+object: shirt
+official: {pos: [-0.20, 0.27], yaw_deg: 180}
+ranges: {dx_m: [-0.04, 0.04], dy_m: [-0.04, 0.04], dyaw_deg: [-30, 30], crumple_seed: [100, 999]}
+scoring:
+  - {id: s1, dx: +0.006, dy: +0.002, dyaw_deg: +21.9, crumple_seed: 475}
+  - {id: s2, dx: -0.002, dy: +0.025, dyaw_deg: +2.7, crumple_seed: 760}
+  - {id: s3, dx: -0.005, dy: -0.039, dyaw_deg: +10.7, crumple_seed: 592}
+  - {id: s4, dx: +0.016, dy: +0.037, dyaw_deg: +13.3, crumple_seed: 806}
+  - {id: s5, dx: -0.039, dy: +0.034, dyaw_deg: +19.4, crumple_seed: 526}
+  - {id: s6, dx: +0.019, dy: -0.035, dyaw_deg: -28.9, crumple_seed: 712}
+  - {id: s7, dx: +0.003, dy: +0.032, dyaw_deg: +13.3, crumple_seed: 841}
+  - {id: s8, dx: -0.017, dy: -0.002, dyaw_deg: -12.8, crumple_seed: 904}
+held_out:
+  - {id: h1, dx: +0.040, dy: +0.034, dyaw_deg: -20.5, crumple_seed: 619}
+  - {id: h2, dx: +0.026, dy: +0.007, dyaw_deg: +15.5, crumple_seed: 323}
+  - {id: h3, dx: -0.040, dy: -0.012, dyaw_deg: -13.8, crumple_seed: 328}
+  - {id: h4, dx: +0.017, dy: -0.028, dyaw_deg: +1.2, crumple_seed: 425}
+  - {id: h5, dx: +0.017, dy: +0.037, dyaw_deg: +25.9, crumple_seed: 300}
+  - {id: h6, dx: +0.016, dy: -0.013, dyaw_deg: +22.4, crumple_seed: 767}
+  - {id: h7, dx: -0.036, dy: -0.012, dyaw_deg: -17.0, crumple_seed: 158}
+  - {id: h8, dx: +0.012, dy: +0.009, dyaw_deg: -27.3, crumple_seed: 815}

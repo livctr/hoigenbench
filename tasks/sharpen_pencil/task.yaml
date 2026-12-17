@@ -1,0 +1,71 @@
+# Benchmark scenario ADL-097 (tasks/adl_library.csv row 97: "Sharpen a pencil"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/objects/a5_desk.py).
+# Mechanism: geometry and friction only; the sharpener has no moving parts
+# (as the product), the pencil turns against real contact friction in a conical bore. No cutting: the outcome
+# "pencil has a sharp point" is scored as a measured proxy (revolutions in the bore under axial load).
+id: sharpen_pencil
+adl_id: ADL-097
+title: Sharpen a pencil
+status: implemented                 # draft | pending_physics | implemented
+version: 5                    # v5 (2026-12-03): rubric only: N_FULL (turns for 'pointed', E6 / X3) 6 -> 4, the low end of its own derived 4-8 range (dull, not worn-down point); scene and episode unchanged. v4 (2026-12-03): pencil stands POINT-DOWN in the cup, the canister sharpener is
+                              # stood on its back end on the desk, hole up, at (-0.03, 0.14); episode 90 -> 120 s; rubric: 'upright' = the
+                              # sharpener's resting face (constants up_axis). v3 (2026-11-26): new-length pencil 190 mm, 70 mm canister sharpener, episode 60 -> 90 s (below). v2 (2026-11-26): pen cup 12 cm closer (y 0.24 -> 0.12), inside the seated normal reach
+posture: seated
+tags: [seated, bimanual, insert, twist, stabilise, in-hand-rotation, adl-097]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, chair and table (the table stands for the desk: office desks are ~0.73-0.76 m high,
+# ANSI/BIFMA X5.5 work-surface range, U), so the seated calibrations carry over.
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  # v3: 60 -> 90 s. The body turns the pencil by a wrist / forearm arc with a re-grip (plan-time arc
+  # 60-75 deg with the hands >= 5-10 mm apart), not by rolling it between the fingers as a person does
+  # (~180 deg a stroke): 6 turns = 29-36 strokes, ~44-54 s at 1.5 s a stroke, plus ~11 s to the insertion and the return.
+  # The rubric's time item M4 keeps its own 25 -> 50 s band (rubric.py TIME_FULL / TIME_ZERO) and does not read this.
+  # v4: 90 -> 120 s. Measured: the point-down pencil is turned ~45 deg of net
+  # engaged turn per 1.35 s re-grip stroke, so 6 turns take ~65-70 s after the ~10 s insertion, plus ~8 s back to the cup.
+  duration_s: 120
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the midpoint of the table's near edge, +y away from the subject,
+# +x to the subject's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # Pen cup in front of the right hand, 12 cm onto the desk (v2: was 24 cm, where the 3-cm-below-the-point
+    # pinch needed a 19-55 deg trunk lean with the shoulder girdle at its limits; at 12 cm an arm-only pick solves, plan IK
+    # 0.1 mm, lean 0). The pencil stands in it point up, leaning towards the person.
+    - {name: pen_cup, type: pen_cup, on_table: [0.20, 0.12], params: {}}
+    - name: pencil
+      type: hex_pencil
+      # v3: length 0.175 (a used pencil) -> 0.190 = a new #2 pencil, 7.5 in (the builder's
+      # docstring, hoigenbench/sim/objects/a5_desk.py). The cup rim sets where the fingers can pinch; the longer pencil
+      # puts that pinch ~50 mm below the point (was 35 mm), so 15 mm more room between the hands at the insertion.
+      # v4: stored POINT-DOWN (many people store pencils point-down to protect the point), so the pinch
+      # 'near its upper end' is ~140 mm from the point and the hand stays clear of the sharpener (v3: ~50 mm, the R index
+      # rested on the sharpener and the point could not seat).
+      params: {length: 0.190, in_cup: {xy: [0.20, 0.12], inner_radius: 0.035, floor: 0.005, rim: 0.105, lean_deg_dir: -90.0, point_down: true}}
+    # Sharpener on the left of the midline, its hole facing right (towards the pencil hand), 20 cm onto the desk.
+    # v3: body length 60 -> 70 mm along the bore (cross-section 36 x 30 mm, mass and bore
+    # unchanged), so the left hand can pinch it ~60 mm behind the hole (was 42 mm). Basis (source audit,
+    # corrected 2026-11-26): canister sharpeners with a shavings container have a LONG SIDE of 57-71 mm in retail
+    # listings (Viking 38 x 38 x 58.9 mm, page opened, axes not labelled; KUM AS2 71.1 x 35.6 x 30.5 mm, 20 g, seen as a
+    # search summary only, the same shape as this 70 x 36 x 30 mm, 20 g body). No opened page shows which side the hole
+    # is on, so the 70 mm along the bore is DEDUCIBLE, not supported. The bore alone needs ~31 mm. The Staedtler tub
+    # figures cited here before (511 001 42 x 42 x 57 mm, 512 001 41 x 41 x 58 mm) are probably the height across the
+    # hole, not the length along the pencil, and are no longer used as support (nor the Dahle figures, not re-checked).
+    # v4: the same 70 x 36 x 30 mm, 20 g canister sharpener, stood on its back end (shavings end) on the
+    # desk with the hole UP, footprint centre (-0.03, 0.14), turned 90 deg so its 30 mm faces are front / back for the left
+    # pinch. The point-down pencil then rests in the cone when the right hand lets go to re-grip (v3: the point-up
+    # pencil or the released sharpener fell off every time). Was on_table [-0.12, 0.20], lying, hole right.
+    - {name: sharpener, type: pencil_sharpener_bore, on_table: [-0.03, 0.14], yaw_deg: 90, params: {size: [0.070, 0.036, 0.030], stand: true}}

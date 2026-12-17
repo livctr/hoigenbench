@@ -1,0 +1,9 @@
+# Contacts the text implies (world frame, m), for hoigenbench.taskkit.reach (seated_reach.Contact fields).
+# v3 (12-07; v2): no bag / clip. slice1 leans 18 deg on the loaf's cut face, its free right end
+# at x ~0.02, y ~0.20 (pinch ~20 mm in from the end, ~26 mm below its top); the toaster at on_table [0.35, 0.20] yaw 180
+# (slots left-right, lever on its LEFT end): knob top (0.195, 0.20, 0.90), near slot centre (0.35, 0.171), rack z 0.88.
+contacts:
+  - {cid: slice_end_pinch, side: R, kind: pinch, p: [0.0, 0.20, 0.84], n: [0, -1, 0], f: [0, 0, -1]}
+  - {cid: slice_into_slot, side: R, kind: pinch, p: [0.39, 0.171, 0.99], n: [0, -1, 0], f: [0, 0, -1]}
+  - {cid: lever_press, side: R, kind: press, p: [0.195, 0.20, 0.90], n: [0, 0, -1], f: [0, 1, 0]}
+boxes: [{name: toaster, lo: [0.21, 0.115, 0.74], hi: [0.49, 0.285, 0.93]}]

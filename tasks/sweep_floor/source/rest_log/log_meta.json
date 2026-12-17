@@ -1,0 +1,2150 @@
+{
+ "task": "sweep_floor",
+ "control_hz": 60.0,
+ "sim_dt": 0.002,
+ "joint_names": [
+  "Spine1_flex",
+  "Spine1_lat",
+  "Spine1_rot",
+  "Spine2_flex",
+  "Spine2_lat",
+  "Spine2_rot",
+  "Chest_flex",
+  "Chest_lat",
+  "Chest_rot",
+  "Neck1_flex",
+  "Neck1_lat",
+  "Neck1_rot",
+  "Neck2_flex",
+  "Neck2_lat",
+  "Neck2_rot",
+  "Head_flex",
+  "Head_lat",
+  "Head_rot",
+  "R_clav_elev",
+  "R_clav_prot",
+  "R_shoulder_flex",
+  "R_shoulder_abd",
+  "R_shoulder_rot",
+  "R_elbow_flex",
+  "R_forearm_pron",
+  "R_wrist_flex",
+  "R_wrist_dev",
+  "R_thumb_cmc_flex",
+  "R_thumb_cmc_abd",
+  "R_thumb_cmc_opp",
+  "R_thumb_mcp_flex",
+  "R_thumb_ip_flex",
+  "R_index_mcp_abd",
+  "R_index_mcp_flex",
+  "R_index_pip_flex",
+  "R_index_dip_flex",
+  "R_middle_mcp_abd",
+  "R_middle_mcp_flex",
+  "R_middle_pip_flex",
+  "R_middle_dip_flex",
+  "R_ring_cmc_flex",
+  "R_ring_mcp_abd",
+  "R_ring_mcp_flex",
+  "R_ring_pip_flex",
+  "R_ring_dip_flex",
+  "R_little_cmc_flex",
+  "R_little_mcp_abd",
+  "R_little_mcp_flex",
+  "R_little_pip_flex",
+  "R_little_dip_flex",
+  "L_clav_elev",
+  "L_clav_prot",
+  "L_shoulder_flex",
+  "L_shoulder_abd",
+  "L_shoulder_rot",
+  "L_elbow_flex",
+  "L_forearm_pron",
+  "L_wrist_flex",
+  "L_wrist_dev",
+  "L_thumb_cmc_flex",
+  "L_thumb_cmc_abd",
+  "L_thumb_cmc_opp",
+  "L_thumb_mcp_flex",
+  "L_thumb_ip_flex",
+  "L_index_mcp_abd",
+  "L_index_mcp_flex",
+  "L_index_pip_flex",
+  "L_index_dip_flex",
+  "L_middle_mcp_abd",
+  "L_middle_mcp_flex",
+  "L_middle_pip_flex",
+  "L_middle_dip_flex",
+  "L_ring_cmc_flex",
+  "L_ring_mcp_abd",
+  "L_ring_mcp_flex",
+  "L_ring_pip_flex",
+  "L_ring_dip_flex",
+  "L_little_cmc_flex",
+  "L_little_mcp_abd",
+  "L_little_mcp_flex",
+  "L_little_pip_flex",
+  "L_little_dip_flex",
+  "R_hip_flex",
+  "R_hip_abd",
+  "R_hip_rot",
+  "R_knee_flex",
+  "R_ankle_plantar",
+  "R_ankle_inv",
+  "R_toe_flex",
+  "L_hip_flex",
+  "L_hip_abd",
+  "L_hip_rot",
+  "L_knee_flex",
+  "L_ankle_plantar",
+  "L_ankle_inv",
+  "L_toe_flex"
+ ],
+ "joint_ranges": [
+  [
+   -0.261799388,
+   0.698131701
+  ],
+  [
+   -0.174532925,
+   0.174532925
+  ],
+  [
+   -0.0872664626,
+   0.0872664626
+  ],
+  [
+   -0.174532925,
+   0.471238898
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.244346095,
+   0.244346095
+  ],
+  [
+   -0.13962634,
+   0.261799388
+  ],
+  [
+   -0.20943951,
+   0.20943951
+  ],
+  [
+   -0.471238898,
+   0.471238898
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.244346095,
+   0.244346095
+  ],
+  [
+   -0.20943951,
+   0.20943951
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.401425728,
+   0.401425728
+  ],
+  [
+   -0.226892803,
+   0.226892803
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.13962634,
+   0.13962634
+  ],
+  [
+   -0.610865238,
+   0.610865238
+  ],
+  [
+   -0.174532925,
+   0.698131701
+  ],
+  [
+   -0.436332313,
+   0.34906585
+  ],
+  [
+   -1.04719755,
+   2.97404105
+  ],
+  [
+   -0.698131701,
+   1.48352986
+  ],
+  [
+   -1.57079633,
+   1.22173048
+  ],
+  [
+   -0.0479965544,
+   2.57086999
+  ],
+  [
+   -1.53239908,
+   1.38666409
+  ],
+  [
+   -1.22173048,
+   1.3962634
+  ],
+  [
+   -0.34906585,
+   0.523598776
+  ],
+  [
+   -0.0522202512,
+   1.50112278
+  ],
+  [
+   -0.543792235,
+   1.06191068
+  ],
+  [
+   -0.261799388,
+   1.57079633
+  ],
+  [
+   -0.261799388,
+   1.04719755
+  ],
+  [
+   -0.34906585,
+   1.3962634
+  ],
+  [
+   -0.261799388,
+   0.34906585
+  ],
+  [
+   -0.523598776,
+   1.57079633
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.523598776,
+   1.57079633
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.0872664626,
+   0.261799388
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.523598776,
+   1.57079633
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.0872664626,
+   0.383972435
+  ],
+  [
+   -0.174532925,
+   0.436332313
+  ],
+  [
+   -0.523598776,
+   1.65806279
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.174532925,
+   0.698131701
+  ],
+  [
+   -0.436332313,
+   0.34906585
+  ],
+  [
+   -1.04719755,
+   2.97404105
+  ],
+  [
+   -0.698131701,
+   1.48352986
+  ],
+  [
+   -1.57079633,
+   1.22173048
+  ],
+  [
+   -0.0479965544,
+   2.57086999
+  ],
+  [
+   -1.53239908,
+   1.38666409
+  ],
+  [
+   -1.22173048,
+   1.3962634
+  ],
+  [
+   -0.34906585,
+   0.523598776
+  ],
+  [
+   -0.0522202512,
+   1.50112278
+  ],
+  [
+   -0.543792235,
+   1.06191068
+  ],
+  [
+   -0.261799388,
+   1.57079633
+  ],
+  [
+   -0.261799388,
+   1.04719755
+  ],
+  [
+   -0.34906585,
+   1.3962634
+  ],
+  [
+   -0.261799388,
+   0.34906585
+  ],
+  [
+   -0.523598776,
+   1.57079633
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.523598776,
+   1.57079633
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.0872664626,
+   0.261799388
+  ],
+  [
+   -0.261799388,
+   0.261799388
+  ],
+  [
+   -0.523598776,
+   1.57079633
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.0872664626,
+   0.383972435
+  ],
+  [
+   -0.174532925,
+   0.436332313
+  ],
+  [
+   -0.523598776,
+   1.65806279
+  ],
+  [
+   -0.174532925,
+   1.83259571
+  ],
+  [
+   -0.174532925,
+   1.48352986
+  ],
+  [
+   -0.309795942,
+   2.30557994
+  ],
+  [
+   -0.436332313,
+   0.785398163
+  ],
+  [
+   -0.785398163,
+   0.785398163
+  ],
+  [
+   -0.0226892803,
+   2.43997029
+  ],
+  [
+   -0.231256126,
+   1.01839962
+  ],
+  [
+   -0.261799388,
+   0.610865238
+  ],
+  [
+   -1.04719755,
+   0.698131701
+  ],
+  [
+   -0.309795942,
+   2.30557994
+  ],
+  [
+   -0.436332313,
+   0.785398163
+  ],
+  [
+   -0.785398163,
+   0.785398163
+  ],
+  [
+   -0.0226892803,
+   2.43997029
+  ],
+  [
+   -0.231256126,
+   1.01839962
+  ],
+  [
+   -0.261799388,
+   0.610865238
+  ],
+  [
+   -1.04719755,
+   0.698131701
+  ]
+ ],
+ "link_names": [
+  "Hips",
+  "Spine1",
+  "Spine2",
+  "Chest",
+  "Neck1",
+  "Neck2",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RightHandThumb1",
+  "RightHandThumb2",
+  "RightHandThumb3",
+  "RightHandIndex2",
+  "RightHandIndex3",
+  "RightHandIndex4",
+  "RightHandMiddle2",
+  "RightHandMiddle3",
+  "RightHandMiddle4",
+  "RightHandRing2",
+  "RightHandRing3",
+  "RightHandRing4",
+  "RightHandPinky2",
+  "RightHandPinky3",
+  "RightHandPinky4",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LeftHandThumb1",
+  "LeftHandThumb2",
+  "LeftHandThumb3",
+  "LeftHandIndex2",
+  "LeftHandIndex3",
+  "LeftHandIndex4",
+  "LeftHandMiddle2",
+  "LeftHandMiddle3",
+  "LeftHandMiddle4",
+  "LeftHandRing2",
+  "LeftHandRing3",
+  "LeftHandRing4",
+  "LeftHandPinky2",
+  "LeftHandPinky3",
+  "LeftHandPinky4",
+  "RightLeg",
+  "RightShin",
+  "RightFoot",
+  "RightToeBase",
+  "LeftLeg",
+  "LeftShin",
+  "LeftFoot",
+  "LeftToeBase"
+ ],
+ "link_parents": [
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  3,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  10,
+  14,
+  15,
+  10,
+  17,
+  18,
+  10,
+  20,
+  21,
+  10,
+  23,
+  24,
+  3,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  29,
+  33,
+  34,
+  29,
+  36,
+  37,
+  29,
+  39,
+  40,
+  29,
+  42,
+  43,
+  0,
+  45,
+  46,
+  47,
+  0,
+  49,
+  50,
+  51
+ ],
+ "object_names": [
+  "broom",
+  "dustpan"
+ ],
+ "entity_names": [
+  "Hips",
+  "Spine1",
+  "Spine2",
+  "Chest",
+  "Neck1",
+  "Neck2",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RightHandThumb1",
+  "RightHandThumb2",
+  "RightHandThumb3",
+  "RightHandIndex2",
+  "RightHandIndex3",
+  "RightHandIndex4",
+  "RightHandMiddle2",
+  "RightHandMiddle3",
+  "RightHandMiddle4",
+  "RightHandRing2",
+  "RightHandRing3",
+  "RightHandRing4",
+  "RightHandPinky2",
+  "RightHandPinky3",
+  "RightHandPinky4",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LeftHandThumb1",
+  "LeftHandThumb2",
+  "LeftHandThumb3",
+  "LeftHandIndex2",
+  "LeftHandIndex3",
+  "LeftHandIndex4",
+  "LeftHandMiddle2",
+  "LeftHandMiddle3",
+  "LeftHandMiddle4",
+  "LeftHandRing2",
+  "LeftHandRing3",
+  "LeftHandRing4",
+  "LeftHandPinky2",
+  "LeftHandPinky3",
+  "LeftHandPinky4",
+  "RightLeg",
+  "RightShin",
+  "RightFoot",
+  "RightToeBase",
+  "LeftLeg",
+  "LeftShin",
+  "LeftFoot",
+  "LeftToeBase",
+  "table",
+  "walls",
+  "broom",
+  "dustpan",
+  "bin",
+  "debris",
+  "floor"
+ ],
+ "particle_entity": "debris",
+ "policy_end_frame": 1,
+ "n_frames": 2,
+ "wall_time_s": 1.364,
+ "realtime_factor": 2.199,
+ "physics_realtime_factor": 2.207,
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "error": null,
+ "policy": "null",
+ "notes": [],
+ "stiffness_groups": [
+  "trunk",
+  "R_arm",
+  "L_arm",
+  "R_hand",
+  "L_hand",
+  "legs"
+ ],
+ "grip_channels": [
+  "R_thumb",
+  "R_index",
+  "R_middle",
+  "R_ring",
+  "R_little",
+  "L_thumb",
+  "L_index",
+  "L_middle",
+  "L_ring",
+  "L_little"
+ ],
+ "actuator_names": [
+  "Spine1_flex",
+  "Spine1_lat",
+  "Spine1_rot",
+  "Spine2_flex",
+  "Spine2_lat",
+  "Spine2_rot",
+  "Chest_flex",
+  "Chest_lat",
+  "Chest_rot",
+  "Neck1_flex",
+  "Neck1_lat",
+  "Neck1_rot",
+  "Neck2_flex",
+  "Neck2_lat",
+  "Neck2_rot",
+  "Head_flex",
+  "Head_lat",
+  "Head_rot",
+  "R_clav_elev",
+  "R_clav_prot",
+  "R_shoulder_flex",
+  "R_shoulder_abd",
+  "R_shoulder_rot",
+  "R_elbow_flex",
+  "R_forearm_pron",
+  "R_wrist_flex",
+  "R_wrist_dev",
+  "R_thumb_cmc_flex",
+  "R_thumb_cmc_abd",
+  "R_thumb_cmc_opp",
+  "R_thumb_mcp_flex",
+  "R_thumb_ip_flex",
+  "R_index_mcp_abd",
+  "R_index_mcp_flex",
+  "R_index_curl",
+  "R_middle_mcp_abd",
+  "R_middle_mcp_flex",
+  "R_middle_curl",
+  "R_ring_cmc_flex",
+  "R_ring_mcp_abd",
+  "R_ring_mcp_flex",
+  "R_ring_curl",
+  "R_little_cmc_flex",
+  "R_little_mcp_abd",
+  "R_little_mcp_flex",
+  "R_little_curl",
+  "L_clav_elev",
+  "L_clav_prot",
+  "L_shoulder_flex",
+  "L_shoulder_abd",
+  "L_shoulder_rot",
+  "L_elbow_flex",
+  "L_forearm_pron",
+  "L_wrist_flex",
+  "L_wrist_dev",
+  "L_thumb_cmc_flex",
+  "L_thumb_cmc_abd",
+  "L_thumb_cmc_opp",
+  "L_thumb_mcp_flex",
+  "L_thumb_ip_flex",
+  "L_index_mcp_abd",
+  "L_index_mcp_flex",
+  "L_index_curl",
+  "L_middle_mcp_abd",
+  "L_middle_mcp_flex",
+  "L_middle_curl",
+  "L_ring_cmc_flex",
+  "L_ring_mcp_abd",
+  "L_ring_mcp_flex",
+  "L_ring_curl",
+  "L_little_cmc_flex",
+  "L_little_mcp_abd",
+  "L_little_mcp_flex",
+  "L_little_curl",
+  "R_hip_flex",
+  "R_hip_abd",
+  "R_hip_rot",
+  "R_knee_flex",
+  "R_ankle_plantar",
+  "R_ankle_inv",
+  "R_toe_flex",
+  "L_hip_flex",
+  "L_hip_abd",
+  "L_hip_rot",
+  "L_knee_flex",
+  "L_ankle_plantar",
+  "L_ankle_inv",
+  "L_toe_flex"
+ ],
+ "actuators": [
+  {
+   "name": "Spine1_flex",
+   "kind": "joint",
+   "target": "Spine1_flex",
+   "range": [
+    -0.2617993877991494,
+    0.6981317007977318
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 116.35758554653313,
+   "cap_ext": 174.5363783197997,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Spine1_lat",
+   "kind": "joint",
+   "target": "Spine1_lat",
+   "range": [
+    -0.17453292519943295,
+    0.17453292519943295
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 116.35758554653313,
+   "cap_ext": 116.35758554653313,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Spine1_rot",
+   "kind": "joint",
+   "target": "Spine1_rot",
+   "range": [
+    -0.08726646259971647,
+    0.08726646259971647
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 58.178792773266565,
+   "cap_ext": 58.178792773266565,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Spine2_flex",
+   "kind": "joint",
+   "target": "Spine2_flex",
+   "range": [
+    -0.17453292519943295,
+    0.47123889803846897
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 116.35758554653313,
+   "cap_ext": 174.5363783197997,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Spine2_lat",
+   "kind": "joint",
+   "target": "Spine2_lat",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 116.35758554653313,
+   "cap_ext": 116.35758554653313,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Spine2_rot",
+   "kind": "joint",
+   "target": "Spine2_rot",
+   "range": [
+    -0.24434609527920614,
+    0.24434609527920614
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 58.178792773266565,
+   "cap_ext": 58.178792773266565,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Chest_flex",
+   "kind": "joint",
+   "target": "Chest_flex",
+   "range": [
+    -0.13962634015954636,
+    0.2617993877991494
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 116.35758554653313,
+   "cap_ext": 174.5363783197997,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Chest_lat",
+   "kind": "joint",
+   "target": "Chest_lat",
+   "range": [
+    -0.20943951023931956,
+    0.20943951023931956
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 116.35758554653313,
+   "cap_ext": 116.35758554653313,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Chest_rot",
+   "kind": "joint",
+   "target": "Chest_rot",
+   "range": [
+    -0.47123889803846897,
+    0.47123889803846897
+   ],
+   "kp": 800.0,
+   "kv": 41.0,
+   "cap_flex": 58.178792773266565,
+   "cap_ext": 58.178792773266565,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Neck1_flex",
+   "kind": "joint",
+   "target": "Neck1_flex",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 150.0,
+   "kv": 9.55,
+   "cap_flex": 26.818592770935926,
+   "cap_ext": 48.761077765338044,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Neck1_lat",
+   "kind": "joint",
+   "target": "Neck1_lat",
+   "range": [
+    -0.24434609527920614,
+    0.24434609527920614
+   ],
+   "kp": 150.0,
+   "kv": 9.55,
+   "cap_flex": 32.91372749160318,
+   "cap_ext": 32.91372749160318,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Neck1_rot",
+   "kind": "joint",
+   "target": "Neck1_rot",
+   "range": [
+    -0.20943951023931956,
+    0.20943951023931956
+   ],
+   "kp": 150.0,
+   "kv": 9.55,
+   "cap_flex": 13.409296385467963,
+   "cap_ext": 13.409296385467963,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Neck2_flex",
+   "kind": "joint",
+   "target": "Neck2_flex",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 150.0,
+   "kv": 9.55,
+   "cap_flex": 26.818592770935926,
+   "cap_ext": 48.761077765338044,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Neck2_lat",
+   "kind": "joint",
+   "target": "Neck2_lat",
+   "range": [
+    -0.4014257279586958,
+    0.4014257279586958
+   ],
+   "kp": 150.0,
+   "kv": 9.55,
+   "cap_flex": 32.91372749160318,
+   "cap_ext": 32.91372749160318,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Neck2_rot",
+   "kind": "joint",
+   "target": "Neck2_rot",
+   "range": [
+    -0.22689280275926285,
+    0.22689280275926285
+   ],
+   "kp": 150.0,
+   "kv": 9.55,
+   "cap_flex": 13.409296385467963,
+   "cap_ext": 13.409296385467963,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Head_flex",
+   "kind": "joint",
+   "target": "Head_flex",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 80.0,
+   "kv": 5.1000000000000005,
+   "cap_flex": 26.818592770935926,
+   "cap_ext": 48.761077765338044,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Head_lat",
+   "kind": "joint",
+   "target": "Head_lat",
+   "range": [
+    -0.13962634015954636,
+    0.13962634015954636
+   ],
+   "kp": 80.0,
+   "kv": 5.1000000000000005,
+   "cap_flex": 32.91372749160318,
+   "cap_ext": 32.91372749160318,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "Head_rot",
+   "kind": "joint",
+   "target": "Head_rot",
+   "range": [
+    -0.6108652381980153,
+    0.6108652381980153
+   ],
+   "kp": 80.0,
+   "kv": 5.1000000000000005,
+   "cap_flex": 13.409296385467963,
+   "cap_ext": 13.409296385467963,
+   "group": "trunk",
+   "grip_channel": null
+  },
+  {
+   "name": "R_clav_elev",
+   "kind": "joint",
+   "target": "R_clav_elev",
+   "range": [
+    -0.17453292519943295,
+    0.6981317007977318
+   ],
+   "kp": 400.0,
+   "kv": 25.9,
+   "cap_flex": 73.14161664800707,
+   "cap_ext": 48.761077765338044,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_clav_prot",
+   "kind": "joint",
+   "target": "R_clav_prot",
+   "range": [
+    -0.4363323129985824,
+    0.3490658503988659
+   ],
+   "kp": 400.0,
+   "kv": 25.9,
+   "cap_flex": 60.95134720667256,
+   "cap_ext": 60.95134720667256,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_shoulder_flex",
+   "kind": "joint",
+   "target": "R_shoulder_flex",
+   "range": [
+    -1.0471975511965976,
+    2.9740410453983377
+   ],
+   "kp": 250.0,
+   "kv": 16.143,
+   "cap_flex": 48.761077765338044,
+   "cap_ext": 60.95134720667256,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_shoulder_abd",
+   "kind": "joint",
+   "target": "R_shoulder_abd",
+   "range": [
+    -0.6981317007977318,
+    1.4835298641951802
+   ],
+   "kp": 250.0,
+   "kv": 16.143,
+   "cap_flex": 46.323023877071144,
+   "cap_ext": 67.04648192733981,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_shoulder_rot",
+   "kind": "joint",
+   "target": "R_shoulder_rot",
+   "range": [
+    -1.5707963267948966,
+    1.2217304763960306
+   ],
+   "kp": 250.0,
+   "kv": 16.143,
+   "cap_flex": 42.66594304467079,
+   "cap_ext": 26.818592770935926,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_elbow_flex",
+   "kind": "joint",
+   "target": "R_elbow_flex",
+   "range": [
+    -0.04799655442984406,
+    2.570869988187648
+   ],
+   "kp": 150.0,
+   "kv": 9.62,
+   "cap_flex": 46.68923469932561,
+   "cap_ext": 42.24264091843746,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_forearm_pron",
+   "kind": "joint",
+   "target": "R_forearm_pron",
+   "range": [
+    -1.5323990832510213,
+    1.386664090709495
+   ],
+   "kp": 30.0,
+   "kv": 1.9410000000000003,
+   "cap_flex": 7.781539116554268,
+   "cap_ext": 8.893187561776307,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_wrist_flex",
+   "kind": "joint",
+   "target": "R_wrist_flex",
+   "range": [
+    -1.2217304763960306,
+    1.3962634015954636
+   ],
+   "kp": 40.0,
+   "kv": 2.172,
+   "cap_flex": 16.414753875941756,
+   "cap_ext": 9.848852325565055,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_wrist_dev",
+   "kind": "joint",
+   "target": "R_wrist_dev",
+   "range": [
+    -0.3490658503988659,
+    0.5235987755982988
+   ],
+   "kp": 40.0,
+   "kv": 3.1620000000000004,
+   "cap_flex": 8.75453540050227,
+   "cap_ext": 9.848852325565055,
+   "group": "R_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "R_thumb_cmc_flex",
+   "kind": "joint",
+   "target": "R_thumb_cmc_flex",
+   "range": [
+    -0.05222025121967034,
+    2.0057099390185855
+   ],
+   "kp": 12.0,
+   "kv": 1.1994000000000002,
+   "cap_flex": 6.055045871559633,
+   "cap_ext": 2.5229357798165135,
+   "group": "R_hand",
+   "grip_channel": "R_thumb"
+  },
+  {
+   "name": "R_thumb_cmc_abd",
+   "kind": "joint",
+   "target": "R_thumb_cmc_abd",
+   "range": [
+    -0.5437922350438733,
+    1.5664978327542127
+   ],
+   "kp": 10.0,
+   "kv": 0.9994,
+   "cap_flex": 5.045871559633027,
+   "cap_ext": 2.5229357798165135,
+   "group": "R_hand",
+   "grip_channel": "R_thumb"
+  },
+  {
+   "name": "R_thumb_cmc_opp",
+   "kind": "joint",
+   "target": "R_thumb_cmc_opp",
+   "range": [
+    -0.2617993877991494,
+    1.9744660515655388
+   ],
+   "kp": 6.25,
+   "kv": 0.6244,
+   "cap_flex": 2.5229357798165135,
+   "cap_ext": 1.2110091743119265,
+   "group": "R_hand",
+   "grip_channel": "R_thumb"
+  },
+  {
+   "name": "R_thumb_mcp_flex",
+   "kind": "joint",
+   "target": "R_thumb_mcp_flex",
+   "range": [
+    -0.2617993877991494,
+    1.5517847071599005
+   ],
+   "kp": 7.0,
+   "kv": 0.6994,
+   "cap_flex": 3.532110091743119,
+   "cap_ext": 1.5137614678899083,
+   "group": "R_hand",
+   "grip_channel": "R_thumb"
+  },
+  {
+   "name": "R_thumb_ip_flex",
+   "kind": "joint",
+   "target": "R_thumb_ip_flex",
+   "range": [
+    -0.3490658503988659,
+    1.9008505575587664
+   ],
+   "kp": 4.0,
+   "kv": 0.27940000000000004,
+   "cap_flex": 2.018348623853211,
+   "cap_ext": 0.8073394495412844,
+   "group": "R_hand",
+   "grip_channel": "R_thumb"
+  },
+  {
+   "name": "R_index_mcp_abd",
+   "kind": "joint",
+   "target": "R_index_mcp_abd",
+   "range": [
+    -0.2617993877991494,
+    0.3490658503988659
+   ],
+   "kp": 2.6,
+   "kv": 0.18140000000000003,
+   "cap_flex": 0.8717391304347828,
+   "cap_ext": 0.8717391304347828,
+   "group": "R_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "R_index_mcp_flex",
+   "kind": "joint",
+   "target": "R_index_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.129603461688988
+   ],
+   "kp": 6.0,
+   "kv": 0.41940000000000005,
+   "cap_flex": 3.352842809364549,
+   "cap_ext": 1.117614269788183,
+   "group": "R_hand",
+   "grip_channel": "R_index"
+  },
+  {
+   "name": "R_index_curl",
+   "kind": "tendon",
+   "target": "R_index_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 4.0,
+   "kv": 0.27940000000000004,
+   "cap_flex": 2.235228539576366,
+   "cap_ext": 0.6705685618729098,
+   "group": "R_hand",
+   "grip_channel": "R_index"
+  },
+  {
+   "name": "R_middle_mcp_abd",
+   "kind": "joint",
+   "target": "R_middle_mcp_abd",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 2.16,
+   "kv": 0.15060000000000004,
+   "cap_flex": 0.7242140468227426,
+   "cap_ext": 0.7242140468227426,
+   "group": "R_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "R_middle_mcp_flex",
+   "kind": "joint",
+   "target": "R_middle_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.129603461688988
+   ],
+   "kp": 6.48,
+   "kv": 0.45300000000000007,
+   "cap_flex": 3.6210702341137133,
+   "cap_ext": 1.2070234113712377,
+   "group": "R_hand",
+   "grip_channel": "R_middle"
+  },
+  {
+   "name": "R_middle_curl",
+   "kind": "tendon",
+   "target": "R_middle_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 4.32,
+   "kv": 0.30180000000000007,
+   "cap_flex": 2.4140468227424754,
+   "cap_ext": 0.7242140468227426,
+   "group": "R_hand",
+   "grip_channel": "R_middle"
+  },
+  {
+   "name": "R_ring_cmc_flex",
+   "kind": "joint",
+   "target": "R_ring_cmc_flex",
+   "range": [
+    -0.08726646259971647,
+    0.5970836687356043
+   ],
+   "kp": 3.3333333333333335,
+   "kv": 0.23273333333333338,
+   "cap_flex": 1.117614269788183,
+   "cap_ext": 0.5588071348940915,
+   "group": "R_hand",
+   "grip_channel": "R_ring"
+  },
+  {
+   "name": "R_ring_mcp_abd",
+   "kind": "joint",
+   "target": "R_ring_mcp_abd",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 1.56,
+   "kv": 0.10860000000000002,
+   "cap_flex": 0.5230434782608696,
+   "cap_ext": 0.5230434782608696,
+   "group": "R_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "R_ring_mcp_flex",
+   "kind": "joint",
+   "target": "R_ring_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.129603461688988
+   ],
+   "kp": 4.68,
+   "kv": 0.327,
+   "cap_flex": 2.615217391304348,
+   "cap_ext": 0.8717391304347828,
+   "group": "R_hand",
+   "grip_channel": "R_ring"
+  },
+  {
+   "name": "R_ring_curl",
+   "kind": "tendon",
+   "target": "R_ring_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 3.12,
+   "kv": 0.21780000000000005,
+   "cap_flex": 1.7434782608695656,
+   "cap_ext": 0.5230434782608696,
+   "group": "R_hand",
+   "grip_channel": "R_ring"
+  },
+  {
+   "name": "R_little_cmc_flex",
+   "kind": "joint",
+   "target": "R_little_cmc_flex",
+   "range": [
+    -0.08726646259971647,
+    0.7192567163752074
+   ],
+   "kp": 3.3333333333333335,
+   "kv": 0.23273333333333338,
+   "cap_flex": 1.117614269788183,
+   "cap_ext": 0.5588071348940915,
+   "group": "R_hand",
+   "grip_channel": "R_little"
+  },
+  {
+   "name": "R_little_mcp_abd",
+   "kind": "joint",
+   "target": "R_little_mcp_abd",
+   "range": [
+    -0.17453292519943295,
+    0.4363323129985824
+   ],
+   "kp": 1.1,
+   "kv": 0.07640000000000001,
+   "cap_flex": 0.36881270903010044,
+   "cap_ext": 0.36881270903010044,
+   "group": "R_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "R_little_mcp_flex",
+   "kind": "joint",
+   "target": "R_little_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.2168699242887047
+   ],
+   "kp": 3.3000000000000003,
+   "kv": 0.23040000000000005,
+   "cap_flex": 1.844063545150502,
+   "cap_ext": 0.6146878483835007,
+   "group": "R_hand",
+   "grip_channel": "R_little"
+  },
+  {
+   "name": "R_little_curl",
+   "kind": "tendon",
+   "target": "R_little_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 2.2,
+   "kv": 0.15340000000000004,
+   "cap_flex": 1.2293756967670013,
+   "cap_ext": 0.36881270903010044,
+   "group": "R_hand",
+   "grip_channel": "R_little"
+  },
+  {
+   "name": "L_clav_elev",
+   "kind": "joint",
+   "target": "L_clav_elev",
+   "range": [
+    -0.17453292519943295,
+    0.6981317007977318
+   ],
+   "kp": 400.0,
+   "kv": 25.9,
+   "cap_flex": 73.14161664800707,
+   "cap_ext": 48.761077765338044,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_clav_prot",
+   "kind": "joint",
+   "target": "L_clav_prot",
+   "range": [
+    -0.4363323129985824,
+    0.3490658503988659
+   ],
+   "kp": 400.0,
+   "kv": 25.9,
+   "cap_flex": 60.95134720667256,
+   "cap_ext": 60.95134720667256,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_shoulder_flex",
+   "kind": "joint",
+   "target": "L_shoulder_flex",
+   "range": [
+    -1.0471975511965976,
+    2.9740410453983377
+   ],
+   "kp": 250.0,
+   "kv": 16.143,
+   "cap_flex": 48.761077765338044,
+   "cap_ext": 60.95134720667256,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_shoulder_abd",
+   "kind": "joint",
+   "target": "L_shoulder_abd",
+   "range": [
+    -0.6981317007977318,
+    1.4835298641951802
+   ],
+   "kp": 250.0,
+   "kv": 16.143,
+   "cap_flex": 46.323023877071144,
+   "cap_ext": 67.04648192733981,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_shoulder_rot",
+   "kind": "joint",
+   "target": "L_shoulder_rot",
+   "range": [
+    -1.5707963267948966,
+    1.2217304763960306
+   ],
+   "kp": 250.0,
+   "kv": 16.143,
+   "cap_flex": 42.66594304467079,
+   "cap_ext": 26.818592770935926,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_elbow_flex",
+   "kind": "joint",
+   "target": "L_elbow_flex",
+   "range": [
+    -0.04799655442984406,
+    2.570869988187648
+   ],
+   "kp": 150.0,
+   "kv": 9.62,
+   "cap_flex": 46.68923469932561,
+   "cap_ext": 42.24264091843746,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_forearm_pron",
+   "kind": "joint",
+   "target": "L_forearm_pron",
+   "range": [
+    -1.5323990832510213,
+    1.386664090709495
+   ],
+   "kp": 30.0,
+   "kv": 1.9410000000000003,
+   "cap_flex": 7.781539116554268,
+   "cap_ext": 8.893187561776307,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_wrist_flex",
+   "kind": "joint",
+   "target": "L_wrist_flex",
+   "range": [
+    -1.2217304763960306,
+    1.3962634015954636
+   ],
+   "kp": 40.0,
+   "kv": 2.172,
+   "cap_flex": 16.414753875941756,
+   "cap_ext": 9.848852325565055,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_wrist_dev",
+   "kind": "joint",
+   "target": "L_wrist_dev",
+   "range": [
+    -0.3490658503988659,
+    0.5235987755982988
+   ],
+   "kp": 40.0,
+   "kv": 3.1620000000000004,
+   "cap_flex": 8.75453540050227,
+   "cap_ext": 9.848852325565055,
+   "group": "L_arm",
+   "grip_channel": null
+  },
+  {
+   "name": "L_thumb_cmc_flex",
+   "kind": "joint",
+   "target": "L_thumb_cmc_flex",
+   "range": [
+    -0.05222025121967034,
+    2.0057099390185855
+   ],
+   "kp": 12.0,
+   "kv": 1.1994000000000002,
+   "cap_flex": 6.055045871559633,
+   "cap_ext": 2.5229357798165135,
+   "group": "L_hand",
+   "grip_channel": "L_thumb"
+  },
+  {
+   "name": "L_thumb_cmc_abd",
+   "kind": "joint",
+   "target": "L_thumb_cmc_abd",
+   "range": [
+    -0.5437922350438733,
+    1.5664978327542127
+   ],
+   "kp": 10.0,
+   "kv": 0.9994,
+   "cap_flex": 5.045871559633027,
+   "cap_ext": 2.5229357798165135,
+   "group": "L_hand",
+   "grip_channel": "L_thumb"
+  },
+  {
+   "name": "L_thumb_cmc_opp",
+   "kind": "joint",
+   "target": "L_thumb_cmc_opp",
+   "range": [
+    -0.2617993877991494,
+    1.9744660515655388
+   ],
+   "kp": 6.25,
+   "kv": 0.6244,
+   "cap_flex": 2.5229357798165135,
+   "cap_ext": 1.2110091743119265,
+   "group": "L_hand",
+   "grip_channel": "L_thumb"
+  },
+  {
+   "name": "L_thumb_mcp_flex",
+   "kind": "joint",
+   "target": "L_thumb_mcp_flex",
+   "range": [
+    -0.2617993877991494,
+    1.5517847071599005
+   ],
+   "kp": 7.0,
+   "kv": 0.6994,
+   "cap_flex": 3.532110091743119,
+   "cap_ext": 1.5137614678899083,
+   "group": "L_hand",
+   "grip_channel": "L_thumb"
+  },
+  {
+   "name": "L_thumb_ip_flex",
+   "kind": "joint",
+   "target": "L_thumb_ip_flex",
+   "range": [
+    -0.3490658503988659,
+    1.9008505575587664
+   ],
+   "kp": 4.0,
+   "kv": 0.27940000000000004,
+   "cap_flex": 2.018348623853211,
+   "cap_ext": 0.8073394495412844,
+   "group": "L_hand",
+   "grip_channel": "L_thumb"
+  },
+  {
+   "name": "L_index_mcp_abd",
+   "kind": "joint",
+   "target": "L_index_mcp_abd",
+   "range": [
+    -0.2617993877991494,
+    0.3490658503988659
+   ],
+   "kp": 2.6,
+   "kv": 0.18140000000000003,
+   "cap_flex": 0.8717391304347828,
+   "cap_ext": 0.8717391304347828,
+   "group": "L_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "L_index_mcp_flex",
+   "kind": "joint",
+   "target": "L_index_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.129603461688988
+   ],
+   "kp": 6.0,
+   "kv": 0.41940000000000005,
+   "cap_flex": 3.352842809364549,
+   "cap_ext": 1.117614269788183,
+   "group": "L_hand",
+   "grip_channel": "L_index"
+  },
+  {
+   "name": "L_index_curl",
+   "kind": "tendon",
+   "target": "L_index_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 4.0,
+   "kv": 0.27940000000000004,
+   "cap_flex": 2.235228539576366,
+   "cap_ext": 0.6705685618729098,
+   "group": "L_hand",
+   "grip_channel": "L_index"
+  },
+  {
+   "name": "L_middle_mcp_abd",
+   "kind": "joint",
+   "target": "L_middle_mcp_abd",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 2.16,
+   "kv": 0.15060000000000004,
+   "cap_flex": 0.7242140468227426,
+   "cap_ext": 0.7242140468227426,
+   "group": "L_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "L_middle_mcp_flex",
+   "kind": "joint",
+   "target": "L_middle_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.129603461688988
+   ],
+   "kp": 6.48,
+   "kv": 0.45300000000000007,
+   "cap_flex": 3.6210702341137133,
+   "cap_ext": 1.2070234113712377,
+   "group": "L_hand",
+   "grip_channel": "L_middle"
+  },
+  {
+   "name": "L_middle_curl",
+   "kind": "tendon",
+   "target": "L_middle_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 4.32,
+   "kv": 0.30180000000000007,
+   "cap_flex": 2.4140468227424754,
+   "cap_ext": 0.7242140468227426,
+   "group": "L_hand",
+   "grip_channel": "L_middle"
+  },
+  {
+   "name": "L_ring_cmc_flex",
+   "kind": "joint",
+   "target": "L_ring_cmc_flex",
+   "range": [
+    -0.08726646259971647,
+    0.5970836687356043
+   ],
+   "kp": 3.3333333333333335,
+   "kv": 0.23273333333333338,
+   "cap_flex": 1.117614269788183,
+   "cap_ext": 0.5588071348940915,
+   "group": "L_hand",
+   "grip_channel": "L_ring"
+  },
+  {
+   "name": "L_ring_mcp_abd",
+   "kind": "joint",
+   "target": "L_ring_mcp_abd",
+   "range": [
+    -0.2617993877991494,
+    0.2617993877991494
+   ],
+   "kp": 1.56,
+   "kv": 0.10860000000000002,
+   "cap_flex": 0.5230434782608696,
+   "cap_ext": 0.5230434782608696,
+   "group": "L_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "L_ring_mcp_flex",
+   "kind": "joint",
+   "target": "L_ring_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.129603461688988
+   ],
+   "kp": 4.68,
+   "kv": 0.327,
+   "cap_flex": 2.615217391304348,
+   "cap_ext": 0.8717391304347828,
+   "group": "L_hand",
+   "grip_channel": "L_ring"
+  },
+  {
+   "name": "L_ring_curl",
+   "kind": "tendon",
+   "target": "L_ring_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 3.12,
+   "kv": 0.21780000000000005,
+   "cap_flex": 1.7434782608695656,
+   "cap_ext": 0.5230434782608696,
+   "group": "L_hand",
+   "grip_channel": "L_ring"
+  },
+  {
+   "name": "L_little_cmc_flex",
+   "kind": "joint",
+   "target": "L_little_cmc_flex",
+   "range": [
+    -0.08726646259971647,
+    0.7192567163752074
+   ],
+   "kp": 3.3333333333333335,
+   "kv": 0.23273333333333338,
+   "cap_flex": 1.117614269788183,
+   "cap_ext": 0.5588071348940915,
+   "group": "L_hand",
+   "grip_channel": "L_little"
+  },
+  {
+   "name": "L_little_mcp_abd",
+   "kind": "joint",
+   "target": "L_little_mcp_abd",
+   "range": [
+    -0.17453292519943295,
+    0.4363323129985824
+   ],
+   "kp": 1.1,
+   "kv": 0.07640000000000001,
+   "cap_flex": 0.36881270903010044,
+   "cap_ext": 0.36881270903010044,
+   "group": "L_hand",
+   "grip_channel": null
+  },
+  {
+   "name": "L_little_mcp_flex",
+   "kind": "joint",
+   "target": "L_little_mcp_flex",
+   "range": [
+    -0.5235987755982988,
+    2.2168699242887047
+   ],
+   "kp": 3.3000000000000003,
+   "kv": 0.23040000000000005,
+   "cap_flex": 1.844063545150502,
+   "cap_ext": 0.6146878483835007,
+   "group": "L_hand",
+   "grip_channel": "L_little"
+  },
+  {
+   "name": "L_little_curl",
+   "kind": "tendon",
+   "target": "L_little_curl",
+   "range": [
+    -0.24434609527920614,
+    2.9848147951662094
+   ],
+   "kp": 2.2,
+   "kv": 0.15340000000000004,
+   "cap_flex": 1.2293756967670013,
+   "cap_ext": 0.36881270903010044,
+   "group": "L_hand",
+   "grip_channel": "L_little"
+  },
+  {
+   "name": "R_hip_flex",
+   "kind": "joint",
+   "target": "R_hip_flex",
+   "range": [
+    -0.3097959422289935,
+    2.3055799418845093
+   ],
+   "kp": 1000.0,
+   "kv": 51.59,
+   "cap_flex": 133.8112233785131,
+   "cap_ext": 191.99001615177966,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "R_hip_abd",
+   "kind": "joint",
+   "target": "R_hip_abd",
+   "range": [
+    -0.4363323129985824,
+    0.7853981633974483
+   ],
+   "kp": 1000.0,
+   "kv": 51.59,
+   "cap_flex": 93.0860684372265,
+   "cap_ext": 93.0860684372265,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "R_hip_rot",
+   "kind": "joint",
+   "target": "R_hip_rot",
+   "range": [
+    -0.7853981633974483,
+    0.7853981633974483
+   ],
+   "kp": 1000.0,
+   "kv": 51.59,
+   "cap_flex": 58.178792773266565,
+   "cap_ext": 44.215882507682586,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "R_knee_flex",
+   "kind": "joint",
+   "target": "R_knee_flex",
+   "range": [
+    -0.022689280275926284,
+    2.4399702942880728
+   ],
+   "kp": 800.0,
+   "kv": 41.59,
+   "cap_flex": 104.57910838338272,
+   "cap_ext": 215.69441104072686,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "R_ankle_plantar",
+   "kind": "joint",
+   "target": "R_ankle_plantar",
+   "range": [
+    -0.23125612588924865,
+    1.0183996185386912
+   ],
+   "kp": 300.0,
+   "kv": 19.16,
+   "cap_flex": 127.98987308002096,
+   "cap_ext": 34.9063290218239,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "R_ankle_inv",
+   "kind": "joint",
+   "target": "R_ankle_inv",
+   "range": [
+    -0.2617993877991494,
+    0.6108652381980153
+   ],
+   "kp": 300.0,
+   "kv": 19.35,
+   "cap_flex": 32.579240420368976,
+   "cap_ext": 29.08860751818658,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "R_toe_flex",
+   "kind": "joint",
+   "target": "R_toe_flex",
+   "range": [
+    -1.0471975511965976,
+    0.6981317007977318
+   ],
+   "kp": 40.0,
+   "kv": 2.5900000000000003,
+   "cap_flex": 11.635443007274633,
+   "cap_ext": 5.817721503637316,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "L_hip_flex",
+   "kind": "joint",
+   "target": "L_hip_flex",
+   "range": [
+    -0.3097959422289935,
+    2.3055799418845093
+   ],
+   "kp": 1000.0,
+   "kv": 51.59,
+   "cap_flex": 133.8112233785131,
+   "cap_ext": 191.99001615177966,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "L_hip_abd",
+   "kind": "joint",
+   "target": "L_hip_abd",
+   "range": [
+    -0.4363323129985824,
+    0.7853981633974483
+   ],
+   "kp": 1000.0,
+   "kv": 51.59,
+   "cap_flex": 93.0860684372265,
+   "cap_ext": 93.0860684372265,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "L_hip_rot",
+   "kind": "joint",
+   "target": "L_hip_rot",
+   "range": [
+    -0.7853981633974483,
+    0.7853981633974483
+   ],
+   "kp": 1000.0,
+   "kv": 51.59,
+   "cap_flex": 58.178792773266565,
+   "cap_ext": 44.215882507682586,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "L_knee_flex",
+   "kind": "joint",
+   "target": "L_knee_flex",
+   "range": [
+    -0.022689280275926284,
+    2.4399702942880728
+   ],
+   "kp": 800.0,
+   "kv": 41.59,
+   "cap_flex": 104.57910838338272,
+   "cap_ext": 215.69441104072686,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "L_ankle_plantar",
+   "kind": "joint",
+   "target": "L_ankle_plantar",
+   "range": [
+    -0.23125612588924865,
+    1.0183996185386912
+   ],
+   "kp": 300.0,
+   "kv": 19.16,
+   "cap_flex": 127.98987308002096,
+   "cap_ext": 34.9063290218239,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "L_ankle_inv",
+   "kind": "joint",
+   "target": "L_ankle_inv",
+   "range": [
+    -0.2617993877991494,
+    0.6108652381980153
+   ],
+   "kp": 300.0,
+   "kv": 19.35,
+   "cap_flex": 32.579240420368976,
+   "cap_ext": 29.08860751818658,
+   "group": "legs",
+   "grip_channel": null
+  },
+  {
+   "name": "L_toe_flex",
+   "kind": "joint",
+   "target": "L_toe_flex",
+   "range": [
+    -1.0471975511965976,
+    0.6981317007977318
+   ],
+   "kp": 40.0,
+   "kv": 2.5900000000000003,
+   "cap_flex": 11.635443007274633,
+   "cap_ext": 5.817721503637316,
+   "group": "legs",
+   "grip_channel": null
+  }
+ ],
+ "body": {
+  "hand": "v3",
+  "pads": "on",
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "limits": "v3",
+  "colliders": "capsule",
+  "contact": "v3",
+  "selfcol": "v3",
+  "dynamics": "v3",
+  "impedance": "v3",
+  "grip_floor": "0.05",
+  "stance": "standing",
+  "balance": "v2"
+ },
+ "keyframes": [],
+ "start_frame": 0,
+ "start": null,
+ "dev_args": {},
+ "snapshots": [],
+ "no_water": false,
+ "assist": null,
+ "reduced_from": {
+  "frames": [
+   0,
+   180
+  ],
+  "n_frames": 181
+ }
+}

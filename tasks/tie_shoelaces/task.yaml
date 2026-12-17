@@ -1,0 +1,67 @@
+# Benchmark scenario ADL-042 (tasks/adl_library.csv row 42: "Tie a sneaker's shoelaces"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md.
+# STATUS pending_physics: tying a bow needs two thin cords that bend, wrap round each other and hold by their own
+# friction (cord-cord self-contact under tension). MuJoCo 4.0.1 runs a limp 1D flex cord under the body's solver, but
+# cord-cord contact that holds a knot, a 4 mm cord pinched between finger pads and eyelets the cord runs through are
+# not built or validated. What builds today: the table and chair and a rigid sneaker (the repo's `shoe` builder, adult
+# EU 43, 0.32 kg) on the table, toe away. The lace and the eyelet rings are scene.pending_objects (planned builders
+# `a19_shoelace` and `a19_eyelet_rings`); the rubric reads the planned lace's vertices; fakes.py grafts them onto the
+# real rest log.
+id: tie_shoelaces
+adl_id: ADL-042
+title: Tie a sneaker's shoelaces
+status: pending_physics       # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, bimanual, cord, knot, bow, dressing, adl-042, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}  # the planned lace (1D flex with self-contact); the shoe and furniture build today
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 45             # ~3x a person's ~12 s (estimate: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # An adult low sneaker (shoe.py: EU 43, 288 x 92 x 85 mm, 0.32 kg, rigid primitives) standing on the table in front
+    # of the person, toe away (+y). Shoe frame: x heel -> toe, z up, y to the shoe's left (= world -x here). The laced
+    # throat is the top of the upper capsule (x 0.05-0.12 m, z ~0.08 m).
+    - {name: shoe, type: shoe, on_table: [0.0, 0.10], yaw_deg: 90}
+  # planned (not built: scene.py ignores this key)
+  pending_objects:
+    - name: eyelets
+      planned_type: a19_eyelet_rings (3 pairs of rigid eyelet rings on the shoe's throat, part of the shoe body; each
+        ring a loop of 8 capsules, inner radius 3 mm; the lace runs through them)
+      attach_to: shoe
+      params:
+        # shoe frame; on the upper capsule's surface (axis z 0.043 m, radius 0.042 m) at y = +-0.02 m
+        pairs_local:
+          - [[0.060, 0.020, 0.080], [0.060, -0.020, 0.080]]    # top pair (nearest the collar): the knot sits here
+          - [[0.085, 0.020, 0.080], [0.085, -0.020, 0.080]]
+          - [[0.110, 0.020, 0.080], [0.110, -0.020, 0.080]]
+        inner_radius: 0.003
+    - name: laces
+      planned_type: a19_shoelace (one 1D flex cord, inextensible edges, with self-collision and cord-finger contact,
+        criss-crossed through the 3 eyelet pairs; the lacing below them is not modelled; MuJoCo 4.0.1 runs a limp
+        cord but knot-holding self-contact is unvalidated)
+      attach_to: shoe
+      params:
+        length: 1.00                  # m modelled: two free ends + the 3-pair lacing run (a 120 cm lace, estimate)
+        spacing: 0.01                 # m between vertices (101 vertices)
+        diameter: 0.004               # round athletic lace, ~4 mm (estimate)
+        mass_per_m: 0.006             # ~6 g per metre (estimate)
+        friction: 0.8                 # cord-cord and cord-skin (estimate; braided polyester)
+        note: "logs extra/laces_verts (101, 3); vertex 0 = the left tip (shoe +y side), vertex 100 = the right tip;
+          the free ends run from the top eyelets to the tips; the lace may slide through the eyelets"

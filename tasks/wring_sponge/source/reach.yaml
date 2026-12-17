@@ -1,0 +1,6 @@
+# Contacts the text implies (world frame, m). Sponge on the basin floor at (0.06, 0.21), top 0.634; caddy interior
+# x 0.142..0.237, y 0.257..0.403, floor z 0.64.
+contacts:
+  - {cid: pinch_sponge_on_floor, side: R, kind: pinch, p: [0.06, 0.21, 0.632], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: squeeze_over_basin, side: R, kind: power, p: [0.0, 0.25, 0.82], n: [0, 1, 0], t: [0, 0, 1], r: 0.036}
+  - {cid: place_upright_in_caddy, side: R, kind: pinch, p: [0.19, 0.33, 0.73], n: [0, 0, -1], f: [0, 1, 0]}

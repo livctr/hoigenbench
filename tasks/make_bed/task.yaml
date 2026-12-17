@@ -1,0 +1,40 @@
+# Benchmark scenario ADL-031 (tasks/adl_library.csv row 31: "Make the bed"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring (hoigenbench/sim/objects/bed.py) and the
+# catalog.d/A6.yaml pillow_rigid entry.
+id: make_bed
+adl_id: ADL-031
+title: Make the bed
+status: pending_physics       # draft | pending_physics | implemented
+pending: "(1) walking: the comforter is pulled up a 2.03 m bed and squared from both sides (the static stance cannot step;
+  no gait exists); (2) cloth: the comforter is a 2.29 x 2.29 m flex sheet (MuJoCo 4, not flipped), logged as a centroid
+  frame `comforter` and the bed's planned extras (cover fraction, flatness, overhangs, head gap, floor fraction); the
+  pillow is a rigid stand-in today (a soft solid later). The bed and the pillow build; the rubric reads the planned
+  comforter signals."
+version: 1
+posture: walking
+tags: [walking, bimanual, cloth, pull, smooth, place, whole-body, adl-031, pending_physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+# today: the standing body at the foot of the bed, right side (no walking exists)
+body: {preset: v3, stance: standing}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.45, -0.45]}
+
+episode:
+  duration_s: 180            # ~3x a person's time (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the middle of the bed's foot edge, +y toward the head, +x to the
+# person's right.
+scene:
+  furniture: []
+  objects:
+    - {name: bed, type: queen_bed, pos: [0.0, 0.0, 0.0], params: {}}
+    # the pillow at the head, off-centre and askew (rigid stand-in), lying on the mattress (top 0.60 m)
+    - {name: pillow, type: grasp_object, pos: [0.30, 1.57, 0.60], yaw_deg: 20, params: {catalog: pillow_rigid}}   # 5 cm footward (starts)

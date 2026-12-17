@@ -1,0 +1,106 @@
+{
+  "subject_id": "c013",
+  "who": {
+    "location": "Laos",
+    "iso3": "LAO",
+    "region": "Southeast Asia",
+    "super_region": "Southeast Asia, east Asia, and Oceania"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 41.748,
+    "height_cm": 147.921,
+    "weight_kg": 48.573,
+    "bmi": 22.199,
+    "young_height_cm": 148.131,
+    "hand_length_cm": 16.177,
+    "hand_breadth_cm": 7.944,
+    "palm_length_cm": 10.068
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.80098,
+      "muscle": 0.45455,
+      "weight": 1.0,
+      "height": 0.23431,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": -0.42251,
+      "r-hand-fingers-length-incr": -0.42251,
+      "l-hand-scale-incr": 0.00713,
+      "r-hand-scale-incr": 0.00713
+    }
+  },
+  "achieved": {
+    "stature_cm": 147.921,
+    "shape_mass_kg": 48.573,
+    "model_mass_kg": 48.573,
+    "density_kg_m3": 980.0,
+    "waist_cm": 74.376,
+    "humerus_cm": 22.107,
+    "femur_cm": 34.614,
+    "hand_length_cm": 16.177,
+    "hand_breadth_cm": 7.944
+  },
+  "appearance": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "joepal_crude_t-shirt_female",
+        "colour": "white"
+      },
+      {
+        "item": "toigo_long_full_skirt",
+        "colour": null
+      },
+      {
+        "item": "dressupdoc_sandals1",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

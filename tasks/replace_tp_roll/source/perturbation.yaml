@@ -1,0 +1,30 @@
+# replace_tp_roll perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start. Next to it a run reports the PERTURBED score: mean and minimum over the
+# 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves (chosen): the holder
+# (with its spindle and core) along the wall, dy in [-2, +2] cm, and the new roll on the table, dx / dy in [-3, +3] cm,
+# dyaw in [-90, +90] deg (the roll is symmetric about its axis but for its mark ring). The holder stays on the wall
+# (dx 0) and at least 2 cm behind the table's edge; the roll stays >= 9 cm inside the table's edges, so no draw can
+# overlap (AUTHORING s.14 hole 6). Fixed numbers drawn once with numpy default_rng(6) (scoring) / default_rng(1006)
+# (held out).
+# v5: the roll's official start moved to (-0.12, 0.13); the moves are unchanged
+# v7: the roll starts at (0.29, 0.14) (v6: (0.16, 0.12)); the holder line below was stale since v6 (post at (0.428, 0.10), flange 0.80)
+official: {holder: {pos: [0.428, 0.10, 0.80]}, roll: {on_table: [0.29, 0.14], yaw_deg: 0}}
+ranges: {holder: {dy_m: [-0.02, 0.02]}, roll: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-90, 90]}}
+scoring:
+  - {id: s1, moves: {holder: {dy: +0.002}, roll: {dx: -0.009, dy: -0.008, dyaw_deg: -22.6}}}
+  - {id: s2, moves: {holder: {dy: +0.019}, roll: {dx: +0.008, dy: +0.010, dyaw_deg: -30.6}}}
+  - {id: s3, moves: {holder: {dy: +0.007}, roll: {dx: -0.023, dy: -0.027, dyaw_deg: +63.0}}}
+  - {id: s4, moves: {holder: {dy: -0.020}, roll: {dx: +0.029, dy: +0.020, dyaw_deg: +51.3}}}
+  - {id: s5, moves: {holder: {dy: -0.018}, roll: {dx: -0.018, dy: +0.021, dyaw_deg: -12.2}}}
+  - {id: s6, moves: {holder: {dy: +0.005}, roll: {dx: -0.023, dy: -0.019, dyaw_deg: -0.5}}}
+  - {id: s7, moves: {holder: {dy: +0.010}, roll: {dx: +0.002, dy: -0.024, dyaw_deg: +65.9}}}
+  - {id: s8, moves: {holder: {dy: -0.014}, roll: {dx: -0.004, dy: +0.005, dyaw_deg: -32.6}}}
+held_out:
+  - {id: h1, moves: {holder: {dy: -0.007}, roll: {dx: +0.006, dy: -0.012, dyaw_deg: -47.2}}}
+  - {id: h2, moves: {holder: {dy: +0.012}, roll: {dx: -0.010, dy: -0.006, dyaw_deg: -25.8}}}
+  - {id: h3, moves: {holder: {dy: +0.007}, roll: {dx: -0.001, dy: +0.022, dyaw_deg: +48.9}}}
+  - {id: h4, moves: {holder: {dy: -0.017}, roll: {dx: -0.002, dy: +0.018, dyaw_deg: -86.4}}}
+  - {id: h5, moves: {holder: {dy: -0.004}, roll: {dx: +0.023, dy: +0.003, dyaw_deg: +84.8}}}
+  - {id: h6, moves: {holder: {dy: -0.014}, roll: {dx: +0.017, dy: +0.022, dyaw_deg: -0.7}}}
+  - {id: h7, moves: {holder: {dy: +0.000}, roll: {dx: -0.015, dy: -0.025, dyaw_deg: -59.2}}}
+  - {id: h8, moves: {holder: {dy: -0.017}, roll: {dx: +0.026, dy: -0.018, dyaw_deg: +44.7}}}

@@ -1,0 +1,39 @@
+# Catalog extension (objects of the tasks pending physics). Same schema as ../catalog.yaml
+# (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension and mass has a ref or
+# is listed under `estimates`. Created 2026-11-15.
+version: 1
+refs:
+  closet_rod_guides: {cite: 'common closet-design guidance: single-hang rod ~66 in (1.68 m) above the floor, 1-1/4 in
+      (32 mm) rod', verified: 'no', note: 'consumer guidance, not opened (U)'}
+objects:
+  - name: hanger_jhook
+    label: plastic shirt hanger with a J hook that hangs on a closet rod (no bottom bar)
+    kind: free
+    geometry_class: large_frame
+    triage_names: [hanger]
+    tasks:
+      - {id: ADL-005, step: 'take the hanger off the closet rod, slide it into the shirt, hang it back'}
+    frame: origin at the hook arc's centre (on the rod's axis when hung), x along the shoulders, y along the rod, z up
+    parts:
+      - {name: hook_0, primitive: capsule, size: [0.003, 0.00804], pos: [0.01792, 0.0, 0.00742], quat: [0.98079, 0.00000, -0.19509, -0.00000], material: pp, graspable: true, role: handle}
+      - {name: hook_1, primitive: capsule, size: [0.003, 0.00804], pos: [0.00742, 0.0, 0.01792], quat: [0.83147, 0.00000, -0.55557, -0.00000], material: pp, graspable: true, role: handle}
+      - {name: hook_2, primitive: capsule, size: [0.003, 0.00804], pos: [-0.00742, 0.0, 0.01792], quat: [0.55557, 0.00000, -0.83147, 0.00000], material: pp, graspable: true, role: handle}
+      - {name: hook_3, primitive: capsule, size: [0.003, 0.00804], pos: [-0.01792, 0.0, 0.00742], quat: [-0.19509, 0.00000, 0.98079, 0.00000], material: pp, graspable: true, role: handle}
+      - {name: hook_tip, primitive: capsule, size: [0.003, 0.00300], pos: [-0.02100, 0.0, -0.00300], quat: [0.00000, 0.00000, 1.00000, 0.00000], material: pp, graspable: true, role: handle}
+      - {name: neck, primitive: capsule, size: [0.004, 0.01750], pos: [0.02100, 0.0, -0.01750], quat: [0.00000, 0.00000, 1.00000, 0.00000], material: pp, graspable: true, role: handle}
+      - {name: link, primitive: capsule, size: [0.004, 0.01290], pos: [0.01050, 0.0, -0.04250], quat: [-0.45758, 0.00000, 0.88917, 0.00000], material: pp, graspable: true, role: handle}
+      - {name: shoulder_l, primitive: capsule, size: [0.005, 0.10914], pos: [-0.10250, 0.0, -0.08750], quat: [0.57290, 0.00000, -0.81963, 0.00000], material: pp, graspable: false, role: body}
+      - {name: shoulder_r, primitive: capsule, size: [0.005, 0.10914], pos: [0.10250, 0.0, -0.08750], quat: [0.57290, 0.00000, 0.81963, 0.00000], material: pp, graspable: false, role: body}
+    mass: 0.05
+    material: pp
+    support: {pose: hanging, 'on': fixture, yaw_deg: 0.0, note: 'on a 32 mm closet rod (the hook: centreline radius 21 mm,
+      3 mm wire, 35 mm opening between the tip and the neck)'}
+    intents: [lift-hold-place, insert]
+    grasps:
+      - {feix: 15, name: Fixed Hook, at: 'fingers under the neck', source: [o_judgment]}
+      - {feix: 16, name: Lateral, at: 'lateral pinch on the neck', source: [o_judgment]}
+    family: handle
+    dims_refs: [closet_rod_guides]
+    mass_refs: [estimate]
+    estimates: ['shoulders 410 mm tip to tip, sloped 20 deg, 50 g (the catalog clothes_hanger),
+      hook geometry chosen to hang on a 32 mm rod']

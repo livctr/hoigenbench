@@ -1,0 +1,37 @@
+# clean_mirror reach contacts. Cabinet carcass x 0.208..0.512, y 0.08..0.30, z 0.74..1.064 (15 mm panels,
+# floor top 0.755); door hinged at x 0.51; its vertical bar pull centre (0.245, 0.033, 0.902) closed. Bottle (r 35 mm,
+# neck r 14 mm at z 0.935..0.96) at (0.39, 0.17) (v2; was 0.42); folded cloth standing on edge at x 0.255, y 0.105..0.255, top edge
+# z 0.9055. Mirror face y 0.21, glass x -0.22..0.14, z 0.84..1.12; the 0.15 m pad covers an edge cell when its centre is
+# within 0.06 m of the edge, so the palm (behind the 10 mm pad, y 0.20) must reach pad centres x -0.16..0.08,
+# z 0.90..1.06; the wiping contacts may touch the mirror box (the 10 mm pad lies between the palm and the glass; the
+# fingertips may touch the frame). Either hand may wipe (AUTHORING 14.1): the right hand covers the right half, the left the left half.
+boxes:
+  - {name: cab_top, lo: [0.208, 0.08, 1.049], hi: [0.512, 0.30, 1.064]}
+  - {name: cab_left, lo: [0.208, 0.08, 0.74], hi: [0.223, 0.30, 1.064]}
+  - {name: cab_right, lo: [0.497, 0.08, 0.74], hi: [0.512, 0.30, 1.064]}
+  - {name: cab_back, lo: [0.208, 0.285, 0.74], hi: [0.512, 0.30, 1.064]}
+  - {name: cab_bottom, lo: [0.208, 0.08, 0.74], hi: [0.512, 0.30, 0.755]}
+  - {name: mirror, lo: [-0.24, 0.21, 0.74], hi: [0.16, 0.234, 1.14]}
+contacts:
+  - {cid: door_bar_closed, side: R, kind: power, p: [0.245, 0.033, 0.902], n: [0, 1, 0], t: [0, 0, 1], r: 0.005,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: door_bar_open60, side: R, kind: power, p: [0.378, -0.197, 0.902], n: [-0.866, 0.5, 0], t: [0, 0, 1], r: 0.005,
+     free: [-60, -30, 0, 30, 60], note: "the door opened 60 deg (bar 0.265 m from the hinge)"}
+  - {cid: bottle_in_cabinet, side: R, kind: power, p: [0.39, 0.135, 0.85], n: [0, 1, 0], t: [0, 0, 1], r: 0.035,
+     free: [-60, -30, 0, 30, 60], touch: [cab_bottom]}
+  - {cid: cloth_in_cabinet, side: R, kind: pinch, p: [0.255, 0.16, 0.895], n: [0, 0.5, -0.866], f: [0, 0.866, 0.5],
+     free: [-90, -45, 0, 45, 90], touch: [cab_bottom]}
+  - {cid: spray_at_mirror, side: R, kind: power, p: [0.02, -0.08, 0.945], n: [0, 1, 0], t: [0, 0, 1], r: 0.014,
+     free: [-60, -30, 0, 30, 60], note: "the bottle held by its neck 0.25 m in front of the glass, nozzle at the glass"}
+  - {cid: wipe_R_low_right, side: R, kind: palm, p: [0.08, 0.20, 0.90], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror]}
+  - {cid: wipe_R_high_right, side: R, kind: palm, p: [0.08, 0.20, 1.06], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror]}
+  - {cid: wipe_R_mid, side: R, kind: palm, p: [-0.04, 0.20, 0.98], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror]}
+  - {cid: wipe_L_low_left, side: L, kind: palm, p: [-0.16, 0.20, 0.90], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror]}
+  - {cid: wipe_L_high_left, side: L, kind: palm, p: [-0.16, 0.20, 1.06], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror]}
+  - {cid: wipe_L_mid, side: L, kind: palm, p: [-0.04, 0.20, 0.98], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror]}
+  - {cid: wipe_R_low_left, side: R, kind: palm, p: [-0.16, 0.20, 0.90], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror],
+     decided: "optional: the left half may be wiped by the left hand (either hand, AUTHORING 14.1)"}
+  - {cid: wipe_R_high_left, side: R, kind: palm, p: [-0.16, 0.20, 1.06], n: [0, 1, 0], f: [0, 0, 1], free: [-90, -45, 0, 45, 90], touch: [mirror],
+     decided: "optional: the left half may be wiped by the left hand (either hand, AUTHORING 14.1)"}
+  - {cid: bottle_back_in, side: R, kind: power, p: [0.39, 0.135, 0.85], n: [0, 1, 0], t: [0, 0, 1], r: 0.035,
+     free: [-60, -30, 0, 30, 60], touch: [cab_bottom]}

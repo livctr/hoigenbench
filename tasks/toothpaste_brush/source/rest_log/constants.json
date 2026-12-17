@@ -1,0 +1,395 @@
+{
+ "task": "toothpaste_brush",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "paste",
+  "N": 12,
+  "radius": 0.002,
+  "mass_each": 4.3563e-05,
+  "v_p": 3.351e-08,
+  "density": 1300.0,
+  "friction": [
+   1.0,
+   0.01,
+   0.002
+  ],
+  "condim": 6,
+  "owner": "tube",
+  "adhesion": null
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "cup": {
+   "entity": "cup",
+   "kind": "holder_cup",
+   "parts": [
+    "cup"
+   ],
+   "pos": [
+    -0.2,
+    0.21,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radius": 0.035,
+   "height": 0.08,
+   "wall": 0.002,
+   "floor": 0.008,
+   "floor_z_world": 0.748,
+   "rim_z_world": 0.82,
+   "free": false,
+   "mass": null,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "params": {
+    "radius": 0.035,
+    "height": 0.08,
+    "wall": 0.002,
+    "floor": 0.008,
+    "n_seg": 24,
+    "free": false,
+    "mass": 0.08,
+    "cross": false,
+    "cross_height": 0.09
+   },
+   "refs": [
+    "holder sizes 8-10 cm x 11-14 cm (estimate)",
+    "walls / floor (estimates)"
+   ]
+  },
+  "brush": {
+   "entity": "brush",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "toothbrush",
+   "mass": 0.018,
+   "material": "pp",
+   "support": {
+    "pose": "on_side",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "ADL-003 starts it upright, bristles up, in a holder cup (support.on holder)"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "capsule",
+     "size": [
+      0.0065,
+      0.0685
+     ],
+     "pos": [
+      -0.02,
+      0.0,
+      0.0065
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "neck",
+     "primitive": "capsule",
+     "size": [
+      0.0035,
+      0.0065
+     ],
+     "pos": [
+      0.06,
+      0.0,
+      0.0065
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": false,
+     "role": "neck"
+    },
+    {
+     "name": "head",
+     "primitive": "box",
+     "size": [
+      0.0135,
+      0.0025,
+      0.006
+     ],
+     "pos": [
+      0.0815,
+      0.0,
+      0.0065
+     ],
+     "material": "pp",
+     "graspable": false,
+     "role": "head"
+    },
+    {
+     "name": "bristles",
+     "primitive": "box",
+     "size": [
+      0.0125,
+      0.0055,
+      0.0055
+     ],
+     "pos": [
+      0.0815,
+      0.008,
+      0.0065
+     ],
+     "material": "pp",
+     "graspable": false,
+     "role": "bristles"
+    }
+   ],
+   "aabb": [
+    [
+     -0.09500000000000003,
+     -0.0065,
+     -1.734723475976807e-17
+    ],
+    [
+     0.095,
+     0.0135,
+     0.013000000000000017
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.19000000000000003,
+     0.02,
+     0.013000000000000034
+    ],
+    "largest": 0.19000000000000003,
+    "smallest": 0.013000000000000034,
+    "height": 0.013000000000000034
+   }
+  },
+  "tube": {
+   "entity": "tube",
+   "kind": "toothpaste_tube",
+   "builder": "e6_paste_tube",
+   "origin": [
+    0.14,
+    0.156,
+    0.8295
+   ],
+   "quat": [
+    -0.5,
+    -0.5,
+    -0.5,
+    0.5
+   ],
+   "free": true,
+   "joint": "tube_hinge",
+   "range": [
+    0.0,
+    2.6179938779914944
+   ],
+   "closed_q": 0.0,
+   "stiffness": 0.0,
+   "hinge_pos_local": [
+    0.086,
+    0.0,
+    0.031
+   ],
+   "hinge_axis_local": [
+    0,
+    -1,
+    0
+   ],
+   "regions": {},
+   "parts": [
+    "tube_part"
+   ],
+   "mass": 0.117,
+   "aabb": [
+    [
+     -0.086,
+     -0.022,
+     0.0
+    ],
+    [
+     0.088,
+     0.022,
+     0.032
+    ]
+   ],
+   "nozzle_local": [
+    0.087,
+    0.0,
+    0.016
+   ],
+   "squeeze_local": [
+    -0.01,
+    0.0,
+    0.016
+   ],
+   "lid_lip_local": [
+    0.087,
+    -0.01516,
+    0.00725
+   ],
+   "lid_tab_push_local": [
+    0.08499999999999999,
+    -0.01516,
+    0.00725
+   ],
+   "plates": [
+    "tube_plate_top",
+    "tube_plate_bot"
+   ],
+   "squeeze_law": {
+    "model": "lumped squeeze: plates (frictionloss + damping) -> joint equality -> piston -> paste by contact",
+    "plate_frictionloss_N_each": 6.0,
+    "onset_summed_N": 12.0,
+    "plate_damping_Ns_m_each": 2000.0,
+    "ratio_piston_per_plate": 24.0,
+    "bore_inscribed_r": 0.0021,
+    "piston_per_particle_m": 0.004,
+    "plate_per_particle_m": 0.00016666666666666666,
+    "plate_range_m": 0.0055,
+    "piston_stroke_m": 0.055429999999999986,
+    "A_eff_per_face_m2": 0.00016625308322797182,
+    "valve_open_N": 0.015,
+    "valve_x_local": 0.081,
+    "mouth_x_local": 0.086,
+    "lid_frictionloss_Nm": 0.03
+   },
+   "particles": {
+    "entity": "paste",
+    "N": 12,
+    "radius": 0.002,
+    "mass_each": 4.3563e-05,
+    "v_p": 3.351e-08,
+    "density": 1300.0,
+    "friction": [
+     1.0,
+     0.01,
+     0.002
+    ],
+    "condim": 6,
+    "owner": "tube",
+    "adhesion": null
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

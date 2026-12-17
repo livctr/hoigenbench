@@ -1,0 +1,117 @@
+# The benchmark tasks. Every task is weighted equally; the benchmark score is the mean of the 100 ADL tasks' rubric
+# totals (each out of 100), an unsolved task counting 0. A task lives in tasks/<id>/ (task.yaml, text.md, rubric.py).
+# status: implemented (scene + text + rubric run end to end) | pending_physics (scene + text + rubric written; an object
+#   or physics feature the task needs is not built yet) | draft | stub (idea only)
+# level: L0 = scene, text and rubric written and checked on synthetic logs, nothing shown feasible in simulation yet;
+#   L1 = as L0, plus feasibility shown (a stand-in rig or a partial run with the body), no verified solution;
+#   L3 = solved and verified: an official, unassisted, audited reference run (reference/<id>/plan.py) from the official
+#   start scores >= 60 with every success item passed, and a review of its motion accepted it (docs/HOW_IT_WAS_MADE.md).
+# Unsolved tasks: reference/<id>/STATUS.md describes the best run and what blocks it.
+# The four entries without an ADL id (cut_sandwich, faucet_bucket, draw_o_fingers, write_hi) are early ideas, not part
+# of the 100.
+target_count: 100
+scenarios:
+  - {id: drink_water,      status: implemented, level: L3, adl: ADL-001, title: "Unscrew a water bottle, pour 3/4 of a cup, re-screw the cap"}
+  - {id: cut_sandwich,     status: stub,        title: "Cut a sandwich in half with a knife"}
+  - {id: faucet_bucket,    status: stub,        title: "Turn on a faucet to fill a bucket with water"}
+  - {id: draw_o_fingers,   status: stub,        title: "Draw an 'O' with the index fingers of the left and right hand"}
+  - {id: write_hi,         status: stub,        title: "Write 'Hi' facing yourself"}
+  - {id: tv_remote,        status: implemented, level: L3, adl: ADL-096, title: "Turn on the TV with the remote (ADL-096)"}
+  - {id: set_place_setting, status: implemented, level: L3, adl: ADL-011, title: "Set a place setting"}
+  - {id: water_plant,       status: implemented, level: L3, adl: ADL-028, title: "Water a houseplant"}
+  - {id: shoes_on_rack,     status: implemented, level: L3, adl: ADL-071, title: "Put shoes on the shoe rack"}
+  - {id: sharpen_pencil,       status: implemented,     level: L3, adl: ADL-097, title: "Sharpen a pencil"}
+  - {id: hang_hand_towel,      status: implemented, level: L3, adl: ADL-038, title: "Hang a hand towel on the towel bar"}
+  - {id: close_curtains,       status: implemented,     level: L3, adl: ADL-100, title: "Close the bedroom curtains"}
+  - {id: close_shower_curtain, status: implemented,     level: L3, adl: ADL-040, title: "Close the shower curtain"}
+  - {id: fold_towel,           status: implemented, level: L1, adl: ADL-017, title: "Fold a towel in half lengthwise and then in thirds"}  # best run 50.61 (E1-E5: towel laid flat, folded in half); the thirds fold is not solved
+  - {id: wipe_spill,           status: implemented,     level: L3, adl: ADL-015, title: "Wipe up a spill on the counter"}
+  - {id: peel_carrot,          status: implemented,     level: L3, adl: ADL-050, title: "Peel a carrot"}
+  - {id: split_pill,           status: implemented,     level: L3, adl: ADL-061, title: "Split a pill with a pill cutter"}
+  - {id: chip_bag_clip,        status: implemented,     level: L1, adl: ADL-077, title: "Close a chip bag with a bag clip"}  # best run 49.16 (E1-E4: bag rolled, clip opened); clamping the clip on the roll is not solved
+  - {id: take_out_sweater,     status: implemented,     level: L3, adl: ADL-043, title: "Take a sweater out of the dresser"}
+  - {id: replace_trash_bag,    status: pending_physics, level: L0, adl: ADL-016, title: "Replace the kitchen trash bag"}  # the trash bags and the trash are not built yet
+  - {id: push_in_chair,        status: implemented,     level: L3, adl: ADL-046, title: "Push in a dining chair"}
+  - {id: milk_to_fridge,       status: implemented,     level: L3, adl: ADL-020, title: "Put a milk carton in the fridge"}
+  - {id: open_lever_door,      status: implemented,     level: L3, adl: ADL-007, title: "Open a lever-handle door"}
+  - {id: burner_off_pot,       status: implemented,     level: L3, adl: ADL-086, title: "Turn off the burner and turn the pot handle inward"}
+  - {id: make_bed,             status: pending_physics, level: L0, adl: ADL-031, title: "Make the bed"}  # needs walking round the bed and a large comforter; not built
+  - {id: reset_gfci,           status: implemented,     level: L3, adl: ADL-085, title: "Reset a tripped GFCI outlet"}
+  - {id: fill_bathtub,         status: implemented,     level: L3, adl: ADL-041, title: "Plug the tub and fill it with warm water"}
+  - {id: hang_wet_shirt,       status: implemented,     level: L3, adl: ADL-069, title: "Hang a wet shirt on a drying rack"}
+  - {id: produce_to_crisper,   status: implemented,     level: L3, adl: ADL-078, title: "Put produce in the fridge crisper drawer"}
+  - {id: microwave_leftovers,  status: implemented,     level: L3, adl: ADL-052, title: "Microwave a bowl of leftovers"}
+  - {id: lamp_bulb,            status: implemented,     level: L3, adl: ADL-083, title: "Change the bulb in a table lamp"}
+  - {id: phone_charger,        status: implemented,     level: L3, adl: ADL-021, title: "Plug a phone into its charger"}
+  - {id: laptop_charger,       status: implemented,     level: L3, adl: ADL-098, title: "Open a laptop and plug in its charger"}
+  - {id: shelve_book,          status: implemented,     level: L3, adl: ADL-072, title: "Shelve a book on the bookshelf"}
+  - {id: refill_soap,          status: implemented,     level: L3, adl: ADL-036, title: "Refill the hand soap dispenser"}
+  - {id: make_toast,           status: implemented, level: L3, adl: ADL-008, title: "Make toast"}
+  - {id: cans_in_pantry,       status: implemented,     level: L3, adl: ADL-076, title: "Put canned goods in the pantry"}
+  - {id: juice_straw,          status: implemented,     level: L3, adl: ADL-032, title: "Insert a straw into a juice box"}
+  - {id: toys_in_lidded_bin,   status: implemented,     level: L3, adl: ADL-073, title: "Put toys into a lidded toy bin"}
+  - {id: open_book,            status: implemented,     level: L3, adl: ADL-029, title: "Open a book to the bookmarked page"}
+  - {id: hang_coat,            status: implemented,     level: L3, adl: ADL-074, title: "Hang a coat on a wall hook"}
+  - {id: dry_pot_towel,        status: implemented,     level: L1, adl: ADL-057, title: "Dry a pot with a dish towel"}  # best run 67.16 (every event but E5); drying the pot's outside is not solved
+  - {id: baby_bottle,          status: implemented,     level: L3, adl: ADL-027, title: "Assemble a baby bottle"}
+  - {id: open_sliding_door,    status: implemented,     level: L3, adl: ADL-047, title: "Open a sliding patio door"}
+  - {id: staple_papers,        status: implemented,     level: L3, adl: ADL-030, title: "Staple a stack of papers"}
+  - {id: wallet_card_cash,     status: implemented,     level: L3, adl: ADL-081, title: "Put a card and cash into a wallet"}
+  - {id: earbuds_in_case,      status: implemented,     level: L3, adl: ADL-079, title: "Put wireless earbuds back in their case"}
+  - {id: sweep_floor,          status: implemented,     level: L3, adl: ADL-065, title: "Sweep the kitchen floor"}
+  - {id: unload_glasses,       status: implemented,     level: L3, adl: ADL-056, title: "Unload clean glasses from the dishwasher"}
+  - {id: load_plate_dishwasher, status: implemented,     level: L3, adl: ADL-013, title: "Load a plate into the dishwasher"}
+  - {id: wash_mug,             status: implemented,     level: L3, adl: ADL-012, title: "Hand-wash a mug"}
+  - {id: spread_jam,           status: implemented,     level: L3, adl: ADL-010, title: "Spread jam on bread"}
+  - {id: cereal_milk,          status: implemented,     level: L3, adl: ADL-033, title: "Pour a bowl of cereal with milk"}
+  - {id: scoop_litter,         status: implemented,     level: L1, adl: ADL-091, title: "Scoop the litter box"}  # feasibility shown with stand-in rigs only; no body plan
+  - {id: deck_from_box,        status: implemented,     level: L3, adl: ADL-095, title: "Take a deck of cards out of its box"}
+  - {id: fold_blanket,         status: pending_physics, level: L0, adl: ADL-075, title: "Fold a throw blanket and drape it on the couch"}  # the throw blanket is not built yet
+  - {id: utensils_in_drawer,   status: implemented,     level: L3, adl: ADL-019, title: "Put clean utensils away"}
+  - {id: wring_sponge,         status: implemented,     level: L3, adl: ADL-064, title: "Wring out a sponge and put it in the caddy"}
+  - {id: burner_stir,          status: implemented,     level: L3, adl: ADL-054, title: "Turn down the burner and stir a pot"}
+  - {id: remote_batteries,     status: implemented,     level: L3, adl: ADL-023, title: "Replace batteries in a TV remote"}
+  - {id: slice_tomato,         status: implemented,     level: L3, adl: ADL-049, title: "Slice a tomato"}
+  - {id: peel_banana,          status: implemented,     level: L1, adl: ADL-002, title: "Peel a banana"}  # best run 30.77 (E1-E4: first strip down); strips two and three are not solved
+  - {id: close_window,         status: implemented,     level: L3, adl: ADL-087, title: "Close and lock a window"}
+  - {id: trim_leaves,          status: implemented,     level: L1, adl: ADL-094, title: "Trim dead leaves off a houseplant"}  # best run 85.66 (every event); not verified: the arm posture is unnatural
+  - {id: kettle_fill,          status: implemented,     level: L3, adl: ADL-053, title: "Fill an electric kettle and turn it on"}
+  - {id: pasta_bag,            status: implemented,     level: L1, adl: ADL-009, title: "Cut open a bag of pasta and pour it into a pot"}  # feasibility shown with a stand-in rig (cut by fracture, pour); the body plan only picks up the scissors
+  - {id: replace_tp_roll,      status: implemented,     level: L3, adl: ADL-006, title: "Replace the toilet paper roll"}
+  - {id: toilet_flush,         status: implemented,     level: L3, adl: ADL-045, title: "Lower the seat and lid and flush"}
+  - {id: file_bill,            status: implemented,     level: L3, adl: ADL-082, title: "File a bill in the desk drawer"}
+  - {id: hang_shirt,           status: pending_physics, level: L0, adl: ADL-005, title: "Hang a button-up shirt on a hanger"}  # the shirt and its buttons are not built yet
+  - {id: washer_to_dryer,      status: implemented,     level: L1, adl: ADL-070, title: "Move wet clothes from the washer to the dryer"}  # feasibility shown with stand-in rigs before task v4; no body plan
+  - {id: plastic_wrap,         status: pending_physics, level: L0, adl: ADL-058, title: "Cover a bowl of leftovers with plastic wrap"}  # the cling film (tear and cling) is not built yet
+  - {id: floss_cut,            status: implemented,     level: L3, adl: ADL-037, title: "Pull and cut a length of dental floss"}
+  - {id: pet_water_bowl,       status: implemented,     level: L3, adl: ADL-090, title: "Refill the pet's water bowl"}
+  - {id: load_washer,          status: implemented,     level: L1, adl: ADL-018, title: "Load a front-loading washer"}  # best run 66.70 (towel loaded, door closed); loading the shirt from the heap is not solved
+  - {id: pair_socks,           status: pending_physics, level: L0, adl: ADL-068, title: "Pair and fold socks"}  # the socks are not built yet
+  - {id: pillowcase,           status: pending_physics, level: L0, adl: ADL-099, title: "Put a pillowcase on a pillow"}  # the pillowcase and the soft pillow are not built yet
+  - {id: liquid_medicine,      status: implemented,     level: L3, adl: ADL-059, title: "Pour liquid medicine into a dosing cup"}
+  - {id: sippy_cup,            status: implemented,     level: L3, adl: ADL-092, title: "Fill a sippy cup and snap on the lid"}
+  - {id: close_umbrella,       status: implemented, level: L1, adl: ADL-088, title: "Close an umbrella and fasten its strap"}  # best run 82.15 (every event); not reviewed; the strap fastening is sensitive to the plan's knobs
+  - {id: clean_mirror,         status: implemented,     level: L3, adl: ADL-063, title: "Clean the bathroom mirror"}
+  - {id: cabinet_knob,         status: implemented,     level: L3, adl: ADL-084, title: "Tighten a loose cabinet knob"}
+  - {id: scrape_scraps,        status: implemented,     level: L3, adl: ADL-055, title: "Scrape leftovers into the trash"}
+  - {id: fridge_note,          status: implemented,     level: L3, adl: ADL-080, title: "Write a note and stick it on the fridge"}
+  - {id: tie_shoelaces,        status: pending_physics, level: L0, adl: ADL-042, title: "Tie a sneaker's shoelaces"}  # the lace and eyelets are not built yet
+  - {id: toothpaste_brush,     status: implemented,     level: L3, adl: ADL-003, title: "Put toothpaste on a toothbrush"}
+  - {id: soda_pour,            status: implemented,     level: L3, adl: ADL-035, title: "Open a can of soda and pour it into a glass"}
+  - {id: door_locks,           status: implemented,     level: L3, adl: ADL-024, title: "Lock the front door for the night"}
+  - {id: dog_food_bowl,        status: implemented,     level: L3, adl: ADL-026, title: "Fill the dog's food bowl"}
+  - {id: sweep_crumbs,         status: implemented,     level: L3, adl: ADL-062, title: "Sweep crumbs off the table"}
+  - {id: wash_basin,           status: implemented,     level: L3, adl: ADL-004, title: "Fill a wash basin with warm water"}
+  - {id: scrub_toilet,         status: implemented,     level: L3, adl: ADL-067, title: "Scrub the toilet bowl"}
+  - {id: zip_jacket,           status: pending_physics, level: L0, adl: ADL-044, title: "Zip up a jacket"}  # the jacket panels and zipper are not built yet
+  - {id: rice_to_pot,          status: implemented,     level: L3, adl: ADL-051, title: "Measure a cup of rice into a pot"}
+  - {id: pill_organizer,       status: implemented,     level: L3, adl: ADL-014, title: "Fill a weekly pill organizer"}
+  - {id: open_envelope,        status: implemented,     level: L3, adl: ADL-022, title: "Open an envelope and remove the letter"}
+  - {id: hair_dryer,           status: implemented,     level: L1, adl: ADL-039, title: "Put away a hair dryer"}  # best run 49.75 (E1-E5: unplugged, cord wound, drawer opened); putting it away is not built
+  - {id: crack_egg,            status: implemented,     level: L3, adl: ADL-048, title: "Crack an egg into a bowl"}
+  - {id: unwrap_bandage,       status: implemented,     level: L1, adl: ADL-060, title: "Unwrap an adhesive bandage"}  # best run 80.17 (every event); not verified: the arm posture is unnatural
+  - {id: yogurt_spoon,         status: implemented,     level: L3, adl: ADL-034, title: "Open a yogurt cup and take a spoonful"}
+  - {id: bottle_backpack,      status: implemented,     level: L3, adl: ADL-089, title: "Fill a water bottle and pack it in a backpack"}
+  - {id: pack_lunch_bag,       status: implemented,     level: L3, adl: ADL-093, title: "Pack a child's lunch bag"}
+  - {id: pack_handbag,         status: implemented,     level: L3, adl: ADL-025, title: "Pack wallet, keys, and phone into a bag"}
+  - {id: dust_bookshelf,       status: implemented,     level: L3, adl: ADL-066, title: "Dust a bookshelf"}

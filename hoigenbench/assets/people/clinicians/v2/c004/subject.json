@@ -1,0 +1,110 @@
+{
+  "subject_id": "c004",
+  "who": {
+    "location": "China",
+    "iso3": "CHN",
+    "region": "East Asia",
+    "super_region": "Southeast Asia, east Asia, and Oceania"
+  },
+  "targets": {
+    "sex": "male",
+    "age": 44.406,
+    "height_cm": 172.593,
+    "weight_kg": 70.038,
+    "bmi": 23.512,
+    "young_height_cm": 172.99,
+    "hand_length_cm": 19.208,
+    "hand_breadth_cm": 8.276,
+    "palm_length_cm": 12.11
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 0.0,
+      "age": 0.80444,
+      "muscle": 0.40551,
+      "weight": 0.66148,
+      "height": 0.33066,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.42047,
+      "r-hand-fingers-length-incr": 0.42047,
+      "l-hand-scale-incr": -0.39643,
+      "r-hand-scale-incr": -0.39643
+    }
+  },
+  "achieved": {
+    "stature_cm": 172.593,
+    "shape_mass_kg": 70.038,
+    "model_mass_kg": 70.038,
+    "density_kg_m3": 980.0,
+    "waist_cm": 88.099,
+    "humerus_cm": 26.574,
+    "femur_cm": 41.134,
+    "hand_length_cm": 19.208,
+    "hand_breadth_cm": 8.276
+  },
+  "appearance": {
+    "skin_tone": 3,
+    "hair": "short04",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "scrub_navy"
+      },
+      {
+        "item": "shoes05",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 3,
+    "hair": "short04",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "namuhekam_male_polo_shirt",
+        "colour": "navy"
+      },
+      {
+        "item": "toigo_wool_pants",
+        "colour": "beige"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

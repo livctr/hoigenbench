@@ -1,0 +1,32 @@
+# soda_pour: the perturbation protocol (2026-11-15). Applied by hoigenbench.taskkit.perturb.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the can and the glass on the table, each independently dx, dy in [-3, +3] cm and yaw in [-30, +30] deg
+# (chosen as tv_remote / liquid_medicine: objects "on the table in front of you" land within a few cm; the can's yaw
+# turns its tab off the person's line by up to 30 deg, the glass is round). Draws whose can-glass surface gap is < 5 mm
+# are rejected (AUTHORING 14 hole 6); the closest kept gap is 75 mm. The table, the chair and the body never move.
+# Fixed numbers drawn once with numpy default_rng(35) (scoring) and default_rng(1035) (held out), order: can dx, dy,
+# yaw, glass dx, dy, yaw (uniform in the ranges); rejected draws skipped. The can's official yaw is 90 deg (tab ring
+# toward the person); dyaw adds to it.
+# v2 (2026-12-12): the can's official yaw is 100 deg (was 90); the moves below are unchanged and add to it.
+official: {can: {on_table: [0.10, 0.20], yaw_deg: 100}, glass: {on_table: [-0.08, 0.22]}}
+ranges: {can: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-30, 30]},
+         glass: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-30, 30]}}
+scoring:
+  - {id: s1, moves: {can: {dx: -0.010, dy: -0.002, dyaw_deg: +26}, glass: {dx: +0.027, dy: -0.024, dyaw_deg: -30}}}
+  - {id: s2, moves: {can: {dx: -0.003, dy: +0.024, dyaw_deg: +19}, glass: {dx: +0.024, dy: +0.019, dyaw_deg: -20}}}
+  - {id: s3, moves: {can: {dx: +0.029, dy: -0.009, dyaw_deg: -30}, glass: {dx: -0.027, dy: -0.028, dyaw_deg: +5}}}
+  - {id: s4, moves: {can: {dx: +0.005, dy: -0.024, dyaw_deg: +11}, glass: {dx: -0.020, dy: -0.005, dyaw_deg: -10}}}
+  - {id: s5, moves: {can: {dx: +0.021, dy: -0.014, dyaw_deg: +28}, glass: {dx: +0.028, dy: -0.017, dyaw_deg: -25}}}
+  - {id: s6, moves: {can: {dx: +0.012, dy: -0.021, dyaw_deg: +15}, glass: {dx: -0.009, dy: -0.023, dyaw_deg: +11}}}
+  - {id: s7, moves: {can: {dx: +0.020, dy: -0.002, dyaw_deg: -23}, glass: {dx: -0.026, dy: -0.013, dyaw_deg: +21}}}
+  - {id: s8, moves: {can: {dx: -0.018, dy: +0.006, dyaw_deg: +4}, glass: {dx: -0.023, dy: +0.008, dyaw_deg: +2}}}
+held_out:
+  - {id: h1, moves: {can: {dx: -0.011, dy: -0.007, dyaw_deg: +17}, glass: {dx: +0.027, dy: +0.001, dyaw_deg: -30}}}
+  - {id: h2, moves: {can: {dx: +0.022, dy: -0.001, dyaw_deg: +14}, glass: {dx: -0.016, dy: +0.016, dyaw_deg: -11}}}
+  - {id: h3, moves: {can: {dx: -0.014, dy: +0.002, dyaw_deg: -28}, glass: {dx: +0.020, dy: -0.007, dyaw_deg: -14}}}
+  - {id: h4, moves: {can: {dx: -0.013, dy: +0.010, dyaw_deg: +12}, glass: {dx: +0.024, dy: -0.022, dyaw_deg: +18}}}
+  - {id: h5, moves: {can: {dx: +0.026, dy: +0.004, dyaw_deg: +26}, glass: {dx: -0.022, dy: +0.022, dyaw_deg: +20}}}
+  - {id: h6, moves: {can: {dx: -0.024, dy: +0.028, dyaw_deg: +26}, glass: {dx: -0.013, dy: +0.003, dyaw_deg: -3}}}
+  - {id: h7, moves: {can: {dx: -0.026, dy: +0.029, dyaw_deg: +22}, glass: {dx: +0.008, dy: +0.015, dyaw_deg: -7}}}
+  - {id: h8, moves: {can: {dx: +0.002, dy: +0.007, dyaw_deg: +21}, glass: {dx: +0.002, dy: -0.008, dyaw_deg: +20}}}

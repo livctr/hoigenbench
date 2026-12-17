@@ -1,0 +1,354 @@
+{
+ "task": "fridge_note",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    -0.1
+   ],
+   [
+    0.6,
+    -0.1
+   ],
+   [
+    0.6,
+    0.7000000000000001
+   ],
+   [
+    -0.6,
+    0.7000000000000001
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "door": {
+   "entity": "door",
+   "kind": "fridge_door_panel",
+   "origin": [
+    0.0,
+    0.24,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "regions": {
+    "face": {
+     "box_world": [
+      [
+       -0.25,
+       0.22949999999999998,
+       0.74
+      ],
+      [
+       0.25,
+       0.23049999999999998,
+       1.19
+      ]
+     ],
+     "box_local": [
+      [
+       -0.25,
+       -0.0105,
+       0.0
+      ],
+      [
+       0.25,
+       -0.0095,
+       0.45
+      ]
+     ]
+    }
+   },
+   "parts_local": [
+    {
+     "name": "board",
+     "type": "box",
+     "size": [
+      0.25,
+      0.01,
+      0.225
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.225
+     ]
+    }
+   ],
+   "parts": []
+  },
+  "pad": {
+   "entity": "pad",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "sticky_pad_block",
+   "mass": 0.04,
+   "material": "paper",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.038,
+      0.038,
+      0.006
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.006
+     ],
+     "material": "paper",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.038,
+     -0.038,
+     0.0
+    ],
+    [
+     0.038,
+     0.038,
+     0.012
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.076,
+     0.076,
+     0.012
+    ],
+    "largest": 0.076,
+    "smallest": 0.012,
+    "height": 0.012
+   }
+  },
+  "pen": {
+   "entity": "pen",
+   "kind": "click_pen",
+   "length": 0.14,
+   "diameter": 0.01,
+   "mass": 0.01,
+   "tip_local": [
+    0.07,
+    0.0,
+    0.0
+   ],
+   "tip_out": 0.0015,
+   "stroke": 0.004,
+   "click_N": 4.0,
+   "F0": 1.0,
+   "toggle_frac": 0.85,
+   "rearm_frac": 0.3,
+   "latch_N": 10.0,
+   "button_local": [
+    -0.07800000000000001,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "joints": {
+    "plunger": "pen_plunger_slide",
+    "tip": "pen_tip_slide"
+   },
+   "parts": [
+    "pen_plunger",
+    "pen_tip"
+   ],
+   "aabb": [
+    [
+     -0.07800000000000001,
+     -0.005,
+     -0.005
+    ],
+    [
+     0.07,
+     0.005,
+     0.007
+    ]
+   ],
+   "numerics": "armature 0.02 kg on both slides, damping 1 N s/m (chosen; explicit-spring stability)"
+  },
+  "note": {
+   "entity": "note",
+   "kind": "sticky_note",
+   "size": [
+    0.076,
+    0.076,
+    0.0001
+   ],
+   "collider_t": 0.001,
+   "mass": 0.00045,
+   "adhesive_strip": 0.015,
+   "front_local": [
+    0.0,
+    0.0,
+    0.0005
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "adhesive_edge_axis": [
+    0,
+    1,
+    0
+   ],
+   "overhang": 0.003,
+   "adhesion": [
+    {
+     "actuator": "note_adhesive",
+     "strength": 3.8,
+     "margin": 0.0,
+     "gap": 0.001,
+     "patch_geoms": [
+      "note_strip0",
+      "note_strip1",
+      "note_strip2",
+      "note_strip3",
+      "note_strip4",
+      "note_strip5",
+      "note_strip6",
+      "note_strip7",
+      "note_strip8",
+      "note_strip9"
+     ],
+     "patch": {
+      "pos": [
+       0.0,
+       0.0305,
+       0.0
+      ],
+      "size": [
+       0.0345,
+       0.00425,
+       0.0005
+      ]
+     },
+     "peel_N_per_m": 25.0,
+     "bond_area_m2": 0.00114,
+     "lever_m": 0.0075,
+     "lift_force_free_edge_N": 0.375,
+     "refs": [
+      "US 7,718,241 B2 (Multi-functional stack of repositionable sheets): Post-it Note adhesion typically 24-28 g/cm, 90 deg peel at 30.8 cm/min",
+      "3M ScotchPad Repositionable Tape Pad 802 technical data sheet: 180 deg peel 0.18 N/cm (ASTM D3330), Post-it repositionable adhesive (cross-check)",
+      "derivation as e6_yogurt's rigid strips: s = P A / c"
+     ]
+    }
+   ],
+   "substrates": [
+    "pad_block",
+    "door_board"
+   ],
+   "adhesive_bit": 1024,
+   "numerics": "1 mm card collider, light-part contact (chosen)"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.00025,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

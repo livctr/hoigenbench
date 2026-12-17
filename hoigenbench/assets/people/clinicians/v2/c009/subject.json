@@ -1,0 +1,106 @@
+{
+  "subject_id": "c009",
+  "who": {
+    "location": "Canada",
+    "iso3": "CAN",
+    "region": "High-income North America",
+    "super_region": "High income"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 25.2,
+    "height_cm": 166.205,
+    "weight_kg": 59.053,
+    "bmi": 21.378,
+    "young_height_cm": 166.205,
+    "hand_length_cm": 18.183,
+    "hand_breadth_cm": 7.921,
+    "palm_length_cm": 10.621
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.77939,
+      "muscle": 0.5,
+      "weight": 0.95513,
+      "height": 0.40233,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.34707,
+      "r-hand-fingers-length-incr": 0.34707,
+      "l-hand-scale-incr": -0.37477,
+      "r-hand-scale-incr": -0.37477
+    }
+  },
+  "achieved": {
+    "stature_cm": 166.205,
+    "shape_mass_kg": 59.053,
+    "model_mass_kg": 59.053,
+    "density_kg_m3": 980.0,
+    "waist_cm": 78.615,
+    "humerus_cm": 25.455,
+    "femur_cm": 40.525,
+    "hand_length_cm": 18.183,
+    "hand_breadth_cm": 7.921
+  },
+  "appearance": {
+    "skin_tone": 2,
+    "hair": "ponytail01",
+    "hair_colour": "brown",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 2,
+    "hair": "ponytail01",
+    "hair_colour": "brown",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "mindfront_knitted_sweater_01",
+        "colour": "cream"
+      },
+      {
+        "item": "punkduck_female_tight_jeans",
+        "colour": null
+      },
+      {
+        "item": "shoes05",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

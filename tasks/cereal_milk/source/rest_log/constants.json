@@ -1,0 +1,350 @@
+{
+ "task": "cereal_milk",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "milk",
+  "N": 650,
+  "radius": 0.0035,
+  "v_p": 2.8e-07,
+  "start_container": "jug",
+  "mass_each": 1.0769e-05,
+  "total_volume": 0.000182
+ },
+ "planned_particles": {
+  "cereal": [
+   0,
+   360
+  ],
+  "milk": [
+   360,
+   1010
+  ],
+  "v_cereal_m3": 1.5079644737231006e-06,
+  "v_milk_m3": 2.8e-07,
+  "note": "log['particles'] = the cereal box's cereal (first in task.yaml) then the jug's milk"
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "bowl": {
+   "entity": "bowl",
+   "kind": "bowl",
+   "builder": "e6_bowl",
+   "catalog": "bowl",
+   "mass": 0.147,
+   "interior_profile": [
+    [
+     0.009,
+     0.037
+    ],
+    [
+     0.006,
+     0.043
+    ],
+    [
+     0.053,
+     0.0765
+    ]
+   ],
+   "rim_z": 0.053,
+   "V_rim": 0.0005258379457621451,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.0795,
+   "refs": [
+    "grasp catalog bowl"
+   ]
+  },
+  "cereal_box": {
+   "entity": "cereal_box",
+   "kind": "cereal_box",
+   "origin": [
+    0.2,
+    0.12,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "free": true,
+   "joint": "cereal_box_hinge",
+   "range": [
+    0.0,
+    2.181661564992912
+   ],
+   "closed_q": 0.0,
+   "stiffness": 0.0,
+   "springref": 0.0,
+   "hinge_pos_local": [
+    0.0,
+    0.04,
+    0.2995
+   ],
+   "hinge_axis_local": [
+    -1,
+    0,
+    0
+   ],
+   "regions": {},
+   "parts": [
+    "cereal_box_part",
+    "liner"
+   ],
+   "mass": 0.055,
+   "aabb": [
+    [
+     -0.0975,
+     -0.06,
+     0.0
+    ],
+    [
+     0.0975,
+     0.04,
+     0.3015
+    ]
+   ],
+   "opening_local": [
+    0.0,
+    0.0,
+    0.295
+   ],
+   "interior_local": [
+    [
+     -0.0955,
+     -0.038,
+     0.002
+    ],
+    [
+     0.0955,
+     0.038,
+     0.295
+    ]
+   ],
+   "builder": "e6_cereal_box",
+   "particles": {
+    "entity": "cereal",
+    "N": 360,
+    "radius": 0.006,
+    "mass_each": 0.000180956,
+    "v_bulk": 1.5079644737231006e-06,
+    "friction": 0.6,
+    "condim": 6
+   },
+   "settle": {
+    "vmax_end": 0.020326195717258768,
+    "ncon": 706,
+    "bed_top_local": 0.05086769696522522,
+    "v_bulk_box": 2.0914208031866926e-06
+   },
+   "refs": [
+    "a4_hinged called unchanged for the box",
+    "threaded_bottle (drink_water neck v3) called unchanged",
+    "corn flakes 28 g / cup (USDA, V)",
+    "a20_kibble contact parameters",
+    "grasp catalog bowl (YCB)"
+   ]
+  },
+  "liner": {
+   "entity": "liner",
+   "kind": "bag_top",
+   "parent": "cereal_box",
+   "joint": "liner_hinge",
+   "closed_q": 0.0,
+   "range": [
+    0.0,
+    2.181661564992912
+   ],
+   "hinge_pos_local": [
+    0.0,
+    0.035,
+    0.2965
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.189,
+    0.085
+   ],
+   "free_edge_local": [
+    0.0,
+    -0.05,
+    0.2965
+   ],
+   "lip": 0.008,
+   "note": "rigid stand-in for the liner's rolled top (text.md adaptation 1); extra/liner_q, + = open; hinged on the back wall, its free end with a down-turned lip folded over the front wall"
+  },
+  "jug": {
+   "entity": "jug",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.034,
+   "height": 0.22,
+   "shoulder_z": 0.17,
+   "mouth_z": 0.2183,
+   "mouth_radius": 0.0109,
+   "neck_radius": 0.0137,
+   "interior_profile": [
+    [
+     0.004,
+     0.0325
+    ],
+    [
+     0.17,
+     0.0325
+    ],
+    [
+     0.1781,
+     0.029908
+    ],
+    [
+     0.1886,
+     0.02062
+    ],
+    [
+     0.2,
+     0.0109
+    ],
+    [
+     0.2183,
+     0.0109
+    ]
+   ],
+   "V_interior": 0.000612930125,
+   "mass": 0.2,
+   "neck_version": 3,
+   "smooth_walls": true,
+   "aabb": [
+    [
+     -0.034,
+     -0.034,
+     0.0
+    ],
+    [
+     0.034,
+     0.034,
+     0.2183
+    ]
+   ],
+   "handle": {
+    "axis_x": 0.082,
+    "z": [
+     0.06,
+     0.165
+    ],
+    "r": 0.011,
+    "side": "+x"
+   },
+   "builder": "e6_milk_jug"
+  },
+  "jug_cap": {
+   "entity": "jug_cap",
+   "parent": "jug",
+   "R_cap": 0.0152,
+   "height": 0.016,
+   "h_seat": 0.204,
+   "h_free": 0.207467,
+   "phi_eng": 3.141593,
+   "pitch": 0.0069333,
+   "breakaway_torque": 0.12,
+   "running_torque": 0.06,
+   "mass": 0.003
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

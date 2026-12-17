@@ -1,0 +1,34 @@
+# Benchmark scenario ADL-023 (tasks/adl_library.csv row 23). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring (hoigenbench/sim/objects/a9_remote.py
+# a9_remote_bay: the case, the slide-off cover, the two old cells), the catalog entry aa_battery (catalog.yaml).
+id: remote_batteries
+adl_id: ADL-023
+title: Replace batteries in a TV remote
+status: implemented                 # draft | pending_physics | implemented
+version: 5     # v5 (2026-12-07, scene): the four AA cells get condim 6 (rolling friction on, opt-in a9_remote param cell_condim and grasp_object params.condim, as in pack_lunch_bag): at condim 4 a capsule cell tipped out onto the table rolled at a constant 8 cm/s off the table (measured), a real AA cell stops within a few cm. v4 (2026-12-04, scene): (a) the remote 6 cm nearer the person (on_table y 0.20 -> 0.14; the start pose is free); (b) the bay 6 mm longer at the tail (existing builder param bay_x [-0.075, -0.023] -> [-0.081, -0.023]: wells 52 -> 58 mm = cell + 7.5 mm, the room a real bay keeps for the - end's coil spring, which is not modelled; the cover grows with the bay, 56 -> 62 mm; the tail end wall 10 -> 4 mm), so a fingertip pressing one end of a cell down and toward that end tips its other end up (press probe: far end +14 mm vs +5 mm at v3); (c) episode 60 -> 90 s (the swap is long; rubric M3 band unchanged). v3 (2026-12-04, scene + rubric): (a) the old cells sit 0.9 mm below the cover's underside (bay floor 4 -> 3 mm, so cells and cradle rails sit 1 mm lower; at v2 the cells rested on the rails' inner corners with their tops 0.1 mm ABOVE the ledges, so the cover lay on the cells, measured), so the cover rides on its ledges as a real cover rides on its rails; (b) the lips run over the front 12 mm only (lip_len, opt-in a9_remote param): the cover slides ~15 mm and lifts off, rubric E1 also fires when the cover is slid past the lips and lifted >= 1 cm; the cover has 0.8 mm side play on 3 mm ledges / lips (cover_clear, ledge, lip params); (c) new_b lies + to the left, matched to well B (no in-hand 180 deg turn). v2 (2026-11-26, scene + numerics): episode.sim_dt 0.002 -> 0.001 (the 4 g cover launched on a fingertip touch at 2 ms; per-task sim_dt as trim_leaves v4) and the remote's opt-in slide_friction 0.35 on the cover + groove faces (was the template 1.0; basis corrected after a source audit: self-mated polystyrene 0.5 static clean/dry, Engineering ToolBox friction table, opened; ABS is a styrenic, so ABS on ABS ~0.5 static and ~0.35-0.5 sliding, deduced, no ABS-ABS measurement found; 0.35 is the low edge, 0.40 would be nearer the middle; the earlier plastic-on-steel rows of the support-friction table were the wrong pair). Rubric unchanged.
+posture: seated
+tags: [seated, bimanual, hold-and-act, slide, insert, orient, precision, rigid, adl-023]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 90, settle_s: 1.0, control_hz: 60, sim_dt: 0.001}   # v4: 90 s (was 60 = 1.33x the 45 s time band's full credit, rubric M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the remote face down in the middle (its back with the battery cover up), the battery end to the left; the two old
+    # cells are in its wells under the cover (built with the remote)
+    # v2: cover / groove sliding friction 0.35 (ABS on ABS: self-mated polystyrene 0.5 static ->
+    # ~0.35-0.5 sliding, deduced, low edge; see version comment; a9_remote.py slide_friction)
+    # v4: 6 cm nearer (y 0.20 -> 0.14), bay 6 mm longer at the tail (spring room, bay_x)
+    # v3: bay floor (and so the cells) 1 mm lower (floor 4 -> 3 mm), lips over the front 12 mm only (lip_len), 0.8 mm side play on 3 mm ledges / lips
+    - {name: remote, type: a9_remote_bay, on_table: [-0.02, 0.14], yaw_deg: 0, params: {bay_x: [-0.081, -0.023], slide_friction: 0.35, cell_condim: 6, floor: 0.003, lip_len: 0.012, cover_clear: 0.0008, ledge: 0.003, lip: 0.003}}
+    # two new AA cells lying on the table right of the remote; v3 (c): each lies the way its well wants it,
+    # new_a + to the right (well A), new_b + to the left (well B, yaw 180)
+    - {name: new_a, type: grasp_object, on_table: [0.17, 0.14], yaw_deg: 0, params: {catalog: aa_cell_a9, condim: 6}}
+    - {name: new_b, type: grasp_object, on_table: [0.17, 0.19], yaw_deg: 180, params: {catalog: aa_cell_a9, condim: 6}}

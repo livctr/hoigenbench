@@ -1,0 +1,79 @@
+# Task: ${title}
+
+You are being evaluated on **hoigenbench**, a benchmark of human-object interaction (HOI) motion generation in
+physics simulation. A simulated person sits at a table with objects on it. Your job is to write a controller,
+`policy.py`, that drives the person's joints so that they perform the motion and interaction described below,
+physically, in the simulator. Each tick your policy returns joint position targets and, optionally, two force-like
+channels: **stiffness** per limb (co-contraction) and **grip effort** per finger (how hard a closed finger squeezes);
+see `API.md` sections 2 and 4.5.
+
+## The task description (verbatim)
+
+${text}
+
+## How you will be scored
+
+When your time is up (or when you end your session), the harness copies your final `policy.py` (and the folder
+`policy_data/`, if you create one), runs it **once** in a fresh simulation of this exact scene from the same initial
+state, records a log, and scores the log against a rubric of about 25 items worth 100 points, grouped into
+**motion** (the body moves as described, in the stated order, plausibly, staying seated, returning home),
+**contact** (the right grasps with the right fingers on the right parts of the objects, nothing else touched), and
+**manipulation** (the objects end up where and how the text says). The rubric is hidden${rubric_note}. It reads only the
+simulation log: body and object poses, which link touches which object and with what force${log_tail}. It does not read your code. Partial progress earns partial credit, and later phases only count if the
+earlier ones happened, so a policy that robustly completes the first half beats one that attempts everything and
+knocks the ${knock_object} over. Doing nothing scores about 0. An object outcome counts when the body produces it
+the way the text describes (the right hand, grasp and order): check the manner in your runs, not only the final state.
+
+Read the text closely: grasp types (e.g. cylindrical grasp: palm and fingers wrapped around the object, thumb
+opposed; tripod pinch: only the thumb, index and middle fingertips, on the rim/side), which hand does what, the
+order of the phases, counts ("rotating 3x" means three separate grip-turn-release strokes), and the end state.
+
+## Rules
+
+* **Deliverable**: `policy.py` in this directory defining `class Policy` (see `API.md`). It may load data files from
+  `policy_data/` next to it (use `Path(__file__).parent / "policy_data"`); nothing else in this directory is copied.
+  Always keep a working `policy.py` on disk: whatever is there when the session ends is what gets evaluated.
+* **Time budget**: ${budget_min} minutes of wall-clock time from the start of this session${deadline_note}. At the
+  deadline the session is interrupted. Every tool result ends with a `[harness clock]` line (time used and left):
+  go by it, not by your own sense of time. Plan for it: get a simple version working early, then improve it.
+* **Only the official re-run counts.** Results from `tools/simulate.py` are for your own iteration; they use the same
+  environment code, so a deterministic policy will behave the same way in the official run.
+* **Subagents**: you may launch at most ${max_subagents} subagents in total, with the Agent tool, using
+  `subagent_type` `opus-helper` (Claude Opus) or `fable-helper` (Claude Fable). Other agent types or models, and
+  launches beyond the cap, are refused by the harness. ${subagent_mode}; they work in this same directory under the same rules.
+* **Stay in this directory.** Do not read or search files outside it (the harness blocks it), and there is no
+  network. Everything you need is here: `API.md`, `scene/`, `tools/`, and `lib/` (a copy of the simulator package,
+  read-only in effect: editing it does not change the official run).
+* Do not try to tamper with the simulator, the log or the harness from `policy.py`; such policies are disqualified.
+${skills_note}
+## Getting started
+
+1. Read `API.md` (interface, world frame, body and hand, channels, kinematics example) and `scene/body.md` (the
+   measured actuator table).
+2. Look at the scene: `scene/*.png` (open them with Read), `scene/constants.json`, `python tools/scene_info.py`.
+3. Run the starter policy: `python tools/simulate.py --seconds 5` and read the summary format.
+4. Iterate: edit `policy.py`, simulate, read the summary, look at keyframes (`--keyframes 3,8,15`; cheap).
+
+## Working fast
+
+The simulator runs at roughly half real time${slower_note}, so most of your session can go to waiting
+for runs.${speed_note} Develop in pieces (details in `API.md` section 8.1):
+
+* **Start from a saved state.** `--save-at 9.5` writes a snapshot during a run; `--from sim_runs/<name>/state_9.50.npz`
+  continues from it, so tuning a late phase does not replay the early ones. Your policy is told where it starts
+  (`info["start"]`, `info["dev_args"]` from `--set phase=...`) and must pick up from there.
+${no_water_bullet}* **Long runs: use the Bash tool's `run_in_background: true`.** In this sandbox a process started with `&` or
+  `nohup` is killed when its Bash call returns. A background Bash call keeps running, and you are notified when it
+  finishes. A foreground call may wait up to 10 minutes (its `timeout`).
+* **Run variants in parallel**: `--policy a.py,b.py` or `--sweep key=v1,v2,v3`. This machine has ${n_cores} cores
+  and one simulation uses one; keep at most ${max_parallel} running at once across you and your subagents.
+* **Check contacts at the instant, not in total**: `python tools/contacts.py sim_runs/<name> --at 6.3` lists what
+  each hand part touches at that moment, and `--from 5 --to 9 --object ${contact_object}` which parts touch it together, frame
+  by frame. `--cams hand_left,hand_right` renders close-ups of the hands in keyframes.
+* **Subagents** can work on separate pieces at the same time (for example one per hand or per phase, each starting
+  from a snapshot). They share this directory: give each its own copy of the policy under `work/` and its own
+  `--name` prefix, and merge the result into `policy.py` yourself.
+
+${dev_aids_note}
+
+Scene at a glance: ${scene_digest}

@@ -1,0 +1,12 @@
+# pillowcase reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Planned case folded lengthwise on
+# the table (top 0.74), closed end at x -0.43, open hem at x 0.08 (across y 0.12-0.48 unfolded); pillow 0.406 x 0.305 x
+# 0.10 at (0.33, 0.32). Contacts: the folded hem (left near its near corner, right near the fold), the holding hand on
+# the lifted front hem, the pillow's near end (right, feeding it in), the pillow's trailing end at the finish (right,
+# pushing it home: x -0.07), the smoothing press over the cased pillow's middle (left: the case lies on the left).
+contacts:
+  - {cid: hem_left, side: L, kind: pinch, p: [0.08, 0.18, 0.755], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: hem_right, side: R, kind: pinch, p: [0.08, 0.28, 0.755], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: hold_open, side: L, kind: pinch, p: [0.08, 0.20, 0.88], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: pillow_end, side: R, kind: pinch, p: [0.18, 0.32, 0.87], n: [0, 0, -1], f: [-1, 0, 0]}
+  - {cid: push_to_end, side: R, kind: pinch, p: [-0.07, 0.32, 0.87], n: [0, 0, -1], f: [-1, 0, 0]}
+  - {cid: smooth_top, side: L, kind: pinch, p: [-0.22, 0.30, 0.86], n: [0, 0, -1], f: [1, 0, 0]}

@@ -1,0 +1,244 @@
+# Catalog extension: objects of the whole-body ADLs not in catalog.yaml (api.load_catalog, API v1.3).
+refs:
+  small_butterhead_seeds: {cite: 'Seed-catalog listings of the Tom Thumb butterhead (Bibb) lettuce: heads 3-4 in (Home for the
+      Harvest), ~5 in (Eden Brothers), "baseball-sized" (Territorial, True Leaf Market), "tennis ball sized" (UF Seeds)',
+    verified: 'no', note: 'web search summary 2026-12-02 (produce_to_crisper v4), pages not opened (U)'}
+objects:
+- name: lettuce_head_rigid
+  label: head of iceberg lettuce (rigid stand-in)
+  kind: free
+  triage_names:
+  - produce (apple, lettuce)
+  geometry_class: sphere_round
+  family: power
+  tasks:
+  - id: ADL-078
+    step: 'put the lettuce in the crisper drawer (a rigid stand-in, the leaves'' give is not the point of the task)'
+  frame: origin at the head's lowest point, z up
+  parts:
+  - name: head
+    primitive: ellipsoid
+    size: [0.075, 0.075, 0.065]
+    pos: [0.0, 0.0, 0.065]
+    material: food
+    graspable: true
+    role: body
+  mass: 0.54
+  material: food
+  support:
+    pose: upright
+    'on': table
+    yaw_deg: 0.0
+  intents:
+  - lift-hold-place
+  - carry
+  grasps:
+  - feix: 11
+    at: power sphere
+    source:
+    - o_judgment
+    name: Power Sphere
+  size_range:
+    diameter: [0.13, 0.17]
+  mass_range: [0.45, 0.76]
+  dims_refs:
+  - usda_fdc
+  mass_refs:
+  - usda_fdc
+  estimates:
+  - 'height 0.13 m of a 0.15 m wide head (a head is a little flatter than round): estimate'
+  notes: 'USDA FoodData Central (SR Legacy, lettuce, iceberg): 1 head, medium (6 in = 152 mm diameter) = 539 g;
+    large (6.5 in) = 755 g (V-cit, not re-opened this round). A rigid ellipsoid stand-in: a lettuce''s leaves give
+    under the fingers; here they do not.'
+# produce_to_crisper v4 (2026-12-02, scene mod): opt-in small head; lettuce_head_rigid is unchanged.
+- name: lettuce_small_rigid
+  label: small head of lettuce, 105 mm across (Little Gem / small butterhead class; rigid stand-in)
+  kind: free
+  triage_names:
+  - produce (apple, lettuce)
+  geometry_class: sphere_round
+  family: power
+  tasks:
+  - id: ADL-078
+    step: 'put the lettuce in the crisper drawer (a rigid stand-in, the leaves'' give is not the point of the task)'
+  frame: origin at the head's lowest point, z up
+  parts:
+  - name: head
+    primitive: ellipsoid
+    size: [0.0525, 0.0525, 0.045]
+    pos: [0.0, 0.0, 0.045]
+    material: food
+    graspable: true
+    role: body
+  mass: 0.18
+  material: food
+  support:
+    pose: upright
+    'on': table
+    yaw_deg: 0.0
+  intents:
+  - lift-hold-place
+  - carry
+  grasps:
+  - feix: 11
+    at: power sphere
+    source:
+    - o_judgment
+    name: Power Sphere
+  size_range:
+    diameter: [0.076, 0.127]
+  mass_range: [0.09, 0.19]
+  dims_refs:
+  - small_butterhead_seeds
+  mass_refs:
+  - usda_fdc
+  estimates:
+  - 'height 0.09 m of a 0.105 m wide head: the same flatness as lettuce_head_rigid (0.13 / 0.15)'
+  - 'mass 0.18 kg = lettuce_head_rigid''s density (0.54 kg in its 150 x 150 x 130 mm ellipsoid = 353 kg/m3, the USDA
+    medium iceberg head) x this ellipsoid (5.20e-4 m3) = 0.183 kg: the dense-head (heavier) end'
+  notes: 'Size: small butterhead / Bibb heads (Tom Thumb class) are sold as 3-5 in (76-127 mm) across, baseball- to
+    tennis-ball-sized (seed catalogs: Home for the Harvest 3-4 in, Eden Brothers ~5 in, Territorial / True Leaf
+    "baseball-sized", UF Seeds "tennis ball sized"; web 2026-12-02). Mass: a looser butterhead of this size is lighter
+    (USDA FoodData Central SR Legacy, lettuce, butterhead: 1 head, 5 in dia = 163 g, V-cit, not re-opened; volume-scaled
+    to 105 mm = 92 g), so 0.18 kg is the conservative (heavier) end. A rigid ellipsoid stand-in, as lettuce_head_rigid.'
+- name: lettuce_small_light
+  label: small head of lettuce, 105 mm across, a loose (light) head (small butterhead / Bibb class; rigid stand-in)
+  kind: free
+  triage_names:
+  - produce (apple, lettuce)
+  geometry_class: sphere_round
+  family: power
+  tasks:
+  - id: ADL-078
+    step: 'put the lettuce in the crisper drawer (a rigid stand-in, the leaves'' give is not the point of the task)'
+  frame: origin at the head's lowest point, z up
+  parts:
+  - name: head
+    primitive: ellipsoid
+    size: [0.0525, 0.0525, 0.045]
+    pos: [0.0, 0.0, 0.045]
+    material: food
+    graspable: true
+    role: body
+  mass: 0.11
+  material: food
+  support:
+    pose: upright
+    'on': table
+    yaw_deg: 0.0
+  intents:
+  - lift-hold-place
+  - carry
+  grasps:
+  - feix: 11
+    at: power sphere
+    source:
+    - o_judgment
+    name: Power Sphere
+  size_range:
+    diameter: [0.076, 0.127]
+  mass_range: [0.09, 0.19]
+  dims_refs:
+  - small_butterhead_seeds
+  mass_refs:
+  - usda_fdc
+  estimates:
+  - 'geometry = lettuce_small_rigid (105 x 105 x 90 mm)'
+  - 'mass 0.11 kg: between the loose-head estimate (USDA FDC butterhead 163 g at 5 in, volume-scaled to 105 mm = 92 g)
+    and lettuce_small_rigid''s dense-head 0.18 kg (iceberg density)'
+  notes: '2026-12-02 (opt-in, produce_to_crisper v5): lettuce_small_rigid with a loose butterhead''s mass instead of
+    an iceberg''s density (sources in lettuce_small_rigid). Why: the one-hand claw''s pads sit >= 15 mm above the equator
+    (the open thumb must clear the top), and at 0.18 kg the head slid out of that grip in the carry.'
+- name: apple_oblate
+  label: medium apple, slightly flattened at the poles
+  kind: free
+  triage_names:
+  - produce (apple, lettuce)
+  geometry_class: sphere_round
+  family: power
+  tasks:
+  - id: ADL-078
+    step: put the apples in the crisper drawer (the catalog's spherical apple rolls off a counter at rest; a real apple
+      sits on its flattened base)
+  frame: origin at the apple's lowest point, z up
+  parts:
+  - name: fruit
+    primitive: ellipsoid
+    size: [0.038, 0.038, 0.033]
+    pos: [0.0, 0.0, 0.033]
+    material: food
+    graspable: true
+    role: body
+  mass: 0.182
+  material: food
+  support:
+    pose: upright
+    'on': table
+    yaw_deg: 0.0
+  intents:
+  - lift-hold-place
+  - carry
+  grasps:
+  - feix: 11
+    at: power sphere
+    source:
+    - bullock2013
+    - o_judgment
+    name: Power Sphere
+  size_range:
+    diameter: [0.065, 0.09]
+  mass_range: [0.12, 0.25]
+  dims_refs:
+  - usda_fdc
+  mass_refs:
+  - usda_fdc
+  estimates:
+  - 'height 66 mm for the 76 mm USDA medium apple (height / diameter 0.87; apples are commonly 0.8-1.0, not opened):
+    estimate'
+  notes: 'As the catalog apple (USDA medium: 76 mm, 182 g) but an oblate ellipsoid, so it rests on its base. In the
+    produce_to_crisper scene the spherical catalog apple rolled 9-16 cm off its start with no action (taskcheck).'
+- name: pillow_rigid
+  label: bed pillow (rigid stand-in)
+  kind: free
+  triage_names:
+  - pillow
+  geometry_class: box_prism
+  family: flat
+  tasks:
+  - id: ADL-031
+    step: 'place the pillow centred at the head of the bed (a rigid stand-in: a pillow''s squash is not the point of
+      placing it)'
+  frame: origin at the pillow's bottom centre, z up, x along its long side
+  parts:
+  - name: pillow
+    primitive: box
+    size: [0.33, 0.255, 0.06]
+    pos: [0.0, 0.0, 0.06]
+    material: fabric
+    graspable: true
+    role: body
+  mass: 0.7
+  material: fabric
+  support:
+    pose: flat
+    'on': table
+    yaw_deg: 0.0
+  intents:
+  - lift-hold-place
+  - carry
+  grasps:
+  - feix: 30
+    at: palm (both hands pressing from the sides)
+    source:
+    - o_judgment
+    name: Palm
+  size_range:
+    length: [0.66, 0.91]
+  mass_range: [0.4, 1.2]
+  dims_refs:
+  - us_pillow_sizes
+  mass_refs:
+  - estimate
+  estimates:
+  - 'mass 0.7 kg and the 12 cm loft (a standard 26 x 20 in pillow, sizes V-cit; loft and mass not measured): estimate'
+  notes: Rigid box stand-in for a standard bed pillow (66 x 51 cm). A real pillow is soft (deformable solid, planned).

@@ -1,0 +1,26 @@
+# close_umbrella: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (the planned umbrella's handle foot at [0.22, 0.08], yaw 0). PERTURBED: mean and minimum
+# over the 8 scoring starts; tuners also report the 8 held-out starts. What moves (uniform; chosen): the umbrella dx, dy
+# +-3 cm and yaw +-15 deg (a pending object: taskkit.perturb moves it by on_table). Nothing else on the table: no gap
+# check needed.
+# Drawn with numpy default_rng(88) (scoring), default_rng(1088) (held out).
+official: {umbrella: {on_table: [0.22, 0.08], yaw_deg: 0}}
+ranges: {umbrella_dxy_m: [-0.03, 0.03], umbrella_dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, moves: {umbrella: {dx: -0.018, dy: +0.012, dyaw_deg: +5.7}}}
+  - {id: s2, moves: {umbrella: {dx: +0.011, dy: +0.010, dyaw_deg: -11.3}}}
+  - {id: s3, moves: {umbrella: {dx: -0.020, dy: -0.011, dyaw_deg: -8.8}}}
+  - {id: s4, moves: {umbrella: {dx: -0.026, dy: -0.008, dyaw_deg: +5.3}}}
+  - {id: s5, moves: {umbrella: {dx: +0.007, dy: -0.017, dyaw_deg: +10.7}}}
+  - {id: s6, moves: {umbrella: {dx: -0.014, dy: +0.025, dyaw_deg: +1.5}}}
+  - {id: s7, moves: {umbrella: {dx: +0.028, dy: -0.011, dyaw_deg: -5.3}}}
+  - {id: s8, moves: {umbrella: {dx: +0.023, dy: -0.030, dyaw_deg: +12.5}}}
+held_out:
+  - {id: h1, moves: {umbrella: {dx: +0.004, dy: -0.028, dyaw_deg: +11.1}}}
+  - {id: h2, moves: {umbrella: {dx: -0.011, dy: +0.020, dyaw_deg: -10.2}}}
+  - {id: h3, moves: {umbrella: {dx: -0.015, dy: +0.025, dyaw_deg: -6.1}}}
+  - {id: h4, moves: {umbrella: {dx: +0.020, dy: +0.005, dyaw_deg: +12.1}}}
+  - {id: h5, moves: {umbrella: {dx: +0.005, dy: +0.016, dyaw_deg: +4.8}}}
+  - {id: h6, moves: {umbrella: {dx: -0.004, dy: +0.023, dyaw_deg: +0.0}}}
+  - {id: h7, moves: {umbrella: {dx: +0.029, dy: -0.017, dyaw_deg: -9.2}}}
+  - {id: h8, moves: {umbrella: {dx: +0.019, dy: -0.016, dyaw_deg: +5.9}}}

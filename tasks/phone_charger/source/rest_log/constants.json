@@ -1,0 +1,250 @@
+{
+ "task": "phone_charger",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "phone": {
+   "entity": "phone",
+   "kind": "phone_port",
+   "mass": 0.171,
+   "aabb": [
+    [
+     -0.0358,
+     -0.0738,
+     0.0
+    ],
+    [
+     0.0358,
+     0.0738,
+     0.0078
+    ]
+   ],
+   "length": 0.1476,
+   "width": 0.0716,
+   "height": 0.0078,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "port": {
+    "centre_local": [
+     0.0,
+     -0.0738,
+     0.0039
+    ],
+    "axis_local": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "width": 0.00945,
+    "height": 0.0036,
+    "depth": 0.0065,
+    "chamfer": 0.001,
+    "width_axis_local": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "plug_depth_full": 0.00665
+   },
+   "retention": {
+    "joints": [
+     "phone_leafp_slide",
+     "phone_leafn_slide"
+    ],
+    "preload_N": 6.0,
+    "k_N_per_m": 2000.0,
+    "theta_deg": 13.0,
+    "mu": 0.3,
+    "protrude_m": 0.0009,
+    "model": "two preloaded spring leaves (side walls) on object-internal slide joints; retention by contact friction",
+    "targets": "USB Type-C insertion 5-20 N, extraction 8-20 N [U]"
+   },
+   "refs": [
+    "Apple iPhone 15 Tech Specs (support.apple.com 111831) [V]",
+    "USB Type-C Cable and Connector Specification (receptacle 8.34 x 2.56 mm, plug 8.25 x 2.40 x 6.65 mm) [U]"
+   ]
+  },
+  "plug": {
+   "entity": "plug",
+   "kind": "usb_c_plug",
+   "mass": 0.006,
+   "pending": null,
+   "aabb": [
+    [
+     -0.0062,
+     -0.00325,
+     -0.02865
+    ],
+    [
+     0.0062,
+     0.00325,
+     0.0
+    ]
+   ],
+   "shell": [
+    0.00825,
+    0.0024,
+    0.00665
+   ],
+   "overmold": [
+    0.0124,
+    0.0065,
+    0.022
+   ],
+   "tip_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis_local": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "width_axis_local": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "cable": {
+    "flex": "cable",
+    "entity": "cable",
+    "nodes": 39,
+    "length_modelled": 0.75,
+    "diameter": 0.0035,
+    "mass": 0.015,
+    "far_end": [
+     0.35,
+     0.752,
+     0.74225
+    ],
+    "plug_vertex": 38,
+    "extra_key": "cable_verts",
+    "anchor_local": [
+     0.0,
+     0.0,
+     -0.0309
+    ],
+    "coupling": "equality connect plug_cordplug (molded-in cord, object-internal); vertex 0 pinned in the charger brick cable_brick (a free body on the table; the brick's own run to the wall outlet is not modelled)",
+    "brick": {
+     "body": "cable_brick",
+     "size": [
+      0.042,
+      0.042,
+      0.029
+     ],
+     "mass": 0.06,
+     "centre": [
+      0.35,
+      0.77525,
+      0.7545
+     ]
+    }
+   },
+   "extract_N": [
+    8.0,
+    20.0
+   ],
+   "insert_N": [
+    5.0,
+    20.0
+   ],
+   "built_by": "usb_c_cable (r7_usb_cable.py)",
+   "parts": [
+    "plug",
+    "cable"
+   ],
+   "shell_mu": 0.3
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

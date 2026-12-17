@@ -1,0 +1,231 @@
+{
+ "task": "split_pill",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "cutter": {
+   "entity": "cutter",
+   "kind": "pill_cutter",
+   "mass": 0.024999999999999998,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "parts": [
+    "cutter_lid"
+   ],
+   "size": [
+    0.075,
+    0.038,
+    0.023
+   ],
+   "base_top_z": 0.012,
+   "pocket": 0.005,
+   "lid": {
+    "entity": "cutter_lid",
+    "joint": "cutter_lid_hinge",
+    "axis_local": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "hinge_local": [
+     -0.034499999999999996,
+     0.0,
+     0.017
+    ],
+    "open_max": 1.9198621771937625,
+    "press_local_closed": [
+     0.033,
+     0.0,
+     0.023
+    ],
+    "lever_ratio": 1.7088607594936713
+   },
+   "blade": {
+    "x_local": 0.005,
+    "half_len_y": 0.01,
+    "thickness": 0.0006,
+    "below_lid": 0.001
+   },
+   "slot": {
+    "centre_local": [
+     0.005,
+     0.0,
+     0.012
+    ],
+    "axis_local": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "half_x": 0.003,
+    "half_y": 0.004,
+    "groove_w": 0.003,
+    "groove_d": 0.002,
+    "v_apex_local": [
+     0.01214177848998413,
+     0.0,
+     0.012
+    ]
+   },
+   "refs": [
+    "catalog pill_cutter: 75 x 38 x 24 mm, 25 g (estimates)",
+    "hinge damping / friction: estimates",
+    "blade 0.6 mm flat edge: chosen (contact resolution)"
+   ]
+  },
+  "pill": {
+   "entity": "pill",
+   "kind": "scored_tablet",
+   "mass": 0.000375,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "parts": [
+    "pill_b"
+   ],
+   "diameter": 0.0101,
+   "height": 0.0041,
+   "score_axis_local": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "score": {
+    "joint": "pill_score",
+    "depth": 0.00205,
+    "angle_deg": 60.0,
+    "apex_local": [
+     0.0,
+     0.0,
+     0.00205
+    ],
+    "F_divide_N": 46.2,
+    "law": {
+     "joint": "pill_score",
+     "key": "score",
+     "curve": [
+      [
+       0.0,
+       0.042
+      ],
+      [
+       0.05,
+       0.0
+      ],
+      [
+       1.05,
+       0.0
+      ]
+     ],
+     "k_e": 1.4000000000000001,
+     "break_x": 0.025,
+     "q0": 0.0,
+     "sign": 1.0,
+     "two_sided": true,
+     "peak": 0.042,
+     "refs": [
+      "Okada N et al. 2016 Chem Pharm Bull 64(8):1142-1148 Table 2: dividing strength 26.79 +- 2.26 N (8 mm, h 1.5 mm, theta 60 deg; V)",
+      "tau_peak calibrated on an offline rig"
+     ]
+    },
+    "armature": 1.5553961649305558e-05
+   },
+   "refs": [
+    "Okada N, Hayashi Y, Onuki Y, Miura T, Obata Y, Takayama K. Mechanical stress simulation of scored tablets based on the finite element method and experimental verification. Chem Pharm Bull 2016;64(8):1142-1148, Table 2 (V)",
+    "friction 0.4: estimate"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.00025,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

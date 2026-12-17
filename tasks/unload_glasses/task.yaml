@@ -1,0 +1,55 @@
+# Benchmark scenario ADL-056 (tasks/adl_library.csv row 56: "Unload clean glasses from the dishwasher"). Drafted
+# 2026-11-14. Sources: source/rubric.md, source/feasibility.md, the builders' docstrings
+# (hoigenbench/sim/objects/dishwasher.py; fixtures.py cabinet_door; grasp catalog drinking_glass).
+id: unload_glasses
+adl_id: ADL-056
+title: Unload clean glasses from the dishwasher
+status: implemented           # draft | pending_physics | implemented (2026-11-21)
+pending: "a standing deep reach (coordinated hip + knee + ankle squat / stoop to hand heights ~0.6 m about 0.3-0.4 m in
+  front of the toes) with the balance kept, which no skill does yet and which stance.FALL_DROP_M (0.15 m COM drop)
+  forbids below ~0.55 m; and a sideways reach to a rack beside the person. Scene, text and rubric are
+  written at the real heights; nothing is lowered. v4: the dishwasher is a double drawer unit and the
+  glasses are in its TOP drawer (rack floor 0.50 m, pulled out beside the person), so the deep squat and the sideways
+  reach to a rack under the counter are no longer needed; the note is kept for the v3 hinge-door scene."
+version: 8                    # v8 (2026-12-06): scene: glass2 on the peg next to glass1 (x -0.25 -> -0.16); rubric v7 fix: the counter (entity "table") counted in C5 / C6 beside table_tall. v7 (2026-12-06): scene + rubric: a countertop dishwasher (Danby DDW621WDB) on the counter in front of the person, door open 90 and rack out 0.30 at the start (openings unscored), cabinet on a tall unit as v6, glasses on alternate front pegs, stance (-0.20, -0.45). v6 (2026-12-04): scene + rubric: glasses may be stored rim down (inverted) in the cabinet (no turn-over needed), cabinet door started at 40 deg (was 60), drawer_q0 0.33 (was 0.45), glasses at the rack's front edge (y -0.218). v5 (2026-12-04): scene + rubric: dishwasher raised 12 in (NKBA) in a tall unit, drawer started out 0.45 m, 0.14 m tall glasses (catalog size_range), a 0.30 m cabinet on the tall unit started open 60 deg (hinge right), stance (-0.20, -0.40), counter as load_plate_dishwasher v6; the openings are not scored, the closings are. v4 (2026-12-03): scene (double drawer dishwasher, F&P DishDrawer, as load_plate_dishwasher v5; the glasses are in the top drawer; rubric door terms read the drawer; glass2 moved from the peg at x 0.48 to x 0.21). v3 (2026-11-25): scene (door bar finger gap 21 -> 27 mm, sourced; source/rubric.md). v2 2026-11-21: balance v2
+posture: standing
+tags: [standing, bimanual, hinge, slide, power-grasp, invert, place, whole-body, adl-056, pending_physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+body: {preset: v3, stance: standing, balance: v2}   # every standing task declares v2
+initial_pose: standing
+initial_pose_args: {feet_xy: [-0.20, -0.57]}   # v5 (was CHOICE UG-3 (-0.12, -0.30)): no pull, so no step-back; 8 cm left of the started-out drawer
+
+episode:
+  duration_s: 120            # v5: 90 -> 120 (a set-down-and-retake per glass); M3 still ramps 30 -> 60 s
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the middle of the counter's front edge, +y into the counter, +x to the
+# person's right. The dishwasher is under the counter to the person's right, the wall cabinet above the counter in
+# front-left of them.
+scene:
+  # v7 (2026-12-06): a COUNTERTOP dishwasher (Danby DDW621WDB, 6 place settings: 21.65 W x 19.69 D x
+  # 17.24 H in, interior ~19.6 x 17.7 x 11.6 in, spec sheet [V]) stands on the counter in front-left of the person, its
+  # drop-down door already open (90 deg) and its single rack pulled out 0.25 m onto it (openings not scored, as v5). To the
+  # person's right the counter ends at a tall unit (24 in deep, top 1.165 m as v5/v6; the built-in dishwasher is gone)
+  # carrying the wall cabinet as v6 (hinge right, started open).
+  furniture:
+    - {name: table, type: table, pos: [-0.35, 0.0, 0.0], params: {width: 0.9, depth: 0.6, height: 0.91, top_thickness: 0.04}}
+    - {name: table_tall, type: table, pos: [0.40, 0.0, 0.0], params: {width: 0.6, depth: 0.6, height: 1.165, top_thickness: 0.04}}
+  objects:
+    # door bar 27 mm finger gap (v3). Builder door style with opt-in racks / door_q0 / rack_q0 (v7). Sizes:
+    # width 0.55, depth 0.50, height 0.438 [V]; base (hinge) 0.04, door 0.36 x 0.04, 3 kg, rack 0.46 x 0.40 with 0.05 wire
+    # sides, its floor 0.09 above the base (clears the open door's inner face), travel 0.30 [E].
+    - {name: dw, type: dishwasher, pos: [-0.18, 0.10, 0.91], params: {width: 0.55, height: 0.438, depth: 0.50, kick: 0.04, door_h: 0.36, door_t: 0.04, door_mass: 3.0, door_bar_offset: 0.036, upper_z: 0.12, rack_w: 0.46, rack_d: 0.40, rack_h: 0.05, upper_travel: 0.30, racks: [upper], door_q0: 90, rack_q0: 0.30}}
+    - {name: cab, type: cabinet_door, pos: [0.25, 0.0, 1.175], params: {width: 0.30, height: 0.40, depth: 0.40, hinge_side: right, open_deg0: 40}}
+    # two clean glasses (0.14 m highball, catalog.d drinking_glass_tall) upside down over the rack's front pegs (row y 0.12
+    # behind the rack front: 0.05 + 0.04 + 0.12 - 0.25 = -0.04; the two rightmost-but-one / rightmost pegs: -0.07 / -0.25, one
+    # empty peg between; z = rack floor top 1.006 + 1 mm)
+    - {name: glass1, type: grasp_object, pos: [-0.07, -0.10, 1.037], quat: [0.0, 1.0, 0.0, 0.0], params: {catalog: drinking_glass_tall}}
+    - {name: glass2, type: grasp_object, pos: [-0.16, -0.10, 1.037], quat: [0.0, 1.0, 0.0, 0.0], params: {catalog: drinking_glass_tall}}

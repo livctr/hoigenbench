@@ -1,0 +1,32 @@
+# split_pill: the perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads the
+# `moves` form). 2026-11-14, PENDING_PHYSICS.
+#
+# The OFFICIAL score is the fixed start of task.yaml (cutter at [0.03, 0.22] yaw 0, pill at [0.10, 0.17] yaw 0; v3). Next to
+# it a run reports the PERTURBED score: the mean and the minimum over the 8 "scoring" starts below; whoever tunes on
+# them also reports the 8 "held_out" starts.
+# What moves (independently, uniform): the cutter dx, dy in [-2, +2] cm and yaw in [-15, +15] deg; the pill dx, dy in
+# [-3, +3] cm and yaw in [-30, +30] deg (the score's direction: a person turns the tablet while placing it). Ranges
+# chosen as tv_remote's ("on the table in front of you"); the cutter's range is smaller so the V-slot stays in the
+# class A/B reach of the official start (source/feasibility.md section 1). The furniture and the body never move. The
+# lists are fixed numbers drawn once with numpy default_rng(61) and default_rng(1061) (per start: cutter dx, dy, dyaw,
+# then pill dx, dy, dyaw), not seeds.
+official: {cutter: {on_table: [0.03, 0.14], yaw_deg: 20}, pill: {on_table: [0.12, 0.14], yaw_deg: 0}}  # v4: cutter 8 cm nearer and turned 20 deg, pill [0.12, 0.14] | v3: cutter +6 cm in x, pill -3 cm in y
+ranges: {cutter_dxy_m: [-0.02, 0.02], cutter_dyaw_deg: [-15, 15], pill_dxy_m: [-0.03, 0.03], pill_dyaw_deg: [-30, 30]}
+scoring:
+  - {id: s1, moves: {cutter: {dx: -0.005, dy: +0.011, dyaw_deg: +5.1}, pill: {dx: +0.013, dy: -0.004, dyaw_deg: +29.8}}}
+  - {id: s2, moves: {cutter: {dx: +0.020, dy: +0.018, dyaw_deg: -9.2}, pill: {dx: +0.011, dy: +0.010, dyaw_deg: +6.3}}}
+  - {id: s3, moves: {cutter: {dx: +0.003, dy: +0.006, dyaw_deg: -7.8}, pill: {dx: -0.002, dy: -0.025, dyaw_deg: +20.3}}}
+  - {id: s4, moves: {cutter: {dx: -0.019, dy: -0.019, dyaw_deg: +13.1}, pill: {dx: +0.028, dy: +0.022, dyaw_deg: +11.4}}}
+  - {id: s5, moves: {cutter: {dx: -0.014, dy: +0.016, dyaw_deg: +0.1}, pill: {dx: +0.012, dy: -0.029, dyaw_deg: -22.9}}}
+  - {id: s6, moves: {cutter: {dx: +0.008, dy: +0.018, dyaw_deg: -7.7}, pill: {dx: -0.018, dy: -0.014, dyaw_deg: +3.9}}}
+  - {id: s7, moves: {cutter: {dx: -0.013, dy: -0.017, dyaw_deg: +1.0}, pill: {dx: +0.008, dy: +0.000, dyaw_deg: +23.7}}}
+  - {id: s8, moves: {cutter: {dx: -0.009, dy: -0.001, dyaw_deg: +4.0}, pill: {dx: +0.021, dy: +0.029, dyaw_deg: +6.6}}}
+held_out:
+  - {id: h1, moves: {cutter: {dx: +0.005, dy: +0.002, dyaw_deg: -6.1}, pill: {dx: -0.015, dy: -0.019, dyaw_deg: +2.5}}}
+  - {id: h2, moves: {cutter: {dx: -0.004, dy: -0.012, dyaw_deg: -12.3}, pill: {dx: -0.026, dy: +0.015, dyaw_deg: +17.9}}}
+  - {id: h3, moves: {cutter: {dx: -0.000, dy: +0.015, dyaw_deg: +14.3}, pill: {dx: -0.025, dy: -0.027, dyaw_deg: -3.0}}}
+  - {id: h4, moves: {cutter: {dx: -0.004, dy: -0.017, dyaw_deg: -8.0}, pill: {dx: +0.002, dy: -0.005, dyaw_deg: -14.0}}}
+  - {id: h5, moves: {cutter: {dx: -0.008, dy: -0.007, dyaw_deg: -14.7}, pill: {dx: -0.018, dy: -0.012, dyaw_deg: +29.7}}}
+  - {id: h6, moves: {cutter: {dx: +0.009, dy: +0.005, dyaw_deg: -7.2}, pill: {dx: -0.008, dy: -0.027, dyaw_deg: -1.9}}}
+  - {id: h7, moves: {cutter: {dx: +0.014, dy: -0.013, dyaw_deg: -3.2}, pill: {dx: +0.011, dy: -0.011, dyaw_deg: +14.3}}}
+  - {id: h8, moves: {cutter: {dx: +0.003, dy: -0.019, dyaw_deg: -5.5}, pill: {dx: +0.011, dy: -0.007, dyaw_deg: -16.2}}}

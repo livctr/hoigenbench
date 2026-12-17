@@ -1,0 +1,601 @@
+{
+ "task": "slice_tomato",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "board": {
+   "entity": "board",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "cutting_board",
+   "mass": 1.0,
+   "material": "wood_finished",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "board",
+     "primitive": "box",
+     "size": [
+      0.19,
+      0.125,
+      0.0075
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0075
+     ],
+     "material": "wood_finished",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.19,
+     -0.125,
+     0.0
+    ],
+    [
+     0.19,
+     0.125,
+     0.015
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.38,
+     0.25,
+     0.015
+    ],
+    "largest": 0.38,
+    "smallest": 0.015,
+    "height": 0.015
+   }
+  },
+  "tomato": {
+   "entity": "tomato",
+   "kind": "grasp_object",
+   "builder": "f7_cuttable",
+   "catalog": "tomato_rigid",
+   "mass": 0.123,
+   "material": "food",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "catalog_parts": [
+    {
+     "name": "body",
+     "primitive": "ellipsoid",
+     "size": [
+      0.033,
+      0.033,
+      0.028
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.028
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.033,
+     -0.033,
+     0.0
+    ],
+    [
+     0.033,
+     0.033,
+     0.056
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.066,
+     0.066,
+     0.056
+    ],
+    "largest": 0.066,
+    "smallest": 0.056,
+    "height": 0.056
+   },
+   "parts": [
+    "tomato",
+    "tomato_s0",
+    "tomato_s1",
+    "tomato_s2",
+    "tomato_s3",
+    "tomato_s4",
+    "tomato_s5",
+    "tomato_s6",
+    "tomato_s7",
+    "tomato_s9",
+    "tomato_s10",
+    "tomato_s11",
+    "tomato_s12",
+    "tomato_s13",
+    "tomato_s14",
+    "tomato_s15"
+   ],
+   "fracture": {
+    "model": "bonded lattice, blade-pressure criterion (hoigenbench/sim/objects/_f7_fracture.py)",
+    "lattice_axis": [
+     1,
+     0,
+     0
+    ],
+    "n_cells": 16,
+    "pitch": 0.004125,
+    "cell_bodies": [
+     "tomato_s0",
+     "tomato_s1",
+     "tomato_s2",
+     "tomato_s3",
+     "tomato_s4",
+     "tomato_s5",
+     "tomato_s6",
+     "tomato_s7",
+     "tomato",
+     "tomato_s9",
+     "tomato_s10",
+     "tomato_s11",
+     "tomato_s12",
+     "tomato_s13",
+     "tomato_s14",
+     "tomato_s15"
+    ],
+    "cell_x": [
+     -0.0309375,
+     -0.026812500000000003,
+     -0.0226875,
+     -0.018562500000000003,
+     -0.0144375,
+     -0.0103125,
+     -0.0061875,
+     -0.0020625,
+     0.002062500000000002,
+     0.006187500000000002,
+     0.010312499999999999,
+     0.014437499999999999,
+     0.018562500000000003,
+     0.022687500000000003,
+     0.0268125,
+     0.0309375
+    ],
+    "interface_x": [
+     -0.028875,
+     -0.02475,
+     -0.020625,
+     -0.0165,
+     -0.012375,
+     -0.00825,
+     -0.004125,
+     0.0,
+     0.004125000000000004,
+     0.00825,
+     0.012374999999999997,
+     0.0165,
+     0.020625000000000004,
+     0.02475,
+     0.028874999999999998
+    ],
+    "centre": [
+     0.0,
+     0.0,
+     0.026398653164297774
+    ],
+    "n_ligaments": [
+     27,
+     51,
+     75,
+     87,
+     99,
+     111,
+     115,
+     115,
+     115,
+     111,
+     99,
+     87,
+     75,
+     51,
+     27
+    ],
+    "lig_pitch": 0.005,
+    "sigma_skin_Pa": 500000.0,
+    "sigma_flesh_Pa": 180000.0,
+    "kappa_N_m3": 5000000.0,
+    "blades": [
+     {
+      "body": "knife",
+      "geoms": [
+       "knife_blade"
+      ],
+      "edge_width": 0.0001
+     }
+    ],
+    "log_keys": [
+     "tomato_cut_intact",
+     "tomato_cut_sep",
+     "tomato_cut_p",
+     "tomato_cut_F",
+     "tomato_cut_if0",
+     "tomato_cut_if1",
+     "tomato_cut_if2",
+     "tomato_cut_if3",
+     "tomato_cut_if4",
+     "tomato_cut_if5",
+     "tomato_cut_if6",
+     "tomato_cut_if7",
+     "tomato_cut_if8",
+     "tomato_cut_if9",
+     "tomato_cut_if10",
+     "tomato_cut_if11",
+     "tomato_cut_if12",
+     "tomato_cut_if13",
+     "tomato_cut_if14"
+    ],
+    "labels": {
+     "sigma_skin": "sourced: Li 2012 exocarp tension failure 0.421-0.582 MPa",
+     "sigma_flesh": "sourced: Li 2012 mesocarp compression failure 0.122-0.229 MPa",
+     "edge_width": "chosen: used household edge (McCarthy 2007: force ~ edge radius)",
+     "kappa": "chosen (numerical bond stiffness; not in the criterion)",
+     "pitch": "chosen",
+     "friction": "chosen (no sourced value found)"
+    }
+   }
+  },
+  "knife": {
+   "entity": "knife",
+   "kind": "grasp_object",
+   "builder": "f7_blade_tool",
+   "catalog": "chefs_knife_8in",
+   "mass": 0.165,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "on_side",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "settles ~18 deg tilted on the handle and the blade edge (rest_check.py); ADL-049 starts it in a knife block, blade down (support.on holder)"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "capsule",
+     "size": [
+      0.011,
+      0.059
+     ],
+     "pos": [
+      -0.07,
+      0.0,
+      0.011
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "blade",
+     "primitive": "box",
+     "size": [
+      0.1,
+      0.0225,
+      0.001
+     ],
+     "pos": [
+      0.1,
+      -0.01,
+      0.011
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "blade"
+    }
+   ],
+   "aabb": [
+    [
+     -0.14,
+     -0.0325,
+     -1.5612511283791264e-17
+    ],
+    [
+     0.2,
+     0.012499999999999999,
+     0.022000000000000013
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.34,
+     0.045,
+     0.022000000000000026
+    ],
+    "largest": 0.34,
+    "smallest": 0.022000000000000026,
+    "height": 0.022000000000000026
+   },
+   "blade": {
+    "geoms": [
+     "knife_blade"
+    ],
+    "p0": [
+     0.0,
+     -0.0325,
+     0.011
+    ],
+    "p1": [
+     0.2,
+     -0.0325,
+     0.011
+    ],
+    "cut_dir": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "spine": 0.002,
+    "height": 0.045,
+    "half_angle_deg": 1.2730300200567113,
+    "friction": 0.3,
+    "friction_label": "chosen: wet fruit flesh on steel (no sourced value found)",
+    "note": "full flat grind wedge (convex mesh) in place of the catalog's flat box; builder f7_blade_tool"
+   }
+  },
+  "krest": {
+   "entity": "krest",
+   "kind": "knife_rest",
+   "origin": [
+    0.3208,
+    0.0903,
+    0.7735
+   ],
+   "quat": [
+    0.48696,
+    0.22707,
+    0.35643,
+    0.76437
+   ],
+   "regions": {},
+   "parts_local": [
+    {
+     "name": "base",
+     "type": "box",
+     "size": [
+      0.1015,
+      0.04,
+      0.035
+     ],
+     "pos": [
+      0.1135,
+      -0.003,
+      0.035
+     ]
+    },
+    {
+     "name": "cover",
+     "type": "box",
+     "size": [
+      0.0425,
+      0.04,
+      0.004
+     ],
+     "pos": [
+      0.1725,
+      -0.003,
+      0.081
+     ]
+    },
+    {
+     "name": "wall_a",
+     "type": "box",
+     "size": [
+      0.0425,
+      0.0035,
+      0.0035
+     ],
+     "pos": [
+      0.1725,
+      0.0335,
+      0.0735
+     ]
+    },
+    {
+     "name": "wall_b",
+     "type": "box",
+     "size": [
+      0.0425,
+      0.0035,
+      0.0035
+     ],
+     "pos": [
+      0.1725,
+      -0.0395,
+      0.0735
+     ]
+    },
+    {
+     "name": "fence",
+     "type": "box",
+     "size": [
+      0.1015,
+      0.0035,
+      0.0045
+     ],
+     "pos": [
+      0.1135,
+      -0.0395,
+      0.0745
+     ]
+    },
+    {
+     "name": "rail",
+     "type": "box",
+     "size": [
+      0.1015,
+      0.0035,
+      0.0045
+     ],
+     "pos": [
+      0.1135,
+      0.0175,
+      0.0745
+     ]
+    }
+   ],
+   "parts": []
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

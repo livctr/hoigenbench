@@ -1,0 +1,32 @@
+# sweep_crumbs reach contacts (layout v3, 2026-11-15). Crumbs on the table at x 0.135..0.335,
+# y 0.185..0.305. Brush (bristles down) at (0.47, 0.22), yaw -90: its in-line handle runs from y 0.135 to 0.005 at
+# z ~0.79 (grip point 0.15 m from the block's centre). Dustpan flat at (0.0, 0.245), yaw 90: lip at x 0.08 (toward the
+# crumbs), handle from x -0.08 to -0.20 at z ~0.775. Sweeping: the brush turned 30 deg from its rest yaw (handle toward
+# the right-front, as people angle a hand brush), its block centre from x 0.395 to x 0.018 (so the block's near end
+# reaches the lip) on rows y 0.215 / 0.245 / 0.275; the grip point is 0.15 m along the handle, (+0.075, -0.13) from
+# the block's centre. Trash bin (2 cm walls) on the floor at x -0.65..-0.35, y -0.40..-0.10, rim 0.45 m. Layout v1
+# (crumbs at x -0.15..0.15, handle toward the person) put the stroke end at the table's front edge left of the
+# midline: class D (reach probe); v2 / v3 were probed the same way.
+boxes:
+  - {name: trash, lo: [-0.65, -0.40, 0.0], hi: [-0.35, -0.10, 0.45]}
+contacts:
+  - {cid: brush_handle_rest, side: R, kind: power, p: [0.47, 0.07, 0.792], n: [0, 0, -1], t: [0, 1, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: pan_handle_rest, side: L, kind: power, p: [-0.14, 0.245, 0.775], n: [0, 0, -1], t: [1, 0, 0], r: 0.011,
+     free: [-60, -30, 0, 30, 60], note: "the left hand holds the pan on the table while the right sweeps"}
+  - {cid: sweep_start_front, side: R, kind: power, p: [0.47, 0.085, 0.79], n: [0, 0, -1], t: [-0.5, 0.866, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60], note: "front row, block centre at (0.395, 0.215)"}
+  - {cid: sweep_start, side: R, kind: power, p: [0.47, 0.115, 0.79], n: [0, 0, -1], t: [-0.5, 0.866, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60], note: "middle row, block centre at (0.395, 0.245)"}
+  - {cid: sweep_start_back, side: R, kind: power, p: [0.47, 0.145, 0.79], n: [0, 0, -1], t: [-0.5, 0.866, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60], note: "back row"}
+  - {cid: sweep_end_front, side: R, kind: power, p: [0.093, 0.085, 0.79], n: [0, 0, -1], t: [-0.5, 0.866, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60], note: "front row, the block near end at the pan lip (block centre (0.018, 0.215))"}
+  - {cid: sweep_end, side: R, kind: power, p: [0.093, 0.115, 0.79], n: [0, 0, -1], t: [-0.5, 0.866, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60], note: "middle row"}
+  - {cid: sweep_end_back, side: R, kind: power, p: [0.093, 0.145, 0.79], n: [0, 0, -1], t: [-0.5, 0.866, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60], note: "back row"}
+  - {cid: pan_over_trash_A, side: L, kind: power, p: [-0.55, -0.12, 0.66], n: [0, 0, -1], t: [0, -1, 0], r: 0.011,
+     free: [-60, -30, 0, 30, 60], touch: [trash], note: "handle toward the person, the pan's lip over the bin's middle"}
+  - {cid: pan_over_trash_B, side: L, kind: power, p: [-0.62, -0.25, 0.66], n: [0, 0, -1], t: [1, 0, 0], r: 0.011,
+     free: [-60, -30, 0, 30, 60], touch: [trash], decided: "optional: the handle pointing left (as on the table); A is the required variant"}

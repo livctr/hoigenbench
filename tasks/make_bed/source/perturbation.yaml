@@ -1,0 +1,27 @@
+# make_bed (pending_physics): the perturbation protocol, 2026-11-14. Applied by perturb.py.
+# What moves: the pillow's start (on the mattress at the head, off-centre and askew): dx, dy in [-5, +5] cm, yaw in
+# [-20, +20] deg (chosen). The planned comforter's bunched start will vary with the cloth builder's seed (planned).
+# numpy default_rng(31) / default_rng(1031).
+# AUTHORING s.14 hole 6: the pillow's corner went 38 / 24 mm into the headboard at s3 / h4. The official
+# start moved 5 cm footward (y 1.57) and every start's corner gap to the headboard face (y 2.03) computed (box 0.66 x
+# 0.51 m); starts with a gap < 5 mm (none) redrawn with default_rng(3031), same ranges.
+official: {pillow: {pos: [0.30, 1.57, 0.60], yaw_deg: 20}}
+ranges: {dx_m: [-0.05, 0.05], dy_m: [-0.05, 0.05], dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {pillow: {dx: +0.032, dy: -0.018, dyaw_deg: +11.4}}}
+  - {id: s2, moves: {pillow: {dx: -0.041, dy: +0.007, dyaw_deg: -6.2}}}
+  - {id: s3, moves: {pillow: {dx: +0.012, dy: +0.044, dyaw_deg: +17.9}}}
+  - {id: s4, moves: {pillow: {dx: -0.006, dy: -0.033, dyaw_deg: -15.3}}}
+  - {id: s5, moves: {pillow: {dx: +0.047, dy: +0.021, dyaw_deg: +2.8}}}
+  - {id: s6, moves: {pillow: {dx: -0.027, dy: -0.049, dyaw_deg: -19.1}}}
+  - {id: s7, moves: {pillow: {dx: +0.019, dy: +0.013, dyaw_deg: +8.6}}}
+  - {id: s8, moves: {pillow: {dx: -0.038, dy: +0.036, dyaw_deg: -1.7}}}
+held_out:
+  - {id: h1, moves: {pillow: {dx: +0.024, dy: +0.039, dyaw_deg: -12.0}}}
+  - {id: h2, moves: {pillow: {dx: -0.015, dy: -0.022, dyaw_deg: +14.6}}}
+  - {id: h3, moves: {pillow: {dx: +0.043, dy: -0.008, dyaw_deg: -4.4}}}
+  - {id: h4, moves: {pillow: {dx: -0.049, dy: +0.027, dyaw_deg: +19.5}}}
+  - {id: h5, moves: {pillow: {dx: +0.006, dy: +0.048, dyaw_deg: -17.2}}}
+  - {id: h6, moves: {pillow: {dx: -0.031, dy: -0.041, dyaw_deg: +5.9}}}
+  - {id: h7, moves: {pillow: {dx: +0.036, dy: +0.002, dyaw_deg: +0.7}}}
+  - {id: h8, moves: {pillow: {dx: -0.002, dy: -0.016, dyaw_deg: -9.8}}}

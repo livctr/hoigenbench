@@ -1,0 +1,106 @@
+{
+  "subject_id": "c011",
+  "who": {
+    "location": "India",
+    "iso3": "IND",
+    "region": "South Asia",
+    "super_region": "South Asia"
+  },
+  "targets": {
+    "sex": "male",
+    "age": 33.889,
+    "height_cm": 177.925,
+    "weight_kg": 80.483,
+    "bmi": 25.423,
+    "young_height_cm": 177.925,
+    "hand_length_cm": 19.645,
+    "hand_breadth_cm": 9.068,
+    "palm_length_cm": 11.851
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 0.0,
+      "age": 0.79072,
+      "muscle": 0.28605,
+      "weight": 0.67748,
+      "height": 0.37794,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.08415,
+      "r-hand-fingers-length-incr": 0.08415,
+      "l-hand-scale-incr": -0.08025,
+      "r-hand-scale-incr": -0.08025
+    }
+  },
+  "achieved": {
+    "stature_cm": 177.925,
+    "shape_mass_kg": 80.483,
+    "model_mass_kg": 80.483,
+    "density_kg_m3": 980.0,
+    "waist_cm": 95.209,
+    "humerus_cm": 27.71,
+    "femur_cm": 42.467,
+    "hand_length_cm": 19.645,
+    "hand_breadth_cm": 9.068
+  },
+  "appearance": {
+    "skin_tone": 7,
+    "hair": "short04",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "namuhekam_male_polo_shirt",
+        "colour": "white"
+      },
+      {
+        "item": "mindfront_male_trousers_2",
+        "colour": "navy"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 7,
+    "hair": "short04",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "elvs_crude_t-shirt_male",
+        "colour": "olive"
+      },
+      {
+        "item": "punkduck_male_classic_jeans",
+        "colour": null
+      },
+      {
+        "item": "shoes05",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

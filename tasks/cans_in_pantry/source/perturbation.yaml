@@ -1,0 +1,34 @@
+# cans_in_pantry: the perturbation protocol (docs/AUTHORING.md section 10). DRAFT (2026-11-14).
+# Applied by tasks/cans_in_pantry/perturb.py: overrides(start_id) -> task overrides (env overrides["scene"]).
+#
+# The OFFICIAL score is the fixed start of task.yaml; the PERTURBED score is the mean (and minimum) over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: the tote with its three cans as ONE group (the bag set down on the table), dx, dy in [-3, +3] cm and yaw
+# in [-15, +15] deg about the tote's centre (chosen: a bag put down beside the pantry lands within a few cm and turned a
+# little; +-15 deg keeps the tote clear of the cabinet and the table edge). The cans turn with the tote (their labels
+# too). The pantry cabinet (the fixed mechanism), the furniture and the body never move.
+# Fixed numbers drawn once with numpy default_rng(76) (scoring) and default_rng(1076) (held out): per start
+# dx, dy = uniform(-0.03, 0.03, 2), then dyaw = uniform(-15, 15); not seeds.
+official: {tote: {on_table: [0.24, 0.18], yaw_deg: 0}}
+group: {bag: [tote, can_a, can_b, can_c]}
+pivot: tote
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, moves: {bag: {dx: +0.018, dy: +0.029, dyaw_deg: +5.5}}}
+  - {id: s2, moves: {bag: {dx: +0.013, dy: -0.025, dyaw_deg: -5.7}}}
+  - {id: s3, moves: {bag: {dx: +0.004, dy: +0.028, dyaw_deg: -8.3}}}
+  - {id: s4, moves: {bag: {dx: -0.009, dy: -0.019, dyaw_deg: -13.3}}}
+  - {id: s5, moves: {bag: {dx: -0.011, dy: -0.013, dyaw_deg: -5.6}}}
+  - {id: s6, moves: {bag: {dx: -0.030, dy: -0.028, dyaw_deg: -8.2}}}
+  - {id: s7, moves: {bag: {dx: +0.022, dy: +0.025, dyaw_deg: +7.2}}}
+  - {id: s8, moves: {bag: {dx: +0.023, dy: -0.006, dyaw_deg: +12.2}}}
+held_out:
+  - {id: h1, moves: {bag: {dx: -0.008, dy: -0.017, dyaw_deg: +10.3}}}
+  - {id: h2, moves: {bag: {dx: +0.001, dy: +0.013, dyaw_deg: +6.2}}}
+  - {id: h3, moves: {bag: {dx: -0.007, dy: +0.001, dyaw_deg: -5.7}}}
+  - {id: h4, moves: {bag: {dx: -0.001, dy: -0.019, dyaw_deg: +7.3}}}
+  - {id: h5, moves: {bag: {dx: +0.008, dy: +0.022, dyaw_deg: -11.9}}}
+  - {id: h6, moves: {bag: {dx: +0.009, dy: -0.025, dyaw_deg: +13.5}}}
+  - {id: h7, moves: {bag: {dx: +0.009, dy: +0.023, dyaw_deg: +10.6}}}
+  - {id: h8, moves: {bag: {dx: -0.006, dy: +0.017, dyaw_deg: -7.1}}}

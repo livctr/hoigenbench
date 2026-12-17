@@ -1,0 +1,94 @@
+# set_place_setting: contacts the text implies. Same contacts as the authoring reach check
+# (place_setting); its classes are in source/feasibility.md section 1. Alternatives: the best member is required,
+# the others required: false. taskcheck classifies them (hoigenbench/taskkit/reach.py).
+contacts:
+- cid: napkin_pick
+  side: R
+  kind: pinch
+  p: [0.243, 0.19, 0.77]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  note: near-left corner of the folded napkin lying on the far part of the plate (6 mm slab, 30 mm up)
+- cid: napkin_place_R
+  side: R
+  kind: pinch
+  p: [-0.185, 0.07, 0.75]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  note: napkin set down left of the plate spot, held at its near end
+- cid: napkin_place_L
+  side: L
+  kind: pinch
+  p: [-0.185, 0.07, 0.75]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  required: false
+  note: 'alternative to napkin_place_R (authoring reach: A)'
+- cid: fork_pick
+  side: R
+  kind: pinch
+  p: [0.32, 0.14, 0.77]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  note: fork handle lying across the plate's near part (tines right)
+- cid: fork_place_R
+  side: R
+  kind: pinch
+  p: [-0.185, 0.1, 0.756]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  note: fork handle on the napkin, fork pointing away
+- cid: fork_place_L
+  side: L
+  kind: pinch
+  p: [-0.185, 0.1, 0.756]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  required: false
+  note: 'alternative to fork_place_R (authoring reach: A)'
+- cid: knife_pick
+  side: R
+  kind: pinch
+  p: [0.31, 0.1, 0.768]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+- cid: knife_place
+  side: R
+  kind: pinch
+  p: [0.165, 0.1, 0.748]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  note: knife handle right of the plate spot, knife pointing away
+- cid: plate_pick_rim
+  side: R
+  kind: pinch
+  p: [0.37, 0.045, 0.761]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  note: lateral pinch of the plate's near rim (thumb on top)
+- cid: plate_pick_side
+  side: R
+  kind: pinch
+  p: [0.25, 0.17, 0.761]
+  n: [1.0, 0.0, 0.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-60, -30, 0, 30, 60]
+  required: false
+  note: 'alternative: the rim''s left side, palm facing right'
+- cid: plate_place_rim
+  side: R
+  kind: pinch
+  p: [0.0, 0.05, 0.761]
+  n: [0.0, 0.0, -1.0]
+  f: [0.0, 1.0, 0.0]
+  free: [-45, 0, 45]
+  note: plate centred on the mat, held at its near rim

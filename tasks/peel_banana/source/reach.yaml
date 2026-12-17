@@ -1,0 +1,13 @@
+# peel_banana reach declarations (hoigenbench/taskkit/reach.py; hgb taskcheck runs them for seated tasks).
+# Banana lying at [-0.16, 0.12] along x (v5; axis z 0.76, the cup end at x -0.255, the stem end at x -0.058); plate at
+# [0.12, 0.30]. Every contact the text implies: the wrap that takes the banana (left, around its lower half), the
+# banana held upright at ~[-0.08, 0.16, 0.90] (left power grip on the lower half), the stem pinch above it and a tab
+# pinch (right, fingers down), the flesh set on the plate (right pinch), the peel set beside the plate (left).
+contacts:
+  - {cid: take_banana, side: L, kind: power, p: [-0.21, 0.12, 0.76], n: [0, 0, -1], t: [1, 0, 0], r: 0.02}
+  - {cid: hold_upright, side: L, kind: power, p: [-0.08, 0.16, 0.86], n: [1, 0, 0], t: [0, 0, 1], r: 0.02}
+  - {cid: pinch_stem, side: R, kind: pinch, p: [-0.08, 0.16, 1.00], n: [0, 1, 0], f: [0, 0, -1],
+     decided: "class C at this declared point on the body as of 2026-11-26 (was B at authoring; same result on task v1, so not caused by v2). Accepted: the stem pinch + snap is done in sim at the plan's own hold point (a run reaching E1-E4, 39.62; hold point [0.02, 0.18, 0.93])"}
+  - {cid: pinch_tab, side: R, kind: pinch, p: [-0.06, 0.16, 0.97], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: flesh_on_plate, side: R, kind: pinch, p: [0.12, 0.30, 0.80], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: peel_beside, side: L, kind: power, p: [-0.06, 0.30, 0.78], n: [0, 0, -1], t: [1, 0, 0], r: 0.02}

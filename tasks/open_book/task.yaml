@@ -1,0 +1,41 @@
+# Benchmark scenario ADL-029 (tasks/adl_library.csv row 29): "Open a book to the bookmarked page". Drafted 2026-11-14.
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md, the builders'
+# docstrings (hoigenbench/sim/objects/a4_book.py: book, bookmark) for every scene number.
+id: open_book
+adl_id: ADL-029
+title: Open a book to the bookmarked page
+status: implemented                 # draft | pending_physics | implemented
+version: 2                    # v2 (2026-12-06): rigid page-clip bookmark
+posture: seated
+tags: [seated, bimanual-optional, deformable, pages, pinch, hinge, adl-029]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+# drink_water's subject, body, chair and table (the coffee table stand-in of tv_remote, rubric.md assumption 10 there):
+# the stock SMPL-X v1.1 neutral at betas 0 (a healthy adult), body v3, seat 0.40 m, table 0.74 m.
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 30, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x the ~8-12 s estimate (rubric.md M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A 6 x 9 in hardcover (~400 pages, 0.67 kg) lying closed, front cover up, spine on the person's left, head away from
+    # the person. Centre 3 cm right of the midline, 24 cm onto the table: the closed book spans x -0.05..0.11,
+    # y 0.12..0.36; opened, its left half reaches x -0.21 (both halves inside both hands' seated reach: feasibility.md).
+    - name: book
+      type: a4_book
+      on_table: [0.03, 0.18]          # v2: 6 cm nearer (was 0.24; a reader draws the book in, tv_remote 0.17)
+      yaw_deg: 0
+      params: {bookmark_after: 5, bookmark_thickness: 0.001, clip_upper_t: 0.001}   # the clip straddles leaf group 5 of 8 (pages 201-250); its 1 mm legs leave a gap under and over it
+    # The bookmark (a 51 x 152 mm card) lies across the page under group 5 and sticks out 35 mm past the fore-edge
+    # (the book's right edge), 3 cm toward the head from the page's middle. Placed by the book's own layout.
+    - name: bookmark
+      type: a4_bookmark
+      pos: [0.03, 0.18, 0.74]
+      params: {book: {bookmark_after: 5, bookmark_thickness: 0.001, clip_upper_t: 0.001}, book_pos: [0.03, 0.18, 0.74], book_yaw_deg: 0, y_centre: 0.0,
+               clip: {leg_t: 0.001, leg_len: 0.030, tab_w: 0.025, protrude: 0.030, tab_h: 0.010, mass: 0.008}}

@@ -1,0 +1,40 @@
+# peel_carrot: the perturbation protocol (tv_remote pattern). Applied by tasks/peel_carrot/perturb.py.
+# 2026-11-14, DRAFT.
+#
+# The OFFICIAL score is the fixed start of task.yaml:
+#   - the board at [0.02, 0.24];
+#   - the carrot centred at [0.0, 0.24] pointing away (yaw 90 deg);
+#   - the peeler at [0.42, 0.20], yaw 180 deg (moved from 0.39, 2026-11-14: h1 / h6 put its
+#     blade tip on the board's edge: 2 cm gap officially, 3 + 3 cm of ranges; now 5 cm gap and 2 + 2 cm in x).
+# The PERTURBED score is the mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for whoever
+# tunes on them.
+#
+# What moves (independently, uniform):
+#   - the board with the carrot on it: dx in [-2, +2] cm, dy in [-3, +3] cm;
+#   - the carrot's yaw on the board: [-15, +15] deg;
+#   - the peeler: dx in [-2, +2] cm, dy in [-3, +3] cm and yaw [-20, +20] deg (the worst case keeps 1 cm between the
+#     blade tip and the board).
+# The ranges are chosen, as tv_remote's: the starts stay in the A / B reach of the official start
+# (reach check). The furniture and the body never move. The numbers are fixed
+# (drawn once with numpy default_rng(50) and default_rng(1050); the board and peeler dx values were then scaled by 2/3
+# to the narrower x ranges).
+official: {board_on_table: [0.02, 0.24], carrot_xy: [0.0, 0.24], carrot_yaw_deg: 90.0, peeler_on_table: [0.42, 0.20], peeler_yaw_deg: 180}
+ranges: {board_dx_m: [-0.02, 0.02], board_dy_m: [-0.03, 0.03], carrot_dyaw_deg: [-15, 15], peeler_dx_m: [-0.02, 0.02], peeler_dy_m: [-0.03, 0.03], peeler_dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, board_dx: +0.011, board_dy: +0.020, carrot_dyaw_deg: +1.4, peeler_dx: +0.019, peeler_dy: -0.016, peeler_dyaw_deg: +5.9}
+  - {id: s2, board_dx: -0.017, board_dy: +0.003, carrot_dyaw_deg: -2.9, peeler_dx: -0.009, peeler_dy: +0.029, peeler_dyaw_deg: -4.1}
+  - {id: s3, board_dx: -0.007, board_dy: -0.022, carrot_dyaw_deg: -11.7, peeler_dx: +0.019, peeler_dy: +0.005, peeler_dyaw_deg: +15.7}
+  - {id: s4, board_dx: -0.019, board_dy: +0.006, carrot_dyaw_deg: -2.4, peeler_dx: -0.005, peeler_dy: +0.012, peeler_dyaw_deg: -17.5}
+  - {id: s5, board_dx: -0.011, board_dy: -0.015, carrot_dyaw_deg: -1.5, peeler_dx: -0.007, peeler_dy: +0.016, peeler_dyaw_deg: -1.1}
+  - {id: s6, board_dx: +0.011, board_dy: -0.023, carrot_dyaw_deg: +2.4, peeler_dx: +0.008, peeler_dy: +0.011, peeler_dyaw_deg: -18.5}
+  - {id: s7, board_dx: -0.013, board_dy: +0.007, carrot_dyaw_deg: -6.9, peeler_dx: -0.002, peeler_dy: +0.024, peeler_dyaw_deg: +14.5}
+  - {id: s8, board_dx: -0.020, board_dy: +0.001, carrot_dyaw_deg: +12.9, peeler_dx: -0.006, peeler_dy: -0.002, peeler_dyaw_deg: -5.2}
+held_out:
+  - {id: h1, board_dx: -0.000, board_dy: -0.012, carrot_dyaw_deg: +14.9, peeler_dx: -0.017, peeler_dy: -0.012, peeler_dyaw_deg: +11.1}
+  - {id: h2, board_dx: +0.016, board_dy: -0.009, carrot_dyaw_deg: -7.2, peeler_dx: -0.011, peeler_dy: -0.017, peeler_dyaw_deg: +13.5}
+  - {id: h3, board_dx: -0.007, board_dy: +0.013, carrot_dyaw_deg: +9.7, peeler_dx: -0.009, peeler_dy: -0.011, peeler_dyaw_deg: -19.3}
+  - {id: h4, board_dx: -0.011, board_dy: -0.009, carrot_dyaw_deg: -9.9, peeler_dx: +0.013, peeler_dy: +0.019, peeler_dyaw_deg: -14.2}
+  - {id: h5, board_dx: -0.005, board_dy: +0.019, carrot_dyaw_deg: -0.3, peeler_dx: -0.003, peeler_dy: -0.024, peeler_dyaw_deg: +17.3}
+  - {id: h6, board_dx: +0.007, board_dy: +0.016, carrot_dyaw_deg: -8.6, peeler_dx: -0.007, peeler_dy: -0.009, peeler_dyaw_deg: -0.1}
+  - {id: h7, board_dx: -0.003, board_dy: +0.026, carrot_dyaw_deg: -11.3, peeler_dx: -0.014, peeler_dy: +0.024, peeler_dyaw_deg: -11.6}
+  - {id: h8, board_dx: -0.008, board_dy: -0.009, carrot_dyaw_deg: +6.6, peeler_dx: +0.013, peeler_dy: -0.014, peeler_dyaw_deg: +3.9}

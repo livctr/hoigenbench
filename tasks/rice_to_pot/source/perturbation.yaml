@@ -1,0 +1,35 @@
+# rice_to_pot: the perturbation protocol (2026-11-15). Applied by hoigenbench.taskkit.perturb.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the canister (with its rice and cup: one builder) dx, dy in [-2, +2] cm, yaw in [-15, +15] deg (chosen: a
+# canister set down on the table sits within a couple of cm, turned a little); the pot on its burner dx, dy in
+# [-3, +3] cm, yaw [-30, +30] deg (chosen as soda_pour: the handle's direction varies). Draws whose canister-pot gap is
+# < 5 mm are rejected (AUTHORING 14 hole 6; the canister's footprint corner at its yaw vs the pot's rim radius 98 mm);
+# the closest kept gap is 39 mm. The table, the cooktop, the chair and the body never move.
+# Fixed numbers drawn once with numpy default_rng(51) (scoring) and default_rng(1051) (held out), order: canister dx,
+# dy, yaw, pot dx, dy, yaw (uniform in the ranges); rejected draws skipped.
+# Layout v2 (2026-11-15): official start moved with the scene (canister nearer the midline, pot / cooktop 3 cm
+# right); the offsets below are unchanged.
+# v3: canister dyaw range +-15 -> +-5 deg (the cup starts in the canister frame 0.21 m to its right:
+#   +-15 deg swung it 5 cm into the cooktop / off the table edge); listed canister dyaw values scaled by 1/3.
+official: {canister: {on_table: [-0.068, 0.06], yaw_deg: 0}, pot: {pos: [0.24, 0.20, 0.78], yaw_deg: 0}}
+ranges: {canister: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-5, 5]},
+         pot: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-30, 30]}}
+scoring:
+  - {id: s1, moves: {canister: {dx: +0.018, dy: -0.008, dyaw_deg: -2}, pot: {dx: -0.017, dy: +0.017, dyaw_deg: -17}}}
+  - {id: s2, moves: {canister: {dx: +0.012, dy: +0.009, dyaw_deg: -1}, pot: {dx: -0.000, dy: +0.025, dyaw_deg: +17}}}
+  - {id: s3, moves: {canister: {dx: -0.014, dy: +0.010, dyaw_deg: -1}, pot: {dx: +0.029, dy: -0.017, dyaw_deg: -5}}}
+  - {id: s4, moves: {canister: {dx: +0.018, dy: +0.003, dyaw_deg: +2}, pot: {dx: +0.006, dy: -0.016, dyaw_deg: -27}}}
+  - {id: s5, moves: {canister: {dx: -0.016, dy: -0.006, dyaw_deg: -4}, pot: {dx: -0.020, dy: -0.001, dyaw_deg: -9}}}
+  - {id: s6, moves: {canister: {dx: +0.002, dy: -0.006, dyaw_deg: +1}, pot: {dx: +0.009, dy: +0.021, dyaw_deg: -28}}}
+  - {id: s7, moves: {canister: {dx: +0.010, dy: -0.005, dyaw_deg: -3}, pot: {dx: -0.023, dy: +0.002, dyaw_deg: +12}}}
+  - {id: s8, moves: {canister: {dx: +0.020, dy: -0.008, dyaw_deg: +5}, pot: {dx: +0.002, dy: +0.024, dyaw_deg: -25}}}
+held_out:
+  - {id: h1, moves: {canister: {dx: +0.011, dy: -0.012, dyaw_deg: -3}, pot: {dx: -0.019, dy: +0.013, dyaw_deg: +0}}}
+  - {id: h2, moves: {canister: {dx: +0.004, dy: +0.015, dyaw_deg: +4}, pot: {dx: -0.024, dy: +0.004, dyaw_deg: -12}}}
+  - {id: h3, moves: {canister: {dx: -0.019, dy: +0.011, dyaw_deg: -5}, pot: {dx: +0.002, dy: +0.018, dyaw_deg: +24}}}
+  - {id: h4, moves: {canister: {dx: -0.010, dy: -0.020, dyaw_deg: -4}, pot: {dx: -0.006, dy: -0.023, dyaw_deg: +24}}}
+  - {id: h5, moves: {canister: {dx: -0.019, dy: -0.010, dyaw_deg: +4}, pot: {dx: +0.007, dy: +0.011, dyaw_deg: +11}}}
+  - {id: h6, moves: {canister: {dx: -0.018, dy: +0.008, dyaw_deg: +3}, pot: {dx: -0.000, dy: -0.008, dyaw_deg: +22}}}
+  - {id: h7, moves: {canister: {dx: -0.006, dy: +0.009, dyaw_deg: -4}, pot: {dx: +0.023, dy: -0.015, dyaw_deg: +27}}}   # v7: canister yaw +4 -> -4 (sign mirrored): with the v7 cup on the canister frame 0.28 m from its centre, +4 swung the cup 2.9 cm into the moved pot (centre distance 0.11 m < 0.141 m) and threw both
+  - {id: h8, moves: {canister: {dx: -0.018, dy: +0.012, dyaw_deg: -2}, pot: {dx: +0.002, dy: +0.011, dyaw_deg: -20}}}

@@ -1,0 +1,26 @@
+# unwrap_bandage: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (box [0.02, 0.24] yaw 0). PERTURBED: mean and minimum over the 8 scoring starts; tuners
+# also report the 8 held-out starts. The planned wrapper moves with the box (it stands inside it).
+# What moves (uniform; chosen): box dx, dy +-3 cm, yaw +-20 deg. One object only, so no pairwise gap can go below the
+# 5 mm floor (recurring hole 6); the box stays 0.16-0.31 m from the table's near edge. numpy default_rng(60) (scoring),
+# default_rng(1060) (held out): uniform dx, dy, then dyaw per start.
+official: {box: {on_table: [0.02, 0.24], yaw_deg: 0}}
+ranges: {box_dxy_m: [-0.03, 0.03], box_dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {box: {dx: -0.011, dy: -0.028, dyaw_deg: -17.8}}}
+  - {id: s2, moves: {box: {dx: +0.029, dy: +0.022, dyaw_deg: +2.0}}}
+  - {id: s3, moves: {box: {dx: +0.028, dy: +0.029, dyaw_deg: -4.3}}}
+  - {id: s4, moves: {box: {dx: -0.011, dy: +0.011, dyaw_deg: -19.2}}}
+  - {id: s5, moves: {box: {dx: +0.004, dy: +0.017, dyaw_deg: +4.1}}}
+  - {id: s6, moves: {box: {dx: +0.004, dy: +0.001, dyaw_deg: -11.6}}}
+  - {id: s7, moves: {box: {dx: -0.004, dy: -0.023, dyaw_deg: -8.3}}}
+  - {id: s8, moves: {box: {dx: +0.000, dy: -0.030, dyaw_deg: +1.9}}}
+held_out:
+  - {id: h1, moves: {box: {dx: +0.029, dy: -0.025, dyaw_deg: +17.0}}}
+  - {id: h2, moves: {box: {dx: -0.003, dy: -0.016, dyaw_deg: -16.2}}}
+  - {id: h3, moves: {box: {dx: -0.011, dy: +0.030, dyaw_deg: +1.6}}}
+  - {id: h4, moves: {box: {dx: +0.029, dy: +0.022, dyaw_deg: -8.8}}}
+  - {id: h5, moves: {box: {dx: +0.012, dy: +0.004, dyaw_deg: +13.6}}}
+  - {id: h6, moves: {box: {dx: +0.028, dy: -0.001, dyaw_deg: +14.1}}}
+  - {id: h7, moves: {box: {dx: -0.001, dy: -0.015, dyaw_deg: +14.8}}}
+  - {id: h8, moves: {box: {dx: +0.027, dy: +0.006, dyaw_deg: -5.7}}}

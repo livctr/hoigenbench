@@ -1,0 +1,30 @@
+# dog_food_bowl perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start. Next to it a run reports the PERTURBED score: the mean and minimum over
+# the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves (chosen):
+#  - the bin WITH its contents (one builder: the settled pile and the scoop move with it): dx, dy in +-1.5 cm, yaw +-6 deg
+#    (a bin pushed against a wall / pantry lands within a few cm; kept small so the bin's opening stays in reach);
+#  - the mat and the bowl together (the bowl stays centred on its mat): dx, dy in +-3 cm, the mat's yaw +-5 deg.
+# Fixed numbers drawn once by an authoring script (default_rng(0) scoring,
+# default_rng(1000) held-out), rejecting draws whose bin and mat footprints come closer than 5 mm (AUTHORING 14 hole 6);
+# the smallest gap drawn is 2.4 cm.
+official: {bin: {on_table: [0.0, 0.02], yaw_deg: 0}, mat: {on_table: [0.34, 0.12]}, bowl: {on_table: [0.34, 0.12]}}   # v2
+ranges: {bin: {dx_m: [-0.015, 0.015], dy_m: [-0.015, 0.015], dyaw_deg: [-6, 6]},
+         mat_and_bowl: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], mat_dyaw_deg: [-5, 5]}}
+scoring:
+  - {id: s1, moves: {bin: {dx: +0.004, dy: -0.007, dyaw_deg: -5.5}, mat: {dx: -0.029, dy: +0.019, dyaw_deg: +4.1}, bowl: {dx: -0.029, dy: +0.019}}}   # gap 2.4 cm
+  - {id: s2, moves: {bin: {dx: +0.003, dy: +0.007, dyaw_deg: +0.5}, mat: {dx: +0.026, dy: +0.019, dyaw_deg: -5.0}, bowl: {dx: +0.026, dy: +0.019}}}   # gap 8.8 cm
+  - {id: s3, moves: {bin: {dx: +0.011, dy: -0.014, dyaw_deg: +2.8}, mat: {dx: -0.019, dy: +0.022, dyaw_deg: +0.4}, bowl: {dx: -0.019, dy: +0.022}}}   # gap 4.6 cm
+  - {id: s4, moves: {bin: {dx: -0.006, dy: -0.002, dyaw_deg: -5.7}, mat: {dx: -0.023, dy: +0.010, dyaw_deg: +1.5}, bowl: {dx: -0.023, dy: +0.010}}}   # gap 4.1 cm
+  - {id: s5, moves: {bin: {dx: +0.003, dy: -0.003, dyaw_deg: +6.0}, mat: {dx: +0.029, dy: +0.011, dyaw_deg: +1.5}, bowl: {dx: +0.029, dy: +0.011}}}   # gap 10.3 cm
+  - {id: s6, moves: {bin: {dx: +0.006, dy: -0.003, dyaw_deg: -4.4}, mat: {dx: +0.013, dy: +0.002, dyaw_deg: -1.9}, bowl: {dx: +0.013, dy: +0.002}}}   # gap 7.1 cm
+  - {id: s7, moves: {bin: {dx: -0.000, dy: +0.012, dyaw_deg: +5.2}, mat: {dx: -0.009, dy: +0.004, dyaw_deg: -1.8}, bowl: {dx: -0.009, dy: +0.004}}}   # gap 6.4 cm
+  - {id: s8, moves: {bin: {dx: +0.003, dy: -0.005, dyaw_deg: -1.3}, mat: {dx: +0.023, dy: -0.016, dyaw_deg: +1.2}, bowl: {dx: +0.023, dy: -0.016}}}   # gap 8.9 cm
+held_out:
+  - {id: h1, moves: {bin: {dx: +0.001, dy: +0.003, dyaw_deg: -0.3}, mat: {dx: -0.018, dy: +0.002, dyaw_deg: -3.1}, bowl: {dx: -0.018, dy: +0.002}}}   # gap 5.0 cm
+  - {id: h2, moves: {bin: {dx: -0.007, dy: +0.008, dyaw_deg: +0.6}, mat: {dx: +0.022, dy: +0.018, dyaw_deg: -2.5}, bowl: {dx: +0.022, dy: +0.018}}}   # gap 9.8 cm
+  - {id: h3, moves: {bin: {dx: -0.009, dy: +0.015, dyaw_deg: +2.0}, mat: {dx: -0.013, dy: -0.018, dyaw_deg: +1.3}, bowl: {dx: -0.013, dy: -0.018}}}   # gap 7.2 cm
+  - {id: h4, moves: {bin: {dx: +0.005, dy: +0.012, dyaw_deg: +5.7}, mat: {dx: -0.021, dy: +0.012, dyaw_deg: -0.5}, bowl: {dx: -0.021, dy: +0.012}}}   # gap 4.8 cm
+  - {id: h5, moves: {bin: {dx: -0.014, dy: -0.006, dyaw_deg: -1.4}, mat: {dx: -0.011, dy: +0.027, dyaw_deg: +2.0}, bowl: {dx: -0.011, dy: +0.027}}}   # gap 7.3 cm
+  - {id: h6, moves: {bin: {dx: -0.011, dy: -0.005, dyaw_deg: +3.7}, mat: {dx: -0.021, dy: -0.026, dyaw_deg: -1.9}, bowl: {dx: -0.021, dy: -0.026}}}   # gap 6.2 cm
+  - {id: h7, moves: {bin: {dx: -0.002, dy: +0.009, dyaw_deg: -5.9}, mat: {dx: -0.003, dy: +0.004, dyaw_deg: -5.0}, bowl: {dx: -0.003, dy: +0.004}}}   # gap 6.2 cm
+  - {id: h8, moves: {bin: {dx: -0.006, dy: -0.013, dyaw_deg: +0.8}, mat: {dx: +0.026, dy: +0.013, dyaw_deg: +3.6}, bowl: {dx: +0.026, dy: +0.013}}}   # gap 10.6 cm

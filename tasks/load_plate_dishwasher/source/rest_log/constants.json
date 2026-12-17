@@ -1,0 +1,2462 @@
+{
+ "task": "load_plate_dishwasher",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.91,
+  "polygon": [
+   [
+    -0.8,
+    0.0
+   ],
+   [
+    0.10000000000000003,
+    0.0
+   ],
+   [
+    0.10000000000000003,
+    0.6
+   ],
+   [
+    -0.8,
+    0.6
+   ]
+  ],
+  "thickness": 0.04,
+  "z_underside": 0.87,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "dw_lower": {
+   "entity": "dw_lower",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.009,
+   "height": 0.4,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.009,
+    "length": 0.4,
+    "projection": 0.036,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.027
+   },
+   "joint": {
+    "name": "dw_lower_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.45
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 3.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.2,
+     -0.08800000000000001,
+     0.9520000000000001
+    ],
+    "quat": [
+     0.5,
+     -0.5,
+     0.5,
+     -0.5
+    ]
+   },
+   "mount": {
+    "entity": "dw",
+    "pos": [
+     0.4,
+     0.0,
+     0.152
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.4,
+      0.3,
+      0.582
+     ],
+     "half": [
+      0.3,
+      0.3,
+      0.43
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "dw_lower_rack",
+    "mass": 7.5
+   },
+   "parts": [
+    "dw_lower_rack",
+    "dw"
+   ],
+   "model": {},
+   "refs": [
+    "estimate"
+   ],
+   "rack": "lower",
+   "slots": [
+    {
+     "bank": 0,
+     "centre": [
+      -0.1825,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      -0.14750000000000002,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      -0.1125,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      -0.0775,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      -0.042499999999999996,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      -0.007499999999999993,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      0.02750000000000001,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      0.06250000000000001,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      0.09750000000000003,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      0.13250000000000003,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 0,
+     "centre": [
+      0.1675,
+      0.13,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      -0.1825,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      -0.14750000000000002,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      -0.1125,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      -0.0775,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      -0.042499999999999996,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      -0.007499999999999993,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      0.02750000000000001,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      0.06250000000000001,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      0.09750000000000003,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      0.13250000000000003,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    },
+    {
+     "bank": 1,
+     "centre": [
+      0.1675,
+      0.37,
+      0.006
+     ],
+     "half": [
+      0.0175,
+      0.09000000000000001,
+      0.15
+     ]
+    }
+   ],
+   "rack_origin_world_q0": [
+    0.4,
+    0.05,
+    0.652
+   ],
+   "interior": {
+    "centre_world_q0": [
+     0.4,
+     0.3,
+     0.758
+    ],
+    "half": [
+     0.254,
+     0.244,
+     0.1
+    ]
+   },
+   "q_start": 0.36
+  },
+  "plate": {
+   "entity": "plate",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_plate_shell",
+   "mass": 0.279,
+   "material": "enamel_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "foot_0",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      0.057956,
+      0.015529,
+      0.00225
+     ],
+     "quat": [
+      0.991445,
+      0.0,
+      0.0,
+      0.130526
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_1",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      0.042426,
+      0.042426,
+      0.00225
+     ],
+     "quat": [
+      0.92388,
+      0.0,
+      0.0,
+      0.382683
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_2",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      0.015529,
+      0.057956,
+      0.00225
+     ],
+     "quat": [
+      0.793353,
+      0.0,
+      0.0,
+      0.608761
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_3",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      -0.015529,
+      0.057956,
+      0.00225
+     ],
+     "quat": [
+      0.608761,
+      0.0,
+      0.0,
+      0.793353
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_4",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      -0.042426,
+      0.042426,
+      0.00225
+     ],
+     "quat": [
+      0.382683,
+      0.0,
+      0.0,
+      0.92388
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_5",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      -0.057956,
+      0.015529,
+      0.00225
+     ],
+     "quat": [
+      0.130526,
+      0.0,
+      0.0,
+      0.991445
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_6",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      -0.057956,
+      -0.015529,
+      0.00225
+     ],
+     "quat": [
+      0.130526,
+      0.0,
+      0.0,
+      -0.991445
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_7",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      -0.042426,
+      -0.042426,
+      0.00225
+     ],
+     "quat": [
+      0.382683,
+      0.0,
+      0.0,
+      -0.92388
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_8",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      -0.015529,
+      -0.057956,
+      0.00225
+     ],
+     "quat": [
+      0.608761,
+      0.0,
+      0.0,
+      -0.793353
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_9",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      0.015529,
+      -0.057956,
+      0.00225
+     ],
+     "quat": [
+      0.793353,
+      0.0,
+      0.0,
+      -0.608761
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_10",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      0.042426,
+      -0.042426,
+      0.00225
+     ],
+     "quat": [
+      0.92388,
+      0.0,
+      0.0,
+      -0.382683
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "foot_11",
+     "primitive": "box",
+     "size": [
+      0.003,
+      0.016881,
+      0.00225
+     ],
+     "pos": [
+      0.057956,
+      -0.015529,
+      0.00225
+     ],
+     "quat": [
+      0.991445,
+      0.0,
+      0.0,
+      -0.130526
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "floor",
+     "primitive": "cylinder",
+     "size": [
+      0.079673,
+      0.00125
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00525
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_0",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.091271,
+      0.012016,
+      0.012132
+     ],
+     "quat": [
+      0.524605,
+      0.055635,
+      -0.848829,
+      0.034384
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_1",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.085051,
+      0.035229,
+      0.012132
+     ],
+     "quat": [
+      0.515629,
+      0.165954,
+      -0.834306,
+      0.102565
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_2",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.073035,
+      0.056042,
+      0.012132
+     ],
+     "quat": [
+      0.497831,
+      0.273433,
+      -0.805507,
+      0.168991
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_3",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.056042,
+      0.073035,
+      0.012132
+     ],
+     "quat": [
+      0.471514,
+      0.376233,
+      -0.762926,
+      0.232525
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_4",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.035229,
+      0.085051,
+      0.012132
+     ],
+     "quat": [
+      0.437129,
+      0.472596,
+      -0.70729,
+      0.292081
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_5",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.012016,
+      0.091271,
+      0.012132
+     ],
+     "quat": [
+      0.395266,
+      0.560873,
+      -0.639553,
+      0.346639
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_6",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.012016,
+      0.091271,
+      0.012132
+     ],
+     "quat": [
+      0.346639,
+      0.639553,
+      -0.560873,
+      0.395266
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_7",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.035229,
+      0.085051,
+      0.012132
+     ],
+     "quat": [
+      0.292081,
+      0.70729,
+      -0.472596,
+      0.437129
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_8",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.056042,
+      0.073035,
+      0.012132
+     ],
+     "quat": [
+      0.232525,
+      0.762926,
+      -0.376233,
+      0.471514
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_9",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.073035,
+      0.056042,
+      0.012132
+     ],
+     "quat": [
+      0.168991,
+      0.805507,
+      -0.273433,
+      0.497831
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_10",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.085051,
+      0.035229,
+      0.012132
+     ],
+     "quat": [
+      0.102565,
+      0.834306,
+      -0.165954,
+      0.515629
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_11",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.091271,
+      0.012016,
+      0.012132
+     ],
+     "quat": [
+      0.034384,
+      0.848829,
+      -0.055635,
+      0.524605
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_12",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.091271,
+      -0.012016,
+      0.012132
+     ],
+     "quat": [
+      0.034384,
+      -0.848829,
+      -0.055635,
+      -0.524605
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_13",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.085051,
+      -0.035229,
+      0.012132
+     ],
+     "quat": [
+      0.102565,
+      -0.834306,
+      -0.165954,
+      -0.515629
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_14",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.073035,
+      -0.056042,
+      0.012132
+     ],
+     "quat": [
+      0.168991,
+      -0.805507,
+      -0.273433,
+      -0.497831
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_15",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.056042,
+      -0.073035,
+      0.012132
+     ],
+     "quat": [
+      0.232525,
+      -0.762926,
+      -0.376233,
+      -0.471514
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_16",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.035229,
+      -0.085051,
+      0.012132
+     ],
+     "quat": [
+      0.292081,
+      -0.70729,
+      -0.472596,
+      -0.437129
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_17",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      -0.012016,
+      -0.091271,
+      0.012132
+     ],
+     "quat": [
+      0.346639,
+      -0.639553,
+      -0.560873,
+      -0.395266
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_18",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.012016,
+      -0.091271,
+      0.012132
+     ],
+     "quat": [
+      0.395266,
+      -0.560873,
+      -0.639553,
+      -0.346639
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_19",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.035229,
+      -0.085051,
+      0.012132
+     ],
+     "quat": [
+      0.437129,
+      -0.472596,
+      -0.70729,
+      -0.292081
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_20",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.056042,
+      -0.073035,
+      0.012132
+     ],
+     "quat": [
+      0.471514,
+      -0.376233,
+      -0.762926,
+      -0.232525
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_21",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.073035,
+      -0.056042,
+      0.012132
+     ],
+     "quat": [
+      0.497831,
+      -0.273433,
+      -0.805507,
+      -0.168991
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_22",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.085051,
+      -0.035229,
+      0.012132
+     ],
+     "quat": [
+      0.515629,
+      -0.165954,
+      -0.834306,
+      -0.102565
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_23",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.014088,
+      0.016093
+     ],
+     "pos": [
+      0.091271,
+      -0.012016,
+      0.012132
+     ],
+     "quat": [
+      0.524605,
+      -0.055635,
+      -0.848829,
+      -0.034384
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "rim_0",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.114334,
+      0.015052,
+      0.020548
+     ],
+     "quat": [
+      0.641512,
+      0.050096,
+      -0.76432,
+      0.042047
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_1",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.106542,
+      0.044131,
+      0.020548
+     ],
+     "quat": [
+      0.630535,
+      0.149431,
+      -0.751242,
+      0.125421
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_2",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.09149,
+      0.070203,
+      0.020548
+     ],
+     "quat": [
+      0.60877,
+      0.24621,
+      -0.725311,
+      0.20665
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_3",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.070203,
+      0.09149,
+      0.020548
+     ],
+     "quat": [
+      0.576589,
+      0.338775,
+      -0.686969,
+      0.284342
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_4",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.044131,
+      0.106542,
+      0.020548
+     ],
+     "quat": [
+      0.534542,
+      0.425545,
+      -0.636872,
+      0.35717
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_5",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.015052,
+      0.114334,
+      0.020548
+     ],
+     "quat": [
+      0.483349,
+      0.505033,
+      -0.575879,
+      0.423886
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_6",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.015052,
+      0.114334,
+      0.020548
+     ],
+     "quat": [
+      0.423886,
+      0.575879,
+      -0.505033,
+      0.483349
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_7",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.044131,
+      0.106542,
+      0.020548
+     ],
+     "quat": [
+      0.35717,
+      0.636872,
+      -0.425545,
+      0.534542
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_8",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.070203,
+      0.09149,
+      0.020548
+     ],
+     "quat": [
+      0.284342,
+      0.686969,
+      -0.338775,
+      0.576589
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_9",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.09149,
+      0.070203,
+      0.020548
+     ],
+     "quat": [
+      0.20665,
+      0.725311,
+      -0.24621,
+      0.60877
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_10",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.106542,
+      0.044131,
+      0.020548
+     ],
+     "quat": [
+      0.125421,
+      0.751242,
+      -0.149431,
+      0.630535
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_11",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.114334,
+      0.015052,
+      0.020548
+     ],
+     "quat": [
+      0.042047,
+      0.76432,
+      -0.050096,
+      0.641512
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_12",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.114334,
+      -0.015052,
+      0.020548
+     ],
+     "quat": [
+      0.042047,
+      -0.76432,
+      -0.050096,
+      -0.641512
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_13",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.106542,
+      -0.044131,
+      0.020548
+     ],
+     "quat": [
+      0.125421,
+      -0.751242,
+      -0.149431,
+      -0.630535
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_14",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.09149,
+      -0.070203,
+      0.020548
+     ],
+     "quat": [
+      0.20665,
+      -0.725311,
+      -0.24621,
+      -0.60877
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_15",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.070203,
+      -0.09149,
+      0.020548
+     ],
+     "quat": [
+      0.284342,
+      -0.686969,
+      -0.338775,
+      -0.576589
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_16",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.044131,
+      -0.106542,
+      0.020548
+     ],
+     "quat": [
+      0.35717,
+      -0.636872,
+      -0.425545,
+      -0.534542
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_17",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      -0.015052,
+      -0.114334,
+      0.020548
+     ],
+     "quat": [
+      0.423886,
+      -0.575879,
+      -0.505033,
+      -0.483349
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_18",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.015052,
+      -0.114334,
+      0.020548
+     ],
+     "quat": [
+      0.483349,
+      -0.505033,
+      -0.575879,
+      -0.423886
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_19",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.044131,
+      -0.106542,
+      0.020548
+     ],
+     "quat": [
+      0.534542,
+      -0.425545,
+      -0.636872,
+      -0.35717
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_20",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.070203,
+      -0.09149,
+      0.020548
+     ],
+     "quat": [
+      0.576589,
+      -0.338775,
+      -0.686969,
+      -0.284342
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_21",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.09149,
+      -0.070203,
+      0.020548
+     ],
+     "quat": [
+      0.60877,
+      -0.24621,
+      -0.725311,
+      -0.20665
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_22",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.106542,
+      -0.044131,
+      0.020548
+     ],
+     "quat": [
+      0.630535,
+      -0.149431,
+      -0.751242,
+      -0.125421
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "rim_23",
+     "primitive": "box",
+     "size": [
+      0.00125,
+      0.016671,
+      0.011259
+     ],
+     "pos": [
+      0.114334,
+      -0.015052,
+      0.020548
+     ],
+     "quat": [
+      0.641512,
+      -0.050096,
+      -0.76432,
+      -0.042047
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_0",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.125328,
+      0.0165,
+      0.0225
+     ],
+     "quat": [
+      0.705593,
+      -0.705593,
+      -0.046247,
+      0.046247
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_1",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.116787,
+      0.048375,
+      0.0225
+     ],
+     "quat": [
+      0.69352,
+      -0.69352,
+      -0.13795,
+      0.13795
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_2",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.100287,
+      0.076953,
+      0.0225
+     ],
+     "quat": [
+      0.669581,
+      -0.669581,
+      -0.227292,
+      0.227292
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_3",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.076953,
+      0.100287,
+      0.0225
+     ],
+     "quat": [
+      0.634185,
+      -0.634185,
+      -0.312745,
+      0.312745
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_4",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.048375,
+      0.116787,
+      0.0225
+     ],
+     "quat": [
+      0.587938,
+      -0.587938,
+      -0.392847,
+      0.392847
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_5",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.0165,
+      0.125328,
+      0.0225
+     ],
+     "quat": [
+      0.531631,
+      -0.531631,
+      -0.466228,
+      0.466228
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_6",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.0165,
+      0.125328,
+      0.0225
+     ],
+     "quat": [
+      0.466228,
+      -0.466228,
+      -0.531631,
+      0.531631
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_7",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.048375,
+      0.116787,
+      0.0225
+     ],
+     "quat": [
+      0.392847,
+      -0.392847,
+      -0.587938,
+      0.587938
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_8",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.076953,
+      0.100287,
+      0.0225
+     ],
+     "quat": [
+      0.312745,
+      -0.312745,
+      -0.634185,
+      0.634185
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_9",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.100287,
+      0.076953,
+      0.0225
+     ],
+     "quat": [
+      0.227292,
+      -0.227292,
+      -0.669581,
+      0.669581
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_10",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.116787,
+      0.048375,
+      0.0225
+     ],
+     "quat": [
+      0.13795,
+      -0.13795,
+      -0.69352,
+      0.69352
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_11",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.125328,
+      0.0165,
+      0.0225
+     ],
+     "quat": [
+      0.046247,
+      -0.046247,
+      -0.705593,
+      0.705593
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_12",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.125328,
+      -0.0165,
+      0.0225
+     ],
+     "quat": [
+      0.046247,
+      -0.046247,
+      0.705593,
+      -0.705593
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_13",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.116787,
+      -0.048375,
+      0.0225
+     ],
+     "quat": [
+      0.13795,
+      -0.13795,
+      0.69352,
+      -0.69352
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_14",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.100287,
+      -0.076953,
+      0.0225
+     ],
+     "quat": [
+      0.227292,
+      -0.227292,
+      0.669581,
+      -0.669581
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_15",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.076953,
+      -0.100287,
+      0.0225
+     ],
+     "quat": [
+      0.312745,
+      -0.312745,
+      0.634185,
+      -0.634185
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_16",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.048375,
+      -0.116787,
+      0.0225
+     ],
+     "quat": [
+      0.392847,
+      -0.392847,
+      0.587938,
+      -0.587938
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_17",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      -0.0165,
+      -0.125328,
+      0.0225
+     ],
+     "quat": [
+      0.466228,
+      -0.466228,
+      0.531631,
+      -0.531631
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_18",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.0165,
+      -0.125328,
+      0.0225
+     ],
+     "quat": [
+      0.531631,
+      -0.531631,
+      0.466228,
+      -0.466228
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_19",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.048375,
+      -0.116787,
+      0.0225
+     ],
+     "quat": [
+      0.587938,
+      -0.587938,
+      0.392847,
+      -0.392847
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_20",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.076953,
+      -0.100287,
+      0.0225
+     ],
+     "quat": [
+      0.634185,
+      -0.634185,
+      0.312745,
+      -0.312745
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_21",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.100287,
+      -0.076953,
+      0.0225
+     ],
+     "quat": [
+      0.669581,
+      -0.669581,
+      0.227292,
+      -0.227292
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_22",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.116787,
+      -0.048375,
+      0.0225
+     ],
+     "quat": [
+      0.69352,
+      -0.69352,
+      0.13795,
+      -0.13795
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    },
+    {
+     "name": "bead_23",
+     "primitive": "capsule",
+     "size": [
+      0.0015,
+      0.016642
+     ],
+     "pos": [
+      0.125328,
+      -0.0165,
+      0.0225
+     ],
+     "quat": [
+      0.705593,
+      -0.705593,
+      0.046247,
+      -0.046247
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1289873837891776,
+     -0.12898737981441039,
+     0.0
+    ],
+    [
+     0.1289873837891776,
+     0.12898737981441039,
+     0.024000000000000004
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.2579747675783552,
+     0.25797475962882077,
+     0.024000000000000004
+    ],
+    "largest": 0.2579747675783552,
+    "smallest": 0.024000000000000004,
+    "height": 0.024000000000000004
+   },
+   "radius": 0.129,
+   "height": 0.024,
+   "round_part": "rim"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

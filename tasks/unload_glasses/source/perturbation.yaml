@@ -1,0 +1,28 @@
+# unload_glasses (pending_physics): the perturbation protocol. 2026-11-14. Applied by perturb.py.
+# What moves: the two glasses, each to another free peg position along the rack's front row: dx in [-2, +2] cm (a
+# glass sits loosely over its peg; chosen), dy in [-1, +1] cm. Everything else is fixed. numpy default_rng(56) /
+# default_rng(1056).
+# v4 (2026-12-03): glass2's peg moved from x 0.48 (right of glass1) to x 0.21 (LEFT of glass1, pitch
+# 0.09 m, rims 0.07 m wide): glass2's dx below is the v3 value with its sign flipped (the mirror of v3), so the two glasses
+# never overlap (with the v3 signs h8 put them 0.057 m apart, i.e. inside each other); y 0.16 -> 0.17 (drawer rack).
+# v5: the official line follows the started-out drawer (y 0.17 - 0.45) and the 12 in raise
+official: {glass1: {pos: [0.30, -0.218, 0.812]}, glass2: {pos: [0.21, -0.218, 0.812]}}   # v6: the rack front edge at drawer_q0 0.33
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.01, 0.01]}
+scoring:
+  - {id: s1, moves: {glass1: {dx: +0.009, dy: -0.010}, glass2: {dx: -0.019, dy: +0.004}}}
+  - {id: s2, moves: {glass1: {dx: +0.002, dy: -0.005}, glass2: {dx: -0.004, dy: -0.003}}}
+  - {id: s3, moves: {glass1: {dx: +0.004, dy: -0.005}, glass2: {dx: +0.019, dy: +0.002}}}
+  - {id: s4, moves: {glass1: {dx: +0.015, dy: -0.009}, glass2: {dx: -0.014, dy: +0.010}}}
+  - {id: s5, moves: {glass1: {dx: -0.006, dy: -0.006}, glass2: {dx: +0.009, dy: +0.004}}}
+  - {id: s6, moves: {glass1: {dx: -0.007, dy: +0.001}, glass2: {dx: +0.004, dy: -0.006}}}
+  - {id: s7, moves: {glass1: {dx: +0.004, dy: +0.004}, glass2: {dx: +0.004, dy: +0.005}}}
+  - {id: s8, moves: {glass1: {dx: +0.013, dy: +0.006}, glass2: {dx: -0.016, dy: -0.002}}}
+held_out:
+  - {id: h1, moves: {glass1: {dx: +0.017, dy: -0.008}, glass2: {dx: +0.002, dy: +0.002}}}
+  - {id: h2, moves: {glass1: {dx: +0.010, dy: +0.006}, glass2: {dx: +0.009, dy: -0.004}}}
+  - {id: h3, moves: {glass1: {dx: +0.003, dy: +0.000}, glass2: {dx: +0.002, dy: +0.001}}}
+  - {id: h4, moves: {glass1: {dx: -0.012, dy: -0.005}, glass2: {dx: -0.005, dy: -0.008}}}
+  - {id: h5, moves: {glass1: {dx: +0.001, dy: +0.002}, glass2: {dx: -0.015, dy: +0.000}}}
+  - {id: h6, moves: {glass1: {dx: +0.012, dy: +0.004}, glass2: {dx: -0.017, dy: +0.006}}}
+  - {id: h7, moves: {glass1: {dx: +0.010, dy: -0.002}, glass2: {dx: +0.019, dy: -0.009}}}
+  - {id: h8, moves: {glass1: {dx: -0.015, dy: -0.006}, glass2: {dx: -0.018, dy: -0.009}}}

@@ -1,0 +1,81 @@
+name: cap_pinch_carry
+description: >
+  Free 3 g cap on the table -> right-hand Reach to the tripod contact pose -> TripodPinch (force-driven touch-and-hold
+  close) -> PinchCarry lift 5 cm -> carry 14.9 cm -> place (lowered to contact) -> PinchRelease -> wait 0.8 s.
+  Port of the B2b small-object pinch harness (hoigenbench/validation/adl_b2b_harness.py `pinch`, its v8_final
+  config).
+provenance:
+  ported_from: hoigenbench/validation/adl_b2b_harness.py run_pinch + build_plan (chain pinchcarry, release pinch)
+  published: "internal results (not released), v8_final: 3/3 tuned, 5/5 held out (2026-11-13 night code); place err 0.6-5.1 mm, in-hand slip 0.7-3.4 mm, lift 55-59 mm"
+task: drink_water
+water: false                      # b2b: no_water_overrides (the bottle without particles, fill as mass)
+episode: {duration_s: 21.0, settle_s: 0.0, seed: seed}   # b2b: duration seconds + 5, its loop has no settle
+scene:
+  objects:
+    bottle: {params: {engaged: false}}        # the cap is off the bottle (RIG initial condition)
+  placement:
+    cap: {base: [0.17, 0.12], dxy: 0.01, yaw: true, via: free_joint, z: 0.0005}
+  settle_frames: 24
+seeds: {tuned: [0, 1, 2], held_out: [10, 11, 12, 13, 14]}
+params:
+  h: {default: 0.008, low: 0.006, high: 0.011}            # pad height on the 16 mm skirt (m)
+  F_tip_N: {default: 1.0, low: 0.5, high: 2.0}            # TripodPinch force goal per tip
+  k_force: {default: 0.6, low: 0.2, high: 2.0, log: true}
+  F_floor_N: {default: 1.0, low: 0.5, high: 2.0}          # PinchCarry per-tip force floor
+  stiff_hand: {default: 0.5, low: 0.3, high: 1.0}         # hand stiffness while carrying (depth grip)
+  lift: 0.05
+  lift_T: 0.8
+  place_T: 1.0
+  carry: [-0.14, -0.05]
+shapes:
+  tri: {side: R, kind: tripod, radius: {$radius_at: [cap, $h]}, opts: {h: $h, preload: [0.004, 0.004]}}
+goals:
+  cap: {$add: [{$placed_xy: cap}, $carry]}
+focus: [cap]
+plan:
+  steps:
+    - name: reach
+      skill: Reach
+      lane: R
+      args: {side: R, goal: {$wrist_for: {shape: tri, obj: cap, h: $h, az: null}}, shape: tri,
+             size: {$diameter_at: [cap, $h]}, obj: cap, standoff: 0.05, stiff_arrive: 1.0}
+    - name: pinch
+      skill: TripodPinch
+      lane: R
+      after: reach
+      args: {side: R, obj: cap, shape: tri, F_tip_N: $F_tip_N, touch_hold: true, k_force: $k_force, window_s: 3.0}
+    - name: lift
+      skill: PinchCarry
+      lane: R
+      after: pinch
+      args: {side: R, obj: cap, goal: {$pose: {obj: cap, z_over_table: $lift, R: level_obj}}, T: $lift_T, shape: tri,
+             grip_mode: depth, F_floor_N: $F_floor_N, grip_kw: {stiff_hand: $stiff_hand}}
+    - name: carry
+      skill: PinchCarry
+      lane: R
+      after: lift
+      args: {side: R, obj: cap, goal: {$pose: {obj: cap, xy: {$goal: cap}, z_over_table: $lift, R: level_obj}}, T: null,
+             shape: tri, grip_mode: depth, F_floor_N: $F_floor_N, grip_kw: {stiff_hand: $stiff_hand}}
+    - name: place
+      skill: PinchCarry
+      lane: R
+      after: carry
+      args: {side: R, obj: cap, goal: {$pose: {obj: cap, xy: {$goal: cap}, z_over_table: -0.002, R: level_obj}},
+             T: $place_T, lower_to_contact: true, shape: tri, grip_mode: depth, F_floor_N: $F_floor_N,
+             grip_kw: {stiff_hand: $stiff_hand}}
+    - {name: release, skill: PinchRelease, lane: R, after: place, args: {side: R, obj: cap, shape: tri}}
+    - {name: settle, skill: Wait, lane: R, after: release, args: {T: 0.8}}
+success:                          # the b2b success rule (the author's choice, not a validation)
+  - {steps: [release], status: done}
+  - {metric: objects.cap.end_tilt_deg, lt: 10.0}
+  - {metric: objects.cap.goal_err_mm, lt: 30.0}
+  - {metric: objects.cap.end_hand_N, lt: 0.05}
+  - {metric: objects.cap.lift_max_mm, ge: 35.0}
+  - {metric: objects.cap.end_z_over_table_mm, lt: 3.0}
+  - {metric: objects.cap.end_z_over_table_mm, gt: -3.0}
+objective:
+  terms:
+    - {success: 100}
+    - {metric: objects.cap.goal_err_mm, w: -0.5, clip: [0, 30]}
+    - {metric: grip.cap.slip_held.pos_mm_max, w: -1.0, clip: [0, 10]}
+runner: {kin_sync: tick, max_seconds: 16.0, keyframes: first, keyframe_cams: [hand_right, cam_hands]}

@@ -1,0 +1,192 @@
+{
+ "task": "close_umbrella",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "umbrella": {
+   "entity": "umbrella",
+   "kind": "umbrella",
+   "parts": [
+    "umbrella_runner",
+    "umbrella_canopy",
+    "umbrella_strap"
+   ],
+   "mass": 0.31,
+   "shaft_length": 0.58,
+   "handle": {
+    "z": [
+     0.0,
+     0.1
+    ],
+    "r": 0.014
+   },
+   "ribs": 8,
+   "rib_length": 0.42,
+   "rib_az0": 0.39269908169872414,
+   "link_a": 0.17,
+   "link_b": 0.17,
+   "notch_r": 0.008,
+   "runner_r": 0.012,
+   "runner_travel": 0.21341612823577777,
+   "runner_open_z": 0.4537196564116511,
+   "runner_closed_z": 0.2403035281758733,
+   "runner_half_len": 0.0285,
+   "open_rib_deg": 70.0,
+   "closed_rib_deg": 3.0,
+   "catch": {
+    "law": "F = -Fc sin(pi q / w) on (0, w); 0 elsewhere",
+    "Fc_N": 8.0,
+    "w_m": 0.01,
+    "friction_N": 1.0
+   },
+   "petal": {
+    "w_hem": 0.045,
+    "from": 0.1,
+    "k_Nm_rad": 0.0005,
+    "friction_Nm": 0.002,
+    "range_deg": 95.0,
+    "n_verts_each": 12
+   },
+   "strap": {
+    "length": 0.3,
+    "width": 0.02,
+    "links": 15,
+    "link_len": 0.02,
+    "root_rib": 7,
+    "root_station": 0.3,
+    "n_verts": 16,
+    "root_on": "gore"
+   },
+   "male_snap": 15,
+   "female_snap": 0,
+   "patch_verts": [
+    0,
+    3
+   ],
+   "patch": {
+    "from_m": 0.0,
+    "to_m": 0.06,
+    "positions": 7,
+    "pitch_m": 0.01
+   },
+   "snap": {
+    "close_N": 2.5,
+    "open_N": 30.0,
+    "capture_m": 0.01,
+    "equality": "umbrella_snap",
+    "fastener": "velcro",
+    "debounce_s": 0.05
+   },
+   "extra_keys": [
+    "umbrella_runner",
+    "umbrella_ribs",
+    "canopy_verts",
+    "strap_verts",
+    "umbrella_snap"
+   ],
+   "refs": [
+    "youth / small manual stick umbrella, retail class (8 ribs, ~42 cm rib, 0.25-0.35 kg): estimates",
+    "catch 8 N, snap 15 N close / 12 N open: estimates (task.yaml v1 top_catch_N / snap_close_N)"
+   ]
+  },
+  "umbrella_runner": {
+   "entity": "umbrella_runner",
+   "kind": "umbrella_runner",
+   "part_of": "umbrella",
+   "half": [
+    0.012,
+    0.012,
+    0.0285
+   ],
+   "hinge_z": 0.0165,
+   "mass": 0.02
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

@@ -1,0 +1,19 @@
+# wallet_card_cash reach contacts. Wallet spine midpoint (0, 0.22) on the table (top 0.74): closed, its top
+# leaf's free edge at x = +0.114, z 0.747-0.753; open, the left leaf's free edge at x = -0.114. Card slot mouth at
+# y = 0.18 (x 0.012-0.106), bill pocket mouth y = 0.18 (x -0.110 to -0.008). Card (0.22, 0.012), bills (-0.22, 0.018),
+# near edges 15 mm over the front edge.
+boxes:
+  - {name: wallet, lo: [-0.115, 0.173, 0.74], hi: [0.115, 0.267, 0.747]}   # the open wallet (the closed one is 13 mm)
+contacts:
+  - {cid: open_leaf_edge, side: R, kind: pinch, p: [0.117, 0.22, 0.750], n: [0, 0, -1], f: [-1, 0, 0],
+     free: [-60, -30, 0, 30, 60], note: "pinch the closed top leaf's free edge"}
+  - {cid: pinch_card_start, side: R, kind: pinch, p: [0.22, -0.008, 0.741], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: card_into_slot, side: R, kind: pinch, p: [0.059, 0.15, 0.745], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: "the card's near edge as it slides home"}
+  - {cid: pinch_bills_start, side: L, kind: pinch, p: [-0.22, -0.008, 0.741], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: bills_into_pocket, side: L, kind: pinch, p: [-0.059, 0.15, 0.745], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: close_leaf_edge, side: L, kind: pinch, p: [-0.113, 0.22, 0.774], n: [0, 0, -1], f: [1, 0, 0],
+     free: [-60, -30, 0, 30, 60], note: "the open left leaf rests on its 15 deg stop: its free edge ~3 cm up"}

@@ -1,0 +1,67 @@
+# pack_lunch_bag reach contacts (first pass; rewrite 2026-11-15: the bag as its floor, four walls and the
+# open lid instead of one solid box, so a hand may enter the interior; every in-bag contact `touch: [bag]`, so only the
+# forearm and upper arm are kept out of the walls). Numbers from the builder (hoigenbench/sim/objects/a33_latch_bag.py):
+# v4 (2026-11-24): bag inner depth 0.15 -> 0.164 m with its FRONT face kept in place (centre y 0.28 -> 0.287),
+# container 0.12 -> 0.09 m wide; the boxes and the contact points below are the v4 numbers.
+# bag at (0, 0.287) on the 0.74 m table: outer x -0.118..0.118, y 0.197..0.377; floor z 0.740..0.748; walls 8 mm to
+# z 0.918; interior x -0.110..0.110, y 0.205..0.369; lid 8 mm on top, hinged on the back top edge (y 0.377, z 0.918),
+# 0.18 m deep: open at 90-120 deg it stands over the back wall (edge at y 0.377-0.467, z 1.074-1.098); slider on the front
+# face (y 0.247): closed at x +0.093, open at x -0.087, pull tab centre 30 mm below the top edge (z 0.888, y 0.187).
+# Items: container (0.25, 0.17) 0.17 x 0.09 x 0.06 m (top z 0.80); juice box (-0.21, 0.15) 0.064 x 0.04 x 0.103 m;
+# apple (-0.24, 0.25) apple_oblate r 38 mm x 66 mm high (task v2; v1 a sphere r 38: tops 10 mm higher). Packed:
+# container flat on the floor (top z 0.808), the juice box standing on it at x -0.05 (top z 0.911), the apple on it at
+# x +0.05 (top z 0.874).
+# Pinches from above (n down, fingers forward) carry the container and the juice box: thumb on the near face, fingers on
+# the far face (the first pass's power r 0.03 from above did not fit a 0.12 m wide box; v4: the box is 0.09 m wide). `required: false` = an alternative
+# (another hand or pose for the same step); taskcheck counts only required contacts.
+boxes:
+  - {name: bag_floor, lo: [-0.118, 0.197, 0.74], hi: [0.118, 0.377, 0.748]}
+  - {name: bag_wall_front, lo: [-0.118, 0.197, 0.74], hi: [0.118, 0.205, 0.918]}
+  - {name: bag_wall_back, lo: [-0.118, 0.369, 0.74], hi: [0.118, 0.377, 0.918]}
+  - {name: bag_wall_left, lo: [-0.118, 0.197, 0.74], hi: [-0.110, 0.377, 0.918]}
+  - {name: bag_wall_right, lo: [0.110, 0.197, 0.74], hi: [0.118, 0.377, 0.918]}
+  - {name: bag_lid_open, lo: [-0.118, 0.377, 0.918], hi: [0.118, 0.47, 1.11]}
+  - {name: container, lo: [0.165, 0.125, 0.74], hi: [0.335, 0.215, 0.80]}
+  - {name: juice, lo: [-0.242, 0.13, 0.74], hi: [-0.178, 0.17, 0.843]}
+contacts:
+  # --- the slider (zipper): opened toward -x, closed toward +x; the pull tab pinched from the front
+  - {cid: slider_pinch_closed_R, side: R, kind: pinch, p: [0.093, 0.185, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag]}
+  - {cid: slider_pinch_open_R, side: R, kind: pinch, p: [-0.087, 0.185, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag],
+     note: "the slider pulled across to the open end (right hand, pulling leftward)"}
+  - {cid: slider_pinch_open_L, side: L, kind: pinch, p: [-0.087, 0.185, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag],
+     required: false, note: "alternative: the left hand at the open end"}
+  - {cid: slider_pinch_closed_L, side: L, kind: pinch, p: [0.093, 0.185, 0.888], n: [0, 1, 0], f: [0, 0, -1], touch: [bag],
+     required: false, note: "alternative: the left hand at the closed end"}
+  # --- the other hand steadies the closed bag (manner, not an event): the palm on the lid's top
+  - {cid: bag_steady_lid_L, side: L, kind: palm, p: [-0.05, 0.287, 0.926], n: [0, 0, -1], f: [0, 1, 0], touch: [bag],
+     note: "the left palm flat on the closed lid's left half while the right hand moves the slider"}
+  - {cid: bag_steady_lid_R, side: R, kind: palm, p: [0.05, 0.287, 0.926], n: [0, 0, -1], f: [0, 1, 0], touch: [bag],
+     required: false, note: "alternative: the right palm on the lid while the left hand moves the slider"}
+  # --- the lid: lifted by its front edge, folded back; closed by pulling its top edge forward
+  - {cid: lid_lift_L, side: L, kind: pinch, p: [-0.03, 0.195, 0.926], n: [0, 1, 0], f: [0, 0, -1], touch: [bag]}
+  - {cid: lid_lift_R, side: R, kind: pinch, p: [0.03, 0.195, 0.926], n: [0, 1, 0], f: [0, 0, -1], touch: [bag],
+     required: false, note: "alternative: the right hand lifts the lid"}
+  - {cid: lid_close_R, side: R, kind: pinch, p: [0.03, 0.408, 1.09], n: [0, 1, 0], f: [0, 0, 1], touch: [bag],
+     note: "the open lid (~100 deg) taken by its top edge and folded forward onto the walls"}
+  - {cid: lid_close_L, side: L, kind: pinch, p: [-0.03, 0.408, 1.09], n: [0, 1, 0], f: [0, 0, 1], touch: [bag],
+     required: false, note: "alternative: the left hand closes the lid"}
+  # --- the container: picked from the table to the right, lowered flat onto the bag's floor
+  - {cid: container_pick_R, side: R, kind: pinch, p: [0.25, 0.17, 0.80], n: [0, 0, -1], f: [0, 1, 0], touch: [container],
+     note: "a pinch from above across the 0.09 m width (thumb on the near long side, fingers on the far one)"}
+  - {cid: container_place_R, side: R, kind: pinch, p: [0.0, 0.287, 0.808], n: [0, 0, -1], f: [0, 1, 0], touch: [bag],
+     note: "the same pinch, the container flat on the floor; the digits in the 37 mm gaps at the front and back walls"}
+  - {cid: container_place_L, side: L, kind: pinch, p: [0.0, 0.287, 0.808], n: [0, 0, -1], f: [0, 1, 0], touch: [bag],
+     required: false, note: "alternative: the left hand places it"}
+  # --- the juice box and the apple: on the left of the bag, placed on top of the container
+  - {cid: juice_pick_L, side: L, kind: power, p: [-0.21, 0.15, 0.80], n: [0, 1, 0], t: [0, 0, 1], r: 0.02,
+     free: [-90, -45, 0, 45, 90], touch: [juice]}
+  - {cid: juice_place_L, side: L, kind: pinch, p: [-0.05, 0.287, 0.911], n: [0, 0, -1], f: [0, 1, 0], touch: [bag],
+     note: "the juice box held by its top from above, stood on the container"}
+  - {cid: juice_place_R, side: R, kind: pinch, p: [-0.05, 0.287, 0.911], n: [0, 0, -1], f: [0, 1, 0], touch: [bag],
+     required: false, note: "alternative: the right hand"}
+  - {cid: apple_pick_L, side: L, kind: power, p: [-0.24, 0.25, 0.806], n: [0, 0, -1], t: [1, 0, 0], r: 0.038,
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: apple_place_L, side: L, kind: power, p: [0.05, 0.287, 0.874], n: [0, 0, -1], t: [1, 0, 0], r: 0.038,
+     free: [-90, -45, 0, 45, 90], touch: [bag], note: "the apple held from above, set on the container"}
+  - {cid: apple_place_R, side: R, kind: power, p: [0.05, 0.287, 0.874], n: [0, 0, -1], t: [1, 0, 0], r: 0.038,
+     free: [-90, -45, 0, 45, 90], touch: [bag], required: false, note: "alternative: the right hand"}

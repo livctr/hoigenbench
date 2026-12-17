@@ -1,0 +1,409 @@
+{
+ "task": "hang_shirt",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "kind": "counter",
+  "z_top": 0.91,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.88,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0
+ },
+ "counter": {
+  "entity": "table",
+  "kind": "counter",
+  "z_top": 0.91,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.88,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "rod": {
+   "entity": "rod",
+   "kind": "closet_rod",
+   "origin": [
+    0.72,
+    0.25,
+    1.68
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "regions": {},
+   "parts_local": [
+    {
+     "name": "bar",
+     "type": "capsule",
+     "size": [
+      0.016,
+      0.12
+     ],
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "quat": [
+      0.70711,
+      0,
+      0.70711,
+      0
+     ]
+    }
+   ],
+   "parts": [],
+   "axis_world": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.016,
+   "centre": [
+    0.72,
+    0.25,
+    1.68
+   ],
+   "half_length": 0.12
+  },
+  "hanger": {
+   "entity": "hanger",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "hanger_jhook",
+   "mass": 0.05,
+   "material": "pp",
+   "support": {
+    "pose": "hanging",
+    "on": "fixture",
+    "yaw_deg": 0.0,
+    "note": "on a 32 mm closet rod (the hook: centreline radius 21 mm, 3 mm wire, 35 mm opening between the tip and the neck)"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "hook_0",
+     "primitive": "capsule",
+     "size": [
+      0.003,
+      0.00804
+     ],
+     "pos": [
+      0.01792,
+      0.0,
+      0.00742
+     ],
+     "quat": [
+      0.98079,
+      0.0,
+      -0.19509,
+      -0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "hook_1",
+     "primitive": "capsule",
+     "size": [
+      0.003,
+      0.00804
+     ],
+     "pos": [
+      0.00742,
+      0.0,
+      0.01792
+     ],
+     "quat": [
+      0.83147,
+      0.0,
+      -0.55557,
+      -0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "hook_2",
+     "primitive": "capsule",
+     "size": [
+      0.003,
+      0.00804
+     ],
+     "pos": [
+      -0.00742,
+      0.0,
+      0.01792
+     ],
+     "quat": [
+      0.55557,
+      0.0,
+      -0.83147,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "hook_3",
+     "primitive": "capsule",
+     "size": [
+      0.003,
+      0.00804
+     ],
+     "pos": [
+      -0.01792,
+      0.0,
+      0.00742
+     ],
+     "quat": [
+      -0.19509,
+      0.0,
+      0.98079,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "hook_tip",
+     "primitive": "capsule",
+     "size": [
+      0.003,
+      0.003
+     ],
+     "pos": [
+      -0.021,
+      0.0,
+      -0.003
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "neck",
+     "primitive": "capsule",
+     "size": [
+      0.004,
+      0.0175
+     ],
+     "pos": [
+      0.021,
+      0.0,
+      -0.0175
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "link",
+     "primitive": "capsule",
+     "size": [
+      0.004,
+      0.0129
+     ],
+     "pos": [
+      0.0105,
+      0.0,
+      -0.0425
+     ],
+     "quat": [
+      -0.45758,
+      0.0,
+      0.88917,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "shoulder_l",
+     "primitive": "capsule",
+     "size": [
+      0.005,
+      0.10914
+     ],
+     "pos": [
+      -0.1025,
+      0.0,
+      -0.0875
+     ],
+     "quat": [
+      0.5729,
+      0.0,
+      -0.81963,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "shoulder_r",
+     "primitive": "capsule",
+     "size": [
+      0.005,
+      0.10914
+     ],
+     "pos": [
+      0.1025,
+      0.0,
+      -0.0875
+     ],
+     "quat": [
+      0.5729,
+      0.0,
+      0.81963,
+      0.0
+     ],
+     "material": "pp",
+     "graspable": false,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.20969170224016193,
+     -0.005,
+     -0.12969353748275048
+    ],
+    [
+     0.20969170224016193,
+     0.005,
+     0.02376841853252013
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.41938340448032385,
+     0.01,
+     0.1534619560152706
+    ],
+    "largest": 0.41938340448032385,
+    "smallest": 0.01,
+    "height": 0.1534619560152706
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

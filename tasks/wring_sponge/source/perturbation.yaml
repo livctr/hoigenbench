@@ -1,0 +1,38 @@
+# wring_sponge: the perturbation protocol (docs/AUTHORING.md section 10), applied by hoigenbench.taskkit.perturb.
+#
+# The OFFICIAL score is the fixed start of task.yaml (sponge at [0.06, 0.21] on the basin floor; v2, yaw 0). The PERTURBED
+# score is the mean (and the minimum) over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on them.
+#
+# What moves: only the sponge (object: sponge), dx, dy uniform in [-2, +2] cm on the basin floor and yaw in [-20, +20]
+# deg about its centre (chosen: a sponge dropped in a basin lands anywhere; +-2 cm keeps it >= 1 cm from the basin's
+# front wall and inside the class-A pinch region of the reach check, feasibility.md section 1). The sink, the caddy,
+# the chair and the body never move. Fixed numbers drawn once with numpy default_rng(64) (scoring) and
+# default_rng(1064) (held out).
+# CHOICE 4 (2026-11-14, AUTHORING 14 hole 6): a start must leave >= 5 mm (chosen) between the yawed sponge's
+# footprint (114 x 72 mm) and the basin's inner front wall (y 0.09). Two draws broke it: s5 (+0.008, -0.018, +18.4 deg:
+# -10.2 mm, the corner inside the wall; taskcheck --starts failed it) and h2 (-0.018, -0.015, -9.2 deg:
+# +0.3 mm, touching). Each is replaced by the first later draw of ITS stream that keeps the gap: s5 <- rng(64) draw 10
+# (gap 28.3 mm; draw 9 has 4.4 mm), h2 <- rng(1064) draw 9 (10.6 mm). The other 14 are unchanged (gaps 8.0-30.3 mm).
+# v2 (2026-11-24): the official spot moved to y 0.21. The 16 starts are offsets from the official
+# spot and are unchanged (same draws); every gap to the front wall above grows by 60 mm.
+object: sponge
+official: {pos: [0.06, 0.21, 0.62], yaw_deg: 0}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, dx: +0.018, dy: +0.001, dyaw_deg: -17.4}
+  - {id: s2, dx: -0.007, dy: +0.014, dyaw_deg: -16.6}
+  - {id: s3, dx: +0.019, dy: +0.005, dyaw_deg: -14.0}
+  - {id: s4, dx: -0.019, dy: -0.003, dyaw_deg: +2.2}
+  - {id: s5, dx: -0.018, dy: +0.014, dyaw_deg: -10.4}
+  - {id: s6, dx: +0.002, dy: +0.000, dyaw_deg: +11.4}
+  - {id: s7, dx: +0.007, dy: +0.003, dyaw_deg: +2.7}
+  - {id: s8, dx: +0.011, dy: +0.013, dyaw_deg: -18.8}
+held_out:
+  - {id: h1, dx: -0.010, dy: -0.003, dyaw_deg: -14.3}
+  - {id: h2, dx: -0.011, dy: -0.007, dyaw_deg: +6.7}
+  - {id: h3, dx: -0.009, dy: -0.005, dyaw_deg: -4.6}
+  - {id: h4, dx: -0.014, dy: +0.009, dyaw_deg: +15.0}
+  - {id: h5, dx: +0.009, dy: +0.005, dyaw_deg: +18.9}
+  - {id: h6, dx: +0.006, dy: +0.002, dyaw_deg: -10.9}
+  - {id: h7, dx: -0.004, dy: +0.018, dyaw_deg: -12.7}
+  - {id: h8, dx: -0.004, dy: +0.005, dyaw_deg: -10.1}

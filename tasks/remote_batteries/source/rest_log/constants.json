@@ -1,0 +1,453 @@
+{
+ "task": "remote_batteries",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "remote": {
+   "kind": "a9_remote_bay",
+   "entity": "remote",
+   "mass": 0.09,
+   "aabb": [
+    [
+     -0.085,
+     -0.0235,
+     0.0
+    ],
+    [
+     0.085,
+     0.0235,
+     0.0235
+    ]
+   ],
+   "radius": 0.0235,
+   "height": 0.022,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "wells": [
+    {
+     "name": "A",
+     "lo": [
+      -0.081,
+      0.0005,
+      0.003
+     ],
+     "hi": [
+      -0.023,
+      0.0205,
+      0.019
+     ],
+     "plus": 1.0,
+     "centre": [
+      -0.052000000000000005,
+      0.0085,
+      0.010546693311223914
+     ]
+    },
+    {
+     "name": "B",
+     "lo": [
+      -0.081,
+      -0.0205,
+      0.003
+     ],
+     "hi": [
+      -0.023,
+      -0.0005,
+      0.019
+     ],
+     "plus": -1.0,
+     "centre": [
+      -0.052000000000000005,
+      -0.0085,
+      0.010546693311223914
+     ]
+    }
+   ],
+   "bay": {
+    "lo": [
+     -0.081,
+     -0.0205,
+     0.003
+    ],
+    "hi": [
+     -0.023,
+     0.0205,
+     0.0215
+    ]
+   },
+   "cover_closed": {
+    "pos": [
+     -0.0542,
+     0.0,
+     0.01925
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "half": [
+     0.031,
+     0.019700000000000002,
+     0.001
+    ]
+   },
+   "cell": {
+    "radius": 0.00725,
+    "half_length": 0.02525,
+    "mass": 0.023,
+    "frame": "origin under the middle lying on its side, +x = the + terminal"
+   },
+   "old_cells": [
+    "remote_old_a",
+    "remote_old_b"
+   ],
+   "params": {
+    "length": 0.17,
+    "width": 0.047,
+    "height": 0.022,
+    "mass": 0.09,
+    "bay_x": [
+     -0.081,
+     -0.023
+    ],
+    "floor": 0.003,
+    "wall": 0.003,
+    "ledge": 0.003,
+    "lip": 0.003,
+    "groove_lo": 0.019,
+    "groove_hi": 0.0215,
+    "cover_t": 0.002,
+    "cover_clear": 0.0008,
+    "rib_h": 0.005,
+    "end_wall_top": 0.017,
+    "cell_r": 0.00725,
+    "cell_half": 0.02525,
+    "cell_mass": 0.023,
+    "well_y": 0.0085,
+    "cover_mass": 0.004,
+    "cradle_dy": 0.004,
+    "cradle_h": 0.0015,
+    "old_cells": true,
+    "slide_friction": 0.35,
+    "cell_condim": 6,
+    "lip_len": 0.012
+   },
+   "refs": [
+    "grasp catalog tv_remote (LG AKB75675311 class) [V-cit]",
+    "grasp catalog aa_battery (Energizer E91) [V-cit]",
+    "bay / cover / groove sizes: estimates (a9_remote.py docstring)"
+   ]
+  },
+  "remote_cover": {
+   "kind": "free",
+   "aabb": [
+    [
+     -0.031,
+     -0.019700000000000002,
+     0.0
+    ],
+    [
+     0.031,
+     0.019700000000000002,
+     0.002
+    ]
+   ],
+   "mass": 0.004,
+   "radius": 0.019700000000000002,
+   "height": 0.002,
+   "up_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "remote_old_a": {
+   "kind": "free",
+   "aabb": [
+    [
+     -0.02525,
+     -0.00725,
+     0.0
+    ],
+    [
+     0.02525,
+     0.00725,
+     0.0145
+    ]
+   ],
+   "mass": 0.023,
+   "radius": 0.00725,
+   "height": 0.0505,
+   "up_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "remote_old_b": {
+   "kind": "free",
+   "aabb": [
+    [
+     -0.02525,
+     -0.00725,
+     0.0
+    ],
+    [
+     0.02525,
+     0.00725,
+     0.0145
+    ]
+   ],
+   "mass": 0.023,
+   "radius": 0.00725,
+   "height": 0.0505,
+   "up_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "new_a": {
+   "entity": "new_a",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "aa_cell_a9",
+   "mass": 0.023,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "on_side",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "cell",
+     "primitive": "capsule",
+     "size": [
+      0.00725,
+      0.018
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00725
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.025250000000000005,
+     -0.00725,
+     -6.071532165918825e-18
+    ],
+    [
+     0.025250000000000005,
+     0.00725,
+     0.014500000000000006
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.05050000000000001,
+     0.0145,
+     0.014500000000000013
+    ],
+    "largest": 0.05050000000000001,
+    "smallest": 0.0145,
+    "height": 0.014500000000000013
+   }
+  },
+  "new_b": {
+   "entity": "new_b",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "aa_cell_a9",
+   "mass": 0.023,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "on_side",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "cell",
+     "primitive": "capsule",
+     "size": [
+      0.00725,
+      0.018
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00725
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.025250000000000005,
+     -0.00725,
+     -6.071532165918825e-18
+    ],
+    [
+     0.025250000000000005,
+     0.00725,
+     0.014500000000000006
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.05050000000000001,
+     0.0145,
+     0.014500000000000013
+    ],
+    "largest": 0.05050000000000001,
+    "smallest": 0.0145,
+    "height": 0.014500000000000013
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.001,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

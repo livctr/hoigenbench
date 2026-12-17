@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use hoigenbench, please cite it as below."
+title: hoigenbench
+abstract: >-
+  A physics benchmark of 100 everyday-living human-object-interaction tasks in MuJoCo: a full-body human, a text
+  description and a 100-point rubric per task, with reference controllers, motions and a scorer.
+type: software
+authors:
+  - family-names: Li
+    given-names: Victor
+version: 0.1.0
+license: Apache-2.0
+url: https://github.com/livctr/hoigenbench
+repository-code: https://github.com/livctr/hoigenbench
+keywords:
+  - human-object interaction
+  - motion generation
+  - benchmark
+  - MuJoCo
+  - activities of daily living
+preferred-citation:
+  type: software
+  title: hoigenbench
+  authors:
+    - family-names: Li
+      given-names: Victor
+  year: 2026
+  url: https://github.com/livctr/hoigenbench
+references:
+  - type: conference-paper
+    title: "Expressive Body Capture: 3D Hands, Face, and Body from a Single Image"
+    authors:
+      - family-names: Pavlakos
+        given-names: Georgios
+      - family-names: Choutas
+        given-names: Vasileios
+      - family-names: Ghorbani
+        given-names: Nima
+      - family-names: Bolkart
+        given-names: Timo
+      - family-names: Osman
+        given-names: Ahmed A. A.
+      - family-names: Tzionas
+        given-names: Dimitrios
+      - family-names: Black
+        given-names: Michael J.
+    collection-title: "Proceedings IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)"
+    year: 2019
+    start: 10975
+    end: 10985

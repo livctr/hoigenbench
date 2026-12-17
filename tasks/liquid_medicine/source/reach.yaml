@@ -1,0 +1,32 @@
+# liquid_medicine reach contacts. Cabinet carcass x 0.148..0.452, y 0.14..0.36, z 0.74..1.064 (panels 15 mm;
+# refill_soap's cabinet, same place); door hinged at x 0.45; its bar pull (vertical) centre at (0.185, 0.093, 0.902)
+# closed. Bottle (r 24 mm, 0.104 m to the cap's underside, shell top 0.127 m) at (0.34, 0.22) on the bottom panel
+# (0.755); dosing cup (rim r 19.5 mm, 31 mm tall) at (0.25, 0.21). Table spots after taking them out: bottle
+# (0.05, 0.15), cup (-0.06, 0.20), cap (0.12, 0.06).
+boxes:
+  - {name: cab_top, lo: [0.148, 0.14, 1.049], hi: [0.452, 0.36, 1.064]}
+  - {name: cab_left, lo: [0.148, 0.14, 0.74], hi: [0.163, 0.36, 1.064]}
+  - {name: cab_right, lo: [0.437, 0.14, 0.74], hi: [0.452, 0.36, 1.064]}
+  - {name: cab_back, lo: [0.148, 0.345, 0.74], hi: [0.452, 0.36, 1.064]}
+  - {name: cab_bottom, lo: [0.148, 0.14, 0.74], hi: [0.452, 0.36, 0.755]}
+contacts:
+  - {cid: door_bar_closed, side: R, kind: power, p: [0.185, 0.093, 0.902], n: [0, 1, 0], t: [0, 0, 1], r: 0.005,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: door_bar_open60, side: R, kind: power, p: [0.358, -0.113, 0.902], n: [-0.866, 0.5, 0], t: [0, 0, 1], r: 0.005,
+     free: [-60, -30, 0, 30, 60], note: "the door opened 60 deg"}
+  - {cid: bottle_in_cabinet, side: R, kind: power, p: [0.34, 0.22, 0.81], n: [0, 1, 0], t: [0, 0, 1], r: 0.024,
+     free: [-60, -30, 0, 30, 60], touch: [cab_bottom]}
+  - {cid: cup_in_cabinet, side: R, kind: pinch, p: [0.25, 0.21, 0.775], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], touch: [cab_bottom]}
+  - {cid: bottle_on_table, side: R, kind: power, p: [0.05, 0.15, 0.80], n: [0, 1, 0], t: [0, 0, 1], r: 0.024,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: bottle_hold_L, side: L, kind: power, p: [0.05, 0.15, 0.79], n: [0.707, 0.707, 0], t: [0, 0, 1], r: 0.024,
+     free: [-60, -30, 0, 30, 60], note: "the left hand steadies the bottle while the right pushes and turns the cap"}
+  - {cid: cap_push_turn, side: R, kind: pinch, p: [0.05, 0.15, 0.868], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], note: "fingertips around the outer cap, palm / thumb pressing its top"}
+  - {cid: cup_on_table, side: L, kind: pinch, p: [-0.06, 0.20, 0.765], n: [0.707, 0.707, 0], f: [0, 0, -1],
+     free: [-90, -45, 0, 45, 90], decided: "optional: the cup may stand on the table during the pour (not a required contact)"}
+  - {cid: pour_over_cup, side: R, kind: power, p: [-0.01, 0.20, 0.86], n: [0, 1, 0], t: [-0.866, 0, -0.5],
+     r: 0.024, free: [-60, -30, 0, 30, 60], note: "bottle tilted 120 deg, its mouth over the cup's mouth"}
+  - {cid: bottle_back_in, side: R, kind: power, p: [0.34, 0.22, 0.81], n: [0, 1, 0], t: [0, 0, 1], r: 0.024,
+     free: [-60, -30, 0, 30, 60], touch: [cab_bottom]}

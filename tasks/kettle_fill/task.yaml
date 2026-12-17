@@ -1,0 +1,48 @@
+# Benchmark scenario ADL-053 "Fill an electric kettle and turn it on" (tasks/adl_library.csv row 53). Seated relocation at
+# a roll-under sink (adl_triage seated_variant "relocate-approved"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, hoigenbench/sim/objects/faucet_emitter.py (the faucet
+# particle emitter: a lever faucet + water particles released at the flow its own lever angle sets),
+# hoigenbench/sim/objects/a11_kettle.py (0.5 L glass kettle, flip lid, rocker switch, power base).
+id: kettle_fill
+adl_id: ADL-053
+title: Fill an electric kettle and turn it on
+status: implemented
+version: 1
+posture: seated
+tags: [seated, bimanual, faucet, particles, lid, switch, carry, place, adl-053]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 90             # ~3x a person's ~25-30 s estimate (source/rubric.md M4)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10, iterations: 300}   # 300: water particles (AUTHORING 13); CG measured 40-57 iterations
+
+scene:
+  furniture:
+    # the kit's roll-under sink (taskkit sink("roll_under")): counter 0.74 m, open below for the knees; a 0.40 x 0.28 m
+    # basin 0.15 m deep left of centre (bar / prep sinks 13-15 in front to back, U), the counter right of it free for
+    # the kettle; work surface entity "table"
+    - name: table
+      type: sink_counter
+      pos: [0.0, 0.0, 0.0]
+      params: {width: 1.2, depth: 0.61, height: 0.74, basin: [-0.25, 0.15, 0.08, 0.36], basin_depth: 0.15, cabinet: false,
+               support_friction: true}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # single-lever faucet with running water (faucet_emitter): lever post at (-0.13, 0.31), lever toward the person
+    # 0.13 m over the deck; outlet at (-0.05, 0.15), ~0.23 m over the deck (spout reach 0.16 m: the lever within the left
+    # hand's reach, source/feasibility.md). 600 particles of 6 mm = 0.89 L available
+    # (the kettle holds 0.82 L to the rim); v_p = the kettle's own calibration (a calibration rig,
+    # 1.48e-6 m3 at 360 particles) so the supplied volume and the fill level agree
+    - {name: faucet, type: faucet_emitter, on_table: [-0.13, 0.36], params: {N: 600, v_p: 1.48e-6, spout_reach: 0.16}}
+    # 0.5 L glass kettle on its power base, right of the basin, handle toward the person's right (+x)
+    - {name: kettle, type: a11_kettle, on_table: [0.30, 0.17], yaw_deg: 0}

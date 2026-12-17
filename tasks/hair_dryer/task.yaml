@@ -1,0 +1,52 @@
+# Benchmark scenario ADL-039 "Put away a hair dryer" (tasks/adl_library.csv row 39). Drafted 2026-11-15.
+# Sources: source/rubric.md,
+# source/feasibility.md, source/perturbation.yaml, hoigenbench/sim/objects/a29_hair_dryer.py (dryer, cord, plug,
+# outlet: every number), fixtures.py (drawer).
+id: hair_dryer
+adl_id: ADL-039
+title: Put away a hair dryer
+status: implemented           # draft | pending_physics | implemented
+version: 5                    # v5 (2026-12-14, rubric only: cord turns count down to the grip capsule root cap + 5 mm = 21 mm at the root end); v4 (2026-12-04): dryer 2 cm nearer and turned 20 deg (R barrel claw reach), receptacle 4 cm right (cord rest clear of the grip); v3 (2026-12-04): slim 20 mm plug body + dryer turned 40 deg (cord rest curve clear of the outlet stand and grip); v2: outlet nearer the right shoulder, 15 cm slots, ALCI plug body
+posture: seated
+tags: [seated, bimanual, unplug, cord, wrap, drawer, slide, pick-and-place, adl-039]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 60, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~20 s (estimate; rubric.md M5)
+requires: {mujoco: ">=4.0.1"}
+physics: {noslip_iterations: 10}       # contact v3, the drawer slide and the 1D flex cord need the noslip pass
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the vanity drawer: the desktop drawer unit (0.42 x 0.40 x 0.16 m carcass, ball-bearing slide, 6 N to start
+    # opening, bar pull; take_out_sweater's unit, mirrored to the left of the midline), closed
+    - {name: drawer, type: drawer, on_table: [-0.18, 0.22], yaw_deg: 0, params: {width: 0.42, depth: 0.40, height: 0.16}}
+    # the hair dryer lying on its side right of the midline, grip toward the person; its cord runs on the table to the
+    # plug seated in the receptacle box at the right (face toward the person)
+    # v2: v1 put the box at (0.34, 0.36), slots 10 cm up, plug pinch point
+    # 0.77 m from the right shoulder (reach edge: palm on the dryer, a digit in the face plate). Now nearer the right
+    # shoulder (0.56 m) and clear of the dryer, slots 15 cm above the table (a backsplash / tower outlet height), and the
+    # plug body is an immersion-protection (ALCI) plug: UL 859 requires one on hand-held hair dryers; those bodies stand
+    # ~40-60 mm out of the face [E]: 34 x 40 x 26 mm here (v1 34 x 18 x 26), 45 g. Withdrawal force unchanged (leaves).
+    # v3: (0.17, 0.24) yaw 180 -> (0.165, 0.26) yaw 140 (the grip turned 40 deg toward the midline).
+    # At yaw 180 the cord's built rest curve ran through the outlet stand at 6 of 16 starts (up to 7.5 mm deep) and into the
+    # grip (up to 3.3 mm), so the settle flung the cord (h7 under a 20 mm plug body: the dryer turned 10.9 deg; yaw 160: s7 plug
+    # pulled out, h1 dryer rolled 4 deg). Now, at every start: stand >= 38.7 mm, grip >= -1.4, barrel >= 41.5, table edge >= 36.3,
+    # drawer >= 17.9. Plug body 26 -> 20 mm thick (a slim ALCI body): the key pinch's thumb clears it.
+    # v4: dryer (0.165, 0.26) yaw 140 -> (0.17, 0.24) yaw 160; receptacle box (0.36, 0.15) -> (0.40, 0.15).
+    # At v3 the right hand's barrel claw needed the ulnar-deviation and pronation stops (25 / 73 deg) at every yaw-140 pose and an
+    # almost straight elbow (3-13 deg, IK 5-11 mm short; probe runs w1 / w2 knocked the dryer 4.7 cm or tipped it 37 deg). At yaw 160:
+    # IK 0.2 mm, elbow 24-29 deg, ulnar deviation 2-3 deg. Moving only the dryer put the built cord
+    # 4-7 mm into the grip at every start; the settle then pulled the plug 0.5 deg askew in the
+    # slots (107 N plug-receptacle load at rest vs 50 N; the padpinch pull aborted on slip; taskcheck s7 / h2 not at rest). The box
+    # 4 cm to the right gives the cord room: at every start stand >= 31.2 mm, grip >= -1.3, barrel >= 44.5, table edge >= 14.4,
+    # drawer >= 12.0; rest load 50.1 N. The plug pinch stays in reach (IK 0.1 mm).
+    - {name: dryer, type: a29_hair_dryer_set, on_table: [0.17, 0.24], yaw_deg: 160,
+       params: {outlet_pos: [0.40, 0.15], outlet_yaw_deg: 0, outlet_height: 0.15, cord_length: 0.55,
+                plug_half: [0.017, 0.020, 0.010], plug_mass: 0.045, cord_side: -1.0}}   # cord_side -1: the rest curve bows away from the table edge (+1 hung it over the edge)

@@ -1,0 +1,40 @@
+# Benchmark scenario ADL-050 (tasks/adl_library.csv row 50: "Peel a carrot"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/objects/a5_kitchen.py),
+# the catalog (cutting_board). Mechanism kind M0: a rigid carrot and a swivel peeler
+# with a real swivel hinge; nothing is removed: "most of the skin removed" is scored as a measured proxy (the share of
+# the carrot's surface swept by the blade in peeling strokes).
+id: peel_carrot
+adl_id: ADL-050
+title: Peel a carrot
+status: implemented
+version: 1
+posture: seated
+tags: [seated, bimanual, tool-use, stroke, stabilise, rotate, adl-050]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 90, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~30 s (estimate, M4)
+physics: {noslip_iterations: 10}
+
+# Seated at drink_water's table (the counter stand-in; ADL-050 seated_variant yes). World frame as drink_water.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # Cutting board (catalog: 380 x 250 x 15 mm, 1.0 kg) in front of the body, 11.5-36.5 cm onto the table.
+    - {name: board, type: grasp_object, on_table: [0.02, 0.24], yaw_deg: 0, params: {catalog: cutting_board}}
+    # The carrot lies on the board pointing away from the person: crown (thick end) near, at y = 0.15, tip far, at
+    # y = 0.33. The left hand holds the crown; the right hand pushes the peeler away from it along the carrot, the
+    # handle across the carrot in a power grip (the forearm then points forward: reach check, feasibility.md).
+    # z_surface = table 0.74 + board 0.015.
+    - name: carrot
+      type: carrot_rigid
+      params: {on_board: {xy: [0.0, 0.24], z_surface: 0.755, yaw_deg: 90.0}}
+    # The peeler lies on the table right of the board (clear of it: 5 cm from its blade tip to the board's edge; moved from
+    # 0.39 after perturbed starts touched the board), handle along x, blade to the left (yaw 180 deg).
+    - {name: peeler, type: swivel_peeler, on_table: [0.42, 0.20], yaw_deg: 180, params: {}}

@@ -1,0 +1,326 @@
+{
+ "task": "unwrap_bandage",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "box": {
+   "entity": "box",
+   "kind": "bandage_box",
+   "catalog": "bandage_box",
+   "size": [
+    0.066,
+    0.045,
+    0.096
+   ],
+   "mass": 0.05,
+   "joint": "box_flap_hinge",
+   "closed_q": 0.0,
+   "parts": [
+    "box_flap"
+   ],
+   "flap_hinge_local": [
+    0.0,
+    0.0225,
+    0.096
+   ],
+   "flap_axis_local": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "wrapper": {
+   "entity": "wrapper",
+   "kind": "bandage_wrapper",
+   "size": [
+    0.082,
+    0.04
+   ],
+   "mass": 0.0006,
+   "parts": [
+    "wrapper_front",
+    "wrapper_sealL",
+    "wrapper_sealR"
+   ],
+   "joint": "wrapper_fold",
+   "adhesion": [
+    {
+     "actuator": "wrapper_sealL_adhesive",
+     "strength": 0.804324,
+     "margin": 0.0,
+     "gap": 0.0005,
+     "patch_geoms": [
+      "wrapper_sealL0",
+      "wrapper_sealL1",
+      "wrapper_sealL2",
+      "wrapper_sealL3",
+      "wrapper_sealL4",
+      "wrapper_sealL5",
+      "wrapper_sealL6",
+      "wrapper_sealL7",
+      "wrapper_sealL8",
+      "wrapper_sealL9"
+     ],
+     "patch": {
+      "pos": [
+       -0.004,
+       0.018,
+       0.0014
+      ],
+      "size": [
+       0.0341,
+       0.0011,
+       0.0011
+      ]
+     },
+     "peel_N_per_m": 80.0,
+     "seal_width_m": 0.004,
+     "peel_force_N": 0.64,
+     "refs": [
+      "EN 868-5 (packaging for terminally sterilized medical devices, heat-sealable pouches): minimum seal strength 1.2 N / 15 mm",
+      "derivation: s = P x 2 w_seal x (top-edge lever 91 mm / seal-centroid lever 40 mm), s8_bandage.py docstring"
+     ]
+    },
+    {
+     "actuator": "wrapper_sealR_adhesive",
+     "strength": 0.804324,
+     "margin": 0.0,
+     "gap": 0.0005,
+     "patch_geoms": [
+      "wrapper_sealR0",
+      "wrapper_sealR1",
+      "wrapper_sealR2",
+      "wrapper_sealR3",
+      "wrapper_sealR4",
+      "wrapper_sealR5",
+      "wrapper_sealR6",
+      "wrapper_sealR7",
+      "wrapper_sealR8",
+      "wrapper_sealR9"
+     ],
+     "patch": {
+      "pos": [
+       -0.004,
+       -0.018,
+       0.0014
+      ],
+      "size": [
+       0.0341,
+       0.0011,
+       0.0011
+      ]
+     },
+     "peel_N_per_m": 80.0,
+     "seal_width_m": 0.004,
+     "peel_force_N": 0.64,
+     "refs": [
+      "EN 868-5 (packaging for terminally sterilized medical devices, heat-sealable pouches): minimum seal strength 1.2 N / 15 mm",
+      "derivation: s = P x 2 w_seal x (top-edge lever 91 mm / seal-centroid lever 40 mm), s8_bandage.py docstring"
+     ]
+    }
+   ],
+   "pull_edge": 0.011
+  },
+  "bandage": {
+   "entity": "bandage",
+   "kind": "adhesive_strip",
+   "size": [
+    0.072,
+    0.019
+   ],
+   "pad_length": 0.025,
+   "mass": 0.00039999999999999996,
+   "parts": [
+    "bandage_m",
+    "bandage_p",
+    "bandage_m_adh",
+    "bandage_p_adh"
+   ],
+   "adhesion": [
+    {
+     "actuator": "bandage_m_adhesive",
+     "strength": 0.39678,
+     "margin": 0.0,
+     "gap": 0.0005,
+     "patch_geoms": [
+      "bandage_m_adh0",
+      "bandage_m_adh1",
+      "bandage_m_adh2",
+      "bandage_m_adh3",
+      "bandage_m_adh4",
+      "bandage_m_adh5",
+      "bandage_m_adh6",
+      "bandage_m_adh7"
+     ],
+     "patch": {
+      "pos": [
+       -0.024710784,
+       0.0,
+       0.0003
+      ],
+      "size": [
+       0.009485294,
+       0.006,
+       0.0005
+      ]
+     },
+     "peel_N_per_m": 10.0,
+     "lift_lever_m": 0.0255,
+     "bond_lever_m": 0.012211,
+     "peel_force_90deg_N": 0.19,
+     "refs": [
+      "FINAT FTM 10 (release force, low speed): silicone release liners ~0.05-1 N / 25 mm (order of magnitude; the bandage liner's own value not found); P = 10 N/m = 0.25 N / 25 mm chosen inside it",
+      "derivation as a19_note / e6_yogurt rigid strips: s = P b w / c, s8_bandage.py docstring"
+     ]
+    },
+    {
+     "actuator": "bandage_p_adhesive",
+     "strength": 0.39678,
+     "margin": 0.0,
+     "gap": 0.0005,
+     "patch_geoms": [
+      "bandage_p_adh0",
+      "bandage_p_adh1",
+      "bandage_p_adh2",
+      "bandage_p_adh3",
+      "bandage_p_adh4",
+      "bandage_p_adh5",
+      "bandage_p_adh6",
+      "bandage_p_adh7"
+     ],
+     "patch": {
+      "pos": [
+       0.024710784,
+       0.0,
+       0.0003
+      ],
+      "size": [
+       0.009485294,
+       0.006,
+       0.0005
+      ]
+     },
+     "peel_N_per_m": 10.0,
+     "lift_lever_m": 0.0255,
+     "bond_lever_m": 0.012211,
+     "peel_force_90deg_N": 0.19,
+     "refs": [
+      "FINAT FTM 10 (release force, low speed): silicone release liners ~0.05-1 N / 25 mm (order of magnitude; the bandage liner's own value not found); P = 10 N/m = 0.25 N / 25 mm chosen inside it",
+      "derivation as a19_note / e6_yogurt rigid strips: s = P b w / c, s8_bandage.py docstring"
+     ]
+    }
+   ],
+   "landmarks": "extra/bandage_verts (6 x 3): 0 = -x end, 1 = -x adhesive middle, 2 / 3 = pad edges, 4 = +x adhesive middle, 5 = +x end",
+   "liner_bit": 4096
+  },
+  "tab_1": {
+   "entity": "tab_1",
+   "kind": "release_liner",
+   "size": [
+    0.025499999999999995,
+    0.019,
+    0.0006
+   ],
+   "mass": 5e-05,
+   "covers": "-x end"
+  },
+  "tab_2": {
+   "entity": "tab_2",
+   "kind": "release_liner",
+   "size": [
+    0.025499999999999995,
+    0.019,
+    0.0006
+   ],
+   "mass": 5e-05,
+   "covers": "+x end"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.00025,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

@@ -1,0 +1,26 @@
+# reset_gfci: the perturbation protocol. DRAFT (2026-11-14). Applied by tasks/reset_gfci/perturb.py.
+# The OFFICIAL score is task.yaml's start (outlet centre (0.45, 0.05, 0.85) on the wall face). The PERTURBED score is
+# the mean (and minimum) over the 8 scoring starts; the 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: only the outlet, along the wall (dy) and in height (dz), each in [-3, +3] cm (chosen: where an outlet sits
+# beside a seat varies by a few cm; the extremes stay class A: source/reach.yaml). Fixed numbers drawn once with numpy
+# default_rng(85) (scoring) and default_rng(1085) (held out). The wall, the chair and the body never move.
+official: {outlet: {pos: [0.45, 0.05, 0.85]}}
+ranges: {dy_m: [-0.03, 0.03], dz_m: [-0.03, 0.03]}
+scoring:
+  - {id: s1, moves: {outlet: {dy: -0.027, dz: -0.002}}}
+  - {id: s2, moves: {outlet: {dy: -0.002, dz: -0.001}}}
+  - {id: s3, moves: {outlet: {dy: +0.023, dz: +0.018}}}
+  - {id: s4, moves: {outlet: {dy: -0.016, dz: +0.010}}}
+  - {id: s5, moves: {outlet: {dy: -0.019, dz: +0.002}}}
+  - {id: s6, moves: {outlet: {dy: -0.021, dz: +0.001}}}
+  - {id: s7, moves: {outlet: {dy: -0.025, dz: +0.029}}}
+  - {id: s8, moves: {outlet: {dy: +0.028, dz: -0.018}}}
+held_out:
+  - {id: h1, moves: {outlet: {dy: +0.021, dz: -0.003}}}
+  - {id: h2, moves: {outlet: {dy: +0.013, dz: +0.001}}}
+  - {id: h3, moves: {outlet: {dy: +0.008, dz: -0.021}}}
+  - {id: h4, moves: {outlet: {dy: -0.005, dz: +0.019}}}
+  - {id: h5, moves: {outlet: {dy: +0.002, dz: -0.007}}}
+  - {id: h6, moves: {outlet: {dy: +0.010, dz: -0.027}}}
+  - {id: h7, moves: {outlet: {dy: -0.015, dz: -0.006}}}
+  - {id: h8, moves: {outlet: {dy: +0.027, dz: -0.010}}}

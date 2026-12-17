@@ -1,0 +1,215 @@
+{
+ "task": "close_window",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "window": {
+   "kind": "a12_window",
+   "entity": "window",
+   "mass": 0.0,
+   "frame": {
+    "origin_world": [
+     0.0,
+     0.4,
+     0.0
+    ],
+    "x_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "y_world": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "sill_z": 0.8,
+   "z_meet": 1.44,
+   "open_w": 0.8,
+   "sash_h": 0.64,
+   "sash": {
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "start_q": 0.15,
+    "travel": 0.32,
+    "origin_q0_world": [
+     0.0,
+     0.46,
+     0.8
+    ],
+    "inner_face_y": 0.06,
+    "outer_face_y": 0.095,
+    "meet_top_mid_q0_world": [
+     0.0,
+     0.47750000000000004,
+     1.44
+    ],
+    "lifts_q0_world": [
+     [
+      -0.22,
+      0.378,
+      0.031000000000000007
+     ],
+     [
+      0.22,
+      0.378,
+      0.031000000000000007
+     ]
+    ],
+    "mass": 6.0,
+    "balance_k": 10.0,
+    "springref": 6.0360000000000005,
+    "friction": 12.0
+   },
+   "lock": {
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_q0_world": [
+     0.0,
+     0.48300000000000004,
+     1.44
+    ],
+    "range": [
+     0.0,
+     3.141592653589793
+    ],
+    "start_q": 0.0,
+    "knob_local": [
+     -0.05,
+     0.0,
+     0.012
+    ],
+    "blade_local": [
+     0.0,
+     -0.028,
+     0.003
+    ],
+    "friction": 0.08
+   },
+   "keeper": {
+    "lip_world_lo": [
+     -0.022,
+     0.499,
+     1.4475
+    ],
+    "lip_world_hi": [
+     0.022,
+     0.527,
+     1.4509999999999998
+    ]
+   },
+   "params": {
+    "wall_len": 1.8,
+    "wall_h": 2.3,
+    "wall_t": 0.16,
+    "open_w": 0.8,
+    "sill_z": 0.8,
+    "sash_h": 0.64,
+    "recess": 0.06,
+    "sash_t": 0.035,
+    "sash_gap": 0.002,
+    "side_clear": 0.002,
+    "stile": 0.05,
+    "meet_rail": 0.04,
+    "bottom_rail": 0.07,
+    "glass_t": 0.004,
+    "stool_proud": 0.05,
+    "stool_t": 0.025,
+    "lift_x": 0.22,
+    "lift": [
+     0.06,
+     0.022,
+     0.018
+    ],
+    "sash_mass": 6.0,
+    "start_q": 0.15,
+    "travel": 0.32,
+    "balance_k": 10.0,
+    "balance_q0": 0.15,
+    "sash_friction": 12.0,
+    "sash_damping": 20.0,
+    "sash_armature": 0.0,
+    "lock_pivot_dy": 0.012,
+    "blade_len": 0.028,
+    "blade_w": 0.01,
+    "blade_z": [
+     0.0015,
+     0.0045
+    ],
+    "handle_len": 0.05,
+    "lock_friction": 0.08,
+    "lock_damping": 0.002,
+    "lock_armature": 2e-05,
+    "lock_mass": 0.035,
+    "start_lock": 0.0,
+    "keeper_half_w": 0.022,
+    "keeper_y": [
+     0.004,
+     0.032
+    ],
+    "keeper_post_y0": 0.026,
+    "keeper_lip_z": [
+     0.0075,
+     0.011
+    ]
+   },
+   "refs": [
+    "sash 1-3/8 in standard thickness [V-cit]",
+    "cam sash locks rotate 180 deg [V-cit]",
+    "ADA 2010 309.4 22.2 N ceiling for operable parts [V]",
+    "masses, friction, sizes: estimates (a12_window.py docstring)"
+   ]
+  },
+  "window_sash": {
+   "kind": "fixture_part",
+   "mass": 0.0
+  },
+  "window_lock": {
+   "kind": "fixture_part",
+   "mass": 0.0
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

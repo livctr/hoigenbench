@@ -1,0 +1,33 @@
+# fold_blanket: the perturbation protocol (docs/AUTHORING.md section 10). Applied by hoigenbench.taskkit.perturb (the
+# generic single-object form on `object: blanket`, a planned object under scene.pending_objects).
+#
+# The OFFICIAL score is the fixed start of task.yaml (the throw folded twice off-centre on the cushion, its frame at
+# [0.922, 0.736], yaw 180). The PERTURBED score is the mean (and the minimum) of the rubric totals over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring ones.
+#
+# What moves: the throw only, dx, dy uniform in [-1, +1] cm and yaw in [-1, +1] deg (chosen and deliberately small: the
+# folded throw covers 0.70 x 0.95 m of a 0.72 x 1.00 m seat, so a larger move would push it into the back rest or over
+# the arm; the variety of a real "crumpled" start is not represented: text.md adaptation 3). The couch, the body and
+# the floor never move. Fixed numbers drawn once with numpy default_rng(75) (scoring) and default_rng(1075) (held out)
+# (dxy 0.01, dyaw 1), rounded to mm / 0.1 deg.
+object: blanket
+official: {blanket: [0.922, 0.736, 0.4115], yaw_deg: 180}
+ranges: {dx_m: [-0.01, 0.01], dy_m: [-0.01, 0.01], dyaw_deg: [-1, 1]}
+scoring:
+  - {id: s1, dx: -0.006, dy: -0.007, dyaw_deg: +0.3}
+  - {id: s2, dx: +0.004, dy: +0.009, dyaw_deg: +0.5}
+  - {id: s3, dx: +0.009, dy: +0.009, dyaw_deg: +0.7}
+  - {id: s4, dx: -0.010, dy: -0.002, dyaw_deg: +0.6}
+  - {id: s5, dx: -0.010, dy: -0.007, dyaw_deg: +1.0}
+  - {id: s6, dx: +0.010, dy: +0.006, dyaw_deg: +0.7}
+  - {id: s7, dx: -0.002, dy: +0.003, dyaw_deg: +0.7}
+  - {id: s8, dx: +0.010, dy: -0.006, dyaw_deg: -0.3}
+held_out:
+  - {id: h1, dx: +0.006, dy: +0.009, dyaw_deg: -0.7}
+  - {id: h2, dx: -0.005, dy: -0.006, dyaw_deg: -0.3}
+  - {id: h3, dx: +0.004, dy: +0.004, dyaw_deg: +0.5}
+  - {id: h4, dx: +0.005, dy: +0.008, dyaw_deg: -0.9}
+  - {id: h5, dx: -0.003, dy: +0.003, dyaw_deg: +0.5}
+  - {id: h6, dx: -0.001, dy: +0.004, dyaw_deg: -0.2}
+  - {id: h7, dx: +0.005, dy: +0.006, dyaw_deg: +0.5}
+  - {id: h8, dx: +0.003, dy: +0.008, dyaw_deg: +0.6}

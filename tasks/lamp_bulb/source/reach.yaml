@@ -1,0 +1,28 @@
+# lamp_bulb reach contacts. World frame; lamp at (0.08, 0.26) on the table (socket rim 0.96 m, seat 0.938 m,
+# harp top 1.07 m), shade (25 cm drum) on the harp from 0.875 to 1.075 m, new bulb in its carton at (0.30, 0.12).
+# Bulb pinches: the precision grip of the globe (the reach check's "pinch" point between thumb and index tips), from
+# the front (palm facing away from the subject, fingers up) or from above (palm down); alternatives. The table is added
+# from task.yaml by taskkit.reach.
+boxes:
+  - {name: lamp_base, lo: [0.005, 0.185, 0.74], hi: [0.155, 0.335, 0.764]}
+  - {name: lamp_harp_l, lo: [0.004, 0.255, 0.925], hi: [0.016, 0.265, 1.07]}
+  - {name: lamp_harp_r, lo: [0.144, 0.255, 0.925], hi: [0.156, 0.265, 1.07]}
+  - {name: lamp_socket, lo: [0.0625, 0.2425, 0.90], hi: [0.0975, 0.2775, 0.96]}
+contacts:
+  - {cid: shade_rim_near, side: R, kind: pinch, p: [0.08, 0.152, 1.065], n: [0, 1, 0], f: [0, 0, -1],
+     free: [-60, -30, 0, 30, 60], touch: [lamp], alt: shade_on, note: "rim pinch on the near side of the top rim (on the harp)"}
+  - {cid: shade_rim_near_top, side: R, kind: pinch, p: [0.08, 0.152, 1.075], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], touch: [lamp], alt: shade_on, note: "the same rim pinched from above"}
+  - {cid: shade_rim_right, side: R, kind: pinch, p: [0.188, 0.26, 1.065], n: [-1, 0, 0], f: [0, 0, -1],
+     free: [-60, -30, 0, 30, 60], touch: [lamp], alt: shade_on, note: "rim pinch on the right side of the top rim"}
+  - {cid: shade_rim_aside_left, side: R, kind: pinch, p: [-0.22, 0.112, 0.927], n: [0, 1, 0], f: [0, 0, -1],
+     free: [-60, -30, 0, 30, 60], alt: shade_aside, note: "the shade set aside on the table to the left (-0.22, 0.22)"}
+  # (a right-back spot for the shade, (0.40, 0.56), was class C: not listed; the text leaves the place free)
+  - {cid: old_bulb_front, side: R, kind: pinch, p: [0.08, 0.235, 1.018], n: [0, 1, 0], f: [0, 0, 1],
+     free: [-90, -45, 0, 45, 90], touch: [lamp], alt: old_bulb, note: "globe pinch from the front, bulb in the socket"}
+  - {cid: old_bulb_top, side: R, kind: pinch, p: [0.08, 0.26, 1.045], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], touch: [lamp], alt: old_bulb, note: "globe pinch from above"}
+  - {cid: new_bulb_in_box, side: R, kind: pinch, p: [0.30, 0.12, 0.835], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "globe pinch from above, the bulb standing in its carton"}
+  - {cid: old_bulb_aside, side: R, kind: pinch, p: [0.28, 0.24, 0.835], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "the old bulb set down upright on the table to the right of the lamp"}

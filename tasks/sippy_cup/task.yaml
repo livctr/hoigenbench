@@ -1,0 +1,38 @@
+# Benchmark scenario ADL-092 "Fill a sippy cup and snap on the lid" (tasks/adl_library.csv row 92). Seated at drink_water's
+# table (adl_triage seated_variant "yes"). Drafted 2026-11-15. Sources: source/rubric.md,
+# source/feasibility.md, hoigenbench/sim/objects/bottle.py (threaded_bottle: drink_water's bottle and thread hook, the
+# closure thread, as refill_soap's refill) and hoigenbench/sim/objects/a15_sippy.py (sippy cup = cup builder +
+# an outer snap bead; snap lid with spring-loaded skirt fingers, baby_bottle's cap pattern re-sized).
+id: sippy_cup
+adl_id: ADL-092
+title: Fill a sippy cup and snap on the lid
+status: implemented
+version: 3                    # v3 (2026-12-14): low-back chair (back_height 0.30) + episode 135 s; v2 (2026-11-22): E5 re-screw gate scaled to the cap height at the first seated frame (as drink_water CHOICE 3)
+posture: seated
+tags: [seated, bimanual, thread, unscrew, screw, pouring, snap-fit, adl-092]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 135            # ~3.5x a person's ~35-40 s estimate (source/rubric.md M3); 120 s before v3 (the plan ended at 119 s, the hands-home step E8 had no time)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10, iterations: 300}   # 300: particles (AUTHORING 13)
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true, back_height: 0.30}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the milk: drink_water's threaded bottle (cap on, tight) as a small screw-cap milk bottle holding 750 particles
+    # (~0.21 L at v_p 2.8e-7), drink_water's bottle place (left)
+    - {name: jug, type: threaded_bottle, on_table: [-0.17, 0.20], params: {fill_count: 750, neck_version: 3, smooth_walls: true, thread_coast_stop: true, cap_name: jug_cap, fill_name: milk}}
+    # the sippy cup at drink_water's cup place (right); its snap lid upright on its rim behind, between the two
+    - {name: cup, type: a15_sippy_cup, on_table: [0.13, 0.22], params: {lid_at: [0.0, 0.32]}}

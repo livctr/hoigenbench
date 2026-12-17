@@ -1,0 +1,28 @@
+# Catalog extension (objects of the tasks pending physics, continued). Same schema as ../catalog.yaml
+# (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension and mass has a ref or
+# is listed under `estimates`. Created 2026-11-15.
+version: 1
+refs:
+  postit_3x3: {cite: 'Post-it Notes 3 x 3 in (76 x 76 mm) pads of 90-100 sheets, ~75 g/m^2 paper', verified: 'no',
+      note: 'retail listings, not opened (U)'}
+objects:
+  - name: sticky_pad_block
+    label: sticky note pad as a rigid block (the catalog sticky_note_pad's rigid stand-in, for holding it while writing)
+    kind: free
+    geometry_class: flat_box
+    triage_names: [sticky note pad]
+    tasks:
+      - {id: ADL-080, step: 'hold the pad while writing on the top sheet, then peel the top sheet off'}
+    frame: origin at the bottom centre, z up (the top sheet's face), x across, y toward the adhesive edge
+    parts:
+      - {name: block, primitive: box, size: [0.038, 0.038, 0.006], pos: [0.0, 0.0, 0.006], material: paper, graspable: true, role: body}
+    mass: 0.04
+    material: paper
+    support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    intents: [stabilise, lift-hold-place]
+    grasps:
+      - {feix: 9, name: Palmar Pinch, at: 'steady the pad with the fingertips flat on it or pinch its sides', source: [feix2016]}
+    family: flat
+    dims_refs: [postit_3x3]
+    mass_refs: [estimate]
+    estimates: ['100 sheets x ~0.43 g (76 x 76 mm at 75 g/m^2) ~ 43 g, 12 mm thick (estimate)']

@@ -1,0 +1,65 @@
+# Catalog extension (cut / tear / peel ADLs, continued). Same schema as
+# ../catalog.yaml (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension and
+# mass has a ref or is listed under `estimates`. Created 2026-11-15.
+version: 1
+refs:
+  usps_no10: {cite: 'USPS / ANSI envelope sizes: No. 10 commercial envelope 4 1/8 x 9 1/2 in (104.8 x 241.3 mm)',
+    verified: 'no', note: 'standard size, from memory (U); the same figure is printed on every No. 10 box'}
+  ansi_letter: {cite: 'ANSI/ASME Y14.1: letter 8.5 x 11 in (215.9 x 279.4 mm); 20 lb bond = 75 g/m2 (A7 refs ansi_paper /
+      bond_20lb)', verified: search, note: 'as catalog.d/A7.yaml (read 2026-11-14 by A7)'}
+objects:
+  - name: envelope_sealed_rigid
+    label: sealed No. 10 envelope with a tri-folded letter inside, ONE rigid stand-in plate (ADL-022 is pending_physics)
+    kind: free
+    geometry_class: cloth_2d
+    triage_names: [envelope]
+    tasks:
+      - {id: ADL-022, step: 'hold the envelope, slit its top edge with the letter opener, pull the letter out'}
+    frame: origin at the centre of the bottom face lying flat, flap side up, +x along the long edge, +y = the top
+      (flap) edge
+    parts:
+      - {name: body, primitive: box, size: [0.1206, 0.0524, 0.001], pos: [0.0, 0.0, 0.001], material: paper,
+         graspable: true, role: body}
+    mass: 0.0095
+    material: paper
+    support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, stabilise]
+    grasps:
+      - {feix: 16, name: Lateral, at: 'hold it by the side edge while slitting', source: [o_judgment]}
+      - {feix: 9, name: Palmar Pinch, at: 'pin it flat on the desk', source: [o_judgment]}
+    family: flat
+    dims_refs: [usps_no10]
+    mass_refs: [ansi_letter]
+    estimates: ['thickness 2 mm (the real sealed envelope with a tri-folded sheet is ~0.6 mm: 5 paper layers of ~0.1 mm;
+        2 mm chosen for contact robustness of the stand-in)', 'mass 9.5 g = envelope ~5 g (estimate: ~0.056 m2 of
+        90 g/m2 stock) + letter 4.5 g (derived: 0.0603 m2 x 75 g/m2)']
+    notes: 'RIGID STAND-IN: the envelope and the letter inside are one closed plate, so the opener cannot go under the
+      flap and nothing can be slit or pulled out (paper is a 2D flex and slitting is a separation: neither is available
+      next to the body, and emulated cutting is not used). That is why tasks/open_envelope is
+      pending_physics.'
+  - name: yogurt_cup_sealed_rigid
+    label: single-serve yogurt cup, foil-sealed and full, ONE rigid stand-in (ADL-034 is pending_physics)
+    kind: free
+    geometry_class: cup_glass
+    triage_names: [cup/glass]
+    tasks:
+      - {id: ADL-034, step: 'hold the cup, peel the foil lid off by its tab, scoop a spoonful'}
+    frame: origin at the centre of the bottom face, z up
+    parts:
+      - {name: body, primitive: cylinder, size: [0.0335, 0.0325], pos: [0.0, 0.0, 0.0325], material: pp,
+         graspable: true, role: body}
+    mass: 0.156
+    material: pp
+    support: {pose: upright, 'on': table, yaw_deg: 0.0}
+    intents: [stabilise]
+    grasps:
+      - {feix: 1, name: Large Diameter, at: 'hold the cup steady while peeling and scooping', source: [o_judgment]}
+    family: power
+    dims_refs: [estimate]
+    mass_refs: [estimate]
+    estimates: ['a 150 g single-serve cup (common US / EU size): top ~75 mm, base ~58 mm, ~65 mm tall, modelled as a
+        67 mm cylinder (estimate)', 'mass 156 g = 150 g yogurt + ~6 g PP cup (A5c designs.md s.10) + ~0.4 g lid
+        (estimates)']
+    notes: 'RIGID STAND-IN: the cup, the yogurt and the foil lid are one closed body, so the lid cannot be peeled and
+      nothing can be scooped (the foil peel needs adhesion on a film and a 0.4 g free lid; the yogurt is a viscoplastic
+      paste: neither is available next to the body). That is why tasks/yogurt_spoon is pending_physics.'

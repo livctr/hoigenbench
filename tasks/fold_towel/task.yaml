@@ -1,0 +1,47 @@
+# Benchmark scenario ADL-017 (tasks/adl_library.csv row 17, "Fold a bath towel"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, a cloth-asset research note (the cloth asset A-TOWEL and
+# every material number). STATUS pending_physics: the towel is a MuJoCo 4.0.1 flex (edge-equality cloth); the repo runs
+# 3.14, where a flex falls through the table. The `cloth_towel` builder
+# is specified in that note; this scene does not build until it lands on 4.0.1.
+id: fold_towel
+adl_id: ADL-017
+title: Fold a towel in half lengthwise and then in thirds
+status: implemented          # draft | pending_physics | implemented (v2 2026-12-08: real flex towel)
+version: 3                   # v3 2026-12-08: E4 reads the towel outside the pinches, 0.1 s stillness; v2: k13d_woven_cloth towel built, flat start, 1 ms, rubric hem pairing
+posture: seated
+tags: [seated, bimanual, cloth, fold, adl-017]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}     # the stock SMPL-X neutral, betas 0 (healthy adult)
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 45             # ~3x a person's time for a small towel (estimate 10-15 s; source/rubric.md M3)
+  settle_s: 1.5              # the crumpled towel settles before the policy starts (cloth needs longer than rigid)
+  control_hz: 60
+  sim_dt: 0.001              # v2: woven cloth with cloth-cloth contact blows up at 2 ms in 6 of 9 cloth-rig runs, 0 of 14 at 1 ms
+
+requires: {mujoco: ">=4.0.1"}         # pending_physics: flex cloth needs the 4.0.1 flip
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-05}   # v2: as hang_hand_towel (standard air + CG 300)
+
+# World frame (CONTRACT section 3): z up, origin on the floor under the midpoint of the table's near edge, +y away
+# from the subject, +x to the subject's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  # v2 2026-12-08: the towel is BUILT (was pending_objects / cloth_towel, never written).
+  # Builder k13d_woven_cloth (a32_cloth over cloth_graded, woven shear + cloth-cloth contact + 1500 MB arena: the
+  # three things a fold needs). Same fingertip towel (46 x 28 cm, terry 450 g/m2 = 58 g). Starts FLAT (cloth_graded has no
+  # crumpled shape; hang_hand_towel precedent), centred 3 cm nearer the person and on the midline
+  # ([0, 0.17]; near hem 3 cm from the table edge: the far-corner pick then needs no straight elbow).
+  objects:
+    - name: towel
+      type: k13d_woven_cloth
+      on_table: [0.0, 0.17]
+      yaw_deg: 0
+      params: {size: [0.46, 0.28], areal_density: 0.45, coarse: 0.0144, radius_cloth: 0.002, friction: 0.3,
+               kind: hand_towel, rgba: [0.92, 0.90, 0.80, 1.0]}

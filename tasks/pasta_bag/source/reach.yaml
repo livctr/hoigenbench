@@ -1,0 +1,32 @@
+# pasta_bag reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Planned bag lying at [-0.42, 0.20]
+# (bottom seam) with its top end at x -0.14; held upright at x -0.16 (top at z ~1.02, cut line z ~0.99, across y
+# 0.10-0.30). Pot [0.08, 0.30] rim z 0.856. Scissors [0.33, 0.10], loops at x ~0.27. Contacts: take the bag by its top
+# (left pinch), hold it upright (left pinch at the top-left corner), take the scissors (right pinch in the loops), the
+# cutting grip at the start and end of the cut line (right, scissors level, blades toward +y), lay the scissors down,
+# the pour (left hand tipping the bag 20 cm over the pot).
+contacts:
+  - {cid: take_bag, side: L, kind: pinch, p: [-0.16, 0.12, 0.745], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: hold_upright, side: L, kind: pinch, p: [-0.16, 0.11, 1.01], n: [1, 0, 0], f: [0, 0, -1]}
+  - {cid: take_scissors, side: R, kind: pinch, p: [0.27, 0.10, 0.75], n: [0, 0, -1], f: [-1, 0, 0]}
+  - {cid: cut_start, side: R, kind: pinch, p: [-0.12, 0.03, 0.99], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: cut_end, side: R, kind: pinch, p: [-0.12, 0.20, 0.99], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lay_scissors, side: R, kind: pinch, p: [0.27, 0.10, 0.76], n: [0, 0, -1], f: [-1, 0, 0]}
+  - {cid: pour, side: L, kind: pinch, p: [0.0, 0.25, 1.00], n: [1, 0, 0], f: [0, 0, -1]}
+  # 2026-11-22: the cut rig's hand poses (cutpour_rig.py, bag bottom centre (-0.16, 0.20)
+  # 5 cm up, cut line z 1.0135): the holding hand on the near short end of the mouth 1.8 cm below the cut line while the
+  # scissors cut; the cradle palm on the bag's +x face; the mouth hand over the pot at the tip (cradle pour rig k3 pour pose).
+  - {cid: hold_mouth_cut, side: L, kind: pinch, p: [-0.16, 0.13, 0.995], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: cut_mid, side: R, kind: pinch, p: [-0.12, 0.12, 1.00], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: cradle_body, side: R, kind: palm, p: [-0.122, 0.20, 0.88], n: [-1, 0, 0], f: [0, 0, -1]}
+  - {cid: pour_mouth, side: L, kind: pinch, p: [0.10, 0.23, 1.08], n: [0, 1, 0], f: [1, 0, 0]}
+  - {cid: pour_cradle, side: R, kind: palm, p: [0.0, 0.30, 1.10], n: [0, 0, 1], f: [-1, 0, 0]}
+  # 2026-11-22: the TWO-HAND rig's poses (cut2h_rig.py h2=1): the bag stands on the
+  # table (bottom centre (-0.16, 0.20, 0.744), cut line z 0.9675) held by the mouth hand on its near short end 1.8 cm
+  # below the cut line while the right hand cuts (scissors frame z 0.9645, loops at y 0.02 -> 0.15); the right hand
+  # lays the scissors on the table at (0.20, 0.10) (blades toward +y, loops at y ~0.05); the cradle under the bag lifted
+  # 4 cm is cradle_body above.
+  - {cid: hold_mouth_tbl, side: L, kind: pinch, p: [-0.16, 0.13, 0.950], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: cut_tbl_start, side: R, kind: pinch, p: [-0.12, 0.03, 0.965], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: cut_tbl_mid, side: R, kind: pinch, p: [-0.12, 0.12, 0.965], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: cut_tbl_end, side: R, kind: pinch, p: [-0.12, 0.20, 0.965], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lay_scissors_r, side: R, kind: pinch, p: [0.20, 0.05, 0.757], n: [0, 0, -1], f: [0, 1, 0]}

@@ -1,0 +1,122 @@
+# Benchmark scenario ADL-094 (tasks/adl_library.csv row 94: "Trim dead leaves off a houseplant"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md.
+# PHYSICS (2026-11-21): the leaves are built. Each leaf hangs on a cuttable stalk: a chain of
+# bead cells bonded by the shared stress-driven fracture law (hoigenbench/sim/objects/_f7_fracture.py FractureHook,
+# unmodified; builder f8_leafy_plant in f8_strand.py, cuttable strands). A stalk parts only
+# where the scissor blades' contact pressure on its fibers exceeds the stalk's sourced strength (7.0 MPa); pulling,
+# bending, squeezing or the flat / spine of a blade never part it. The scissors are f8_scissors (a4_hinged whose blade
+# geoms also meet the fibers). No weld, no pre-cut piece, no timer.
+# Per-task numerics (allowed when declared here with evidence):
+#   episode.sim_dt 0.001 + leaves.fiber_solref 0.002 : the 36 g scissors sink F / (m_eff / solref^2) into a fiber
+#     before the cutting force builds; at sim_dt 0.002 (solref >= 0.004) the blades pass THROUGH the last two fibers
+#     without cutting in 2 of 4 rig cases (rig 1 d2; rig 2 s1_1, s1_3), at 0.001 / 0.002 every rig case cuts
+#     (source/feasibility.md "Rig 2").
+#   physics.solver Newton : as the rig.
+id: trim_leaves
+adl_id: ADL-094
+title: Trim dead leaves off a houseplant
+status: implemented           # draft | pending_physics | implemented
+version: 6                    # v6 (2026-12-10): scene mod (4 in pot, plant left + lower nodes, petiole 60 mm, dead leaves 150-180 deg);  v5 (2026-12-10): scene mod (tray, leggier plant, dead stalks toward the hands, 90 s);  v4 (2026-11-21): rubric detached() on the stalk's leaf end; v3 loops + hinge
+posture: seated
+tags: [seated, bimanual, tool-use, cutting, selective-grasp, adl-094]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 90             # v5: 3 two-hand snips + take + lay-back at the body's pace (v4: 60; a person ~25 s, M3 band unchanged)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.001              # per-task numerics (header)
+physics: {noslip_iterations: 10, solver: Newton}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The houseplant (f8_leafy_plant): pot, soil and main stem as plant_pot (6 in nursery pot, 152 mm rim,
+    # 135 mm tall, 1.2 kg; a 14 mm stem 160 mm tall from the soil) plus seven leaves on cuttable stalks. Each leaf is
+    # a logged object leaf_<k> (frame at the stalk's base on the stem, local x along the stalk; the frame rides on the
+    # stalk's last cell and the leaf blade). The separation is not logged as a flag the rubric reads: the rubric
+    # re-derives it from the leaf's distance to its node.
+    - name: plant
+      type: f8_leafy_plant
+      on_table: [-0.04, 0.13]            # v6: left of the midline, nearer the body (v5 [0.06, 0.17], v4 [-0.02, 0.22]): the holding arm comes in from the left, clear of the cutting hand
+      params:
+        n_leaves: 7                       # chosen: a small pothos / philodendron-class plant
+        dead: [0, 1, 2]                   # the three lowest (oldest) leaves are dead (chosen; lower leaves die first)
+        node_z0: 0.20                     # v6: 200 mm (v5 0.31; v4 0.16): the dead stalks at ~shoulder height put the cutting forearm on its pronation stop. v5: a leggier plant, first node 310 mm over the pot's base (v4 0.16): the
+                                          # loop-held scissors' hand works 4-9 cm below the stalk; at 0.16 its fingertips were in the pot
+        pot: {r_bottom: 0.040, r_top: 0.051, height: 0.089, basin_depth: 0.020, stem_height: 0.38, mass: 0.5}   # v6: a 4 in nursery pot (4 in top x 3.5 in deep, standard size; 0.5 kg with soil: estimate); the stem reaches the top node (v5: 6 in pot, stem 0.36)
+        node_dz: 0.04                     # v6: 40 mm (the open jaws took the next stalk at 25 mm). v5: 0.025; node spacing 25 mm (v4 17 mm; pothos internodes 2-10 cm): one stalk in the jaws at a time
+        azimuth0_deg: 180                 # v6: dead leaves at 180, 165, 150 deg (healthy 135..90); v5: 150. v5: the three dead leaves fan to the person's left (150, 135, 120 deg: toward the holding
+        azimuth_step_deg: -15             # left hand), the healthy ones away (105..60 deg): a plant turned that way (v4: -90, 137.5)
+        petiole: {length: 0.06, radius: 0.0015, elevation_deg: {healthy: 35, dead: 0}}     # estimates; v6: petiole 60 mm (v5 40; pothos-class petioles several cm: estimate) so the holding hand pinches the blade clear of the jaws
+        blade: {length: 0.07, width: 0.045, droop_deg: {healthy: 10, dead: 35}}            # estimates
+        mass_kg: {healthy: 0.0015, dead: 0.0006}                                           # estimates
+        fiber_solref: 0.002               # per-task numerics (header): 2 x sim_dt
+        kappa: 4.0e10                     # N/m^3, chosen (numerical bond stiffness, not in the cut criterion): the 1.5 g
+                                          # healthy leaves sag 2.5 deg at the builder's 2e10 (taskcheck's rest limit is 2 deg)
+        # stalk strength: the builder's default 7.0 MPa (sourced: dry wheat straw double shear 6.81-7.12 MPa, the
+        # stand-in for a dead leaf stalk); 7 cells per stalk (pitch 5.7 mm)
+        blades:
+          - {scissors: scissors, blade: {r_min: 0.006, r_max: 0.054, edge_y: 0.00075}}
+    # Small scissors (5 in class, ~140 mm, 36 g: estimate, source/feasibility.md s.2), lying flat right of the plant, tips
+    # to the right. Two rigid halves on a real pivot (a4_hinged, free base): 0 = closed, + = open (blades and
+    # loops spread), range 0-60 deg; the pivot's dry friction is an estimate.
+    # Finger loops (2026-11-21): inner opening 22 x 22 mm (5 mm bar). Source: retail listings of scissor finger-ring
+    # inserts and sizing rings give ring openings of 20-22 mm and inserts of 16-20 mm inner diameter (cited as an
+    # aggregate, source/feasibility.md "Rig 3"); 22 mm is the top of that range. The body's thumb (distal 11 mm,
+    # proximal 19.4 mm across) and index / middle (distal 16.6 / 16 mm, middle segment 19 / 18.2 mm) pass through; the
+    # earlier 19 x 13 mm opening took no finger of this body.
+    # v5 (bench test): a small open desk tray (14 x 8 x 5 cm, 4 walls + floor) the scissors lie across, loops
+    # over the hollow: lying flat on the table no digit of this body passes a 22 mm loop.
+    - name: tray
+      type: a4_static
+      on_table: [0.30, 0.10]
+      yaw_deg: 135
+      params:
+        kind: tray
+        parts:
+          - {name: front, type: box, size: [0.004, 0.070, 0.025], pos: [0.006, 0.0, 0.025]}
+          - {name: rear, type: box, size: [0.004, 0.070, 0.025], pos: [-0.0575, 0.0, 0.025]}
+          - {name: side0, type: box, size: [0.0358, 0.002, 0.025], pos: [-0.0258, 0.068, 0.025]}
+          - {name: side1, type: box, size: [0.0358, 0.002, 0.025], pos: [-0.0258, -0.068, 0.025]}
+          - {name: floor, type: box, size: [0.0358, 0.070, 0.001], pos: [-0.0258, 0.0, 0.001]}
+    - name: scissors
+      type: f8_scissors          # a4_hinged whose two blade geoms also meet the stalks' fibers
+      pos: [0.30, 0.10, 0.7952]  # v5: closed, across the tray (pivot over the front wall), tool z down, blades away-left
+      quat: [0.0, 0.38268, 0.92388, 0.0]   # yaw 135 deg x flipped (bench FLIPPED=1); v4: on_table [0.24, 0.14], yaw 0
+      params:
+        kind: scissors
+        base:
+          free: true
+          mass: 0.018
+          rgba: [0.75, 0.76, 0.80, 1.0]
+          parts:
+            - {name: blade, type: box, size: [0.026, 0.004, 0.001], pos: [0.029, -0.00325, 0.001]}    # cutting edge at y = +0.75 mm (the pivot line + the 1.5 mm overlap)
+            - {name: shank, type: box, size: [0.014, 0.003, 0.001], pos: [-0.014, 0.003, 0.001]}
+            - {name: loop0, type: capsule, size: [0.0025, 0.0135], pos: [-0.0285, 0.0205, 0.0025], quat: [0.70711, -0.70711, 0, 0], rgba: [0.85, 0.2, 0.2, 1]}
+            - {name: loop1, type: capsule, size: [0.0025, 0.0135], pos: [-0.0555, 0.0205, 0.0025], quat: [0.70711, -0.70711, 0, 0], rgba: [0.85, 0.2, 0.2, 1]}
+            - {name: loop2, type: capsule, size: [0.0025, 0.0135], pos: [-0.042, 0.007, 0.0025], quat: [0.70711, 0, 0.70711, 0], rgba: [0.85, 0.2, 0.2, 1]}
+            - {name: loop3, type: capsule, size: [0.0025, 0.0135], pos: [-0.042, 0.034, 0.0025], quat: [0.70711, 0, 0.70711, 0], rgba: [0.85, 0.2, 0.2, 1]}
+        hinge: {axis: [0, 0, 1], pos: [0, 0, 0], range_deg: [0, 60], stiffness: 0.0, damping: 0.0005, frictionloss: 0.003, armature: 0.00001,
+                solreflimit: [0.004, 1], solimplimit: [0.99, 0.999, 0.001]}   # stiff end stops (rig 3): a squeeze on the shut loops must not drive the blades past closed
+        part:
+          mass: 0.018
+          rgba: [0.75, 0.76, 0.80, 1.0]
+          parts:
+            - {name: blade, type: box, size: [0.026, 0.004, 0.001], pos: [0.029, 0.00325, 0.003]}     # cutting edge at y = -0.75 mm
+            - {name: shank, type: box, size: [0.014, 0.003, 0.001], pos: [-0.014, -0.003, 0.003]}
+            - {name: loop0, type: capsule, size: [0.0025, 0.0135], pos: [-0.0285, -0.0205, 0.0025], quat: [0.70711, -0.70711, 0, 0], rgba: [0.2, 0.3, 0.85, 1]}
+            - {name: loop1, type: capsule, size: [0.0025, 0.0135], pos: [-0.0555, -0.0205, 0.0025], quat: [0.70711, -0.70711, 0, 0], rgba: [0.2, 0.3, 0.85, 1]}
+            - {name: loop2, type: capsule, size: [0.0025, 0.0135], pos: [-0.042, -0.007, 0.0025], quat: [0.70711, 0, 0.70711, 0], rgba: [0.2, 0.3, 0.85, 1]}
+            - {name: loop3, type: capsule, size: [0.0025, 0.0135], pos: [-0.042, -0.034, 0.0025], quat: [0.70711, 0, 0.70711, 0], rgba: [0.2, 0.3, 0.85, 1]}
+        constants:
+          aabb: [[-0.058, -0.0365, 0.0], [0.055, 0.0365, 0.005]]
+          blade: {r_min: 0.006, r_max: 0.054, z_mid: 0.002, thickness: 0.004, edge_y: 0.00075}

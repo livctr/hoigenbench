@@ -1,0 +1,44 @@
+# Benchmark scenario ADL-048 (tasks/adl_library.csv row 49: "Crack an egg into a bowl"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md.
+# STATUS implemented (2026-11-21, L1): the builder hoigenbench/sim/objects/e6_egg.py gives the egg as
+# two halves on a membrane hinge with a contact-driven M1 breakaway crack on its OWN fragment joint (sourced 14.6-26.3 N
+# band; breakaway laws are allowed on an object's own joints; the egg halves stay hinged), a tooth /
+# lug lock (an intact egg cannot be pulled apart), lumped contents (60 particles + a yolk) and the carton's fold-hinge
+# lid. The rubric (unchanged) reads egg_a / egg_b / egg_f1, extra/carton_lid_q and the particles as planned.
+# Earlier text: the planned physics was pending.
+id: crack_egg
+adl_id: ADL-048
+title: Crack an egg into a bowl
+status: implemented           # draft | pending_physics | implemented
+version: 3    # v3 (2026-11-25): rubric only: a hand on the lid entity counts as on the carton; RIM_OUT 75 -> 85 mm (the rim top is at r 77-81 mm); scene = v2. v2 (2026-11-21): built scene (e6_egg_carton + e6_egg_bowl; pending_objects built)
+posture: seated
+tags: [seated, bimanual, fracture, liquid, hinged-lid, adl-048]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 90             # ~2.5x a person's time (estimate ~30-35 s: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # Built 2026-11-21: hoigenbench/sim/objects/e6_egg.py. The 12-egg carton (catalog egg_carton,
+    # 300 x 104 x 70 mm, 0.72 kg) = tray (free, logged `carton`) + lid on a fold hinge at the back (frictionloss 0.02 N m,
+    # 0-150 deg, extra/carton_lid_q, 12 mm front tab) + 11 rigid eggs + the crackable egg in the front-right cell:
+    # halves egg_a / egg_b on a membrane hinge (frictionloss 0.004 N m), the crack = fragment egg_f1 on an M1 breakaway
+    # hinge (peak = F_CRACK 20 N, sourced band 14.6-26.3 N), a tooth / lug lock (an intact egg cannot be pulled apart),
+    # 60 white particles + a yolk sphere (lumped contents). All new joints are object-internal.
+    - {name: carton, type: e6_egg_carton, on_table: [-0.17, 0.30], yaw_deg: 0}
+    # The mixing bowl (catalog bowl, YCB 159 mm, 147 g) right of centre (e6_bowl + the catalog dims the rubric reads).
+    - {name: bowl, type: e6_egg_bowl, on_table: [0.12, 0.26], yaw_deg: 0}

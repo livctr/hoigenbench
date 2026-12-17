@@ -1,0 +1,30 @@
+# dust_bookshelf perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is the fixed start of task.yaml. Next to it a run reports the PERTURBED score: mean and minimum over
+# the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves: the holder with
+# the duster standing in it (one offset: dx in [-3, +3] cm, dy in [-2, +2] cm, chosen as tv_remote's +-3 cm, dy narrower
+# to keep the holder 14-18 cm onto the table), and each shelf item independently by dx, dy in [-1, +1] cm and yaw in
+# [-20, +20] deg (chosen: the items stay >= 1 cm from the bookcase's sides and back panel: the mug's handle tip is 2.2 cm
+# from the left side, the cans 3.5 cm from the back). The bookcase does not move. Fixed numbers drawn once with numpy
+# default_rng(66), in this order per start: holder dx, dy; then per item (mug, can, glass, can_2) dx, dy, dyaw; the
+# first 8 starts score, the next 8 are held out.
+official: {holder: {on_table: [0.36, 0.20]}, duster: {pos: [0.36, 0.20, 0.748]}}
+ranges: {holder_dx_m: [-0.03, 0.03], holder_dy_m: [-0.02, 0.02], item_dxy_m: [-0.01, 0.01], item_dyaw_deg: [-20, 20]}
+object: duster
+scoring:
+  - {id: s1, moves: {holder: {dx: +0.025, dy: +0.008}, duster: {dx: +0.025, dy: +0.008}, mug: {dx: -0.009, dy: +0.002, dyaw_deg: -1.1}, can: {dx: +0.007, dy: -0.008, dyaw_deg: -2.5}, glass: {dx: -0.001, dy: +0.008, dyaw_deg: +11.7}, can_2: {dx: +0.001, dy: -0.007, dyaw_deg: +9.3}}}
+  - {id: s2, moves: {holder: {dx: -0.016, dy: -0.007}, duster: {dx: -0.016, dy: -0.007}, mug: {dx: -0.007, dy: -0.005, dyaw_deg: -1.2}, can: {dx: -0.005, dy: -0.005, dyaw_deg: +5.6}, glass: {dx: +0.001, dy: -0.008, dyaw_deg: +6.6}, can_2: {dx: +0.009, dy: +0.003, dyaw_deg: +10.0}}}
+  - {id: s3, moves: {holder: {dx: -0.016, dy: -0.002}, duster: {dx: -0.016, dy: -0.002}, mug: {dx: +0.005, dy: +0.009, dyaw_deg: +13.3}, can: {dx: +0.007, dy: +0.003, dyaw_deg: -0.3}, glass: {dx: +0.005, dy: +0.008, dyaw_deg: +14.6}, can_2: {dx: -0.000, dy: -0.006, dyaw_deg: -19.5}}}
+  - {id: s4, moves: {holder: {dx: +0.021, dy: +0.019}, duster: {dx: +0.021, dy: +0.019}, mug: {dx: -0.003, dy: -0.008, dyaw_deg: +6.5}, can: {dx: -0.008, dy: -0.006, dyaw_deg: -17.7}, glass: {dx: -0.007, dy: +0.005, dyaw_deg: -2.5}, can_2: {dx: -0.002, dy: +0.008, dyaw_deg: +2.3}}}
+  - {id: s5, moves: {holder: {dx: -0.029, dy: +0.019}, duster: {dx: -0.029, dy: +0.019}, mug: {dx: +0.004, dy: -0.006, dyaw_deg: -14.2}, can: {dx: -0.006, dy: +0.002, dyaw_deg: +3.7}, glass: {dx: +0.006, dy: -0.005, dyaw_deg: +9.2}, can_2: {dx: +0.008, dy: -0.001, dyaw_deg: +8.3}}}
+  - {id: s6, moves: {holder: {dx: +0.025, dy: -0.001}, duster: {dx: +0.025, dy: -0.001}, mug: {dx: -0.005, dy: -0.000, dyaw_deg: -7.9}, can: {dx: +0.007, dy: +0.010, dyaw_deg: +13.9}, glass: {dx: +0.006, dy: +0.002, dyaw_deg: +7.6}, can_2: {dx: -0.004, dy: -0.005, dyaw_deg: +13.2}}}
+  - {id: s7, moves: {holder: {dx: +0.003, dy: +0.010}, duster: {dx: +0.003, dy: +0.010}, mug: {dx: +0.009, dy: -0.006, dyaw_deg: +10.0}, can: {dx: -0.001, dy: -0.008, dyaw_deg: +6.2}, glass: {dx: +0.005, dy: +0.006, dyaw_deg: -4.4}, can_2: {dx: +0.004, dy: +0.000, dyaw_deg: +10.7}}}
+  - {id: s8, moves: {holder: {dx: +0.001, dy: -0.012}, duster: {dx: +0.001, dy: -0.012}, mug: {dx: +0.000, dy: +0.010, dyaw_deg: -13.4}, can: {dx: -0.008, dy: -0.009, dyaw_deg: -9.2}, glass: {dx: -0.007, dy: +0.004, dyaw_deg: -11.1}, can_2: {dx: -0.005, dy: -0.006, dyaw_deg: +3.9}}}
+held_out:
+  - {id: h1, moves: {holder: {dx: -0.002, dy: -0.001}, duster: {dx: -0.002, dy: -0.001}, mug: {dx: +0.005, dy: -0.002, dyaw_deg: -1.6}, can: {dx: +0.009, dy: +0.008, dyaw_deg: -8.2}, glass: {dx: -0.001, dy: +0.002, dyaw_deg: -19.9}, can_2: {dx: -0.006, dy: -0.010, dyaw_deg: -0.8}}}
+  - {id: h2, moves: {holder: {dx: -0.002, dy: -0.013}, duster: {dx: -0.002, dy: -0.013}, mug: {dx: +0.006, dy: +0.007, dyaw_deg: -3.6}, can: {dx: +0.004, dy: +0.009, dyaw_deg: -6.4}, glass: {dx: +0.005, dy: -0.008, dyaw_deg: -2.2}, can_2: {dx: -0.006, dy: +0.006, dyaw_deg: -9.3}}}
+  - {id: h3, moves: {holder: {dx: -0.009, dy: +0.015}, duster: {dx: -0.009, dy: +0.015}, mug: {dx: +0.005, dy: +0.008, dyaw_deg: -6.9}, can: {dx: +0.003, dy: -0.007, dyaw_deg: +19.4}, glass: {dx: -0.003, dy: +0.001, dyaw_deg: +14.3}, can_2: {dx: -0.009, dy: -0.006, dyaw_deg: +3.8}}}
+  - {id: h4, moves: {holder: {dx: +0.025, dy: -0.007}, duster: {dx: +0.025, dy: -0.007}, mug: {dx: -0.008, dy: -0.001, dyaw_deg: -17.3}, can: {dx: -0.001, dy: -0.007, dyaw_deg: -4.3}, glass: {dx: +0.000, dy: +0.006, dyaw_deg: -13.1}, can_2: {dx: -0.006, dy: +0.006, dyaw_deg: -7.9}}}
+  - {id: h5, moves: {holder: {dx: -0.008, dy: +0.007}, duster: {dx: -0.008, dy: +0.007}, mug: {dx: -0.009, dy: -0.007, dyaw_deg: -16.6}, can: {dx: -0.000, dy: +0.010, dyaw_deg: -7.1}, glass: {dx: -0.001, dy: -0.009, dyaw_deg: -11.0}, can_2: {dx: +0.006, dy: -0.002, dyaw_deg: +4.1}}}
+  - {id: h6, moves: {holder: {dx: +0.006, dy: -0.020}, duster: {dx: +0.006, dy: -0.020}, mug: {dx: +0.002, dy: -0.000, dyaw_deg: +10.6}, can: {dx: +0.005, dy: -0.004, dyaw_deg: -17.1}, glass: {dx: +0.000, dy: +0.003, dyaw_deg: +19.3}, can_2: {dx: +0.005, dy: -0.003, dyaw_deg: -9.2}}}
+  - {id: h7, moves: {holder: {dx: +0.029, dy: -0.006}, duster: {dx: +0.029, dy: -0.006}, mug: {dx: +0.008, dy: -0.008, dyaw_deg: +9.5}, can: {dx: +0.005, dy: +0.005, dyaw_deg: -3.5}, glass: {dx: +0.003, dy: +0.009, dyaw_deg: +18.7}, can_2: {dx: -0.002, dy: -0.008, dyaw_deg: -11.9}}}
+  - {id: h8, moves: {holder: {dx: -0.000, dy: -0.018}, duster: {dx: -0.000, dy: -0.018}, mug: {dx: +0.008, dy: +0.006, dyaw_deg: +6.4}, can: {dx: -0.009, dy: +0.006, dyaw_deg: +5.9}, glass: {dx: +0.008, dy: -0.006, dyaw_deg: -14.2}, can_2: {dx: +0.002, dy: +0.008, dyaw_deg: +14.1}}}

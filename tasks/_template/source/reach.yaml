@@ -1,0 +1,6 @@
+# TEMPLATE reach declarations (hoigenbench/taskkit/reach.py; hgb taskcheck runs them for seated tasks).
+# Every contact the text implies: the glass's power grasp at its start (the cup spot) and at the placemat, both as a
+# power grasp of a 30 mm-radius body at mid-height (palm facing +y, i.e. away from the body; handle axis z).
+contacts:
+  - {cid: grasp_glass_start, side: R, kind: power, p: [0.13, 0.22, 0.78], n: [0, 1, 0], t: [0, 0, 1], r: 0.032}
+  - {cid: glass_on_placemat, side: R, kind: power, p: [-0.06, 0.24, 0.78], n: [0, 1, 0], t: [0, 0, 1], r: 0.032}

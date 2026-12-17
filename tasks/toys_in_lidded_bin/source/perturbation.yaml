@@ -1,0 +1,32 @@
+# toys_in_lidded_bin: the perturbation protocol (docs/AUTHORING.md section 10). DRAFT (2026-11-14).
+# Applied by tasks/toys_in_lidded_bin/perturb.py: overrides(start_id) -> task overrides (env overrides["scene"]).
+#
+# The OFFICIAL score is the fixed start of task.yaml; the PERTURBED score is the mean (and minimum) over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: each toy independently, dx, dy in [-2.5, +2.5] cm and yaw in [-30, +30] deg about its own vertical
+# (chosen: toys scattered by hand land anywhere within a few cm; +-2.5 cm keeps the right block, 0.68 m from the right
+# shoulder at the official start, inside arm-only reach). The box (static), the furniture and the body never move.
+# Fixed numbers drawn once with numpy default_rng(73) (scoring) and default_rng(1073) (held out), not seeds.
+official: {plush: {on_table: [-0.25, 0.18], yaw_deg: 30}, block_a: {on_table: [-0.12, 0.16], yaw_deg: 10},
+           block_b: {on_table: [0.42, 0.20], yaw_deg: 25}}
+group: {}
+ranges: {dx_m: [-0.025, 0.025], dy_m: [-0.025, 0.025], dyaw_deg: [-30, 30]}
+scoring:
+  - {id: s1, moves: {plush: {dx: -0.000, dy: -0.010, dyaw_deg: -13.9}, block_a: {dx: +0.024, dy: -0.014, dyaw_deg: -28.1}, block_b: {dx: +0.018, dy: -0.016, dyaw_deg: +20.6}}}
+  - {id: s2, moves: {plush: {dx: +0.011, dy: -0.021, dyaw_deg: -23.8}, block_a: {dx: -0.002, dy: +0.012, dyaw_deg: -23.0}, block_b: {dx: -0.016, dy: +0.014, dyaw_deg: -10.5}}}
+  - {id: s3, moves: {plush: {dx: +0.015, dy: -0.019, dyaw_deg: +26.5}, block_a: {dx: -0.024, dy: -0.017, dyaw_deg: -25.5}, block_b: {dx: +0.009, dy: +0.020, dyaw_deg: -25.1}}}
+  - {id: s4, moves: {plush: {dx: -0.005, dy: +0.019, dyaw_deg: -26.4}, block_a: {dx: -0.008, dy: -0.005, dyaw_deg: -6.1}, block_b: {dx: +0.021, dy: +0.016, dyaw_deg: +29.4}}}
+  - {id: s5, moves: {plush: {dx: -0.023, dy: -0.003, dyaw_deg: +13.1}, block_a: {dx: +0.009, dy: +0.022, dyaw_deg: +2.5}, block_b: {dx: -0.017, dy: -0.007, dyaw_deg: -19.9}}}
+  - {id: s6, moves: {plush: {dx: -0.021, dy: +0.023, dyaw_deg: +0.2}, block_a: {dx: -0.011, dy: +0.008, dyaw_deg: -4.8}, block_b: {dx: +0.024, dy: -0.016, dyaw_deg: -10.1}}}
+  - {id: s7, moves: {plush: {dx: -0.013, dy: +0.008, dyaw_deg: -22.8}, block_a: {dx: +0.016, dy: +0.005, dyaw_deg: -3.5}, block_b: {dx: -0.003, dy: -0.023, dyaw_deg: +1.5}}}
+  - {id: s8, moves: {plush: {dx: -0.005, dy: +0.019, dyaw_deg: -1.8}, block_a: {dx: -0.014, dy: +0.022, dyaw_deg: -18.0}, block_b: {dx: +0.013, dy: +0.005, dyaw_deg: +20.8}}}
+held_out:
+  - {id: h1, moves: {plush: {dx: -0.009, dy: +0.021, dyaw_deg: +6.0}, block_a: {dx: +0.004, dy: -0.004, dyaw_deg: -2.0}, block_b: {dx: +0.012, dy: -0.010, dyaw_deg: -9.7}}}
+  - {id: h2, moves: {plush: {dx: -0.021, dy: -0.007, dyaw_deg: +5.5}, block_a: {dx: -0.020, dy: -0.015, dyaw_deg: -25.0}, block_b: {dx: -0.014, dy: +0.020, dyaw_deg: +22.3}}}
+  - {id: h3, moves: {plush: {dx: +0.025, dy: -0.017, dyaw_deg: +8.3}, block_a: {dx: +0.023, dy: +0.018, dyaw_deg: +14.7}, block_b: {dx: -0.001, dy: +0.013, dyaw_deg: -3.2}}}
+  - {id: h4, moves: {plush: {dx: -0.013, dy: -0.008, dyaw_deg: -25.1}, block_a: {dx: -0.023, dy: -0.001, dyaw_deg: +2.5}, block_b: {dx: -0.010, dy: -0.006, dyaw_deg: +11.1}}}
+  - {id: h5, moves: {plush: {dx: -0.006, dy: -0.015, dyaw_deg: +26.2}, block_a: {dx: +0.005, dy: +0.004, dyaw_deg: +26.1}, block_b: {dx: +0.020, dy: -0.007, dyaw_deg: +10.0}}}
+  - {id: h6, moves: {plush: {dx: -0.006, dy: +0.011, dyaw_deg: +15.8}, block_a: {dx: -0.002, dy: +0.010, dyaw_deg: -14.9}, block_b: {dx: +0.018, dy: -0.002, dyaw_deg: +4.6}}}
+  - {id: h7, moves: {plush: {dx: +0.005, dy: +0.018, dyaw_deg: -16.0}, block_a: {dx: +0.006, dy: -0.020, dyaw_deg: +0.1}, block_b: {dx: +0.022, dy: +0.012, dyaw_deg: +28.6}}}
+  - {id: h8, moves: {plush: {dx: -0.016, dy: -0.020, dyaw_deg: +15.5}, block_a: {dx: -0.014, dy: -0.022, dyaw_deg: +28.8}, block_b: {dx: +0.012, dy: -0.015, dyaw_deg: -27.2}}}

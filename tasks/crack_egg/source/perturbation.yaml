@@ -1,0 +1,26 @@
+# crack_egg: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (carton [-0.17, 0.30] yaw 0, bowl [0.12, 0.26]). PERTURBED: mean and minimum over the 8
+# scoring starts; tuners also report the 8 held-out starts. The planned egg moves with the carton (it sits in a cell).
+# What moves (uniform; chosen): carton dx, dy +-2 cm, yaw +-10 deg; bowl dx, dy +-2 cm (round: no yaw). Every draw was
+# checked for >= 5 mm between the footprints (the bowl as its 160 mm square, conservative) BEFORE acceptance (recurring
+# hole 6; min gap per start in the comments). numpy default_rng(48) (scoring), default_rng(1048) (held out).
+official: {carton: {on_table: [-0.17, 0.30], yaw_deg: 0}, bowl: {on_table: [0.12, 0.26], yaw_deg: 0}}
+ranges: {carton_dxy_m: [-0.02, 0.02], carton_dyaw_deg: [-10, 10], bowl_dxy_m: [-0.02, 0.02]}
+scoring:
+  - {id: s1, moves: {carton: {dx: -0.004, dy: +0.004, dyaw_deg: +0.3}, bowl: {dx: +0.008, dy: +0.006}}}   # min gap 72 mm
+  - {id: s2, moves: {carton: {dx: +0.015, dy: +0.004, dyaw_deg: +0.6}, bowl: {dx: +0.011, dy: -0.012}}}   # min gap 56 mm
+  - {id: s3, moves: {carton: {dx: -0.016, dy: -0.017, dyaw_deg: -0.5}, bowl: {dx: -0.005, dy: -0.013}}}   # min gap 71 mm
+  - {id: s4, moves: {carton: {dx: -0.006, dy: +0.007, dyaw_deg: +4.2}, bowl: {dx: +0.010, dy: -0.008}}}   # min gap 72 mm
+  - {id: s5, moves: {carton: {dx: -0.019, dy: +0.010, dyaw_deg: +2.9}, bowl: {dx: -0.001, dy: -0.005}}}   # min gap 75 mm
+  - {id: s6, moves: {carton: {dx: +0.008, dy: +0.015, dyaw_deg: -6.9}, bowl: {dx: -0.010, dy: -0.006}}}   # min gap 38 mm
+  - {id: s7, moves: {carton: {dx: +0.018, dy: -0.017, dyaw_deg: -0.7}, bowl: {dx: -0.009, dy: +0.014}}}   # min gap 33 mm
+  - {id: s8, moves: {carton: {dx: +0.016, dy: +0.015, dyaw_deg: -1.6}, bowl: {dx: -0.016, dy: +0.004}}}   # min gap 27 mm
+held_out:
+  - {id: h1, moves: {carton: {dx: +0.009, dy: -0.015, dyaw_deg: +8.8}, bowl: {dx: -0.011, dy: +0.009}}}   # min gap 33 mm
+  - {id: h2, moves: {carton: {dx: -0.016, dy: -0.019, dyaw_deg: -9.5}, bowl: {dx: -0.005, dy: -0.007}}}   # min gap 65 mm
+  - {id: h3, moves: {carton: {dx: -0.016, dy: +0.015, dyaw_deg: +7.8}, bowl: {dx: +0.012, dy: +0.019}}}   # min gap 82 mm
+  - {id: h4, moves: {carton: {dx: +0.008, dy: -0.002, dyaw_deg: +3.3}, bowl: {dx: +0.006, dy: -0.006}}}   # min gap 54 mm
+  - {id: h5, moves: {carton: {dx: -0.003, dy: -0.013, dyaw_deg: +0.3}, bowl: {dx: -0.003, dy: -0.005}}}   # min gap 60 mm
+  - {id: h6, moves: {carton: {dx: -0.009, dy: -0.017, dyaw_deg: +4.5}, bowl: {dx: -0.014, dy: -0.008}}}   # min gap 51 mm
+  - {id: h7, moves: {carton: {dx: +0.011, dy: +0.007, dyaw_deg: +6.4}, bowl: {dx: +0.007, dy: +0.017}}}   # min gap 51 mm
+  - {id: h8, moves: {carton: {dx: +0.011, dy: +0.013, dyaw_deg: +6.2}, bowl: {dx: +0.004, dy: +0.006}}}   # min gap 48 mm

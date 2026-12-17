@@ -1,0 +1,221 @@
+{
+ "task": "wipe_spill",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "spill": {
+   "kind": "spill_zone",
+   "centre": [
+    0.0,
+    0.2,
+    0.74
+   ],
+   "radius": 0.06,
+   "refs": [
+    "chosen: a 12 cm spill"
+   ]
+  },
+  "bottle": {
+   "entity": "bottle",
+   "kind": "spray_bottle",
+   "mass": 0.55,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.035,
+   "height": 0.15,
+   "parts": [
+    "bottle_trig"
+   ],
+   "nozzle_local": [
+    0.038,
+    0.0,
+    0.22699999999999998
+   ],
+   "nozzle_axis_local": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "spray_cone_deg": 20.0,
+   "spray_reach_m": 0.6,
+   "trigger": {
+    "entity": "bottle_trig",
+    "joint": "bottle_trigger",
+    "travel": 0.24434609527920614,
+    "stroke_frac": 0.85,
+    "rearm_frac": 0.3,
+    "F0_N": 8.0,
+    "F1_N": 20.0,
+    "lever_m": 0.04,
+    "pivot_local": [
+     0.034999999999999996,
+     0.0,
+     0.207
+    ]
+   },
+   "refs": [
+    "US 8,322,631 (trigger pump sprayer): peak force-to-actuate 18.1-20.6 N at 40 mm from the pivot, 30 strokes/min; claims 10-30 N (V-cit)",
+    "ASTM D6534-18 (test method)",
+    "geometry, mass: estimate"
+   ]
+  },
+  "dispenser": {
+   "entity": "dispenser",
+   "kind": "towel_dispenser",
+   "mass": 0.4,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "size": [
+    0.14,
+    0.12,
+    0.09
+   ],
+   "slot": [
+    0.112,
+    0.009
+   ],
+   "slot_floor_z": 0.034999999999999996,
+   "refs": [
+    "estimate"
+   ]
+  },
+  "towel": {
+   "entity": "towel",
+   "kind": "towel_pad",
+   "mass": 0.003,
+   "size": [
+    0.1,
+    0.003,
+    0.09
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "material": "paper",
+   "refs": [
+    "folded multifold paper towel: estimate"
+   ]
+  },
+  "can": {
+   "entity": "can",
+   "kind": "trash_can",
+   "mass": 1.0,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "inner_radius": 0.12,
+   "floor_z": 0.01,
+   "rim_z": 0.35,
+   "interior_profile": [
+    [
+     0.01,
+     0.12
+    ],
+    [
+     0.35,
+     0.12
+    ]
+   ],
+   "refs": [
+    "estimate"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

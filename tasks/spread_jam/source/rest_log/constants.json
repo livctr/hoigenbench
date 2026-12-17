@@ -1,0 +1,715 @@
+{
+ "task": "spread_jam",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "drawer": {
+   "entity": "drawer",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.005,
+   "height": 0.141,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.005,
+    "length": 0.141,
+    "projection": 0.033,
+    "clearance": 0.023,
+    "centres": 0.128,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0705
+    ],
+    "out_local": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "joint": {
+    "name": "drawer_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.2595,
+     0.193,
+     0.7973
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "drawer_mount",
+    "pos": [
+     0.33,
+     0.24,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.33,
+      0.44,
+      0.785
+     ],
+     "half": [
+      0.16,
+      0.2,
+      0.045
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "drawer_drawer",
+    "mass": 1.2046191199999998
+   },
+   "parts": [
+    "drawer_drawer",
+    "drawer_mount"
+   ],
+   "model": {},
+   "params": {
+    "width": 0.32,
+    "depth": 0.4,
+    "height": 0.09,
+    "panel": 0.015,
+    "front_thickness": 0.019,
+    "front_gap": 0.004,
+    "slide_clear": 0.0127,
+    "travel": 0.3,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "contents_kg": 0.0,
+    "soft_close": false,
+    "soft_close_N": 15.0,
+    "soft_close_engage": 0.05,
+    "soft_close_c": 300.0,
+    "pull": "bar",
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "knob_radius": 0.0175,
+    "knob_length": 0.035,
+    "pull_height": 0.65,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "jain2010",
+    "bhma_a1569",
+    "gs_l52145",
+    "ikea_bagganas",
+    "hafele_bar",
+    "richelieu_128",
+    "mdf_density"
+   ]
+  },
+  "knife": {
+   "entity": "knife",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "table_knife",
+   "mass": 0.031,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 90.0,
+    "note": "pointing away from the subject, handle near (a place setting); tasks start them in a drawer, a utensil cup (upright) or on a napkin"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "box",
+     "size": [
+      0.05,
+      0.0075,
+      0.004
+     ],
+     "pos": [
+      -0.0575,
+      0.0,
+      0.004
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "blade",
+     "primitive": "box",
+     "size": [
+      0.0575,
+      0.01,
+      0.001
+     ],
+     "pos": [
+      0.05,
+      0.0,
+      0.001
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "blade"
+    }
+   ],
+   "aabb": [
+    [
+     -0.10750000000000001,
+     -0.01,
+     0.0
+    ],
+    [
+     0.10750000000000001,
+     0.01,
+     0.008
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.21500000000000002,
+     0.02,
+     0.008
+    ],
+    "largest": 0.21500000000000002,
+    "smallest": 0.008,
+    "height": 0.008
+   },
+   "particle_contact": {
+    "conaffinity_bit2": true,
+    "friction": "0.5 0.005 0.004",
+    "builder": "e6_particle_prop"
+   }
+  },
+  "plate": {
+   "entity": "plate",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_plate",
+   "mass": 0.279,
+   "material": "enamel_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "foot",
+     "primitive": "cylinder",
+     "size": [
+      0.06,
+      0.003
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.003
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "well",
+     "primitive": "cylinder",
+     "size": [
+      0.105,
+      0.006
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.012
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "rim",
+     "primitive": "cylinder",
+     "size": [
+      0.129,
+      0.003
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.021
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    }
+   ],
+   "aabb": [
+    [
+     -0.129,
+     -0.129,
+     0.0
+    ],
+    [
+     0.129,
+     0.129,
+     0.024
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.258,
+     0.258,
+     0.024
+    ],
+    "largest": 0.258,
+    "smallest": 0.024,
+    "height": 0.024
+   },
+   "radius": 0.129,
+   "height": 0.024,
+   "round_part": "rim",
+   "particle_contact": {
+    "conaffinity_bit2": true,
+    "friction": "1 0.01 0.001",
+    "builder": "e6_particle_prop"
+   }
+  },
+  "bread": {
+   "entity": "bread",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bread_slice_rigid",
+   "mass": 0.0273,
+   "material": "food",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "in ADL-008 two slices lie stacked inside the bread bag"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "slab",
+     "primitive": "box",
+     "size": [
+      0.0605,
+      0.054,
+      0.00635
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00635
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0605,
+     -0.054,
+     0.0
+    ],
+    [
+     0.0605,
+     0.054,
+     0.0127
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.121,
+     0.108,
+     0.0127
+    ],
+    "largest": 0.121,
+    "smallest": 0.0127,
+    "height": 0.0127
+   },
+   "particle_contact": {
+    "conaffinity_bit2": true,
+    "friction": "1 0.01 0.004",
+    "builder": "e6_particle_prop"
+   }
+  },
+  "jar": {
+   "kind": "jam_jar",
+   "builder": "k8_jam_film_jar",
+   "entity": "jar",
+   "radius": 0.031,
+   "height": 0.14,
+   "aabb": [
+    [
+     -0.0285,
+     -0.0285,
+     0.0
+    ],
+    [
+     0.0285,
+     0.0285,
+     0.14105833333333334
+    ]
+   ],
+   "lid": "jar_lid",
+   "parts": [
+    "jar_lid"
+   ],
+   "mouth_radius": 0.027,
+   "rim_z": 0.14105833333333334,
+   "seat_z": 0.14,
+   "bed_top_z": 0.084,
+   "glass_mass": 0.26,
+   "thread": {
+    "mechanism": "jar",
+    "base": "jar",
+    "base_entity": "jar",
+    "parts": [
+     "jar_lid"
+    ],
+    "seat_pos": [
+     0.0,
+     0.0,
+     0.14
+    ],
+    "seat_quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pitch": 0.004233333333333333,
+    "turns": 0.25,
+    "phi_eng": 1.5707963267948966,
+    "h_start": 0.0010583333333333332,
+    "seat_torque": 0.66,
+    "seat_deg": 30.0,
+    "running": 0.083,
+    "radius": 0.035,
+    "hand": "right",
+    "engaged_at_start": "jar_lid",
+    "preset": "GPI-70-400",
+    "catch": {
+     "offset": 0.002,
+     "tilt_deg": 8.0,
+     "dh_down": 0.002,
+     "dh_up": 0.001,
+     "angle_deg": 8.0,
+     "press_N": 0.1
+    },
+    "sources": "threads per inch by neck size: 18-24 mm 8 TPI, 28-70 mm 6 TPI, 83-120 mm 5 TPI (GPI / SPI finish table, ebottles.com 'Guide for fitting closures on bottles' [V-vendor]); 400 / 410 / 415 finish = 1 / 1.5 / 2 turns of thread (containerandpackaging.com 'How to measure bottle openings' [V-vendor]); application torque ~ half the closure diameter in mm, in in-lb, and removal torque 40-80 % of it (Phoenix Packaging torque guide [V-vendor]; Enercon: 38 mm 18-20 in-lb, 53 mm 25-26 in-lb [V-cit]); seat_torque = 0.6 x the application torque (the middle of 40-80 %: a closure reclosed by machine; a hand-reclosed cap may be lower, U); running = 0.05 x application ESTIMATE",
+    "part_inertia_min": 1e-05,
+    "part_inertia_note": "each part declares principal inertia >= part_inertia_min in its own MJCF: a numerical necessity (MuJoCo's weld carries torque in proportion to the part's inertia; a 3 g screw spun in its weld; threaded_bottle's cap declares the same 1e-5 kg m^2)"
+   },
+   "jam_film": {
+    "law": "k8_paste.JamFilmHook",
+    "tool_geom": "knife_blade",
+    "target_geom": "bread_slab",
+    "tau_y_Pa": 190.0,
+    "density": 1350.0,
+    "a_m": 0.014347,
+    "film_m": 0.0004535,
+    "thin_m": 0.0002267,
+    "regular_g": 8.0,
+    "thin_g": 4.0,
+    "target_area_m2": 0.013068,
+    "pitch": 0.001,
+    "cell": 0.001,
+    "jar_ml": 178.637,
+    "surface_z_local": 0.084,
+    "extras": [
+     "jar_jam_load_ml",
+     "jar_jam_film_ml",
+     "jar_jam_spill_ml",
+     "jar_jam_jar_ml",
+     "jar_jam_picked_ml",
+     "jar_jam_level_m",
+     "jar_jam_cover",
+     "jar_jam_balance_ml"
+    ],
+    "refs": [
+     "tau_y 190 Pa: Peinado et al. 2012, J. Food Eng. 113(3):365-373, Table 2 (50 Brix strawberry spreads, 7-190 Pa) [V]",
+     "density 1.35 g/mL [V]",
+     "heap profile h = sqrt(2 tau_y x / (rho g)): Nye 1951; Coussot, Proust & Ancey 1996, J. Non-Newt. Fluid Mech. 66:55-70 [S]",
+     "slide law h_c = tau_y / (rho g sin theta): Coussot 1997, Mudflow rheology and dynamics; Coussot et al. 1996 [S]",
+     "film: FSANZ Spreads measures program data tables (AUSNUT 2011, jam n 36): thin 4 g, regular 8 g, thick 15 g a slice [V]"
+    ]
+   },
+   "up_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "jar_lid": {
+   "kind": "jar_lid",
+   "entity": "jar_lid",
+   "radius": 0.029,
+   "height": 0.014,
+   "mass": 0.02,
+   "aabb": [
+    [
+     -0.029,
+     -0.029,
+     0.0
+    ],
+    [
+     0.029,
+     0.029,
+     0.014
+    ]
+   ],
+   "thread": {
+    "mechanism": "jar",
+    "base": "jar",
+    "base_entity": "jar",
+    "parts": [
+     "jar_lid"
+    ],
+    "seat_pos": [
+     0.0,
+     0.0,
+     0.14
+    ],
+    "seat_quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pitch": 0.004233333333333333,
+    "turns": 0.25,
+    "phi_eng": 1.5707963267948966,
+    "h_start": 0.0010583333333333332,
+    "seat_torque": 0.66,
+    "seat_deg": 30.0,
+    "running": 0.083,
+    "radius": 0.035,
+    "hand": "right",
+    "engaged_at_start": "jar_lid",
+    "preset": "GPI-70-400",
+    "catch": {
+     "offset": 0.002,
+     "tilt_deg": 8.0,
+     "dh_down": 0.002,
+     "dh_up": 0.001,
+     "angle_deg": 8.0,
+     "press_N": 0.1
+    },
+    "sources": "threads per inch by neck size: 18-24 mm 8 TPI, 28-70 mm 6 TPI, 83-120 mm 5 TPI (GPI / SPI finish table, ebottles.com 'Guide for fitting closures on bottles' [V-vendor]); 400 / 410 / 415 finish = 1 / 1.5 / 2 turns of thread (containerandpackaging.com 'How to measure bottle openings' [V-vendor]); application torque ~ half the closure diameter in mm, in in-lb, and removal torque 40-80 % of it (Phoenix Packaging torque guide [V-vendor]; Enercon: 38 mm 18-20 in-lb, 53 mm 25-26 in-lb [V-cit]); seat_torque = 0.6 x the application torque (the middle of 40-80 %: a closure reclosed by machine; a hand-reclosed cap may be lower, U); running = 0.05 x application ESTIMATE",
+    "part_inertia_min": 1e-05,
+    "part_inertia_note": "each part declares principal inertia >= part_inertia_min in its own MJCF: a numerical necessity (MuJoCo's weld carries torque in proportion to the part's inertia; a 3 g screw spun in its weld; threaded_bottle's cap declares the same 1e-5 kg m^2)"
+   },
+   "inertia_floor": {
+    "floored": true,
+    "mass": 0.02,
+    "inertia_before": [
+     4.531666666666668e-06,
+     4.531666666666668e-06,
+     8.41e-06
+    ],
+    "inertia": [
+     1e-05,
+     1e-05,
+     1e-05
+    ]
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

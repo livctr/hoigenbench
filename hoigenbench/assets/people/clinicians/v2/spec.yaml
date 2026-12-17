@@ -1,0 +1,18 @@
+name: clinicians
+id_prefix: c
+n: 20
+seed: 0
+countries: []
+ages: [25, 64]
+sexes: [female, male]
+condition: null
+traits: []
+brief: []
+body_model: anny_soma
+story: none
+looks:
+- {key: appearance, prompt: people/appearance_clinician, keeps: null}
+- {key: appearance_casual, prompt: people/appearance_casual, keeps: appearance}
+request: ''
+assumptions: []
+tiers: {counts: built-in, 'body sizes, 20 and over': built-in}

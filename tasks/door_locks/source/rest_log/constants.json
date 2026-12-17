@@ -1,0 +1,313 @@
+{
+ "task": "door_locks",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "door": {
+   "kind": "front_door_locks",
+   "entity": "door",
+   "width": 0.914,
+   "height": 2.032,
+   "thickness": 0.044,
+   "mount": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "face_normal_world": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "latch_edge_x_world": 0.457,
+   "turn": {
+    "object": "door_turn",
+    "entity": "door_turn",
+    "joint": "door_turn_hinge",
+    "units": "rad",
+    "axis_world": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pivot_world": [
+     0.397,
+     -0.01,
+     1.054
+    ],
+    "range": [
+     0.0,
+     1.5707963267948966
+    ],
+    "q_locked": 1.5707963267948966,
+    "direction": "+ = the tab's top toward the latch edge (clockwise as the person sees it) = locking",
+    "frictionloss_Nm": 0.22,
+    "tab_half": [
+     0.006,
+     0.009,
+     0.019
+    ],
+    "tab_centre_local": [
+     0.0,
+     -0.013,
+     0.0
+    ],
+    "bhma_cap_Nm": 1.02
+   },
+   "bolt": {
+    "joint": "door_bolt_slide",
+    "units": "m",
+    "throw": 0.0254,
+    "k_m_per_rad": 0.016170142218136566,
+    "coupling": "joint equality door_cam: bolt = k x turn (object-internal cam)"
+   },
+   "track": {
+    "origin_world": [
+     0.44870000000000004,
+     0.0,
+     1.29
+    ],
+    "s_axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "depth_axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "up_axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "frame_note": "track frame: s = along the slot from the closed end (+ toward the window), d = in front of the door face (toward the person), z = up from the slot's centre line",
+    "slot_travel_m": 0.06,
+    "window_s": [
+     0.050499999999999996,
+     0.06949999999999999
+    ],
+    "window_half_z": 0.0095,
+    "slot_half_z": 0.00375,
+    "channel_half_z": 0.0095,
+    "channel_d": [
+     0.0015,
+     0.006500000000000001
+    ],
+    "lip_d": [
+     0.006500000000000001,
+     0.008
+    ],
+    "plate_len": 0.086,
+    "head_r": 0.0065,
+    "head_t": 0.003,
+    "neck_r": 0.003,
+    "neck_len": 0.0045,
+    "seated_note": "the head is behind the lips iff its centre's d lies in channel_d (minus head_t / 2) and |z| < channel_half_z - head_r + tolerance; seated = that and s <= a few mm"
+   },
+   "track_entity": "door_track",
+   "chain": {
+    "entity": "door_chain",
+    "links": [
+     "door_chain0",
+     "door_chain1",
+     "door_chain2",
+     "door_chain3",
+     "door_chain4"
+    ],
+    "length_m": 0.121,
+    "pin_world": [
+     0.48200000000000004,
+     -0.015,
+     1.3065
+    ],
+    "knob_object": "chain_knob",
+    "knob_len_m": 0.015
+   },
+   "extra_keys": [
+    "door_turn_q",
+    "door_bolt_q",
+    "door_knob_s",
+    "door_knob_d",
+    "door_knob_z"
+   ],
+   "parts": [
+    "door",
+    "door_track",
+    "door_turn",
+    "door_bolt",
+    "door_chainroot",
+    "door_knob"
+   ],
+   "params": {
+    "width": 0.914,
+    "height": 2.032,
+    "thickness": 0.044,
+    "gap": 0.003,
+    "wall_extent": 1.0,
+    "wall_height": 2.4,
+    "wall_thickness": 0.14,
+    "knob_height": 0.914,
+    "backset": 0.06,
+    "turn_height": 1.054,
+    "turn_range_deg": 90.0,
+    "turn_frictionloss": 0.22,
+    "turn_damping": 0.005,
+    "turn_armature": 2e-05,
+    "turn_mass": 0.03,
+    "tab_half": [
+     0.006,
+     0.009,
+     0.019
+    ],
+    "rose_radius": 0.0335,
+    "rose_depth": 0.01,
+    "bolt_throw": 0.0254,
+    "bolt_frictionloss": 0.0,
+    "bolt_mass": 0.05,
+    "guard_height": 1.29,
+    "closed_end_from_edge": 0.0083,
+    "slot_travel": 0.06,
+    "plate_t": 0.0015,
+    "channel_depth": 0.005,
+    "lip_t": 0.0015,
+    "slot_half": 0.00375,
+    "channel_half": 0.0095,
+    "rail_t": 0.002,
+    "window_half": 0.0095,
+    "plate_half_z": 0.0185,
+    "plate_len": 0.086,
+    "holder_from_edge": 0.022,
+    "holder_half": [
+     0.0095,
+     0.006,
+     0.0245
+    ],
+    "chain_length": 0.121,
+    "n_links": 5,
+    "link_radius": 0.002,
+    "chain_mass": 0.025,
+    "link_damping": 0.001,
+    "link_armature": 2e-06,
+    "head_r": 0.0065,
+    "head_t": 0.003,
+    "neck_r": 0.003,
+    "neck_len": 0.0045,
+    "collar_r": 0.0045,
+    "collar_len": 0.006,
+    "knob_mass": 0.006,
+    "mu": 0.3
+   },
+   "refs": [
+    "ives_481_listings",
+    "bhma_a156_40_summary",
+    "ada2010_309_4",
+    "standard_entry_door_size"
+   ]
+  },
+  "door_turn": {
+   "kind": "thumb_turn",
+   "entity": "door_turn",
+   "mass": 0.03,
+   "aabb": [
+    [
+     -0.006,
+     -0.022,
+     -0.019
+    ],
+    [
+     0.006,
+     0.0,
+     0.019
+    ]
+   ],
+   "parts": [
+    "door_turn",
+    "door_bolt"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "frame": "the turn body: mount axes at q = 0; twist about the door normal (+y) = the turn angle"
+  },
+  "chain_knob": {
+   "kind": "chain_knob",
+   "entity": "chain_knob",
+   "mass": 0.006,
+   "aabb": [
+    [
+     -0.0065,
+     -0.0065,
+     -0.0015
+    ],
+    [
+     0.0065,
+     0.0065,
+     0.015
+    ]
+   ],
+   "radius": 0.0045,
+   "height": 0.0165,
+   "parts": [
+    "door_knob"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "frame": "origin at the head's centre, z from the head toward the collar / eye",
+   "grip_local_z": [
+    0.006,
+    0.012
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

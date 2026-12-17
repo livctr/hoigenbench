@@ -1,0 +1,28 @@
+# Contacts the text implies (world frame, m), seated_reach.Contact fields, for a STANDING reach check (taskcheck
+# classifies seated tasks only; it skips this file for a standing task: see source/feasibility.md section 1).
+# Body: standing, heels' midpoint (0, -0.30); right shoulder (0.158, -0.208, 1.385), left (-0.158, -0.208, 1.385); wrists
+# at rest (+-0.232, -0.165, 0.874) (the 3.14 rest log).
+# 2026-11-15: the chair moved +4 cm in x (task.yaml); the chair points and boxes below moved with it.
+# 2026-11-21 (v2): the chair is replaced by an entryway console table (top z 0.86, near end at
+# x 0.36); the pick-up contact is now the collar band hanging over the table's near end, pinched across x (rig 4's
+# rig site; reached by the v4 arm).
+contacts:
+  # 1) pinch the collar band where it hangs 8 cm over the table's near end (one pad on each face, squeezing along x)
+  - {cid: pinch_collar_on_table, side: R, kind: pinch, p: [0.35, -0.22, 0.81], n: [-1, 0, 0], f: [0, 0, 1]}
+  # 2) the coat held up by the collar, in front of the body
+  - {cid: hold_collar_up, side: R, kind: pinch, p: [0.17, 0.00, 1.25], n: [0, 1, 0], f: [0, 0, 1]}
+  # 3) the left hand pinches the loop at the collar's middle (coat held up)
+  - {cid: pinch_loop, side: L, kind: pinch, p: [0.30, 0.00, 1.33], n: [0, 1, 0], f: [0, 0, 1], pair: hold_collar_up}
+  # 4) the loop passed over the middle hook (shank at (0, 0.23..0.30, 1.45 in v5), tip up to 1.48): the left hand above and
+  #    in front of the tip, the right hand holding the collar below
+  - {cid: loop_over_middle_hook, side: L, kind: pinch, p: [0.0, 0.21, 1.50], n: [0, 1, 0], f: [0, 0, 1]}
+  - {cid: collar_below_middle_hook, side: R, kind: pinch, p: [0.10, 0.22, 1.38], n: [0, 1, 0], f: [0, 0, 1], pair: loop_over_middle_hook}
+  # the outer hooks (any hook counts): the left hook for the left hand, the right hook for the right hand
+  - {cid: loop_over_left_hook, side: L, kind: pinch, p: [-0.20, 0.21, 1.50], n: [0, 1, 0], f: [0, 0, 1], required: false}
+  - {cid: loop_over_right_hook, side: R, kind: pinch, p: [0.20, 0.21, 1.50], n: [0, 1, 0], f: [0, 0, 1], required: false}
+boxes:
+  - {name: table_top, lo: [0.36, -0.36, 0.84], hi: [1.16, 0.28, 0.86]}
+  - {name: wall, lo: [-0.60, 0.30, 0.0], hi: [0.60, 0.34, 2.40]}
+# v3 note (2026-12-12): the contacts above describe v2's table start and are NOT the v3 scene. v3's gating
+# reaches (both hands on the loop tape under the ledge at ~(+-0.03, 0.11, 1.09); the pinch pair at the hook, tape at (+-0.04,
+# 0.275, 1.49-1.60), pinch pitched 55 deg) are evidenced by the body runs (source/feasibility.md "v3").

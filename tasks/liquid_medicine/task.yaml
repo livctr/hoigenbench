@@ -1,0 +1,49 @@
+# Benchmark scenario ADL-059 "Pour liquid medicine into a dosing cup" (tasks/adl_library.csv row 59), seated variant
+# (relocate-approved in tasks/adl_triage.csv: "medicine cabinet within seated reach"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings
+# (hoigenbench/sim/objects/fixtures.py cabinet_door, hoigenbench/sim/objects/a14_medicine.py a14_cr_bottle /
+# a14_dosing_cup, hoigenbench/sim/objects/bottle.py threaded_bottle).
+id: liquid_medicine
+adl_id: ADL-059
+title: Pour liquid medicine into a dosing cup
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, bimanual, hinge, thread, child-resistant, push-and-turn, unscrew, screw, pouring, precision, adl-059]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, pose, chair and table (so its calibrations carry over).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 120            # ~3x a person's ~35-40 s (source/rubric.md M3; estimate)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+# contact v3 needs the noslip pass; the particle fill needs CG iterations 300 (drink_water's header)
+physics: {noslip_iterations: 10, iterations: 300}
+
+# World frame (CONTRACT.md section 3): z up, origin on the floor under the midpoint of the table's near edge, +y away
+# from the subject, +x to the subject's right.
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The medicine cabinet stands on the table to the right (refill_soap's tabletop cabinet: the cabinet_door fixture,
+    # carcass 0.304 x 0.22 x 0.324 m, MDF overlay door hinged on its RIGHT edge, vertical bar pull near the free edge,
+    # magnetic catch 'low' = 2.5 N to start opening, Jain et al. 2010). A wall-mounted mirrored cabinet is out of seated
+    # reach: the tabletop cabinet stands in for it (adaptation 1).
+    - {name: cabinet, type: cabinet_door, on_table: [0.30, 0.14], params: {width: 0.30, height: 0.32, depth: 0.22, hinge_side: right, catch_level: low}}
+    # The medicine bottle inside the cabinet on its bottom panel (top at 0.755 m): a 120 mL-class bottle (48 mm across,
+    # 28 mm finish) with a child-resistant push-and-turn cap and 150 particles = 42 mL of liquid medicine.
+    - {name: bottle, type: a14_cr_bottle, pos: [0.34, 0.22, 0.756]}
+    # The 30 mL dosing cup standing upright beside it (the snap fit over the cap is not modelled: adaptation 2); its
+    # dose line marks 10 mL.
+    - {name: dosing_cup, type: a14_dosing_cup, pos: [0.25, 0.21, 0.756], params: {line_ml: 10.0}}

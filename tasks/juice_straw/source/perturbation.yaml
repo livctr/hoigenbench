@@ -1,0 +1,31 @@
+# juice_straw: the perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads the
+# `moves` form). 2026-11-14.
+#
+# The OFFICIAL score is the fixed start of task.yaml (the juice box at [0.02, 0.22] yaw 0, its straw in the sleeve).
+# Next to it a run reports the PERTURBED score: the mean and the minimum over the 8 "scoring" starts below; whoever
+# tunes on them also reports the 8 "held_out" starts.
+# What moves: the box dx, dy in [-3, +3] cm and yaw in [-20, +20] deg (uniform; tv_remote's "on the table in front of
+# you" ranges, yaw narrowed so the sleeve stays on the face towards the person). The straw is built by the same scene
+# item and moves with the box (it stays in its sleeve), so no two objects can interpenetrate (recurring hole 6). The
+# furniture and the body never move. Fixed numbers drawn once with numpy default_rng(32) (scoring) and
+# default_rng(1032) (held out), per start dx, dy, then dyaw; not seeds.
+official: {box: {on_table: [0.02, 0.22], yaw_deg: 0}}
+ranges: {box_dxy_m: [-0.03, 0.03], box_dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {box: {dx: -0.020, dy: +0.004, dyaw_deg: -4.9}}}
+  - {id: s2, moves: {box: {dx: -0.011, dy: +0.011, dyaw_deg: +18.9}}}
+  - {id: s3, moves: {box: {dx: +0.028, dy: +0.010, dyaw_deg: +13.2}}}
+  - {id: s4, moves: {box: {dx: -0.002, dy: -0.011, dyaw_deg: +1.7}}}
+  - {id: s5, moves: {box: {dx: +0.006, dy: +0.025, dyaw_deg: -3.7}}}
+  - {id: s6, moves: {box: {dx: +0.003, dy: -0.005, dyaw_deg: -13.9}}}
+  - {id: s7, moves: {box: {dx: -0.028, dy: -0.016, dyaw_deg: +4.3}}}
+  - {id: s8, moves: {box: {dx: +0.024, dy: -0.029, dyaw_deg: -1.6}}}
+held_out:
+  - {id: h1, moves: {box: {dx: +0.023, dy: -0.016, dyaw_deg: +19.9}}}
+  - {id: h2, moves: {box: {dx: +0.013, dy: +0.006, dyaw_deg: -5.6}}}
+  - {id: h3, moves: {box: {dx: -0.028, dy: -0.015, dyaw_deg: +9.7}}}
+  - {id: h4, moves: {box: {dx: +0.014, dy: +0.000, dyaw_deg: -1.4}}}
+  - {id: h5, moves: {box: {dx: -0.027, dy: -0.001, dyaw_deg: +17.9}}}
+  - {id: h6, moves: {box: {dx: +0.001, dy: -0.005, dyaw_deg: +9.3}}}
+  - {id: h7, moves: {box: {dx: -0.025, dy: +0.023, dyaw_deg: -16.6}}}
+  - {id: h8, moves: {box: {dx: +0.025, dy: -0.021, dyaw_deg: +9.7}}}

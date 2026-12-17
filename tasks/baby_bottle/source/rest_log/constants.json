@@ -1,0 +1,160 @@
+{
+ "task": "baby_bottle",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "bottle": {
+   "kind": "baby_bottle",
+   "entity": "bottle",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.029,
+   "height": 0.158,
+   "mass": 0.04,
+   "ring": "bottle_ring",
+   "cap": "bottle_cap",
+   "thread": {
+    "pitch": 0.0042,
+    "phi_total_deg": 360.0,
+    "running_torque": 0.02,
+    "rim_z": 0.158,
+    "seat_z": 0.158,
+    "start_z": 0.1622,
+    "hinge": "ring_phi (0 = seated, + = counter-clockwise seen from above)",
+    "hand": "right (clockwise seen from above tightens)"
+   }
+  },
+  "bottle_ring": {
+   "kind": "collar_ring",
+   "entity": "bottle_ring",
+   "parent": "bottle",
+   "radius": 0.0235,
+   "skirt_lo": -0.016,
+   "mass": 0.012,
+   "nipple_top": 0.031,
+   "bead": {
+    "rc": 0.0235,
+    "r": 0.001,
+    "z": -0.002
+   }
+  },
+  "bottle_cap": {
+   "kind": "snap_cap",
+   "entity": "bottle_cap",
+   "parent": "bottle",
+   "radius": 0.0262,
+   "height": 0.044,
+   "mass": 0.008,
+   "snap": {
+    "lip_top": 0.0045000000000000005,
+    "fbead_z": 0.0008,
+    "cap_z_in_ring": -0.004729,
+    "ledge_z": 0.009229,
+    "finger_len": 0.009229,
+    "interference_m": 0.0013,
+    "n_fingers": 8,
+    "finger_k": 0.054
+   },
+   "fingers": [
+    "bottle_cap_f0",
+    "bottle_cap_f1",
+    "bottle_cap_f2",
+    "bottle_cap_f3",
+    "bottle_cap_f4",
+    "bottle_cap_f5",
+    "bottle_cap_f6",
+    "bottle_cap_f7"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

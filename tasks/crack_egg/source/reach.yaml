@@ -1,0 +1,14 @@
+# crack_egg reach declarations (hoigenbench/taskkit/reach.py). Carton [-0.17, 0.30] (300 x 104 x 70 mm, lid
+# top z 0.81, hinge at the back y 0.352); the planned egg in the front-right cell at ~[-0.045, 0.274] (top z ~0.82);
+# bowl [0.12, 0.26] (159 mm, rim z 0.795, near-left rim point ~[0.045, 0.26]). Contacts: lift the lid by its front edge
+# (left), take the egg (right tripod pinch), hold it at the rim for the tap (right), pull the shell apart over the bowl
+# (right and left pinches), set the halves aside (right, left), close the lid (left, a press on its top).
+contacts:
+  - {cid: open_lid, side: L, kind: pinch, p: [-0.17, 0.25, 0.81], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: take_egg, side: R, kind: pinch, p: [-0.045, 0.274, 0.80], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: tap_grip, side: R, kind: pinch, p: [0.02, 0.26, 0.82], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: split_R, side: R, kind: pinch, p: [0.14, 0.26, 0.86], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: split_L, side: L, kind: pinch, p: [0.10, 0.26, 0.86], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: aside_R, side: R, kind: pinch, p: [0.30, 0.20, 0.76], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: aside_L, side: L, kind: pinch, p: [0.0, 0.14, 0.76], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: close_lid, side: L, kind: press, p: [-0.17, 0.30, 0.82], n: [0, 0, -1], f: [0, 1, 0]}

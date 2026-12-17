@@ -1,0 +1,30 @@
+# pair_socks: the perturbation protocol (docs/AUTHORING.md section 10), 2026-11-15.
+# OFFICIAL = task.yaml's start (the four planned socks flat on the table, cuffs toward the person, pairs interleaved
+# a1 b1 a2 b2 from left to right; the basket at the far left corner). PERTURBED: mean and minimum over the 8 scoring
+# starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): each planned sock dx, dy +-2 cm and yaw +-5 deg (taskkit.perturb moves pending_objects
+# by on_table / yaw_deg). The table, chair, basket and body do not move. Gap check (hole 6): footprint circles of
+# r = 0.0565 m per sock (half width 4.5 cm + 1.15 cm, chosen; a 40 cm sock's ends swing 1.7 cm at 5 deg, so an exact
+# check could be up to 6 mm tighter; the smallest printed neighbour gap is > 60 mm, so no draw comes near overlapping).
+# Drawn with draw_moves.py: numpy default_rng(68) (scoring), default_rng(1068) (held out).
+official: {sock_a1: {on_table: [-0.27, 0.30], yaw_deg: 84}, sock_b1: {on_table: [-0.09, 0.31], yaw_deg: 97},
+           sock_a2: {on_table: [0.09, 0.29], yaw_deg: 82}, sock_b2: {on_table: [0.27, 0.31], yaw_deg: 95}}
+ranges: {sock_dxy_m: [-0.02, 0.02], sock_dyaw_deg: [-5, 5]}
+scoring:
+  - {id: s1, moves: {sock_a1: {dx: -0.001, dy: +0.014, dyaw_deg: +1.7}, sock_b1: {dx: +0.005, dy: +0.019, dyaw_deg: +1.9}, sock_a2: {dx: -0.015, dy: +0.001, dyaw_deg: +1.1}, sock_b2: {dx: -0.013, dy: -0.013, dyaw_deg: +2.5}}}   # gaps 73 / 234 / 415 / 52 / 231 / 69 mm
+  - {id: s2, moves: {sock_a1: {dx: +0.018, dy: +0.002, dyaw_deg: -1.9}, sock_b1: {dx: -0.020, dy: -0.003, dyaw_deg: +0.7}, sock_a2: {dx: +0.006, dy: +0.017, dyaw_deg: -2.4}, sock_b2: {dx: -0.016, dy: -0.004, dyaw_deg: -2.9}}}   # gaps 29 / 235 / 393 / 93 / 251 / 45 mm
+  - {id: s3, moves: {sock_a1: {dx: +0.002, dy: -0.017, dyaw_deg: -2.9}, sock_b1: {dx: -0.016, dy: -0.014, dyaw_deg: -3.5}, sock_a2: {dx: +0.006, dy: +0.002, dyaw_deg: +3.6}, sock_b2: {dx: +0.012, dy: +0.010, dyaw_deg: -3.0}}}   # gaps 49 / 251 / 438 / 89 / 276 / 75 mm
+  - {id: s4, moves: {sock_a1: {dx: +0.000, dy: +0.001, dyaw_deg: -0.2}, sock_b1: {dx: +0.019, dy: -0.010, dyaw_deg: -0.3}, sock_a2: {dx: +0.005, dy: +0.002, dyaw_deg: -0.7}, sock_b2: {dx: -0.013, dy: -0.005, dyaw_deg: -4.0}}}   # gaps 86 / 252 / 413 / 53 / 215 / 49 mm
+  - {id: s5, moves: {sock_a1: {dx: -0.004, dy: +0.015, dyaw_deg: +0.6}, sock_b1: {dx: +0.020, dy: -0.008, dyaw_deg: +3.6}, sock_a2: {dx: -0.013, dy: -0.007, dyaw_deg: +2.1}, sock_b2: {dx: +0.004, dy: +0.011, dyaw_deg: +2.4}}}   # gaps 92 / 240 / 436 / 36 / 232 / 87 mm
+  - {id: s6, moves: {sock_a1: {dx: -0.011, dy: -0.017, dyaw_deg: -0.4}, sock_b1: {dx: -0.001, dy: +0.006, dyaw_deg: +0.3}, sock_a2: {dx: -0.002, dy: +0.001, dyaw_deg: +1.4}, sock_b2: {dx: +0.006, dy: -0.013, dyaw_deg: +3.8}}}   # gaps 80 / 257 / 445 / 69 / 255 / 75 mm
+  - {id: s7, moves: {sock_a1: {dx: +0.016, dy: +0.003, dyaw_deg: -1.9}, sock_b1: {dx: +0.012, dy: +0.011, dyaw_deg: -3.9}, sock_a2: {dx: -0.009, dy: -0.020, dyaw_deg: +0.7}, sock_b2: {dx: +0.007, dy: -0.008, dyaw_deg: +4.0}}}   # gaps 64 / 223 / 418 / 54 / 243 / 86 mm
+  - {id: s8, moves: {sock_a1: {dx: +0.003, dy: -0.019, dyaw_deg: +4.2}, sock_b1: {dx: +0.012, dy: +0.013, dyaw_deg: -3.4}, sock_a2: {dx: -0.011, dy: +0.012, dyaw_deg: +0.3}, sock_b2: {dx: -0.005, dy: -0.006, dyaw_deg: +4.3}}}   # gaps 80 / 234 / 419 / 46 / 231 / 72 mm
+held_out:
+  - {id: h1, moves: {sock_a1: {dx: +0.013, dy: +0.011, dyaw_deg: -3.3}, sock_b1: {dx: +0.001, dy: -0.010, dyaw_deg: -3.5}, sock_a2: {dx: +0.012, dy: +0.011, dyaw_deg: +4.4}, sock_b2: {dx: +0.013, dy: +0.005, dyaw_deg: -0.6}}}   # gaps 55 / 246 / 427 / 78 / 259 / 69 mm
+  - {id: h2, moves: {sock_a1: {dx: +0.011, dy: +0.014, dyaw_deg: -3.5}, sock_b1: {dx: +0.005, dy: +0.020, dyaw_deg: -0.3}, sock_a2: {dx: +0.012, dy: +0.019, dyaw_deg: +1.6}, sock_b2: {dx: +0.020, dy: +0.007, dyaw_deg: +2.0}}}   # gaps 62 / 248 / 436 / 75 / 262 / 75 mm
+  - {id: h3, moves: {sock_a1: {dx: -0.001, dy: -0.005, dyaw_deg: -3.9}, sock_b1: {dx: +0.010, dy: +0.016, dyaw_deg: +3.7}, sock_a2: {dx: +0.001, dy: +0.002, dyaw_deg: -2.9}, sock_b2: {dx: +0.007, dy: +0.017, dyaw_deg: -4.7}}}   # gaps 81 / 249 / 436 / 61 / 244 / 77 mm
+  - {id: h4, moves: {sock_a1: {dx: +0.012, dy: -0.010, dyaw_deg: -2.6}, sock_b1: {dx: -0.019, dy: -0.003, dyaw_deg: -4.4}, sock_a2: {dx: +0.016, dy: +0.001, dyaw_deg: -2.6}, sock_b2: {dx: -0.020, dy: -0.004, dyaw_deg: -0.5}}}   # gaps 37 / 251 / 395 / 103 / 246 / 32 mm
+  - {id: h5, moves: {sock_a1: {dx: +0.010, dy: -0.019, dyaw_deg: +3.0}, sock_b1: {dx: +0.008, dy: -0.011, dyaw_deg: -2.9}, sock_a2: {dx: +0.001, dy: -0.001, dyaw_deg: -3.5}, sock_b2: {dx: -0.009, dy: -0.011, dyaw_deg: +1.1}}}   # gaps 65 / 238 / 408 / 61 / 230 / 57 mm
+  - {id: h6, moves: {sock_a1: {dx: -0.010, dy: -0.019, dyaw_deg: +4.9}, sock_b1: {dx: -0.014, dy: +0.013, dyaw_deg: +4.3}, sock_a2: {dx: +0.002, dy: +0.003, dyaw_deg: -3.7}, sock_b2: {dx: +0.015, dy: +0.016, dyaw_deg: +2.5}}}   # gaps 68 / 259 / 453 / 85 / 275 / 82 mm
+  - {id: h7, moves: {sock_a1: {dx: -0.015, dy: +0.018, dyaw_deg: +2.8}, sock_b1: {dx: -0.013, dy: +0.010, dyaw_deg: +2.8}, sock_a2: {dx: +0.003, dy: -0.018, dyaw_deg: -4.2}, sock_b2: {dx: -0.002, dy: -0.007, dyaw_deg: +4.5}}}   # gaps 69 / 267 / 440 / 88 / 258 / 65 mm
+  - {id: h8, moves: {sock_a1: {dx: -0.014, dy: +0.016, dyaw_deg: -1.9}, sock_b1: {dx: -0.014, dy: +0.010, dyaw_deg: -0.2}, sock_a2: {dx: -0.012, dy: -0.003, dyaw_deg: -1.5}, sock_b2: {dx: +0.019, dy: +0.008, dyaw_deg: -4.2}}}   # gaps 67 / 251 / 460 / 72 / 280 / 100 mm

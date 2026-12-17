@@ -1,0 +1,24 @@
+# close_shower_curtain: perturbation protocol (draft, 2026-11-14). OFFICIAL = task.yaml (curtain bunched at the left
+# end, leading edge at x = -0.55). What moves: the bunched curtain's leading-edge start, dlead_x in [-8, +8] cm (more or
+# less bunched; a builder param, needs a perturb.py with the cloth_curtain builder). Tub, rod and body never move.
+# Chosen range: a curtain pushed open lands anywhere within a hand's width. numpy default_rng(40) / (1040).
+official: {curtain: {lead_x: -0.55}}
+ranges: {dlead_x_m: [-0.08, 0.08]}
+scoring:
+  - {id: s1, moves: {curtain: {dlead_x: +0.037}}}
+  - {id: s2, moves: {curtain: {dlead_x: +0.031}}}
+  - {id: s3, moves: {curtain: {dlead_x: +0.071}}}
+  - {id: s4, moves: {curtain: {dlead_x: -0.070}}}
+  - {id: s5, moves: {curtain: {dlead_x: +0.030}}}
+  - {id: s6, moves: {curtain: {dlead_x: +0.068}}}
+  - {id: s7, moves: {curtain: {dlead_x: -0.004}}}
+  - {id: s8, moves: {curtain: {dlead_x: -0.026}}}
+held_out:
+  - {id: h1, moves: {curtain: {dlead_x: +0.053}}}
+  - {id: h2, moves: {curtain: {dlead_x: +0.045}}}
+  - {id: h3, moves: {curtain: {dlead_x: +0.034}}}
+  - {id: h4, moves: {curtain: {dlead_x: +0.029}}}
+  - {id: h5, moves: {curtain: {dlead_x: -0.047}}}
+  - {id: h6, moves: {curtain: {dlead_x: +0.053}}}
+  - {id: h7, moves: {curtain: {dlead_x: +0.053}}}
+  - {id: h8, moves: {curtain: {dlead_x: -0.016}}}

@@ -1,0 +1,440 @@
+{
+ "task": "file_bill",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "file_drawer": {
+   "entity": "file_drawer",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.005,
+   "height": 0.141,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.005,
+    "length": 0.141,
+    "projection": 0.033,
+    "clearance": 0.023,
+    "centres": 0.128,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0705
+    ],
+    "out_local": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "joint": {
+    "name": "file_drawer_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.06950000000000002,
+     0.253,
+     0.9338
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "file_drawer_mount",
+    "pos": [
+     0.14,
+     0.3,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.14,
+      0.5,
+      0.89
+     ],
+     "half": [
+      0.2,
+      0.2,
+      0.15
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "file_drawer_drawer",
+    "mass": 4.5432432799999996
+   },
+   "parts": [
+    "file_drawer_drawer",
+    "file_drawer_mount"
+   ],
+   "model": {},
+   "params": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.3,
+    "panel": 0.015,
+    "front_thickness": 0.019,
+    "front_gap": 0.004,
+    "slide_clear": 0.0127,
+    "travel": 0.3,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "contents_kg": 0.0,
+    "soft_close": false,
+    "soft_close_N": 15.0,
+    "soft_close_engage": 0.05,
+    "soft_close_c": 300.0,
+    "pull": "bar",
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "knob_radius": 0.0175,
+    "knob_length": 0.035,
+    "pull_height": 0.65,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "jain2010",
+    "bhma_a1569",
+    "gs_l52145",
+    "ikea_bagganas",
+    "hafele_bar",
+    "richelieu_128",
+    "mdf_density",
+    "Pendaflex / Smead letter hanging folders: 9.5 in tall, rods for 12.25-12.5 in rails, 2 in tabs [V-cit]",
+    "folder pocket, pitch, sheet thickness: estimates / chosen (a9_file.py docstring)"
+   ],
+   "folders": [
+    {
+     "label": "Insurance",
+     "tab": "red",
+     "index": 0,
+     "lo": [
+      -0.15,
+      0.052000000000000005,
+      0.06
+     ],
+     "hi": [
+      0.15,
+      0.062000000000000006,
+      0.26
+     ],
+     "tab_centre": [
+      -0.115,
+      0.063,
+      0.268
+     ]
+    },
+    {
+     "label": "Bills",
+     "tab": "blue",
+     "index": 1,
+     "lo": [
+      -0.15,
+      0.08700000000000001,
+      0.06
+     ],
+     "hi": [
+      0.15,
+      0.097,
+      0.26
+     ],
+     "tab_centre": [
+      -0.03833333333333333,
+      0.098,
+      0.268
+     ]
+    },
+    {
+     "label": "Taxes",
+     "tab": "yellow",
+     "index": 2,
+     "lo": [
+      -0.15,
+      0.12200000000000001,
+      0.06
+     ],
+     "hi": [
+      0.15,
+      0.132,
+      0.26
+     ],
+     "tab_centre": [
+      0.038333333333333344,
+      0.133,
+      0.268
+     ]
+    },
+    {
+     "label": "Receipts",
+     "tab": "white",
+     "index": 3,
+     "lo": [
+      -0.15,
+      0.15700000000000003,
+      0.06
+     ],
+     "hi": [
+      0.15,
+      0.16700000000000004,
+      0.26
+     ],
+     "tab_centre": [
+      0.115,
+      0.16800000000000004,
+      0.268
+     ]
+    }
+   ],
+   "a9": {
+    "type": "a9_file_drawer",
+    "box_inner": {
+     "x": [
+      -0.1603,
+      0.1603
+     ],
+     "y": [
+      0.0,
+      0.353
+     ],
+     "z": [
+      0.02599999999999999,
+      0.28
+     ]
+    },
+    "params": {
+     "labels": [
+      "Insurance",
+      "Bills",
+      "Taxes",
+      "Receipts"
+     ],
+     "tabs": [
+      "red",
+      "blue",
+      "yellow",
+      "white"
+     ],
+     "y_first": 0.05,
+     "pitch": 0.035,
+     "mouth": 0.01,
+     "sheet": 0.002,
+     "sheet_w": 0.3,
+     "sheet_h": 0.2,
+     "top_below_box": 0.02,
+     "tab_w": 0.05,
+     "tab_h": 0.016,
+     "folder_mass": 0.03
+    }
+   }
+  },
+  "bill": {
+   "entity": "bill",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bill_trifold_a9",
+   "mass": 0.0045,
+   "material": "paper",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "sheet",
+     "primitive": "box",
+     "size": [
+      0.10795,
+      0.04655,
+      0.0005
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0005
+     ],
+     "material": "paper",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.10795,
+     -0.04655,
+     0.0
+    ],
+    [
+     0.10795,
+     0.04655,
+     0.001
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.2159,
+     0.0931,
+     0.001
+    ],
+    "largest": 0.2159,
+    "smallest": 0.001,
+    "height": 0.001
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

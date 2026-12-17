@@ -1,0 +1,23 @@
+# sweep_floor: the perturbation protocol. 2026-11-14, DRAFT. Applied by perturb.py.
+# What moves: the debris patch as a whole (its pieces' layout is fixed by the builder's seed): dx, dy in [-5, +5] cm
+# (chosen: where crumbs fall); the tools, bin, walls and the body stay. numpy default_rng(65) / default_rng(1065).
+official: {debris: {pos: [0.42, -0.08, 0.0]}}   # v12: was [0.05, 0.17, 0.0]
+ranges: {dx_m: [-0.05, 0.05], dy_m: [-0.05, 0.05]}
+scoring:
+  - {id: s1, moves: {debris: {dx: -0.045, dy: +0.002}}}
+  - {id: s2, moves: {debris: {dx: -0.013, dy: -0.027}}}
+  - {id: s3, moves: {debris: {dx: +0.044, dy: +0.009}}}
+  - {id: s4, moves: {debris: {dx: -0.022, dy: -0.046}}}
+  - {id: s5, moves: {debris: {dx: -0.036, dy: -0.049}}}
+  - {id: s6, moves: {debris: {dx: -0.018, dy: -0.047}}}
+  - {id: s7, moves: {debris: {dx: +0.044, dy: -0.000}}}
+  - {id: s8, moves: {debris: {dx: -0.013, dy: +0.036}}}
+held_out:
+  - {id: h1, moves: {debris: {dx: +0.050, dy: -0.030}}}
+  - {id: h2, moves: {debris: {dx: +0.035, dy: +0.020}}}
+  - {id: h3, moves: {debris: {dx: -0.001, dy: -0.041}}}
+  - {id: h4, moves: {debris: {dx: -0.006, dy: +0.030}}}
+  - {id: h5, moves: {debris: {dx: -0.025, dy: +0.050}}}
+  - {id: h6, moves: {debris: {dx: -0.026, dy: +0.004}}}
+  - {id: h7, moves: {debris: {dx: +0.030, dy: +0.025}}}
+  - {id: h8, moves: {debris: {dx: +0.001, dy: +0.013}}}

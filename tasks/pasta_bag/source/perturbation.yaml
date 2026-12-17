@@ -1,0 +1,27 @@
+# pasta_bag: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (pot [0.08, 0.30], scissors [0.33, 0.10] yaw 0; the planned bag [-0.42, 0.20] yaw -90).
+# PERTURBED: mean and minimum over the 8 scoring starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): the pot dx, dy +-2 cm; the scissors dx, dy +-2 cm and yaw +-15 deg; the planned bag
+# dx, dy +-2 cm and yaw +-15 deg (taskkit.perturb moves pending_objects). Footprints for the gap check: pot 98 mm, scissors
+# 90 mm, bag 150 mm (half diagonal) radii; >= 5 mm apart (recurring hole 6).
+# Drawn with numpy default_rng(9) (scoring), default_rng(1009) (held out).
+official: {pot: {on_table: [0.08, 0.30]}, scissors: {on_table: [0.33, 0.10], yaw_deg: 0}, bag: {on_table: [-0.42, 0.20], yaw_deg: -90}}
+ranges: {pot_dxy_m: [-0.02, 0.02], scissors_dxy_m: [-0.02, 0.02], scissors_dyaw_deg: [-15, 15], bag_dxy_m: [-0.02, 0.02], bag_dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, moves: {pot: {dx: +0.015, dy: -0.009}, scissors: {dx: +0.011, dy: +0.009, dyaw_deg: +12.5}, bag: {dx: +0.014, dy: +0.017, dyaw_deg: -14.2}}}   # gaps 119 / 120 / 376 mm
+  - {id: s2, moves: {pot: {dx: -0.003, dy: -0.001}, scissors: {dx: -0.020, dy: +0.013, dyaw_deg: +14.5}, bag: {dx: +0.011, dy: -0.007, dyaw_deg: +6.2}}}   # gaps 110 / 114 / 344 mm
+  - {id: s3, moves: {pot: {dx: -0.008, dy: +0.010}, scissors: {dx: +0.011, dy: +0.020, dyaw_deg: +14.6}, bag: {dx: +0.015, dy: +0.017, dyaw_deg: +6.2}}}   # gaps 142 / 101 / 374 mm
+  - {id: s4, moves: {pot: {dx: +0.002, dy: +0.017}, scissors: {dx: -0.005, dy: +0.004, dyaw_deg: -0.7}, bag: {dx: +0.012, dy: -0.012, dyaw_deg: -13.1}}}   # gaps 135 / 125 / 359 mm
+  - {id: s5, moves: {pot: {dx: -0.015, dy: +0.019}, scissors: {dx: -0.011, dy: -0.005, dyaw_deg: +3.7}, bag: {dx: +0.011, dy: -0.017, dyaw_deg: +12.9}}}   # gaps 150 / 112 / 354 mm
+  - {id: s6, moves: {pot: {dx: +0.011, dy: -0.007}, scissors: {dx: +0.004, dy: +0.004, dyaw_deg: -7.0}, bag: {dx: -0.013, dy: +0.011, dyaw_deg: +5.2}}}   # gaps 120 / 144 / 396 mm
+  - {id: s7, moves: {pot: {dx: +0.012, dy: -0.011}, scissors: {dx: -0.017, dy: -0.020, dyaw_deg: -9.6}, bag: {dx: +0.011, dy: +0.002, dyaw_deg: +3.5}}}   # gaps 116 / 123 / 354 mm
+  - {id: s8, moves: {pot: {dx: +0.004, dy: +0.005}, scissors: {dx: +0.009, dy: -0.019, dyaw_deg: -3.7}, bag: {dx: -0.018, dy: -0.015, dyaw_deg: +12.1}}}   # gaps 152 / 152 / 405 mm
+held_out:
+  - {id: h1, moves: {pot: {dx: -0.018, dy: -0.007}, scissors: {dx: -0.009, dy: +0.013, dyaw_deg: +3.3}, bag: {dx: +0.002, dy: -0.000, dyaw_deg: -14.2}}}   # gaps 127 / 104 / 365 mm
+  - {id: h2, moves: {pot: {dx: -0.014, dy: +0.017}, scissors: {dx: +0.010, dy: -0.009, dyaw_deg: -6.7}, bag: {dx: +0.005, dy: +0.010, dyaw_deg: -0.3}}}   # gaps 168 / 109 / 387 mm
+  - {id: h3, moves: {pot: {dx: -0.010, dy: -0.007}, scissors: {dx: -0.004, dy: +0.009, dyaw_deg: +14.6}, bag: {dx: -0.003, dy: +0.018, dyaw_deg: -6.0}}}   # gaps 126 / 113 / 378 mm
+  - {id: h4, moves: {pot: {dx: +0.004, dy: +0.001}, scissors: {dx: +0.009, dy: -0.011, dyaw_deg: -14.3}, bag: {dx: -0.008, dy: +0.014, dyaw_deg: +4.0}}}   # gaps 144 / 134 / 399 mm
+  - {id: h5, moves: {pot: {dx: +0.014, dy: +0.018}, scissors: {dx: +0.019, dy: +0.009, dyaw_deg: +3.5}, bag: {dx: +0.015, dy: +0.014, dyaw_deg: +4.1}}}   # gaps 141 / 126 / 383 mm
+  - {id: h6, moves: {pot: {dx: -0.002, dy: +0.017}, scissors: {dx: +0.010, dy: -0.017, dyaw_deg: +3.3}, bag: {dx: -0.004, dy: +0.015, dyaw_deg: -5.6}}}   # gaps 163 / 129 / 398 mm
+  - {id: h7, moves: {pot: {dx: +0.001, dy: +0.000}, scissors: {dx: -0.010, dy: +0.013, dyaw_deg: -6.8}, bag: {dx: -0.003, dy: -0.005, dyaw_deg: -1.7}}}   # gaps 115 / 131 / 368 mm
+  - {id: h8, moves: {pot: {dx: +0.012, dy: -0.015}, scissors: {dx: -0.008, dy: +0.001, dyaw_deg: -11.7}, bag: {dx: +0.005, dy: -0.015, dyaw_deg: +11.3}}}   # gaps 107 / 132 / 362 mm

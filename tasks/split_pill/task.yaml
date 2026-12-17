@@ -1,0 +1,77 @@
+# Benchmark scenario ADL-061 (tasks/adl_library.csv row 61: "Split a pill with a pill cutter"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builders'
+# docstrings (hoigenbench/sim/objects/a5_pill.py).
+# Mechanism kind M1 (2026-11-14): the tablet is two halves on
+# one breakaway hinge at its score line, sourced dividing strength 26.79 N (Okada et al. 2016). Shortened
+# (2026-11-14): no bottle; the pill lies on the table.
+# STATUS implemented (2026-11-21): the split is faithful with PER-TASK NUMERICS
+# (per-task sim_dt down to 0.00025 and solver Newton are allowed when declared here with evidence):
+#   episode.sim_dt 0.00025 : the 0.1 g half-tablet carries the 27 N blade load only with a contact time constant
+#     (solref) <= 1 ms, which needs sim_dt <= solref / 4 (0.5 ms diverges in 3 of 8 cases; timestep rig).
+#   physics.solver Newton  : CG does not converge in 100 iterations on the lid / blade / tablet stack (the fingertip
+#     press chatters and throws the tablet out; solver rig).
+#   pill solref 0.001, tau_peak 0.0235 N m : calibrated under the converged solver (calibration rig): the hand-less press rig
+#     splits at 18-20 N of net blade load with the blade seated in the score and 29-30 N when it is 0.5 mm off or
+#     score-down; the stand-in fingertip on the FREE cutter splits at 23.7-32.4 N of blade load (sourced dividing
+#     force 26.79 +- 2.26 N) with 12.8-18.2 N on the lid. Lid weight, a dropped lid, a 12 N press, score across: no split.
+# Evidence: source/feasibility.md "Rig: timestep", "Rig: solver", "Rig: calibration" (per-task numerics).
+# v3 (2026-12-04, scene mod): a larger REAL scored tablet. The 8 x 3 mm tablet
+#   cannot be tip-pinched off the table (measured: the tip spheres ride 4-5.5 mm over the table); 12 mm round tablets
+#   4-6 mm thick are picked (measured). Tablet = Naftopidil OD Tablets 75 mg "JG" (Nihon Generic; PMDA package insert):
+#   white scored plain round tablet, diameter 10.1 mm, thickness 4.1 mm, 375 mg. Score depth 2.05 mm / 60 deg (Okada's
+#   50 % depth ratio and angle: chosen, the insert gives none). Dividing force 46.2 N INFERRED: Okada's 26.79 N scaled
+#   by the fracture (ligament) area 2.05 x 10.1 / (1.5 x 8.0) mm^2 (a 3-point bend scaling by ligament^2 gives 47.6 N).
+#   tau_peak 0.042 N m calibrated on the press rig (Newton, 0.25 ms): aligned 38.6 N, score
+#   down 40.8, 0.5 mm off 48.9, yaw 5 / 10 deg 58.4 / 51.1 N; lid weight, a lid dropped from 60 deg, 12 and 15 N
+#   presses, score across: no split. Cutter: V-guide radius 5.05 mm, pocket 5 mm (the closed lid clears 4.1 mm).
+#   Cutter 6 cm to the right (x 0.03), tablet 3 cm nearer (y 0.17): the lid pinch, pick and place in the hand's reach. Rubric C2 band 40 / 80 N (the lid needs 22-33 N
+#   now). Premise kept: same ADL, cutter, pinch, place, close to split.
+# v4 (2026-12-04, scene mod): layout for the palm-heel press. At y 0.22 the palm
+#   heel cannot reach the lid's front upright (47-53 mm IK error at plan time, elbow straight; a 12-18 deg seated lean
+#   is needed); at y 0.15 it reaches upright (0.1-0.2 mm, elbow 32 deg, 1 cm press reserve). The
+#   lid pinch (0.1 mm at 0 and 80 deg) and the held-tablet pose at the slot (0.1-0.2 mm) stay reachable (plan-time scans).
+#   Cutter [0.03, 0.22] yaw 0 -> [0.03, 0.14] yaw +20 deg; tablet [0.10, 0.17] -> [0.12, 0.14] (pick IK 0.3 mm, margin 8;
+#   >= 26 mm from the cutter in every perturbed start). The yaw: the tablet turns ~22 deg CCW in the tip pinch (the tips
+#   start on the score's notch ends) and the wrist cannot turn it back at the slot with the tablet flat (pinch
+#   line -10 deg: 23 mm IK error at pitch 0; -5..+10 deg: 0.1-0.4 mm, plan-time scan); with the blade at ~+20 deg the
+#   score lands along it with the tablet carried flat (a tilted set-down: 40 deg tilt, fell 3.6 mm, slid 2.4 mm).
+#   Press point at yaw 20: upright, elbow 31 deg. Premise kept: same ADL, objects and goal; only where they lie.
+id: split_pill
+adl_id: ADL-061
+title: Split a pill with a pill cutter
+status: implemented           # draft | pending_physics | implemented
+version: 4
+posture: seated
+tags: [seated, unimanual, precision, pinch, place, hinge, press, adl-061]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, chair and table (the table stands for the kitchen counter: a seated relocation).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 40             # ~3x a person's time (estimate ~12 s: source/rubric.md M4)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.00025            # per-task numerics (header; 2026-11-21)
+physics: {noslip_iterations: 10, solver: Newton}
+
+# World frame: z up, origin on the floor under the midpoint of the table's near edge, +y away from the subject,
+# +x to the subject's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The closed cutter in front of the body, hinge on the left, its front (press) end towards the right hand,
+    # v3: 6 cm to the right (lid side pinch IK 6.2 -> 0.5 mm; the slot pose with the held tablet 0.1 mm: plan-time scans),
+    # 22 cm onto the table (drink_water's distance band, class A/B reach: source/feasibility.md);
+    # v4: 14 cm onto the table, turned 20 deg CCW (the palm-heel press reaches upright; the carried tablet's score
+    # lies along the blade: plan-time scans).
+    - {name: cutter, type: pill_cutter_hinged, on_table: [0.03, 0.14], yaw_deg: 20, params: {pill_r_for_v: 0.00505, pocket: 0.005}}
+    # The tablet lying flat, score up, to the right of the cutter (v3: Naftopidil OD 75 mg "JG", 10.1 x 4.1 mm, 375 mg).
+    # v4: [0.12, 0.14] (beside the nearer cutter, >= 22 mm from it in every perturbed start).
+    - {name: pill, type: scored_tablet, on_table: [0.12, 0.14], yaw_deg: 0, params: {d: 0.0101, h: 0.0041, mass: 0.000375, score_depth: 0.00205, F_divide: 46.2, solref: 0.001, tau_peak: 0.042}}

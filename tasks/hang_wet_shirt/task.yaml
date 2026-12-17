@@ -1,0 +1,66 @@
+# Benchmark scenario ADL-069 (tasks/adl_library.csv row 69, "Hang a wet shirt on a drying rack"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, internal cloth-asset notes, not released (A-TSHIRT wet,
+# fixture 5.2 replaced by a floor airer, 2026-11-14). STATUS draft (2026-11-15, MuJoCo
+# 4.0.1; v3 2026-12-13: status implemented, layout rebuilt, see the scene comments and source/choices.md): the shirt is a real 2D flex STAND-IN, a rectangular sheet with the wet M shirt's size and mass (a32_cloth over
+# a4_cloth, vertex damping gamma = 1/s; no cloth_tshirt builder exists), starting spread flat
+# on the counter; the airer's rungs are CYLINDERS (a3_rack.py; a flex falls through a 6.35 mm capsule: cloth screen F1). The cloth screen's
+# core rig: a 190 g sheet draped on a 12.7 mm cylinder rung hangs evenly and still (ends 0.347 / 0.338 m, v60 0.0195
+# m/s). Was pending_physics (flex T-shirt planned).
+id: hang_wet_shirt
+adl_id: ADL-069
+title: Hang a wet shirt on a drying rack
+status: implemented
+version: 6                    # v6 (2026-12-14, rubric only, stricter): the drape must lie on the rung's span (>= 70 % of the vertices between its ends minus 5 cm, flat clipped to the span) and the post must not carry it; v5 (2026-12-14, rubric only): the counter counts as support of the hanging shirt only above 0.19 N (~10 % of its weight; a 0.08 N brush on the washer front blocked E7); v4 (2026-12-14): washer + shirt 6 cm further back (13 cm gap behind the rung), shirt folded once; v3 (2026-12-13): reachable layout (arm airer across the front, washer top
+                              # 0.98 m behind it, shirt centred, c7b_cloth with fine shoulder zones); v2 = knit edges
+posture: standing
+tags: [standing, bimanual, hinge, latch, cloth, drape, adl-069]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.0, -0.30]}
+body: {preset: v3, stance: standing}
+# init_settle_s 8: the sheet is built flat and its ~9 cm overhang at the counter's front edge swings down and settles
+# under gamma 1/s (max vertex speed 0.68 m/s at 0.7 s, 0.07 m/s at 3.7 s: a settle probe;
+# 8 s as hang_coat / dry_pot_towel). Runs once per scene (cached).
+episode: {duration_s: 45, settle_s: 1.5, control_hz: 60, sim_dt: 0.002, init_settle_s: 8.0}   # ~3x a person's ~12-15 s (estimate)
+requires: {mujoco: ">=4.0.1"}
+# Standard air at 20 C (2026-11-14: every cloth scene declares it) and CG 300 (the cloth
+# screen's solver; drink_water's particle scenes use 300 too).
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-5}
+scene:
+  furniture:
+    # v3: the washer's top, straight in front of the person: 27 in (0.686 m) wide and 0.98 m high (US full-size
+    # 27 in front-loaders stand 38.5-39 in: estimate from that class; v2 used the 0.91 m kitchen-counter template, which
+    # put the shirt below the standing body's two-hand reach) and 0.76 m deep (30 in, the same class: estimate), front
+    # edge at y 0.07.
+    - {name: table, type: counter, pos: [0.0, 0.13, 0.0],   # v4: front edge at y 0.13 (v3 0.07)
+      params: {width: 0.686, depth: 0.76, height: 0.98, overhang: 0.0}}   # overhang 0: a washer's front is flush (the template's 2.5 cm worktop lip caught the cloth's vertices from below)
+  objects:
+    # v3: a pole airer with ONE fold-down arm (a3_rack.py `layout: arm`, opt-in): post at x 0.38 right of the
+    # person, hinge 0.85 m high (just below hip height; estimate, the low end of the class of floor airers 0.85-1.05 m: at 0.90 the forearms lay on the rung while the hands worked on the washer top), the 0.72 m arm (a 22 mm
+    # round tube: estimate) folded UP (5 deg past vertical). It opens by swinging DOWN to the left onto its stop and then
+    # lies across the person's front along x (x 0.35 .. -0.34) at y 0.0, 7 cm in front of the washer's top edge and
+    # 13 cm below its top: a rung both hands reach, free below on both sides. yaw 180 = opening towards -x.
+    - {name: rack, type: drying_airer, pos: [0.38, 0.0, 0.0], yaw_deg: 180,
+       params: {layout: arm, hinge_z: 0.60, arm_len: 0.72, rung_r: 0.011, arena_mb: 400}}   # arena_mb: scene.py's opt-in
+    # arena request (the default 43 MB overflows at the two-hand pick: 2442 contacts); it rides on this builder
+    # the wet shirt STAND-IN (as v1 / v2): a rectangular cotton sheet 0.52 x 0.72 m (a men's M T-shirt's chest width x body
+    # length; cloth-asset notes A-TSHIRT), 190 g (125 g dry + 50 % water: estimate), spread FLAT on the washer's top,
+    # centred on the person (x 0), its top edge (the 'shoulders', iy = 24) toward the person, 1 cm behind the top's
+    # front edge (nothing hangs over: a standing hand reaches the top only from above, fingers down: an IK probe).
+    # v3: built by c7b_cloth (the a4 grid 18 x 25,
+    # same vertex order k = ix * 25 + iy, plus 1.5 cm refine zones at the two shoulder corners, 3 cm in from the side edges
+    # and 4.5 cm from the top edge (where thumb and index gather a fold from above): a pad needs ~1.5 cm cells;
+    # edges inextensible again (c7b_cloth has no edge_solimp key: v2's knit edges are dropped; the shirt's own weight
+    # strains a knit < 2 %). gamma 1/s, no bending, friction 0.3 (builder default), cloth-cloth contact OFF.
+    - name: shirt
+      type: c7b_cloth
+      pos: [0.0, 0.50, 0.982]
+      yaw_deg: 180
+      # friction 0.5: the upper end of Krasteva's static cotton range 0.33-0.51 (cloth-asset notes), taken for a
+      # WET knit (v2: the builder default 0.3, unverified); the cloth's own value applies on the rung and the washer top.
+      params: {gamma: 1.0, kind: wet_shirt_standin, size: [0.52, 0.72], count: [18, 25], mass: 0.19, shape: folds, folds: [{p: [0.0, -0.06], d: [-1, 0], angle_deg: 180}], fold_lift: 0.004, friction: 0.5,
+               fine: 0.015, refine_radius: 0.045, refine: [{point: [-0.229, 0.675]}, {point: [0.229, 0.675]}],
+               rgba: [0.55, 0.65, 0.80, 1.0]}

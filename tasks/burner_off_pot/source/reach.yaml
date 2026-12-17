@@ -1,0 +1,14 @@
+# burner_off_pot reach contacts. Knob (0.36, 0.13) on a 1.5 cm pad on the cooktop (top 0.78); the pot on
+# the front-left burner (0.08, 0.20); its handle centre 0.174 m from the pot's axis, 0.087 m above its base.
+boxes:
+  - {name: cooktop, lo: [-0.03, 0.10, 0.74], hi: [0.43, 0.50, 0.78]}
+  - {name: knob_pad, lo: [0.30, 0.10, 0.78], hi: [0.42, 0.16, 0.795]}
+contacts:
+  - {cid: knob_pinch, side: R, kind: pinch, p: [0.36, 0.13, 0.832], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], touch: [knob]}
+  - {cid: handle_start, side: R, kind: power, p: [0.203, 0.077, 0.867], n: [0, 0, -1], t: [-0.707, 0.707, 0],
+     r: 0.012, free: [-60, -30, 0, 30, 60], note: "the handle pointing front-right, past the front edge"}
+  - {cid: handle_right, side: R, kind: power, p: [0.254, 0.20, 0.867], n: [0, 0, -1], t: [-1, 0, 0], r: 0.012,
+     free: [-60, -30, 0, 30, 60], alt: handle_end, note: "turned 45 deg: pointing right, over the cooktop"}
+  - {cid: handle_back_right, side: R, kind: power, p: [0.203, 0.323, 0.867], n: [0, 0, -1], t: [-0.707, -0.707, 0],
+     r: 0.012, free: [-60, -30, 0, 30, 60], alt: handle_end, note: "turned 90 deg: pointing back-right"}

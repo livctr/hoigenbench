@@ -1,0 +1,67 @@
+# Benchmark scenario ADL-038 (tasks/adl_library.csv row 38, "Hang a hand towel on the towel ring"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, a cloth-asset research note (A-TOWEL hand,
+# fixture 5.1 towel_ring). STATUS pending_physics: the towel is MuJoCo 4.0.1 flex cloth; the `cloth_towel` builder
+# (after the flip) and the `towel_ring` fixture builder (rigid, 3.14-buildable; not written yet) are missing.
+id: hang_hand_towel
+adl_id: ADL-038
+title: Hang a hand towel on the towel bar
+status: implemented    
+version: 4                    # v4 12-09: bar 40 cm (free end 5 cm farther out); v3 12-08: bar lower + nearer (see the bar object); v2 12-08: ring -> swing-arm towel bar, towel lengthwise
+posture: seated
+tags: [seated, bimanual, cloth, thread, hang, adl-038]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 40, settle_s: 1.5, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~10 s (estimate)
+requires: {mujoco: ">=4.0.1"}         # pending_physics: flex cloth needs the 4.0.1 flip
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-05}   # standard air + CG 300 (cloth rigs t0-t3: 100 blows up)
+scene:
+  furniture:
+    # the table stands for the vanity; its right end meets a side wall (the bathroom wall beside the mirror)
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  # 2026-11-24: real objects (were pending_objects). Scene changes, documented in
+  # source/feasibility.md section 8: (1) the ring's bottom is 18 in (0.457 m) above the table top, the upper end
+  # of the sourced 16-18 in range (Hunker 2020, V; was 16 in): a 76 cm towel hung evenly then clears the table by
+  # 7.7 cm instead of 2.6 cm, so the rubric's 10 cm evenness tolerance (+-5 cm) does not put an end on the table;
+  # (2) ring segments are cylinders (a flex falls through capsules); (3) the towel starts FLAT on the table
+  # (the builders have no crumpled shape; text.md adaptation 3).
+  objects:
+    - {name: wall, type: wall_panel, pos: [0.60, 0.10, 0.0], params: {}}
+    # v2 2026-12-08: the towel RING became a swing-arm towel BAR on the side wall,
+    # swung out over the vanity's front edge: arm 35 cm long from the wall (x 0.60) to its free end (x 0.25), 2.5 cm
+    # tube, 3.2 cm end knob, 3 cm from the table's front edge (y -0.03), top 47 cm over the table (18.6 in; the ring's
+    # bottom was 18 in, Hunker 2020). Real class: wall-mounted swivel / swing-arm towel bars (single arms ~30-45 cm).
+    # Blocker it removes: the ring centre was 55 mm out of the seated body's reach and threading needed a
+    # hand-over that failed 3 of 3; over a bar the towel is laid and pulled even by one hand (bench run j2).
+    - name: bar
+      type: a4_static
+      # v3 12-08: bar 10 cm lower and 3 cm nearer (y -0.06, top 1.1125 m = 37 cm over the table,
+      # 43.8 in over the floor: inside the seated obstructed high-reach limit of 44 in, ADA 2010 Standards 308). At 47 cm the
+      # seated arm crossed the bar as a wing (elbow at shoulder height 5 s); at this position it does not.
+      # v4 12-09: bar 35 -> 40 cm, lengthened at its FREE end (x 0.25 -> 0.20; bracket at the wall unchanged).
+      # 16 in (40.6 cm) is a stock hand-towel bar length (e.g. Home Depot ARCORA / ALEASHA 16 in bars; Ginger Hotelier 16 in double swing
+      # towel bar). Blocker it removes: a wing-free hang spreads the 41 cm wide towel 36-41 cm along the bar and its free-end corner
+      # hung 3.6 cm past the 35 cm bar's cap (rubric OUT_MARGIN 2 cm: 'threaded: no'). Rubric unchanged.
+      pos: [0.40, -0.06, 1.10]
+      yaw_deg: 0
+      params:
+        kind: towel_bar
+        rgba: [0.75, 0.75, 0.77, 1.0]
+        parts:
+          - {name: bar, type: cylinder, size: [0.0125, 0.20], pos: [0, 0, 0], quat: [0.70710678, 0, 0.70710678, 0]}
+          - {name: cap, type: sphere, size: [0.016], pos: [-0.20, 0, 0]}
+          - {name: bracket, type: box, size: [0.01, 0.03, 0.04], pos: [0.19, 0, 0]}
+        constants: {bar: {a: [0.20, -0.06, 1.10], b: [0.60, -0.06, 1.10], radius: 0.0125}}
+    # cotton terry hand towel 16 x 30 in (0.41 x 0.76 m), 450 g/m2 -> 0.14 kg; 14 x 26 cells (2.9 cm, EVEN across),
+    # 1.5 cm refine zones at the centres of the two short hems (where it is pinched to thread); gamma 1/s.
+    - name: towel
+      type: c7b_cloth
+      on_table: [0.10, 0.40]          # v2: lengthwise (yaw 0), near short hem 2 cm from the table's front edge
+      yaw_deg: 0
+      params: {gamma: 1.0, kind: hand_towel, size: [0.41, 0.76], count: [15, 27], mass: 0.14,
+               shape: flat, selfcollide: auto, fine: 0.015, refine_radius: 0.03,
+               refine: [{point: [0.0, 0.012]}, {point: [0.0, 0.748]}], rgba: [0.92, 0.90, 0.80, 1.0]}

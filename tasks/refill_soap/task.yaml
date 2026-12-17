@@ -1,0 +1,47 @@
+# Benchmark scenario ADL-036 "Refill the hand soap dispenser" (tasks/adl_library.csv row 36), seated variant
+# (seated relocation in tasks/adl_triage.csv: a tabletop cabinet). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings
+# (hoigenbench/sim/objects/fixtures.py cabinet_door, hoigenbench/sim/objects/bottle.py threaded_bottle).
+id: refill_soap
+adl_id: ADL-036
+title: Refill the hand soap dispenser
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, bimanual, hinge, thread, unscrew, screw, pouring, pick-and-place, adl-036]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, pose, chair and table (so its calibrations carry over).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 150            # ~3x a person's ~45-50 s (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+# contact v3 needs the noslip pass; 800 particles need CG iterations 300 (drink_water's header)
+physics: {noslip_iterations: 10, iterations: 300}
+
+# World frame (CONTRACT.md section 3): z up, origin on the floor under the midpoint of the table's near edge, +y away
+# from the subject, +x to the subject's right.
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every newly authored task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A small cabinet standing on the table to the right (the cabinet_door fixture: carcass 0.304 x 0.22 x 0.324 m, MDF
+    # overlay door 0.30 x 0.32 m hinged on its RIGHT edge so it swings open to the right, out of the way; vertical
+    # 128 mm bar pull near the free edge; magnetic catch at the 'low' level = 2.5 N to start opening, Jain et al. 2010)
+    - {name: cabinet, type: cabinet_door, on_table: [0.30, 0.14], params: {width: 0.30, height: 0.32, depth: 0.22, hinge_side: right, catch_level: low}}
+    # The soap dispenser on the table in front of the body, a little left (6 cm): a small pump bottle (body r 28 mm, 80 mm tall,
+    # 214 mL interior) on the 28 mm PCO thread; its 'cap' is the pump head's threaded collar. Empty.
+    - {name: dispenser, type: threaded_bottle, on_table: [-0.06, 0.20], params: {body_radius: 0.028, body_height: 0.08, fill_count: 0, neck_version: 3, smooth_walls: true, thread_coast_stop: true, cap_name: pump, fill_name: soap_d}}
+    # The refill bottle inside the cabinet on its bottom panel (top at 0.755 m), 7 cm behind the door: a 500 mL class
+    # bottle (threaded_bottle defaults: r 34 mm) with 800 particles = 224 mL of soap, screw cap on.
+    - {name: refill, type: threaded_bottle, pos: [0.30, 0.21, 0.756], params: {fill_count: 800, neck_version: 3, smooth_walls: true, thread_coast_stop: true, cap_name: refill_cap, fill_name: soap}}

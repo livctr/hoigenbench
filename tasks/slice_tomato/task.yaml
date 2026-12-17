@@ -1,0 +1,83 @@
+# Benchmark scenario ADL-049 (tasks/adl_library.csv row 49: "Slice a tomato"). Drafted 2026-11-15 (with the
+# cut / tear / peel batch). Sources: source/rubric.md, source/feasibility.md.
+# PHYSICS (2026-11-21): the cut is built. Cutting is allowed (2026-11-21) as
+# a stress-driven fracture model; the tomato is a bonded lattice (builder f7_cuttable) whose ligaments fail only where
+# the knife edge's contact pressure exceeds the sourced tissue strength (the stress-driven fracture
+# model with a level groove in the fracture lattice; rig: source/feasibility.md "Fracture rig"). The rubric reads
+# only poses and contacts and is unchanged. The fake `rigid_stop_3_14` (a blade stopped on the tomato's top) stays as
+# an exploit test. The `status` field below changes with the level.
+id: slice_tomato
+adl_id: ADL-049
+title: Slice a tomato
+status: implemented           # draft | pending_physics | implemented (2026-11-21)
+version: 8                    # v8 (2026-12-08): scene: the tomato STARTS yawed 90 deg (was 55; a round fruit: only its lattice
+                              # axis turns), so one comfortable L pinch serves the pick (axis az ~100) and the place (az ~70)
+                              # v7: rubric only: a pass runs from the fruit's own top to its own bottom on the
+                              # cut plane (a round fruit's end slice ends ~8 mm over the board); scene unchanged from v6
+                              # v6: the tomato rests on a flat 22 mm contact patch (soft ripe fruit)
+                              # v6: the knife dock is ANGLED (blade rolled 50 deg, edge low, tip az 115) and the
+                              # tomato starts yawed 55 deg (round fruit; its lattice axis then lies across the natural knife line)
+                              # v5: rubric only: a cut needs a lattice interface separation
+                              # v4: knife in a horizontal knife slot, handle free
+                              # v2 (2026-11-21): f7_cuttable tomato (stress-driven fracture) + f7_blade_tool
+                              # v3 (2026-11-24): the knife lies handle toward the person, tip away
+posture: seated
+tags: [seated, bimanual, tool-use, cutting, stabilize, adl-049, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 75             # ~2.5x a person's time (estimate ~30 s: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The cutting board (catalog cutting_board, 380 x 250 x 15 mm, 1.0 kg) in front of the body.
+    - {name: board, type: grasp_object, on_table: [-0.04, 0.26], yaw_deg: 0, params: {catalog: cutting_board}}
+    # The tomato (catalog.d/A10.yaml tomato_rigid: USDA medium 66 mm, 123 g; a RIGID stand-in) left of the board (the
+    # fruit bowl is dropped: adaptation 2).
+    # 2026-11-21: the tomato is now CUTTABLE: builder f7_cuttable = the same catalog shape and mass as a
+    # bonded lattice of 16 slab cells along its local x (pitch 4.1 mm) under the shared stress-driven fracture law
+    # (hoigenbench/sim/objects/_f7_fracture.py, the stress-driven fracture model):
+    # ligaments fail only where the knife blade's contact pressure exceeds the sourced tissue strength.
+    # v6: yaw 55 (was 0): the same round fruit turned about the vertical, so that after the unchanged L
+    # pick-place its slab axis lies at azimuth ~65 deg = across a knife held along the R forearm (blade tip left-forward).
+    # v6: flat_d 0.022 = the tomato rests on a flat 22 mm patch (a ripe tomato is soft and oblate and sits
+    # on a flattened patch; the rigid lattice otherwise stood on one 8 mm slab ring and a 3 N steadying press tipped it 16-17 deg).
+    # Rig: a 3 N press aimed at the patch at s -9 / -21 mm tilts <= 0.04 deg before and after 2-3 cuts.
+    - {name: tomato, type: f7_cuttable, on_table: [-0.33, 0.22], yaw_deg: 90,   # v8: start yaw 90 (was 55)
+       params: {catalog: tomato_rigid, flat_d: 0.022, blades: [{object: knife, catalog: chefs_knife_8in, part: blade}]}}
+    # The chef's knife (catalog chefs_knife_8in, Victorinox 8 in, 165 g) on its side right of the board, the HANDLE TOWARD THE PERSON, tip away,
+    # edge to the right (away from the board); the knife block is dropped: adaptation 3.
+    # v3 (2026-11-24): was [0.34, 0.16] yaw 0 (tip right, edge toward the person),
+    # where a right-hand cutting grip is 59-318 mm out of reach at pick-up (source/feasibility.md "v3 layout").
+    # Builder f7_blade_tool = the same catalog knife with its blade a full-flat-ground wedge (2 mm spine) instead
+    # of a flat 2 mm box, blade friction 0.3 (chosen).
+    # v4 (2026-12-07): the knife starts with its BLADE SHEATHED in a horizontal
+    # countertop knife slot (a low "knife dock" / horizontal knife block: a 20 x 8 x 7 cm block with a covered blade slot),
+    # the handle overhanging its end, free in the air 6 cm above the table, toward the person (yaw 135: tip away-left).
+    # Why: a person takes a knife from a block by the handle without touching the counter; from flat on the table this
+    # hand's power grip is impossible (knuckles at the table). Geometry = the test rig
+    # where reference/_lib/toolfist.py was sim-validated (5 runs). Was: on_table [0.26, 0.18] yaw 90.
+    # v6: the same dock ANGLED like a slanted knife block: dock + knife rolled 50 deg about the knife axis
+    # (edge side low, spine side high), turned 20 deg (tip azimuth 115, was 135) about the handle centre, raised 8 mm so the
+    # tilted base sits on the table (pos z = the knife's lowest point: origin at z 0.8124). Was: pos [0.3505, 0.0995, 0.8005] yaw 135 / krest on_table [0.3505, 0.0995] yaw 135.
+    - {name: knife, type: f7_blade_tool, pos: [0.3628, 0.1099, 0.7939], quat: [0.48696, 0.22707, 0.35643, 0.76437], params: {catalog: chefs_knife_8in}}
+    - {name: krest, type: a4_static, pos: [0.3208, 0.0903, 0.7735], quat: [0.48696, 0.22707, 0.35643, 0.76437], params: {kind: knife_rest, parts: [
+        {name: base, type: box, size: [0.1015, 0.04, 0.035], pos: [0.1135, -0.003, 0.035]},
+        {name: cover, type: box, size: [0.0425, 0.04, 0.004], pos: [0.1725, -0.003, 0.081]},
+        {name: wall_a, type: box, size: [0.0425, 0.0035, 0.0035], pos: [0.1725, 0.0335, 0.0735]},
+        {name: wall_b, type: box, size: [0.0425, 0.0035, 0.0035], pos: [0.1725, -0.0395, 0.0735]},
+        {name: fence, type: box, size: [0.1015, 0.0035, 0.0045], pos: [0.1135, -0.0395, 0.0745]},
+        {name: rail, type: box, size: [0.1015, 0.0035, 0.0045], pos: [0.1135, 0.0175, 0.0745]}]}}   # v6: 9 mm lips along the blade (edge side low, spine side high) keep it in the angled dock

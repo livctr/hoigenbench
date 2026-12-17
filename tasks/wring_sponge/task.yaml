@@ -1,0 +1,55 @@
+# Benchmark scenario ADL-064 (tasks/adl_library.csv row 64): "Wring out a sponge and put it in the caddy". Drafted
+# 2026-11-14. Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md, the
+# builders' docstrings (hoigenbench/sim/objects/a4_sponge.py, a4_props.py, taskkit_furniture.py sink_counter).
+id: wring_sponge
+adl_id: ADL-064
+title: Wring out a sponge and put it in the caddy
+status: implemented                 # draft | pending_physics | implemented
+version: 2                    # v2 (2026-11-24): sponge start y 0.15 -> 0.21
+posture: seated               # seated relocation at a roll-under sink (triage seated_variant "relocate"; text.md adaptation 1)
+tags: [seated, unimanual, deformable, soft-solid, squeeze, place, sink, adl-064]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 30, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x the ~8-12 s estimate (rubric.md M4)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    # hoigenbench.taskkit.scenes.sink(kind="roll_under"): a 0.74 m counter (drink_water's table height) with a 0.50 x
+    # 0.40 m basin 0.12 m deep starting 8 cm behind the front edge, open below for the knees; work surface entity "table".
+    - name: table
+      type: sink_counter
+      pos: [0.0, 0.0, 0.0]
+      params: {width: 1.2, depth: 0.61, height: 0.74, basin: [-0.25, 0.25, 0.08, 0.48], basin_depth: 0.12, cabinet: false,
+               support_friction: true}    # sourced object-on-support friction (default for new tasks)
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The soggy sponge lies flat on the basin floor (z 0.62), right of the middle, its near edge 8.4 cm behind the
+    # basin's inner front wall (y 0.09). v1 had it at y 0.15 (2.4 cm from the wall): the point reach was class A but no
+    # hand pose fits between the sponge and the wall (v2, rule (a); feasibility.md section 1).
+    - name: sponge
+      type: a4_sponge
+      pos: [0.06, 0.21, 0.62]
+      yaw_deg: 0
+      params: {}               # YCB sponge 114 x 72 x 14 mm, 60 g soggy, flex 7 x 5 x 3, strain_tc 0.0105 (a4_sponge.py)
+    # A stainless sink caddy hanging on the inside of the basin's right wall (OXO Good Grips sinkware caddy footprint
+    # 146 x 95 mm, V: WebstaurantStore listing; its 140 mm height cut to 100 mm to fit this 120 mm basin: estimate),
+    # wall 3 mm (estimate), the interior 95 x 146 x 100 mm, its floor 2 cm above the basin floor, its rim at the
+    # counter top. Static: a caddy hooked over the basin edge does not move under a sponge (estimate).
+    - name: caddy
+      type: a4_static
+      pos: [0.1895, 0.33, 0.64]
+      params:
+        kind: sink_caddy
+        rgba: [0.78, 0.80, 0.82, 1.0]
+        parts:
+          - {name: floor, type: box, size: [0.0505, 0.076, 0.0015], pos: [0.0, 0.0, -0.0015]}
+          - {name: wall_xn, type: box, size: [0.0015, 0.076, 0.05], pos: [-0.049, 0.0, 0.05]}
+          - {name: wall_xp, type: box, size: [0.0015, 0.076, 0.05], pos: [0.049, 0.0, 0.05]}
+          - {name: wall_yn, type: box, size: [0.0475, 0.0015, 0.05], pos: [0.0, -0.0745, 0.05]}
+          - {name: wall_yp, type: box, size: [0.0475, 0.0015, 0.05], pos: [0.0, 0.0745, 0.05]}
+        regions:
+          interior: {box: [[-0.0475, -0.073, 0.0], [0.0475, 0.073, 0.10]]}

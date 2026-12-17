@@ -1,0 +1,32 @@
+# clean_mirror: the perturbation protocol (2026-11-15). Applied by hoigenbench.taskkit.perturb.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the spray bottle and the standing cloth on the cabinet's floor. Bottle dx, dy in [-2, +2] cm, yaw in
+# [-20, +20] deg (turns the nozzle and trigger off straight-ahead; the bottle stays >= 2 cm from the right panel and
+# >= 3 cm behind the door, its head >= 4 cm in front of the back panel). Cloth dx in [-1, +1] cm, dy in [-1.5, +1.5] cm,
+# yaw in [-6, +6] deg (it stands on its edge: its corners stay >= 9 mm from the left panel and >= 10 mm behind the door).
+# The bottle (x >= 0.365 - 0.035) and the cloth (x <= 0.265 + 0.013) are >= 8 cm apart in every draw, so no pair can
+# overlap (AUTHORING 14 hole 6: checked analytically from the ranges; no draw rejected). The mirror, the cabinet, the
+# table, the chair and the body never move. Fixed numbers drawn once with numpy default_rng(63) (scoring) and
+# default_rng(1063) (held out); order: bottle dx, dy, yaw, cloth dx, dy, yaw.
+official: {bottle: {pos: [0.39, 0.17, 0.7555], yaw_deg: 90}, cloth: {pos: [0.255, 0.18, 0.7555], yaw_deg: 0}}
+ranges: {bottle: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-20, 20]},
+         cloth: {dx_m: [-0.01, 0.01], dy_m: [-0.015, 0.015], dyaw_deg: [-6, 6]}}
+scoring:
+  - {id: s1, moves: {bottle: {dx: +0.002, dy: +0.020, dyaw_deg: -12}, cloth: {dx: +0.000, dy: -0.009, dyaw_deg: -4}}}
+  - {id: s2, moves: {bottle: {dx: -0.005, dy: -0.008, dyaw_deg: -3}, cloth: {dx: +0.010, dy: -0.000, dyaw_deg: -0}}}
+  - {id: s3, moves: {bottle: {dx: -0.013, dy: -0.005, dyaw_deg: -7}, cloth: {dx: -0.004, dy: +0.000, dyaw_deg: -5}}}
+  - {id: s4, moves: {bottle: {dx: +0.011, dy: -0.005, dyaw_deg: -5}, cloth: {dx: +0.007, dy: -0.011, dyaw_deg: +0}}}
+  - {id: s5, moves: {bottle: {dx: -0.009, dy: -0.019, dyaw_deg: +19}, cloth: {dx: -0.002, dy: -0.000, dyaw_deg: +4}}}
+  - {id: s6, moves: {bottle: {dx: +0.014, dy: -0.001, dyaw_deg: +5}, cloth: {dx: +0.002, dy: +0.005, dyaw_deg: -1}}}
+  - {id: s7, moves: {bottle: {dx: -0.012, dy: +0.017, dyaw_deg: +1}, cloth: {dx: +0.005, dy: -0.001, dyaw_deg: -1}}}
+  - {id: s8, moves: {bottle: {dx: -0.005, dy: +0.019, dyaw_deg: +18}, cloth: {dx: -0.009, dy: -0.013, dyaw_deg: -1}}}
+held_out:
+  - {id: h1, moves: {bottle: {dx: +0.018, dy: +0.012, dyaw_deg: -8}, cloth: {dx: +0.009, dy: -0.001, dyaw_deg: +1}}}
+  - {id: h2, moves: {bottle: {dx: +0.015, dy: -0.017, dyaw_deg: +14}, cloth: {dx: +0.010, dy: -0.009, dyaw_deg: +3}}}
+  - {id: h3, moves: {bottle: {dx: +0.008, dy: +0.012, dyaw_deg: +19}, cloth: {dx: -0.000, dy: -0.011, dyaw_deg: -3}}}
+  - {id: h4, moves: {bottle: {dx: +0.018, dy: -0.016, dyaw_deg: -15}, cloth: {dx: -0.009, dy: -0.006, dyaw_deg: +4}}}
+  - {id: h5, moves: {bottle: {dx: -0.017, dy: +0.004, dyaw_deg: -20}, cloth: {dx: -0.008, dy: -0.000, dyaw_deg: +3}}}
+  - {id: h6, moves: {bottle: {dx: +0.006, dy: -0.009, dyaw_deg: -4}, cloth: {dx: +0.000, dy: +0.007, dyaw_deg: -3}}}
+  - {id: h7, moves: {bottle: {dx: +0.013, dy: +0.001, dyaw_deg: +17}, cloth: {dx: +0.007, dy: +0.004, dyaw_deg: -4}}}
+  - {id: h8, moves: {bottle: {dx: -0.003, dy: -0.009, dyaw_deg: +19}, cloth: {dx: -0.005, dy: -0.010, dyaw_deg: +5}}}

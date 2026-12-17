@@ -1,0 +1,75 @@
+# utensils_in_drawer: the perturbation protocol (docs/AUTHORING.md section 10). DRAFT (2026-11-14).
+# Applied by tasks/utensils_in_drawer/perturb.py: overrides(start_id) -> task overrides (env overrides["scene"]).
+#
+# The OFFICIAL score is the fixed start of task.yaml; the PERTURBED score is the mean (and minimum) over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: the utensil cup with its four utensils as ONE group (the dish rack set down beside the drawer), dx, dy in
+# [-3, +3] cm and yaw in [-30, +30] deg about the cup's centre (chosen as tv_remote's +-3 cm; the round cup's yaw turns
+# the utensils' azimuths). The drawer unit and its tray (the fixed target), the furniture and the body never move.
+# Fixed numbers drawn once with numpy default_rng(19) (scoring) and default_rng(1019) (held out): per start
+# dx, dy = uniform(-0.03, 0.03, 2), then dyaw = uniform(-30, 30); not seeds.
+official: {cup: {on_table: [0.22, 0.18]}}
+group: {rack: [cup, fork_a, spoon_a, fork_b, spoon_b]}
+pivot: cup
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-30, 30]}
+scoring:
+  - {id: s1, moves: {rack: {dx: -0.005, dy: +0.026, dyaw_deg: -13.6}}}
+  - {id: s2, moves: {rack: {dx: -0.026, dy: -0.011, dyaw_deg: +13.1}}}
+  - {id: s3, moves: {rack: {dx: +0.017, dy: +0.002, dyaw_deg: -11.3}}}
+  - {id: s4, moves: {rack: {dx: +0.025, dy: +0.026, dyaw_deg: -3.8}}}
+  - {id: s5, moves: {rack: {dx: -0.005, dy: +0.007, dyaw_deg: +12.8}}}
+  - {id: s6, moves: {rack: {dx: +0.007, dy: -0.004, dyaw_deg: -3.5}}}
+  - {id: s7, moves: {rack: {dx: +0.009, dy: +0.025, dyaw_deg: -27.1}}}
+  - {id: s8, moves: {rack: {dx: -0.025, dy: +0.016, dyaw_deg: -2.4}}}
+held_out:
+  - {id: h1, moves: {rack: {dx: -0.017, dy: -0.006, dyaw_deg: -2.0}}}
+  - {id: h2, moves: {rack: {dx: +0.020, dy: -0.017, dyaw_deg: +12.3}}}
+  - {id: h3, moves: {rack: {dx: -0.014, dy: -0.024, dyaw_deg: +0.4}}}
+  - {id: h4, moves: {rack: {dx: +0.001, dy: +0.010, dyaw_deg: -2.1}}}
+  - {id: h5, moves: {rack: {dx: -0.013, dy: -0.023, dyaw_deg: +25.6}}}
+  - {id: h6, moves: {rack: {dx: -0.023, dy: +0.001, dyaw_deg: -25.8}}}
+  - {id: h7, moves: {rack: {dx: +0.026, dy: +0.023, dyaw_deg: +28.7}}}
+  - {id: h8, moves: {rack: {dx: +0.028, dy: -0.016, dyaw_deg: +0.9}}}
+# 2026-11-14: pre-settled utensil poses per start (a settle script:
+# the moved group built, 1 s settle + 4 s null run, final poses as scene items; pos z = lowest primitive corner, as
+# grasp_object). The forks lean marginally on the cup's rim and slid 23-35 mm at reset otherwise on s1, s6-s8, h1, h2,
+# h8 (h1: two 9 s passes); the other starts moved < 1 mm and keep the moved poses.
+# 2026-11-15: s1, h1, h2 re-settled on MuJoCo 4.0.1 (the same settle script, 8 s from the 3.14 poses; the forks
+# slid 3-5 mm / 2-3 deg once at reset on 4.0.1, then stopped: last-1 s drift 0.000-0.001 mm). Other starts unchanged.
+settled:
+  s1:
+    fork_a: {pos: [0.25389, 0.21024, 0.74798], quat: [0.594358, 0.105692, 0.793404, 0.077968]}
+    spoon_a: {pos: [0.19254, 0.24282, 0.74731], quat: [-0.325913, 0.650692, -0.365066, -0.580609]}
+    fork_b: {pos: [0.17598, 0.19464, 0.74798], quat: [0.034225, 0.779031, -0.066462, -0.622513]}
+    spoon_b: {pos: [0.23746, 0.16918, 0.74731], quat: [0.580609, 0.365066, 0.650692, -0.325913]}
+  s6:
+    fork_a: {pos: [0.23687, 0.19056, 0.73675], quat: [0.688579, -0.275663, 0.610564, 0.277635]}
+    spoon_a: {pos: [0.19842, 0.20831, 0.74731], quat: [-0.273536, 0.680275, -0.306376, -0.607073]}
+    fork_b: {pos: [0.21688, 0.16095, 0.73676], quat: [0.283021, 0.6124, 0.284505, -0.681119]}
+    spoon_b: {pos: [0.25558, 0.14369, 0.74731], quat: [0.607073, 0.306376, 0.680275, -0.273536]}
+  s7:
+    fork_a: {pos: [0.24251, 0.21112, 0.73643], quat: [0.750172, -0.169305, 0.619237, 0.158504]}
+    spoon_a: {pos: [0.21576, 0.24605, 0.7473], quat: [-0.391846, 0.603348, -0.439062, -0.538194]}
+    fork_b: {pos: [0.21549, 0.19889, 0.73643], quat: [0.158503, 0.61923, 0.169288, -0.750181]}
+    spoon_b: {pos: [0.24224, 0.16395, 0.7473], quat: [0.538194, 0.439062, 0.603348, -0.391846]}
+  s8:
+    fork_a: {pos: [0.21138, 0.20426, 0.73663], quat: [0.688018, -0.207869, 0.645594, 0.258129]}
+    spoon_a: {pos: [0.1658, 0.22776, 0.74731], quat: [-0.267718, 0.683097, -0.299813, -0.609769]}
+    fork_b: {pos: [0.19195, 0.15996, 0.74797], quat: [-0.023083, 0.54888, 0.162557, -0.819617]}
+    spoon_b: {pos: [0.2242, 0.16424, 0.74731], quat: [0.609769, 0.299813, 0.683097, -0.267718]}
+  h1:
+    fork_a: {pos: [0.22157, 0.20973, 0.74799], quat: [0.583992, -0.425164, 0.645544, 0.247914]}
+    spoon_a: {pos: [0.17358, 0.20555, 0.74731], quat: [-0.265571, 0.68416, -0.297442, -0.610676]}
+    fork_b: {pos: [0.17222, 0.14775, 0.74798], quat: [0.24904, 0.722055, 0.30372, -0.569534]}
+    spoon_b: {pos: [0.23242, 0.14245, 0.74731], quat: [0.610676, 0.297442, 0.68416, -0.265571]}
+  h2:
+    fork_a: {pos: [0.27495, 0.18445, 0.74799], quat: [0.585251, -0.082887, 0.778241, 0.212018]}
+    spoon_a: {pos: [0.2037, 0.1863, 0.74731], quat: [-0.18746, 0.715925, -0.210006, -0.638911]}
+    fork_b: {pos: [0.20742, 0.14083, 0.74798], quat: [0.149095, 0.789132, 0.124671, -0.582666]}
+    spoon_b: {pos: [0.2763, 0.1397, 0.74731], quat: [0.638911, 0.210006, 0.715925, -0.18746]}
+  h8:
+    fork_a: {pos: [0.25668, 0.17931, 0.73672], quat: [0.677034, -0.29845, 0.601962, 0.300323]}
+    spoon_a: {pos: [0.21707, 0.19406, 0.74731], quat: [-0.249989, 0.691524, -0.280075, -0.617137]}
+    fork_b: {pos: [0.23836, 0.14935, 0.73668], quat: [0.339565, 0.581073, 0.338354, -0.657698]}
+    spoon_b: {pos: [0.27893, 0.13394, 0.74731], quat: [0.617137, 0.280075, 0.691524, -0.249989]}

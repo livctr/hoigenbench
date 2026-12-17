@@ -1,0 +1,19 @@
+{
+ "control_hz": 60,
+ "n_frames": 4380,
+ "policy_end_frame": 4320,
+ "wall_time_s": 182.4,
+ "realtime_factor": 0.4,
+ "subject": {
+  "set": "clinicians",
+  "version": "v2",
+  "id": "c000"
+ },
+ "error": null,
+ "particle_entity": "water",
+ "object_names": [
+  "bottle",
+  "cap",
+  "cup"
+ ]
+}

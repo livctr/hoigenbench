@@ -1,0 +1,28 @@
+# yogurt_spoon: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (cup [-0.03, 0.16] yaw 180, spoon [0.18, 0.20] yaw 90). PERTURBED: mean and minimum over the 8
+# scoring starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): cup dx, dy +-2 cm (round: no yaw); spoon dx, dy +-2 cm, yaw +-15 deg. Every draw was
+# checked for >= 5 mm between the footprints (the cup as its 68 mm square, conservative) BEFORE acceptance (recurring
+# hole 6; min gap per start in the comments). numpy default_rng(34) (scoring), default_rng(1034) (held out).
+# v3 (2026-11-26): the cup's official start moved to [-0.03, 0.16] yaw 180 (tab toward -x); the same
+# draws (identical moves: no draw is rejected at the new start), min gaps recomputed.
+official: {cup: {on_table: [-0.03, 0.16], yaw_deg: 180}, spoon: {on_table: [0.22, 0.20], yaw_deg: 90}}   # v4: spoon x 0.18 -> 0.22 (the cup is a 2x2 pack corner now; the per-start 'min gap' notes below are the old cup-spoon gaps: pack-spoon = gap - 39 mm)
+ranges: {cup_dxy_m: [-0.02, 0.02], spoon_dxy_m: [-0.02, 0.02], spoon_dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, moves: {cup: {dx: -0.020, dy: +0.012}, spoon: {dx: -0.010, dy: +0.006, dyaw_deg: -0.5}}}   # min gap 165 mm   # 12-10 (v8): cup dy +0.015 -> +0.012: at +0.015 the v8 build settle moved the lid 0.9 mm / 1.1 deg (audit lid_seal0 patch-box mismatch); +0.012 rests clean
+  - {id: s2, moves: {cup: {dx: +0.012, dy: +0.015}, spoon: {dx: +0.016, dy: +0.001, dyaw_deg: +13.9}}}   # min gap 153 mm
+  - {id: s3, moves: {cup: {dx: +0.016, dy: +0.007}, spoon: {dx: +0.010, dy: -0.013, dyaw_deg: +11.1}}}   # min gap 144 mm
+  - {id: s4, moves: {cup: {dx: +0.020, dy: +0.016}, spoon: {dx: -0.015, dy: -0.004, dyaw_deg: +12.8}}}   # min gap 114 mm
+  - {id: s5, moves: {cup: {dx: -0.016, dy: -0.008}, spoon: {dx: +0.007, dy: +0.005, dyaw_deg: -6.4}}}   # min gap 168 mm
+  - {id: s6, moves: {cup: {dx: +0.009, dy: -0.020}, spoon: {dx: +0.014, dy: +0.003, dyaw_deg: -14.4}}}   # min gap 137 mm
+  - {id: s7, moves: {cup: {dx: +0.0065, dy: -0.004}, spoon: {dx: +0.004, dy: -0.001, dyaw_deg: -6.3}}}   # min gap 144 mm   # 12-10: cup dx +0.006 -> +0.0065: at +0.006 the build settle left lid strips 2-5 unsealed at t 0 (audit patch-box violation lid_seal3-5); +-0.5 mm all pass
+  - {id: s8, moves: {cup: {dx: -0.004, dy: +0.001}, spoon: {dx: -0.013, dy: -0.000, dyaw_deg: +13.3}}}   # min gap 143 mm
+held_out:
+  - {id: h1, moves: {cup: {dx: +0.019, dy: -0.014}, spoon: {dx: -0.017, dy: +0.017, dyaw_deg: +10.3}}}   # min gap 124 mm
+  - {id: h2, moves: {cup: {dx: -0.014, dy: -0.016}, spoon: {dx: -0.014, dy: +0.000, dyaw_deg: +5.4}}}   # min gap 158 mm
+  - {id: h3, moves: {cup: {dx: +0.016, dy: +0.018}, spoon: {dx: -0.008, dy: +0.015, dyaw_deg: -12.0}}}   # min gap 113 mm
+  - {id: h4, moves: {cup: {dx: +0.009, dy: +0.019}, spoon: {dx: -0.011, dy: +0.015, dyaw_deg: -5.4}}}   # min gap 129 mm
+  - {id: h5, moves: {cup: {dx: +0.019, dy: -0.018}, spoon: {dx: -0.001, dy: +0.003, dyaw_deg: +6.2}}}   # min gap 138 mm
+  - {id: h6, moves: {cup: {dx: -0.011, dy: -0.006}, spoon: {dx: -0.004, dy: -0.001, dyaw_deg: +4.1}}}   # min gap 163 mm
+  - {id: h7, moves: {cup: {dx: +0.013, dy: -0.004}, spoon: {dx: +0.007, dy: -0.011, dyaw_deg: +1.9}}}   # min gap 150 mm
+  - {id: h8, moves: {cup: {dx: +0.015, dy: +0.014}, spoon: {dx: -0.006, dy: +0.019, dyaw_deg: -3.4}}}   # min gap 130 mm

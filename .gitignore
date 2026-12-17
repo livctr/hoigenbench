@@ -1,0 +1,28 @@
+# Python, uv
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Outputs: runs (reference/run_ref.py, hgb run / agent), results (reports, harness and bench runs, the env init cache
+# results/.cache)
+/runs/
+/results/
+MUJOCO_LOG.TXT
+
+# Local environment
+.env
+.DS_Store
+
+# SMPL-X (its licence forbids redistribution): the user's model files and everything generated from them
+# (hoigenbench/sim/smplx_body.py; `hgb smplx install` / `hgb smplx build`)
+hoigenbench/assets/smplx/
+hoigenbench/assets/people/smplx/
+hoigenbench/assets/skin/*smplx*
+hoigenbench/sim/hand_data/*smplx*

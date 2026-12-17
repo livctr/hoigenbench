@@ -1,0 +1,78 @@
+# Benchmark scenario ADL-078 (tasks/adl_library.csv row 78: "Put produce in the fridge crisper drawer"). Drafted
+# 2026-11-14. Sources: source/rubric.md, source/feasibility.md, the builders' docstrings
+# (hoigenbench/sim/objects/refrigerator.py; grasp catalog apple, catalog.d/A6.yaml lettuce_small_light, v5).
+id: produce_to_crisper
+adl_id: ADL-078
+title: Put produce in the fridge crisper drawer
+status: implemented           # draft | pending_physics | implemented
+pending: "the standing body's balance for the refrigerator door's gasket breakaway (sourced 40 N at the handle; the rig
+  opens it at 48 N) with its sudden release: measured on the standing body, a 48 N pull
+  for 0.2 s and 40 N for 0.5 s both LOST (step back at the release, also with a 20 mm lean back); the balance
+  controller has no feed-forward (anticipatory postural adjustment). Everything else is within the standing envelope.
+  The gasket is NOT weakened; scene, text and rubric are complete and run today."
+version: 11                   # v11: 2026-12-04 env change: lettuce geom condim 6 + rolling 0.002 m
+                              # (a released head rolled on its rim around the drawer > 6 s); pose, mass, rubric unchanged.
+                              # v10: 2026-12-04 env change: lettuce (0.12, 0.10) -> (0.18, 0.075),
+                              # 6 cm right / 2.5 cm nearer, a shorter carry to the cabinet corner (5 lettuce routes from the old spot
+                              # put the elbow onto the chest / the cabinet); apples unchanged.
+                              # v9: 2026-12-04 env change: door bins half width (0.30 m) on the
+                              # hinge half (bin_margin_free 0.075 -> 0.40); at a 30-35 deg door the arm met the bins' free-edge ends.
+                              # v8: 2026-12-04 rubric change: E1 door >= 45 -> 20 deg
+                              # (the crisper clears the door from ~10 deg; at 20-35 deg the bar stays in front of the R shoulder); scene unchanged.
+                              # v7: 2026-12-03 env change: episode 80 -> 90 s (slower door exit,
+                              # door close and drawer push for the motion bar); scene and rubric unchanged.
+                              # v6: 2026-12-03 env change: apple2 (0.32, 0.13) -> (0.30, 0.07),
+                              # 2 cm left and 6 cm nearer the counter front, away from the fridge's front-left corner; rubric unchanged.
+                              # v5: 2026-12-02 env change: lettuce 105 mm head at a loose head's 0.11 kg
+                              # (catalog lettuce_small_light, same spot) and episode 72 -> 80 s; rubric unchanged.
+                              # v4: 2026-12-02 scene mod: small lettuce head 105 mm / 0.18 kg
+                              # (catalog lettuce_small_rigid, same counter spot) and episode 60 -> 72 s; rubric unchanged.
+                              # v3: 2026-11-24 CHOICE 9: the lettuce may be carried between two hands (rubric only)
+posture: standing
+tags: [standing, unimanual, power-grasp, hinge, drawer, place, whole-body, adl-078]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# SMPL-X v1.1 neutral, betas 0 (healthy adult), body v3, STANDING (static stance: no stepping; a lost stance ends the
+# episode). Same kitchen as milk_to_fridge: the person at the counter's right end, the refrigerator to their right.
+subject: {set: smplx, version: v1_1, id: neutral}
+body: {preset: v3, stance: standing, balance: v2}   # since 2026-11-14 every standing task declares v2
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.20, -0.36]}   # 8 cm back (IK reach check, feasibility.md 1)
+
+episode:
+  duration_s: 90             # v7: 4.5x a person's 20 s (v5 80, v4 72, v3 60; M3 still scores onset -> E6, 20 -> 40 s)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the middle of the counter's front edge, +y away from the person, +x to
+# the person's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 0.80, depth: 0.635, height: 0.91, top_thickness: 0.04}}
+  objects:
+    # counter-depth bottom-freezer refrigerator: its crisper drawers sit at the bottom of the fresh-food compartment,
+    # 0.79-0.99 m above the floor (refrigerator.py); the left crisper is the one in reach
+    - name: fridge
+      type: refrigerator
+      pos: [0.80, 0.07, 0.0]
+      # v9: the door bins are 0.30 m wide clip-in bins on the door's hinge half (a French-door refrigerator door's
+      # bin width) instead of the full door width: at the 30-35 deg opening E1 now asks, the upper arm in a produce drop and the
+      # hand rounding the free edge met the bins' free-edge ends (a 0.58-0.71 m from the hinge; 150-194 N)
+      params: {bin_margin_free: 0.40}
+    - {name: apple1, type: grasp_object, on_table: [0.24, 0.20], yaw_deg: 0, params: {catalog: apple_oblate}}
+    # v6: apple2 was 0.32, 0.13 = 61 mm left of the fridge's side wall and 6 cm behind its front plane: the
+    # hand's forearm / pinky passed the fridge's front-left corner 3-9 mm off at the top pinch (36-79 N hits)
+    - {name: apple2, type: grasp_object, on_table: [0.30, 0.07], yaw_deg: 0, params: {catalog: apple_oblate}}
+    # v4: a small head one hand spans, 105 x 105 x 90 mm, 0.18 kg (was lettuce_head_rigid, 150 x 150 x 130 mm
+    # iceberg, 0.54 kg: the two-hand set-down over the crisper was measured unreachable); same counter spot
+    # v5: same head at a loose butterhead's mass, 0.11 kg (lettuce_small_light): the one-hand claw's pads sit
+    # >= 15 mm over the equator (lower, the open thumb lands on its top); at 0.18 kg it slid out in the carry
+    # v10: the lettuce lies 6 cm right / 2.5 cm nearer (was 0.12, 0.10): its carry round the fridge's front-left
+    # corner put the wrist 0.26-0.28 m from the bent shoulder and the elbow back onto the chest (71-140 N) in 5 routes
+    # v11: rolling resistance on the head's geom (condim 6, rolling 0.002 m, ~4 % of the radius; chosen, no source,
+    # as pack_lunch_bag's apple): the rigid ellipsoid at condim 4 rolled on its rim in the drawer > 6 s
+    - {name: lettuce, type: grasp_object, on_table: [0.18, 0.075], yaw_deg: 0, params: {catalog: lettuce_small_light, condim: 6, friction: [1, 0.01, 0.002]}}

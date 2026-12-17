@@ -1,0 +1,25 @@
+# Contacts the text implies (world frame, m). v2 scene: drawer unit 0.56 m wide (carcass x -0.16..0.40, front at
+# y 0.20, top 0.90), bar pull 33 mm proud of the front at mid height (0.82 m); opened 0.29 m for the sweater contacts
+# (box panels below as keep-outs: front y -0.109..-0.090, sides x -0.13 / +0.36, bottom top 0.766). Sweater 0.30 x 0.32
+# centred at x 0.12 (sides x -0.03 / 0.27), y 0.0865 with the drawer open (0.3765 closed). touch: the hand meets those
+# boxes, so only the arm is kept out of them. Runs: this file's contacts, L-side alternatives, and closed-drawer contacts
+# without the open-drawer boxes.
+contacts:
+  - {cid: handle_closed_hook, side: R, kind: hook, p: [0.12, 0.167, 0.82], n: [0, 1, 0], t: [1, 0, 0], r: 0.005, touch: [drawer_unit]}
+  - {cid: handle_open_hook, side: R, kind: hook, p: [0.12, -0.123, 0.82], n: [0, 1, 0], t: [1, 0, 0], r: 0.005, touch: [drawer_unit, drawer_f, drawer_l, drawer_r, drawer_b]}
+  - {cid: sweater_side_R, side: R, kind: pinch, p: [0.27, 0.0865, 0.78], n: [-1, 0, 0], f: [0, 1, 0], touch: [drawer_unit, drawer_f, drawer_l, drawer_r, drawer_b]}
+  - {cid: sweater_side_L, side: L, kind: pinch, p: [-0.03, 0.0865, 0.78], n: [0.7, 0, -0.7], f: [0, 1, 0], touch: [drawer_unit, drawer_f, drawer_l, drawer_r, drawer_b],
+     note: "palm turned down over the side, fingers curling under (L-side alternatives run: sideL_tilt A; a vertical palm is C)"}
+  - {cid: lifted_R, side: R, kind: pinch, p: [0.27, 0.027, 0.99], n: [-1, 0, 0], f: [0, 1, 0], touch: [drawer_unit, drawer_f, drawer_l, drawer_r, drawer_b]}
+  - {cid: lifted_L, side: L, kind: pinch, p: [-0.03, 0.027, 0.99], n: [1, 0, 0], f: [0, 1, 0], touch: [drawer_unit, drawer_f, drawer_l, drawer_r, drawer_b]}
+  - {cid: place_top_R, side: R, kind: pinch, p: [0.27, 0.39, 0.915], n: [-1, 0, 0], f: [0, 1, 0], touch: [drawer_unit]}
+  - {cid: place_top_L, side: L, kind: pinch, p: [-0.03, 0.39, 0.915], n: [1, 0, 0], f: [0, 1, 0], touch: [drawer_unit]}
+  - {cid: push_front_R, side: R, kind: palm, p: [0.12, -0.12, 0.85], n: [0, 1, 0], f: [0, 0, 1], touch: [drawer_unit, drawer_f, drawer_l, drawer_r, drawer_b]}
+  - {cid: push_closed_R, side: R, kind: palm, p: [0.12, 0.18, 0.85], n: [0, 1, 0], f: [0, 0, 1], touch: [drawer_unit],
+     decided: "class A with the drawer closed (closed-drawer run); a C here comes from the open drawer's panel boxes below, which are gone once it is closed (one boxes list per file)"}
+boxes:
+  - {name: drawer_unit, lo: [-0.16, 0.20, 0.74], hi: [0.40, 0.60, 0.90]}
+  - {name: drawer_f, lo: [-0.156, -0.109, 0.744], hi: [0.396, -0.090, 0.896]}
+  - {name: drawer_l, lo: [-0.1323, -0.09, 0.76], hi: [-0.1203, 0.20, 0.88]}
+  - {name: drawer_r, lo: [0.3603, -0.09, 0.76], hi: [0.3723, 0.20, 0.88]}
+  - {name: drawer_b, lo: [-0.1323, -0.09, 0.74], hi: [0.3723, 0.20, 0.766]}

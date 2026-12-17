@@ -1,0 +1,32 @@
+# shoes_on_rack: the perturbation protocol (docs/AUTHORING.md section 10). DRAFT (2026-11-14).
+# Applied by tasks/shoes_on_rack/perturb.py: overrides(start_id) -> task overrides (env overrides["scene"]).
+#
+# The OFFICIAL score is the fixed start of task.yaml. Next to it a run reports the PERTURBED score: the mean (and the
+# minimum) over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: each shoe independently, dx, dy in [-3, +3] cm and its yaw in [-20, +20] deg about the vertical through
+# its heel (the shoe frame's origin) (chosen ranges, as tv_remote: kicked-off shoes land anywhere within a few cm and
+# a few tens of degrees; the pickup contacts stay class A, 0.58 m from the shoulder at the official start). The rack,
+# the furniture and the body never move. Fixed numbers drawn once with numpy default_rng(71) (scoring) and
+# default_rng(1071) (held out), not seeds.
+official: {shoe_right: {on_table: [0.30, 0.09], yaw_deg: 75}, shoe_left: {on_table: [-0.30, 0.09], yaw_deg: 105}}
+group: {}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {shoe_right: {dx: -0.015, dy: +0.002, dyaw_deg: +10.4}, shoe_left: {dx: +0.008, dy: -0.018, dyaw_deg: -18.2}}}
+  - {id: s2, moves: {shoe_right: {dx: +0.001, dy: -0.018, dyaw_deg: +3.7}, shoe_left: {dx: -0.028, dy: +0.018, dyaw_deg: -4.9}}}
+  - {id: s3, moves: {shoe_right: {dx: -0.011, dy: +0.010, dyaw_deg: +16.4}, shoe_left: {dx: -0.017, dy: +0.003, dyaw_deg: +17.0}}}
+  - {id: s4, moves: {shoe_right: {dx: -0.013, dy: -0.020, dyaw_deg: -6.3}, shoe_left: {dx: -0.018, dy: +0.011, dyaw_deg: -3.7}}}
+  - {id: s5, moves: {shoe_right: {dx: +0.028, dy: +0.002, dyaw_deg: -7.0}, shoe_left: {dx: +0.017, dy: +0.027, dyaw_deg: +0.2}}}
+  - {id: s6, moves: {shoe_right: {dx: -0.003, dy: +0.008, dyaw_deg: +0.8}, shoe_left: {dx: +0.005, dy: -0.021, dyaw_deg: +10.9}}}
+  - {id: s7, moves: {shoe_right: {dx: +0.007, dy: +0.027, dyaw_deg: +15.5}, shoe_left: {dx: -0.018, dy: +0.027, dyaw_deg: -13.2}}}
+  - {id: s8, moves: {shoe_right: {dx: +0.007, dy: +0.017, dyaw_deg: -2.5}, shoe_left: {dx: +0.023, dy: +0.004, dyaw_deg: -11.2}}}
+held_out:
+  - {id: h1, moves: {shoe_right: {dx: -0.016, dy: +0.022, dyaw_deg: -10.7}, shoe_left: {dx: +0.027, dy: -0.011, dyaw_deg: +13.1}}}
+  - {id: h2, moves: {shoe_right: {dx: -0.023, dy: -0.008, dyaw_deg: +13.4}, shoe_left: {dx: -0.003, dy: +0.002, dyaw_deg: +13.2}}}
+  - {id: h3, moves: {shoe_right: {dx: -0.028, dy: -0.013, dyaw_deg: +3.7}, shoe_left: {dx: +0.006, dy: +0.007, dyaw_deg: -2.9}}}
+  - {id: h4, moves: {shoe_right: {dx: -0.007, dy: +0.018, dyaw_deg: -8.8}, shoe_left: {dx: -0.011, dy: +0.009, dyaw_deg: -7.7}}}
+  - {id: h5, moves: {shoe_right: {dx: +0.019, dy: +0.001, dyaw_deg: -5.2}, shoe_left: {dx: -0.028, dy: +0.022, dyaw_deg: +3.2}}}
+  - {id: h6, moves: {shoe_right: {dx: +0.025, dy: +0.023, dyaw_deg: +1.7}, shoe_left: {dx: -0.016, dy: +0.011, dyaw_deg: -2.0}}}
+  - {id: h7, moves: {shoe_right: {dx: -0.001, dy: +0.001, dyaw_deg: +10.0}, shoe_left: {dx: -0.012, dy: -0.028, dyaw_deg: -5.6}}}
+  - {id: h8, moves: {shoe_right: {dx: +0.022, dy: +0.003, dyaw_deg: +15.5}, shoe_left: {dx: -0.011, dy: +0.017, dyaw_deg: +7.2}}}

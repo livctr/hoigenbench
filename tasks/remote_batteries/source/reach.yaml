@@ -1,0 +1,27 @@
+# remote_batteries reach contacts. Built scene: the remote face down at (-0.02, 0.20) (case 170 x 47 x 22 mm,
+# x -0.105..0.065), its electronics block x -0.043..0.065 (top 0.762), the bay x -0.095..-0.043 with the cover over it
+# (top 0.7613, thumb ridge at x -0.091); old cells at (-0.069, 0.2085 / 0.1915), tops 0.7588; new cells on the table at
+# (0.17, 0.14) and (0.17, 0.19), tops 0.7545.
+boxes:
+  - {name: remote_block, lo: [-0.043, 0.1765, 0.74], hi: [0.065, 0.2235, 0.762]}
+contacts:
+  - {cid: hold_remote_R, side: R, kind: palm, p: [0.01, 0.20, 0.762], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45],
+     touch: [remote_block], note: 'the palm / fingers over the block end hold the remote down while the other hand works'}
+  - {cid: thumb_cover_off_L, side: L, kind: press, p: [-0.091, 0.20, 0.7623], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: 'the thumb / finger pad on the cover''s ridge pushes it out toward -x'}
+  - {cid: pinch_old_a_L, side: L, kind: pinch, p: [-0.069, 0.2085, 0.7588], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: 'pinch the old cell''s exposed upper half from above'}
+  - {cid: pinch_old_b_L, side: L, kind: pinch, p: [-0.069, 0.1915, 0.7588], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: pinch_new_a_R, side: R, kind: pinch, p: [0.17, 0.14, 0.7545], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: pinch_new_b_R, side: R, kind: pinch, p: [0.17, 0.19, 0.7545], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: insert_well_a_R, side: R, kind: pinch, p: [-0.069, 0.2085, 0.7595], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: 'lay the cell into well A from above'}
+  - {cid: insert_well_b_R, side: R, kind: pinch, p: [-0.069, 0.1915, 0.7595], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: insert_well_a_L, side: L, kind: pinch, p: [-0.069, 0.2085, 0.7595], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], required: false}
+  - {cid: thumb_cover_on_L, side: L, kind: press, p: [-0.121, 0.20, 0.7623], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: 'the cover started 30 mm out in the grooves, pushed home toward +x'}

@@ -1,0 +1,48 @@
+# Benchmark scenario ADL-090 "Refill the pet's water bowl" (tasks/adl_library.csv row 90). Seated relocation at a
+# roll-under kitchen sink (tasks/adl_triage.csv seated variant: the bowl on the counter instead of the floor).
+# Drafted 2026-11-15. Sources: source/rubric.md, source/feasibility.md,
+# hoigenbench/sim/objects/faucet_emitter.py (the faucet particle emitter, called unchanged) and
+# hoigenbench/sim/objects/a15_pet.py (pet bowl = cup builder at bowl size, rubber mat, old water resting in the bowl).
+id: pet_water_bowl
+adl_id: ADL-090
+title: Refill the pet's water bowl
+status: implemented
+version: 2    # v2 (2026-11-21): bowl hollow (hands meet the wall boxes)
+posture: seated
+tags: [seated, faucet, particles, pour, carry, place, adl-090]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 75             # ~3x a person's ~20-25 s estimate (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10, iterations: 300}   # 300: water particles (AUTHORING 13)
+
+scene:
+  furniture:
+    # kettle_fill's roll-under sink unchanged (taskkit sink_counter, cabinet false): counter 0.74 m, open below for the
+    # knees; a 0.40 x 0.28 m basin 0.15 m deep left of centre; work surface entity "table"
+    - name: table
+      type: sink_counter
+      pos: [0.0, 0.0, 0.0]
+      params: {width: 1.2, depth: 0.61, height: 0.74, basin: [-0.25, 0.15, 0.08, 0.36], basin_depth: 0.15, cabinet: false,
+               support_friction: true}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # kettle_fill's faucet (same mount, same spout: lever reach checked there, B by its free end) with 400 particles of
+    # 6 mm (0.6 L available; the bowl's brim holds ~0.45 L) and 28 particles of OLD water resting on the bowl's floor
+    # (~40 mL, "nearly empty"); v_p calibrated in this bowl (rig)
+    - {name: faucet, type: a15_faucet_old_water, on_table: [-0.13, 0.36],
+       params: {N: 400, v_p: 1.37e-6, spout_reach: 0.16, old_water: {xy: [0.32, 0.19], count: 28}}}
+    # silicone feeding mat right of the basin, the bowl standing on it
+    - {name: mat, type: a15_pet_mat, on_table: [0.32, 0.20]}
+    # 2026-11-21: hollow: true = the hands meet the wall boxes, not a solid hull (the text grips the wall, thumb inside)
+    - {name: bowl, type: a15_pet_bowl, on_table: [0.32, 0.19], params: {hollow: true}}

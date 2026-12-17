@@ -1,0 +1,59 @@
+# Benchmark scenario ADL-021 "Plug a phone into its charger" (tasks/adl_library.csv row 21), seated (triage
+# seated_variant yes: drink_water's table stands in for the nightstand). Drafted 2026-11-14.
+# STATUS pending_physics (header as drafted; 2026-11-21: the cable is now BUILT, scene.objects `plug`, builder
+# usb_c_cable on MuJoCo 4.0.1, with opt-in port params on the phone: see the scene block and source/feasibility.md
+# "Robust plug rig"). Drafted: the cable and its plug were scene.pending_objects, the rubric written against the planned
+# plug (a2b_devices.PLUG; the built plug keeps its frame and constants) and tested on fake logs that grafted it (the
+# fakes' switch to the built plug is task v2).
+# Sources: source/rubric.md, source/feasibility.md, a2b_devices.py (every number).
+id: phone_charger
+adl_id: ADL-021
+title: Plug a phone into its charger
+status: implemented           # draft | pending_physics | implemented (2026-11-21)
+version: 3                    # v3 (2026-11-21): E3 plug-body reading. v2 (2026-11-21): plug + cord built, port params, fakes on the built plug
+posture: seated
+tags: [seated, bimanual, insert, cord, pinch, steady, adl-021]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}  # the cable (pending); the phone and furniture build on 3.14
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 30             # ~3x a person's ~5-8 s (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # An iPhone 15 class phone lying face up a little left of centre, its charging port (bottom edge) facing right
+    # (yaw 90: the phone's -y end toward +x), the port 0.05 m right of the midline.
+    # Port params (2026-11-21; feasibility.md "Robust plug rig"): retention = two
+    # side-wall spring leaves on object-internal slide joints (a2b_devices.port_leaf; contact friction only, withdrawal
+    # ~2.5-4.8 N, a documented model limit below the USB-C spec's 8 N); lead_cut = a real 1 mm chamfer at the mouth (the
+    # default plates stuck 0.43 mm out of the face and the two width-side ones sloped the wrong way); port_depth 6.5 mm
+    # (default 7.0) so the shell's tip, not the overmold's face, stops the plug (a face-on-face stop of the 6 g plug blew
+    # up under the body's impratio 10 in 3 of 10 rig variants; seated = 90 % of 6.65 mm = 5.985 mm still fits).
+    - {name: phone, type: phone_port, on_table: [-0.02, 0.22], yaw_deg: 90,
+       params: {retention: {preload: 6.0}, lead_cut: true, port_depth: 0.0065}}
+    # The charging cable's plug lying on the table to the right, its tip toward the phone (builder usb_c_cable,
+    # r7_usb_cable.py: the plug a2b_devices.PLUG planned + a 1D flexcomp cord). 0.75 m of the cord is modelled on
+    # the table. Was scene.pending_objects (length 1.0 incl. the run over the back edge, far end [0.35, 0.80]).
+    - name: plug
+      type: usb_c_cable
+      pos: [0.20, 0.18, 0.74325]     # the plug's shell tip; overmold 6.5 mm thick lying flat
+      yaw_deg: 180                   # the tip toward -x (the phone)
+      # anchor brick: the cord's far end is pinned in its charger brick (a free 42 x 42 x 29 mm, 60 g adapter [E]) lying
+      # at the table's back edge (far_end = where the cord leaves the brick); the run from the brick to the outlet is not
+      # modelled. (A pin to the world fails the audit: an object coupled to the world with no declared mounting.)
+      params: {length: 0.75, diameter: 0.0035, far_end: [0.35, 0.752], anchor: brick}

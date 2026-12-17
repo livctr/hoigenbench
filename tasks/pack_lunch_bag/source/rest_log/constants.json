@@ -1,0 +1,346 @@
+{
+ "task": "pack_lunch_bag",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "bag": {
+   "entity": "bag",
+   "kind": "latch_bag",
+   "builder": "a33_latch_bag",
+   "inner": [
+    0.22,
+    0.164,
+    0.17
+   ],
+   "wall": 0.008,
+   "mass": 0.3,
+   "interior_box_local": {
+    "lo": [
+     -0.11,
+     -0.082,
+     0.008
+    ],
+    "hi": [
+     0.11,
+     0.082,
+     0.17800000000000002
+    ]
+   },
+   "joints": {
+    "lid": {
+     "name": "bag_lid_hinge",
+     "closed": 0.0,
+     "range_deg": 120.0
+    },
+    "slider": {
+     "name": "bag_slider_slide",
+     "open": 0.0,
+     "closed": 0.18,
+     "travel": 0.18
+    }
+   },
+   "tab_x_local": 0.0925,
+   "refs": [
+    "insulated lunch bags ~23-25 x 15-18 x 20-23 cm, 0.2-0.4 kg (listings) [U]",
+    "zipper slider pull ~1-3 N by hand [E]"
+   ]
+  },
+  "container": {
+   "entity": "container",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "food_container_snaplid_slim",
+   "mass": 0.25,
+   "material": "pp",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "box",
+     "primitive": "box",
+     "size": [
+      0.085,
+      0.045,
+      0.03
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.03
+     ],
+     "material": "pp",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.085,
+     -0.045,
+     0.0
+    ],
+    [
+     0.085,
+     0.045,
+     0.06
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.17,
+     0.09,
+     0.06
+    ],
+    "largest": 0.17,
+    "smallest": 0.06,
+    "height": 0.06
+   }
+  },
+  "juice": {
+   "entity": "juice",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "juice_box_200ml",
+   "mass": 0.21,
+   "material": "paperboard",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "box",
+     "primitive": "box",
+     "size": [
+      0.032,
+      0.02,
+      0.0515
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0515
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.032,
+     -0.02,
+     0.0
+    ],
+    [
+     0.032,
+     0.02,
+     0.103
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.064,
+     0.04,
+     0.103
+    ],
+    "largest": 0.103,
+    "smallest": 0.04,
+    "height": 0.103
+   }
+  },
+  "apple": {
+   "entity": "apple",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "apple_oblate",
+   "mass": 0.182,
+   "material": "food",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "fruit",
+     "primitive": "ellipsoid",
+     "size": [
+      0.038,
+      0.038,
+      0.033
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.033
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.038,
+     -0.038,
+     0.0
+    ],
+    [
+     0.038,
+     0.038,
+     0.066
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.076,
+     0.076,
+     0.066
+    ],
+    "largest": 0.076,
+    "smallest": 0.066,
+    "height": 0.066
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

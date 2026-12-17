@@ -1,0 +1,84 @@
+# Benchmark scenario ADL-010 (tasks/adl_library.csv row 10): "Spread jam on bread". Drafted 2026-11-14.
+# STATUS pending_physics: the jam (a viscoplastic paste: planned as adhesive particles on MuJoCo 4.0.1, the
+# adhesion rule) and the jar's screw lid (a wide-mouth thread: planned, a variant of drink_water's
+# thread mechanism) are not built. The 3.14 scene has the table, the utensil drawer (the drawer fixture) with the knife in it,
+# the plate with the bread slice (a light rigid stand-in) and a closed jar (rigid, lid fused). Format: docs/AUTHORING.md.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings and catalog entries.
+id: spread_jam
+adl_id: ADL-010
+title: Spread jam on bread
+status: implemented           # draft | pending_physics | implemented (L1 2026-11-21)
+version: 8                    # v8 (2026-12-08): the utensil drawer 0.13 -> 0.09 m tall (a desktop organizer drawer; box 4.4 cm deep inside, floor and knife unchanged): the 0.13 m front held the forearm up at shoulder height in the pick; v7 (2026-12-08): a shallower, narrower utensil drawer nearer the right hand (0.13 x 0.32 m, front at (0.33, 0.24); was 0.20 x 0.42 m at (0.40, 0.30)), the knife moved with it; v6 (2026-12-07): a 12 oz Paragon jar (58-400 lug, 62.5 x 151 mm): seat_z 0.088 -> 0.140, glass 0.26 kg, the jam level kept (half-used jar), so the L wrap sits 25+ mm below the lid; v5 (2026-12-04): a 58 mm lug lid (lid_r 0.029 / neck_out 0.0285, torque scaled with the radius: seat 0.66 / running 0.083 N m) + the left hand lifts the jar off the table while the lid is turned (text only); v4 (2026-12-03): a twist-off lug lid, 0.25 turn of thread (a quarter turn off); v3 (2026-12-03): jar nearer the right hand (-0.16, 0.10), a loosely reclosed lid (seat 0.8 / running 0.10 N m), 1 turn (GPI 400); v2 (2026-11-21): computed jam film jar + rubric reads its ledger
+posture: seated               # triage seated_variant "yes": seated at drink_water's table (a counter stand-in)
+tags: [seated, bimanual, drawer, unscrew, tool-use, scoop, spread, paste, adl-010]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 100, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}  # v3: 75 -> 100 s, the lid takes ~12 tripod strokes of 25-30 deg (gate window); was ~2.5x the 30 s estimate (rubric.md M3)
+physics: {noslip_iterations: 10, iterations: 300}                          # 300: the planned paste particles
+scene:
+  furniture:
+    # support_friction: the sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the utensil drawer: the desktop drawer unit (0.42 x 0.40 m, 0.20 m tall, 6 N to start opening, Jain et al. 2010;
+    # fixtures.py), right of the plate (clear of its 258 mm rim), its bar pull in the upper part of the front (as utensils_in_drawer, where
+    # a pull at mid-height drawn out 0.22 m was class D); closed. It stands for the drawer below a counter.
+    # v7: a shallower, narrower utensil drawer nearer the right hand (0.13 x 0.32 m, front at (0.33, 0.24); was
+    # 0.20 x 0.42 m at (0.40, 0.30)): the pick into the 0.20 m box and the lift over its top needed a 29-35 deg clavicle shrug for 9 s
+    # v8: 0.09 m tall (was 0.13): with the hand pinching from above, the forearm must pass over the front panel
+    # (top 0.867 m at 0.13); it lay on it (23 N) with the elbow low, so the IK held the elbow within 5 cm of shoulder height 5.5 s. Front top now 0.827 m.
+    - {name: drawer, type: drawer, on_table: [0.33, 0.24], yaw_deg: 0, params: {height: 0.09, width: 0.32, pull_height: 0.65}}
+    # the butter knife (catalog table_knife, YCB knife, 31 g) lying in the drawer box, blade pointing right
+    # e6_particle_prop = grasp_object built unchanged + the jam's contact bit; knife friction 0.5, rolling 4 mm
+    # and bread 1.0, rolling 4 mm [C] (rolling acts only in the jam's condim-6 contacts; e6_jam.py docstring)
+    - {name: knife, type: e6_particle_prop, pos: [0.33, 0.40, 0.7665], yaw_deg: 0, params: {catalog: table_knife, friction: "0.5 0.005 0.004"}}
+    # a dinner plate (catalog dinner_plate, YCB plate) in front of the person with the bread slice on it (catalog.d/A4.yaml
+    # bread_slice_rigid: 121 x 108 x 12.7 mm, 27.3 g: a light rigid stand-in; the crumb's softness is not what spreading
+    # tests here, text.md adaptation 3)
+    - {name: plate, type: e6_particle_prop, on_table: [0.0, 0.24], yaw_deg: 0, params: {catalog: dinner_plate}}
+    - {name: bread, type: e6_particle_prop, pos: [0.0, 0.24, 0.764], yaw_deg: 0, params: {catalog: bread_slice_rigid, friction: "1 0.01 0.004"}}
+    # the jam jar (hoigenbench/sim/objects/e6_jam.py): a hollow glass jar (catalog jam_jar_halfpint body, 62 mm
+    # x 88 mm) with its 70 mm lid `jar_lid` screwed on thread.py's generic thread (6 TPI, 1.25 turns, GPI-70 torques; v3: 1 turn, 0.8 N m),
+    # a rigid jam bed and 60 frictional jam particles (entity "jam", log particles; no adhesion), left of the plate
+    # v2 (2026-11-21, a computed material state; ADL adaptation, the computed
+    # jam film): the jam is a COMPUTED volume (hoigenbench/sim/objects/k8_paste.py, JamFilmHook), not particles:
+    # 179 mL level in the jar (surface 84 mm above the base, 4 mm under the lid's seat); the knife's blade lifts the
+    # jam column above its face where it dips (capped by the plastic heap profile sqrt(2 a x) and the slide law
+    # a / sin(theta), a = tau_y / (rho g) = 14.3 mm, tau_y 190 Pa [Peinado 2012 T2], 1.35 g/mL); the loaded face lays
+    # the regular FSANZ film (8 g a slice = 0.453 mm) on the bread only while the blade touches the bread and slides
+    # over it; the excess above the slide law spills (counted). It pushes nothing (the jam geom has no contact) and
+    # writes nothing in MuJoCo; volume is conserved. The earlier particle jam with adhesion (120 particles, bed 54 mm) reached
+    # 24 % best coverage (8 mm grains cannot smear).
+    # v3: the jar stands front-left of the plate at (-0.16, 0.10) (was
+    # (-0.19, 0.20): the right tripod on the lid was 47 mm short with the trunk upright; here 0.1 mm, probe);
+    # the lid is a loosely hand-reclosed one: seat 0.8 N m / running 0.10 N m (was the machine-capped GPI-70 preset's
+    # 2.37 / 0.20, breakaway 2.57 measured) and 1 turn of thread (GPI 400 finish; was 1.25, the first reading of the text)
+    - name: jar
+      type: k8_jam_film_jar
+      on_table: [-0.16, 0.10]
+      yaw_deg: 0
+      params:
+        bed_top: 0.084
+        turns: 0.25                    # v4: twist-off lug lid, a quarter turn (was 1.0)
+        # v5: a 58 mm lug lid (58-2020 / 58-400 metal lug caps are sold for jam / jelly jars:
+        # TricorBraun 58-400 gold lug, Berlin Packaging X58-LUG) on a shouldered jar, instead of the 70 mm lid: lid_r 0.035 -> 0.029,
+        # neck ring 0.0345 -> 0.0285 (glass body 62 mm, mouth r_in 27 mm unchanged); seat / running torque scaled with the radius
+        # (0.8 x 29/35, 0.10 x 29/35): the closure torque charts scale with the cap size (eBottles glass: 58 mm 23-35, 70 mm 28-42 in-lb)
+        # v6: a taller jar: the 12 oz Paragon glass jar (58-400 neck, 2.46 in = 62.5 mm dia x 5.96 in
+        # = 151 mm tall: Oberk L0255F1; WebstaurantStore 500GJP12) instead of the 8 oz (88 mm) one, same body diameter and lid;
+        # seat 0.140 (151 mm with the lid), glass 0.26 kg (i: taller wall), the jam level kept at 0.084 (a half-used jar, 179 mL)
+        seat_z: 0.140
+        glass_mass: 0.26
+        lid_r: 0.029
+        neck_out: 0.0285
+        seat_torque: 0.66
+        running: 0.083
+        film: {tool_geom: knife_blade, target_geom: bread_slab}
+  # the planned jar shell, threaded lid and jam are built (e6_jam_jar above); the planned values were:
+  # jar_shell inner r 0.028 / depth 0.080; lid r 0.035, h 0.014, 0.02 kg, 1.25 turns; jam 270 g at 1.35 g/mL,
+  # yield stress 7-970 Pa (Peinado 2012; Thermo Fisher V-272), particle r 0.004 (source/feasibility.md "Particle jam rig")

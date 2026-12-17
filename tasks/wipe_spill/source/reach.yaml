@@ -1,0 +1,10 @@
+# wipe_spill reach declarations (hoigenbench/taskkit/reach.py; taskcheck runs them). From the authoring reach check
+# (contacts_wipe_spill: A/B).
+contacts:
+  - {cid: R_power_bottle, side: R, kind: power, p: [0.17, 0.27, 0.86], n: [0, 1, 0], t: [0, 0, 1], r: 0.035}
+  - {cid: R_spray_pose, side: R, kind: power, p: [0.13, -0.05, 0.93], n: [0, 1, -0.3], t: [0, 0.3, 1], r: 0.035}
+  - {cid: R_pinch_towel, side: R, kind: pinch, p: [0.35, 0.18, 0.855], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: R_palm_wipe_near, side: R, kind: palm, p: [0.0, 0.15, 0.745], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: R_palm_wipe_far, side: R, kind: palm, p: [0.0, 0.25, 0.745], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: R_palm_wipe_left, side: R, kind: palm, p: [-0.06, 0.20, 0.745], n: [0, 0, -1], f: [0, 1, 0], touch: [table]}
+  - {cid: R_drop_over_can, side: R, kind: pinch, p: [0.45, -0.18, 0.50], n: [0, 0, -1], f: [1, 0, 0]}

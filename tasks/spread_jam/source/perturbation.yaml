@@ -1,0 +1,31 @@
+# spread_jam: the perturbation protocol (docs/AUTHORING.md section 10), applied by hoigenbench.taskkit.perturb.
+#
+# The OFFICIAL score is the fixed start of task.yaml. The PERTURBED score is the mean (and the minimum) over the 8
+# "scoring" starts; the 8 "held_out" starts are for whoever tunes on them.
+#
+# What moves: the jam jar (object: jar), dx, dy uniform in [-2, +2] cm and yaw in [-180, 180] deg about its axis (a round
+# jar: the yaw only turns the lid's start angle) (chosen: a jar "beside the plate" lands within a few cm; at (-0.19, 0.20) the jar clears the plate's 129 mm rim by >= 2 mm at the +2 cm extremes and the right hand's lid turn is class B; the first placements overlapped the plate (x -0.17, 4 starts) or put the lid turn in class C (x -0.20, y 0.25)). The planned
+# lid and jam move with the jar in the fakes (they are placed from its pose). The drawer, knife, plate, bread, the
+# furniture and the body do not move. Fixed numbers drawn once with numpy default_rng(10) (scoring) and
+# default_rng(1010) (held out).
+object: jar
+official: {on_table: [-0.16, 0.10], yaw_deg: 0}   # v3 (was [-0.19, 0.20]): +-2 cm keeps >= 21 mm to the plate rim and >= 45 mm to the table edge
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-180, 180]}
+scoring:
+  - {id: s1, dx: +0.018, dy: -0.012, dyaw_deg: +118.2}
+  - {id: s2, dx: -0.014, dy: +0.001, dyaw_deg: -131.1}
+  - {id: s3, dx: +0.008, dy: +0.014, dyaw_deg: -26.8}
+  - {id: s4, dx: +0.018, dy: +0.013, dyaw_deg: -58.2}
+  - {id: s5, dx: +0.003, dy: +0.010, dyaw_deg: +117.8}
+  - {id: s6, dx: +0.017, dy: -0.014, dyaw_deg: +88.4}
+  - {id: s7, dx: -0.014, dy: +0.016, dyaw_deg: -98.6}
+  - {id: s8, dx: +0.014, dy: -0.008, dyaw_deg: +169.1}
+held_out:
+  - {id: h1, dx: -0.016, dy: +0.001, dyaw_deg: +150.4}
+  - {id: h2, dx: +0.019, dy: +0.014, dyaw_deg: +88.6}
+  - {id: h3, dx: -0.004, dy: +0.003, dyaw_deg: -149.8}
+  - {id: h4, dx: +0.006, dy: -0.010, dyaw_deg: +134.5}
+  - {id: h5, dx: -0.018, dy: +0.020, dyaw_deg: +69.5}
+  - {id: h6, dx: +0.014, dy: +0.008, dyaw_deg: -154.9}
+  - {id: h7, dx: -0.015, dy: -0.013, dyaw_deg: +170.0}
+  - {id: h8, dx: +0.016, dy: -0.016, dyaw_deg: -170.9}

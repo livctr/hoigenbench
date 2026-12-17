@@ -1,0 +1,64 @@
+# Benchmark scenario ADL-005 (tasks/adl_library.csv row 5: "Hang a button-up shirt on a hanger"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md,
+# internal cloth-asset notes, not released (A-SHIRT, fixture 5.3).
+# STATUS pending_physics: the shirt is a garment (two fronts, a back, sleeves, collar) of limp cloth, and fastening the
+# top button needs a button and a buttonhole slit much finer than the cloth mesh. MuJoCo 4.0.1 runs rectangular cloth
+# under the body's solver (cloth_graded), but no garment builder exists, and no button /
+# buttonhole model. What builds today: the counter (standing), a closet rod and a rigid J-hook hanger hanging on it
+# (catalog.d/A13.yaml hanger_jhook). The shirt is scene.pending_objects (planned builder `cloth_shirt`, A-SHIRT, with a
+# locally refined collar band and a button / slit pair). The rubric reads the hanger, the rod and the planned shirt's
+# vertices and landmarks; fakes.py grafts the shirt onto the real rest log.
+id: hang_shirt
+adl_id: ADL-005
+title: Hang a button-up shirt on a hanger
+status: pending_physics       # draft | pending_physics | implemented
+version: 1
+posture: standing
+tags: [standing, bimanual, cloth, garment, insert, button, hang, adl-005, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}  # the planned cloth shirt; the counter, rod and hanger build today
+
+subject: {set: smplx, version: v1_1, id: neutral}
+# standing body with balance v2 (every standing task declares it)
+body: {preset: v3, stance: standing, balance: v2}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.25, -0.30]}    # the standing counter stance, 25 cm right of centre (nearer the rod)
+
+episode:
+  duration_s: 90             # ~3x a person's ~30 s (estimate: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    # the counter stands in for the bed (a 0.55 m bed top is below a standing person's comfortable reach)
+    - {name: table, type: counter, params: {width: 1.2, depth: 0.61, height: 0.91, support_friction: true}, pos: [0.0, 0.0, 0.0]}
+  objects:
+    # the closet rod: 32 mm (1-1/4 in) rod at 1.68 m (66 in), along x just past the counter's right end (x > 0.60), so
+    # a hung shirt hangs clear of the counter (its wall brackets are not modelled: the rod is fixed in place)
+    - name: rod
+      type: a4_static
+      pos: [0.72, 0.25, 1.68]
+      params:
+        kind: closet_rod
+        parts: [{name: bar, type: capsule, size: [0.016, 0.12], pos: [0, 0, 0], quat: [0.70711, 0, 0.70711, 0]}]
+        constants: {axis_world: [1, 0, 0], radius: 0.016, centre: [0.72, 0.25, 1.68], half_length: 0.12}
+    # the empty hanger hanging on the rod: its hook's arc centred on the rod's axis (grasp_object puts the AABB bottom
+    # at pos: 1.68 - 0.1297), its plane across the rod (yaw 90: the shoulders along y)
+    - {name: hanger, type: grasp_object, pos: [0.72, 0.25, 1.5503], yaw_deg: 90, params: {catalog: hanger_jhook}}
+  # planned (not built: scene.py ignores this key)
+  pending_objects:
+    - name: shirt
+      on_table: [0.05, 0.31]           # the shirt's centre on the counter
+      yaw_deg: 90
+      planned_type: cloth_shirt (front_L, front_R and back panels sewn at the shoulders and
+        sides, sleeves, collar band; cloth_graded-style refinement at the collar; a rigid button on front_L and a slit in
+        front_R at ~3 mm)
+      params: {body_width: 0.50, body_length: 0.75, mass: 0.25, spacing: 0.03, lying: flat_unbuttoned,
+               note: "men's M button-up, 200-300 g (Hotpoint TCAL manual p. 11, V); lying flat on its back,
+                 unbuttoned, collar toward -x; logs extra/shirt_verts; landmarks shoulder_L/R, collar, top_button,
+                 top_buttonhole, hem; panels front_L, front_R, back"}

@@ -1,0 +1,94 @@
+# Benchmark scenario ADL-016 (tasks/adl_library.csv row 17): "Replace the kitchen trash bag". Drafted 2026-11-14.
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md.
+# STATUS pending_physics: both trash bags are 2D flex films (`a4_bag`, style open_box) that need MuJoCo >= 4.0.1 (the
+# builder refuses to build on 3.14). scene.objects = what builds on 3.14 today (the counter and the step can with its
+# hinged lid); scene.pending_objects = the planned bags and the trash inside the full one (scene.py ignores the key;
+# tasks/replace_trash_bag/perturb.py moves the can and the full bag together).
+id: replace_trash_bag
+adl_id: ADL-016
+title: Replace the kitchen trash bag
+status: pending_physics       # draft | pending_physics | implemented
+version: 1
+posture: standing             # triage seated_variant "relocate" is not used: the ADL's standing posture is kept
+tags: [standing, bimanual, deformable, film, bag, hinge, lid, tie, adl-016]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.0, -0.30]}     # the standing spot: heels 0.30 m behind y = 0, toes ~7.5 cm behind it
+body: {preset: v3, stance: standing}
+episode: {duration_s: 90, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x the ~30 s estimate (rubric.md M4)
+requires: {mujoco: ">=4.0.1"}  # the bags (pending); the counter and the can build on 3.14
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    # A kitchen counter run ending 0.30 m left of the person's midline (taskkit counter, 0.91 m top: NKBA 36 in via
+    # secondary sources), its front edge at y = 0; the trash can stands on the floor at its right-hand end.
+    # support_friction: the sourced object-on-support friction, ON for every newly authored task.
+    - {name: table, type: counter, params: {width: 0.70, depth: 0.61, height: 0.91, support_friction: true},
+       pos: [-0.65, 0.0, 0.0]}
+  objects:
+    # A 13-gallon rectangular stainless step can (simplehuman 13 gal / 50 L, 25.5 x 18.5 x 14 in = 648 mm high x
+    # 470 mm wide x 356 mm deep, 21.6 lb = 9.8 kg: Target A-78833706, V; our reading of the listing's order), standing
+    # on the floor in front of the person, its front face at y = 0 (7.5 cm in front of the toes). a4_hinged with a FREE
+    # base (the can can slide or tip; nothing holds it): a floor plate and four 6 mm walls (collision thickness:
+    # estimate), interior 458 x 344 mm, rim at 0.648 m. The lid (0.8 kg, estimate) hinges at the back top edge (axis
+    # -x: q > 0 lifts the front), opens to a stop at 100 deg (past vertical, so a lid lifted by hand stays open: many
+    # step cans' lids do; estimate), soft-close damping 2 N m s (the listing's "soft-close lid" V; the value an
+    # estimate: a lid let go at the stop closes in ~2-3 s); a 16 mm wide lip at the lid's front edge overhangs the front
+    # face by 12 mm for the fingers. The pedal is not modelled (adaptation 2).
+    - name: trash_can
+      type: a4_hinged
+      pos: [0.0, 0.178, 0.0]
+      yaw_deg: 0
+      params:
+        kind: step_can
+        base: {free: true, mass: 9.8,
+               parts: [{name: floor, type: box, size: [0.235, 0.178, 0.005], pos: [0.0, 0.0, 0.005]},
+                       {name: front, type: box, size: [0.235, 0.003, 0.319], pos: [0.0, -0.175, 0.329]},
+                       {name: back, type: box, size: [0.235, 0.003, 0.319], pos: [0.0, 0.175, 0.329]},
+                       {name: left, type: box, size: [0.003, 0.172, 0.319], pos: [-0.232, 0.0, 0.329]},
+                       {name: right, type: box, size: [0.003, 0.172, 0.319], pos: [0.232, 0.0, 0.329]}]}
+        hinge: {axis: [-1, 0, 0], pos: [0.0, 0.178, 0.648], range_deg: [0.0, 100.0], damping: 2.0}
+        part: {mass: 0.8,
+               parts: [{name: lid, type: box, size: [0.235, 0.178, 0.006], pos: [0.0, -0.178, 0.006]},
+                       {name: lip, type: box, size: [0.08, 0.006, 0.008], pos: [0.0, -0.362, -0.002]}]}
+        rgba: [0.78, 0.78, 0.8, 1.0]
+        regions:
+          interior: {box: [[-0.229, -0.172, 0.01], [0.229, 0.172, 0.648]]}
+          footprint: {box: [[-0.235, -0.178, 0.0], [0.235, 0.178, 0.648]]}
+        constants:
+          rim_z: 0.648
+          lid: {depth: 0.356, front_local: [0.0, -0.178, 0.654], lip_local: [0.0, -0.184, 0.646], open_stop_deg: 100}
+  pending_objects:
+    # The full bag lining the can: a 13-gal-class open-top liner (a4_bag style open_box) sized from the can (adaptation
+    # 3): a 0.48 x 0.37 m bottom (opening perimeter 1.70 m > the rim's 1.65 m: the inextensible film must pass OVER the
+    # rim), walls 0.75 m (a 27 in = 686 mm bag + slack; sources.md 1, Lavex 501LD13WU V), 22 g (sources.md 1,
+    # estimate derived), 0.9 mil LLDPE: friction 0.5 (film-film 0.5-0.7, Dow LDPE 310E V; estimate for skin / steel).
+    # Mesh 9 x 13 (28 perimeter vertices ~6 cm apart, 13 rows ~6 cm: 365 vertices). Planned initial shape: walls inside
+    # the can, the top 0.10 m folded over the rim (`lining`: a builder option still to write, feasibility.md).
+    - name: full_bag
+      type: a4_bag
+      pos: [0.0, 0.178, 0.01]
+      yaw_deg: 0
+      params: {style: open_box, size: [0.48, 0.75], depth: 0.37, count: [9, 13], mass: 0.022, radius: 0.001,
+               friction: 0.5, selfcollide: auto, kind: trash_bag, rgba: [0.15, 0.15, 0.15, 0.9],
+               lining: {can: trash_can, overhang: 0.10}}
+    # The trash inside the full bag (planned rigid free bodies resting on its bottom; estimates): a crushed half-gallon
+    # carton (0.10 x 0.10 x 0.20 m, 0.15 kg), a bundle of food waste (0.20 x 0.15 x 0.10 m, 0.8 kg), packaging
+    # (0.25 x 0.20 x 0.08 m, 0.3 kg): 1.25 kg in all (a light, half-full kitchen bag; estimate).
+    - name: trash_contents
+      type: planned_rigid_set
+      pos: [0.0, 0.178, 0.02]
+      params: {inside: full_bag, items: [{size: [0.10, 0.10, 0.20], mass: 0.15}, {size: [0.20, 0.15, 0.10], mass: 0.8},
+                                         {size: [0.25, 0.20, 0.08], mass: 0.3}]}
+    # The new bag, folded into a 0.22 x 0.15 m packet, lying on the counter 0.12 m from its right-hand end, 0.10 m in
+    # from the front edge (0.26 m left of the left shoulder: a lean, feasibility.md) (planned initial shape `folded`: a builder option still to write). Same liner as the full one.
+    - name: new_bag
+      type: a4_bag
+      pos: [-0.42, 0.10, 0.91]
+      yaw_deg: 0
+      params: {style: open_box, size: [0.48, 0.75], depth: 0.37, count: [9, 13], mass: 0.022, radius: 0.001,
+               friction: 0.5, selfcollide: auto, kind: trash_bag, rgba: [0.92, 0.92, 0.92, 0.9],
+               folded: {size: [0.22, 0.15]}}

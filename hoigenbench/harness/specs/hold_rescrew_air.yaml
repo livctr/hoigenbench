@@ -1,0 +1,49 @@
+name: hold_rescrew_air
+description: >
+  (a copy of rescrew_air with the Hold options as params: brace_alpha = the
+  anticipatory squeeze while the other hand pinches / turns the cap.) The re-screw on the REAL left hold. The plan's own left half (bottle_pour L_reach / L_grasp / L_hold /
+  L_lift / L_present, default presentation tilted50: base chest-0.03 / chest y+0.472 / table+0.06, 50 deg toward az -45)
+  holds the bottle in the air; the cap starts OFF the bottle, upright on the table at the plan's lid spot (RIG initial
+  condition: engaged false + free-joint placement, seed-perturbed +-1 cm, random yaw). The right hand: Reach + TripodPinch
+  (the plan's centred first-pinch args) -> PinchCarry 6 cm up -> PinchHold until the bottle is presented and still ->
+  PinchCarry over the neck (twist.seat_approach_pose: 40 mm above the thread start on the bottle's axis, the hand at the
+  re-screw window's start) -> ThreadSeat(control=track: align, lower through the lead-in, axial press + CW turn until the
+  thread catches) -> TwistStrokes(direction -1, let go of the catch grip, strokes from the window's start) -> PinchRelease
+  -> Home. Score offline with the drink_water rubric (adl_b2_harness.rubric_items on the run's log.npz).
+provenance:
+  ported_from: hoigenbench/validation/adl_b2_harness.py run_rescrew (pinned-bottle rig)
+  published: "internal results (not released)"
+task: drink_water
+water: false
+episode: {duration_s: 60.0, settle_s: 0.5, seed: seed}
+scene:
+  objects:
+    bottle: {params: {engaged: false}}        # the cap is off the bottle (RIG initial condition)
+  placement:
+    cap: {base: [0.20, 0.14], dxy: 0.01, yaw: true, via: free_joint, z: 0.0005}
+  settle_frames: 24
+seeds: {tuned: [0, 1], held_out: [11, 12, 13, 14, 15]}
+params:
+  axis_tilt: 45.0
+  lift_m: 0.06
+  up_m: {default: 0.04, low: 0.03, high: 0.06}
+  edge_deg: {default: 8.0, low: 4.0, high: 14.0}
+  grip_kw: {}
+  pinch_kw: {}
+  seat_kw: {}
+  screw_kw: {}
+  release_kw: {}
+  home: true
+  brace_alpha: {default: 0.6, low: 0.0, high: 1.0}
+  alpha_min: null
+focus: [cap, bottle]
+plan: {python: "hoigenbench.validation.adl_left_harness:hold_rescrew_air_plan"}
+success:                          # the hold must survive the chain (L_hold active, never failed) + rescrew_air's items
+  - {steps: [L_hold], status: [active, done]}
+  # the author's choice (not a validation): the chain ran to the end and the cap is seated
+  - {steps: [R_seat, R_screw, R_release], status: done}
+  - {audit_ok: true}
+objective:
+  terms:
+    - {success: 100}
+runner: {kin_sync: build, max_seconds: 60.0, keyframes: first, keyframe_cams: [hand_right, cam_hands]}

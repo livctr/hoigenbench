@@ -1,0 +1,27 @@
+# fold_towel: the perturbation protocol (drink_water lesson 6: one start is not a benchmark). v2 2026-12-08:
+# the towel is now a built flex that starts FLAT (no crumple shape exists), so what moves is the flat towel:
+# dx, dy in [-2, +2] cm, yaw in [-10, +10] deg (the cloth bench's seeds; a towel laid out in front of a person). Was (v1
+# draft): a crumpled heap, +-4 cm, +-30 deg, crumple seed. The OFFICIAL score is the fixed start of task.yaml. The PERTURBED
+# score is the mean and the minimum over the 8 scoring starts; the 8 held-out starts are for whoever tunes on the 8.
+# Fixed numbers drawn once with numpy default_rng(17) (scoring) and default_rng(1017) (held out); applied by taskkit.perturb.
+object: towel
+official: {on_table: [0.0, 0.17], yaw_deg: 0}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-10, 10]}
+scoring:
+  - {id: s1, dx: +0.014, dy: -0.014, dyaw_deg: +1.2}
+  - {id: s2, dx: -0.005, dy: -0.011, dyaw_deg: -2.3}
+  - {id: s3, dx: -0.003, dy: +0.004, dyaw_deg: +4.7}
+  - {id: s4, dx: -0.019, dy: -0.010, dyaw_deg: +2.1}
+  - {id: s5, dx: -0.017, dy: +0.020, dyaw_deg: +6.6}
+  - {id: s6, dx: -0.019, dy: +0.003, dyaw_deg: +2.2}
+  - {id: s7, dx: -0.020, dy: -0.013, dyaw_deg: -6.7}
+  - {id: s8, dx: -0.002, dy: +0.003, dyaw_deg: -1.0}
+held_out:
+  - {id: h1, dx: +0.017, dy: +0.013, dyaw_deg: +9.5}
+  - {id: h2, dx: +0.004, dy: -0.017, dyaw_deg: -1.7}
+  - {id: h3, dx: +0.004, dy: -0.001, dyaw_deg: -3.7}
+  - {id: h4, dx: -0.014, dy: -0.008, dyaw_deg: +7.8}
+  - {id: h5, dx: +0.012, dy: -0.007, dyaw_deg: +6.1}
+  - {id: h6, dx: +0.002, dy: +0.007, dyaw_deg: -8.6}
+  - {id: h7, dx: -0.017, dy: -0.011, dyaw_deg: +7.8}
+  - {id: h8, dx: -0.009, dy: -0.018, dyaw_deg: -3.6}

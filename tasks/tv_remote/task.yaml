@@ -1,0 +1,57 @@
+# Benchmark scenario ADL-096 (tasks/adl_library.csv row 96).
+# Format: tasks/README.md. Drafted 2026-11-14.
+# Sources: source/rubric.md (rubric spec, assumptions, lessons from drink_water), the builders'
+# docstrings (hoigenbench/sim/objects/remote.py, tv.py) for every sourced number.
+id: tv_remote
+title: Turn on the TV with the remote
+status: implemented          # implemented | draft | stub
+# version 2 (2026-11-14): realistic object-on-support friction (support_friction: true, SUPPORT_MU);
+# scores of earlier versions were at mu 1.0 and do not compare.
+# version 3 (2026-11-15): MuJoCo 4.0.1 + re-tunes; earlier versions were MuJoCo 3.14.
+version: 3
+tags: [seated, unimanual, press, button, pointing, pick-and-place, adl-096]
+text: text.md                # given to the model under test
+rubric: rubric.py            # build_rubric() -> hoigenbench.rubric.Rubric (100 points)
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml]
+
+# Same subject, body, pose, chair and table as drink_water (version 2), so its calibrations carry over: the stock SMPL-X
+# v1.1 neutral model at betas 0 (a healthy adult, 172.9 cm, 75.2 kg; generated locally from the licensed SMPL-X model files),
+# body v3, seat 0.40 m, the table 0.74 m. The living room is a stand-in: the table stands for the coffee table (a real
+# coffee table is ~0.45 m high and farther from the knees; seated at a 0.74 m table the reach is the drink_water one).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table              # hoigenbench.sim.poses: both hands rest on the thighs
+body: {preset: v3}
+
+episode:
+  duration_s: 30             # max policy time (a person needs ~4-10 s; source/rubric.md item M5)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+# contact v3 needs the noslip pass (as drink_water); no particles, so the default CG iterations suffice
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the midpoint of the table's near edge, +y away from the subject,
+# +x to the subject's right. `on_table` = [x, y] on the table top.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The remote lies flat, top face up, across in front of the right hand, its front (IR end) pointing to the
+    # subject's left (yaw 180 deg: object +x = world -x), as a tilt-up pickup needs (the right thumb lands
+    # near the power button). Centre 12 cm right of the midline, 17 cm onto the table: 5 cm nearer than drink_water's
+    # cup (whose right-hand reach this body is known to make). Perturbed starts: source/perturbation.yaml.
+    - name: remote
+      type: remote
+      on_table: [0.12, 0.17]
+      yaw_deg: 180
+      params: {}             # defaults: 170 x 47 x 22 mm, 90 g, power button 25 mm from the front (remote.py)
+    # 55-inch TV across the room: the screen plane 2.10 m in front of the table's near edge, i.e. ~2.4 m from the
+    # seated eyes (ITU-R BT.1845-1 Table 1: 3.2 H = 2.19 m for a 1080p 55-inch; BT.500-13 preferred ~5.5 H = 3.8 m;
+    # verified), screen centre 1.07 m high (tv.py), on a 0.50 m console, facing the subject. Pointing rule and IR
+    # receiver: tv.py (cone 30 deg about the line to the receiver, 7 m range, line of sight).
+    - name: tv
+      type: tv
+      pos: [0.0, 2.10, 0.0]
+      params: {remote: remote}

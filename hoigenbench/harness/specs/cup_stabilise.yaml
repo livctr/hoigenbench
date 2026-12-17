@@ -1,0 +1,54 @@
+name: cup_stabilise
+description: >
+  Right hand steadies the cup on the table (the hold-while-the-other-hand-acts skill): Reach (trunk lean, 3-finger C
+  wrap, index out) -> Stabilise (contact-gated light wrap, grip regulator at hold_N) until the stabilised flag has been
+  on for 4 s -> Release -> Home; nothing else pushes on the cup. Port of B1's "stabilise" scenario
+  (hoigenbench/agents/adl/harness/b1_harness.py plan_stabilise, cfg {}).
+provenance:
+  ported_from: hoigenbench/agents/adl/harness/b1_harness.py plan_stabilise / build_env / _success
+  published: "internal results (not released): 5/6 (tuned 2/3, held out 3/3; 2026-11-13 evening code); seed 1 never set the flag; drift 2.9-6.9 mm, tilt max 4.9-15.4 deg"
+task: drink_water
+water: true                       # no bottle in this scene, so no particles either
+episode: {duration_s: 30.0, settle_s: 0.5}
+scene:
+  keep: [cup]
+  placement:
+    cup: {dxy: 0.01}
+seeds: {tuned: [0, 1, 2], held_out: [10, 11, 12]}
+params:
+  h: {default: 0.06, low: 0.045, high: 0.07}              # palm height on the 80 mm cup (m)
+  hold_N: {default: 4.0, low: 2.0, high: 8.0}
+  stiff_arm: {default: 0.9, low: 0.5, high: 1.2}
+  hold_s: 4.0
+shapes:
+  wrap: {side: R, kind: wrap, radius: {$radius_at: [cup, $h]}, obj: cup, opts: {fingers: [middle, ring, little]}}
+focus: [cup]
+plan:
+  steps:
+    - name: reach
+      skill: Reach
+      lane: R
+      args: {side: R, goal: {$candidates: {shape: wrap, obj: cup}}, shape: wrap, size: {$diameter_at: [cup, $h]},
+             trunk: true, obj: cup, forearm_clear: 0.006, approach_up: 0.02, thumb_open_deg: 20.0}
+    - name: stabilise
+      skill: Stabilise
+      lane: R
+      after: reach
+      overlap_s: 0.2
+      until: {$latched_for: [{$flag: stabilised_cup}, $hold_s]}
+      args: {side: R, obj: cup, shape: wrap, hold_N: $hold_N, stiff_arm: $stiff_arm}
+    - {name: release, skill: Release, lane: R, after: stabilise, args: {side: R, obj: cup, shape: wrap}}
+    - {name: home, skill: Home, lane: R, after: release, overlap_s: 0.2, args: {side: R, trunk: true}}
+success:                          # b1's _success for "stabilise" (the author's choice, not a validation)
+  - {no_error: true}
+  - {steps: all, status: done}
+  - {metric: objects.cup.end_tilt_deg, lt: 5.0}
+  - {metric: objects.cup.moved_mm, lt: 10.0}
+  - {metric: objects.cup.end_hand_N, lt: 0.05}
+  - {metric: "marks.stabilise:hold", ge: 0.0}
+objective:
+  terms:
+    - {success: 100}
+    - {metric: objects.cup.moved_mm, w: -2.0, clip: [0, 20]}
+    - {metric: objects.cup.tilt_max_deg, w: -1.0, clip: [0, 20]}
+runner: {kin_sync: build, max_seconds: 30.0, keyframes: first, keyframe_cams: [hand_right, cam_hands]}

@@ -1,0 +1,106 @@
+{
+  "subject_id": "c014",
+  "who": {
+    "location": "Egypt",
+    "iso3": "EGY",
+    "region": "North Africa and Middle East",
+    "super_region": "North Africa and Middle East"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 44.593,
+    "height_cm": 158.973,
+    "weight_kg": 65.661,
+    "bmi": 25.981,
+    "young_height_cm": 159.524,
+    "hand_length_cm": 16.572,
+    "hand_breadth_cm": 7.047,
+    "palm_length_cm": 10.364
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.80469,
+      "muscle": 0.25116,
+      "weight": 0.9312,
+      "height": 0.33039,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.58116,
+      "r-hand-fingers-length-incr": 0.58116,
+      "l-hand-scale-incr": -0.90204,
+      "r-hand-scale-incr": -0.90204
+    }
+  },
+  "achieved": {
+    "stature_cm": 158.973,
+    "shape_mass_kg": 65.661,
+    "model_mass_kg": 65.661,
+    "density_kg_m3": 980.0,
+    "waist_cm": 88.196,
+    "humerus_cm": 24.263,
+    "femur_cm": 38.384,
+    "hand_length_cm": 16.572,
+    "hand_breadth_cm": 7.047
+  },
+  "appearance": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "dark_brown",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "scrub_navy"
+      },
+      {
+        "item": "shoes05",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "dark_brown",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "janexx_old_female_sweater",
+        "colour": "beige"
+      },
+      {
+        "item": "toigo_long_full_skirt",
+        "colour": null
+      },
+      {
+        "item": "toigo_ballet_flats",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

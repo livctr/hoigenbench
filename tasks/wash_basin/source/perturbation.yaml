@@ -1,0 +1,30 @@
+# wash_basin perturbation protocol (docs/AUTHORING.md section 10). The OFFICIAL score is the fixed start of task.yaml
+# (the wash basin at pos [0.0, 0.185, 0.62] on the sink bowl's floor). Next to it a run reports the PERTURBED score: mean
+# and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What
+# moves: the wash basin only (the faucet is a fixture; furniture and the body never move): dx in [-3, +3] cm, dy in
+# [-1.5, +0.5] cm, yaw in [-20, +20] deg (the basin is round: yaw only turns its wall facets). Ranges chosen so the basin
+# (outer radius 108 mm) stays inside the sink bowl's inner walls (x -/+0.18, y 0.06-0.30: margins >= 4.2 cm in x,
+# >= 0.2 cm in y) and the spout's outlet (0, 0.21) stays >= 4 cm inside its floor radius (85 mm). Fixed numbers drawn
+# once with numpy default_rng(4) (scoring) and default_rng(104) (held out): dx = uniform(-0.03, 0.03),
+# dy = uniform(-0.015, 0.005), dyaw = uniform(-20, 20). The levers' reach does not change (the faucet does not move).
+official: {wash_basin: {pos: [0.0, 0.185, 0.62], yaw_deg: 0}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.015, 0.005], dyaw_deg: [-20, 20]}
+object: wash_basin
+scoring:
+  - {id: s1, dx: +0.027, dy: -0.005, dyaw_deg: +19.0}
+  - {id: s2, dx: -0.025, dy: -0.003, dyaw_deg: -4.9}
+  - {id: s3, dx: +0.018, dy: -0.012, dyaw_deg: +14.9}
+  - {id: s4, dx: +0.003, dy: +0.003, dyaw_deg: -0.9}
+  - {id: s5, dx: -0.004, dy: +0.001, dyaw_deg: +19.4}
+  - {id: s6, dx: -0.008, dy: +0.004, dyaw_deg: +17.2}
+  - {id: s7, dx: -0.019, dy: -0.003, dyaw_deg: +8.2}
+  - {id: s8, dx: +0.027, dy: -0.002, dyaw_deg: -14.7}
+held_out:
+  - {id: h1, dx: +0.020, dy: -0.001, dyaw_deg: -11.4}
+  - {id: h2, dx: -0.022, dy: -0.007, dyaw_deg: +10.2}
+  - {id: h3, dx: +0.014, dy: -0.007, dyaw_deg: +5.8}
+  - {id: h4, dx: +0.019, dy: -0.014, dyaw_deg: +1.5}
+  - {id: h5, dx: +0.015, dy: +0.002, dyaw_deg: -11.2}
+  - {id: h6, dx: -0.001, dy: -0.008, dyaw_deg: -9.4}
+  - {id: h7, dx: +0.018, dy: -0.004, dyaw_deg: +2.5}
+  - {id: h8, dx: -0.014, dy: -0.001, dyaw_deg: -17.6}

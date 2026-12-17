@@ -1,0 +1,21 @@
+# replace_tp_roll reach contacts. Built scene (v4; v2-v3 had the wall at 0.62 and the axis
+# at z 0.80, v1-v2 at y -0.10): the holder on the wall (face x = 0.50), spindle axis at (0.43, 0.10, 0.90) along y (plunger
+# socket at y = 0.029, fixed socket at y = 0.171); the core (45 mm) and the new roll (115 mm OD, 100 mm long) on it; the new roll standing on the table at (0.12, 0.20), its centre 0.79 m high.
+boxes:
+  - {name: holder_arms, lo: [0.415, 0.02, 0.88], hi: [0.50, 0.18, 0.92]}
+  - {name: wall, lo: [0.50, -0.9, 0.0], hi: [0.62, 0.9, 2.2]}
+contacts:
+  - {cid: core_grasp_R, side: R, kind: power, p: [0.43, 0.10, 0.90], n: [0, 0, -1], t: [0, -1, 0], r: 0.0225,
+     free: [-60, -45, -30, -15, 0, 15, 30, 45, 60], touch: [holder], note: 'overhand, palm down round the core on the spindle'}
+  - {cid: core_grasp_R_wall, side: R, kind: power, p: [0.43, 0.10, 0.90], n: [1, 0, 0], t: [0, 0, 1], r: 0.0225,
+     free: [-60, -45, -30, -15, 0, 15, 30, 45, 60], touch: [holder], required: false, note: 'palm toward the wall (C: not the natural way here)'}
+  - {cid: roll_on_holder_R, side: R, kind: power, p: [0.43, 0.10, 0.89], n: [0, 0, -1], t: [0, -1, 0], r: 0.0575,
+     free: [-60, -45, -30, -15, 0, 15, 30, 45, 60], touch: [holder], note: 'the new roll on its spindle held at the holder (re-insertion), overhand round the roll'}
+  - {cid: roll_on_holder_R_wall, side: R, kind: power, p: [0.43, 0.10, 0.89], n: [1, 0, 0], t: [0, 0, 1], r: 0.0575,
+     free: [-60, -45, -30, -15, 0, 15, 30, 45, 60], touch: [holder], required: false}
+  - {cid: core_grasp_L, side: L, kind: power, p: [0.43, 0.10, 0.90], n: [1, 0, 0], t: [0, 0, 1], r: 0.0225,
+     free: [-60, -45, -30, -15, 0, 15, 30, 45, 60], touch: [holder], required: false}
+  - {cid: roll_table_R, side: R, kind: power, p: [0.12, 0.20, 0.79], n: [0, 1, 0], t: [0, 0, 1], r: 0.0575,
+     free: [-60, -30, 0, 30, 60], note: 'the new roll standing on the table, a wide power grasp round its side'}
+  - {cid: roll_table_L, side: L, kind: power, p: [0.12, 0.20, 0.79], n: [0, 1, 0], t: [0, 0, 1], r: 0.0575,
+     free: [-60, -30, 0, 30, 60], required: false}

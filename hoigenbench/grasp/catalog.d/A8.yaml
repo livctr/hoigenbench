@@ -1,0 +1,67 @@
+# Catalog extension (rigid kitchen, tidying and cleaning ADLs, continued). Same schema as
+# ../catalog.yaml (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension and mass
+# has a ref or is listed under `estimates`. Loaded by api.load_catalog() after catalog.yaml (first wins).
+version: 1
+refs:
+  cia_dice: {cite: 'The Culinary Institute of America, The Professional Chef (9th ed., Wiley 2011), knife cuts: large dice
+      3/4 in (19 mm) cubes, medium 1/2 in, small 1/4 in', verified: 'no', note: 'standard culinary cut sizes quoted from
+      memory (A8, 2026-11-14); not re-opened'}
+objects:
+  - name: wooden_spoon
+    label: wooden cooking spoon, 30 cm (beech), lying flat
+    kind: free
+    geometry_class: utensil
+    triage_names: ['utensil (fork/spoon/table knife)']
+    tasks:
+      - {id: ADL-054, step: 'pick the spoon up from the spoon rest, stir the soup several times, put it back on the rest'}
+    frame: 'origin under the middle of the spoon lying flat, +x = the bowl (working) end, z up'
+    parts:
+      - {name: handle, primitive: box, size: [0.1125, 0.0065, 0.004], pos: [-0.0375, 0.0, 0.004], material: wood,
+         graspable: true, role: handle}
+      - {name: bowl, primitive: box, size: [0.0375, 0.024, 0.005], pos: [0.1125, 0.0, 0.005], material: wood,
+         graspable: false, role: tool_head}
+    mass: 0.035
+    material: wood
+    support: {pose: flat, 'on': holder, yaw_deg: 0.0, note: 'starts lying in a spoon rest (ADL-054)'}
+    intents: [tool_use, lift-hold-place]
+    grasps:
+      - {feix: 16, name: Lateral, at: 'pick up from the rest: the handle between the thumb pad and the side of the index',
+         source: [bullock2013]}
+      - {feix: 2, name: Medium Wrap, at: 'stir: the handle in a fist, the bowl down in the pot', source: [bullock2013]}
+    family: power
+    alt_families: []
+    needs: 'Re-mapped 2026-11-16: the spoon lies IN a spoon rest 60 mm above the cooktop
+      with its handle end overhanging; it is taken by that overhang (a lateral pinch or a wrap of the handle, the stir
+      grip). The precision family''s low mode (a sweep pinch with the fingertips on the table) does not apply: there is
+      no support under the handle (its non-low pad pinch was 70-240 mm short)'
+    size_range: {length: [0.25, 0.36], handle_width: [0.010, 0.016]}
+    mass_range: [0.025, 0.06]
+    estimates: ['length 0.30 m (12 in, the common size of wooden cooking spoons in retail listings): estimate',
+                'handle 225 x 13 x 8 mm, bowl 75 x 48 x 10 mm (a flat beech spoon; the bowl modelled solid): estimate',
+                'mass 35 g (beech ~0.7 g/cm3 over ~50 cm3 of wood): estimate']
+    notes: 'A solid box bowl stands in for the shallow carved bowl (it holds no liquid in ADL-054: the soup is not
+      modelled). Lying flat it is picked up by its handle end, which overhangs the spoon rest.'
+  - name: soup_meatball
+    label: small meatball in soup, 25 mm sphere
+    kind: free
+    geometry_class: sphere_small
+    triage_names: ['liquid (particles)']
+    tasks:
+      - {id: ADL-054, step: 'lies in the pot as a soup ingredient; the stirring spoon pushes it round'}
+    frame: 'origin at the centre of the bottom point, z up'
+    parts:
+      - {name: body, primitive: sphere, size: [0.0125], pos: [0.0, 0.0, 0.0125], material: food, graspable: false,
+         role: body}
+    mass: 0.0086
+    material: food
+    support: {pose: upright, 'on': fixture, yaw_deg: 0.0, note: 'on the pot floor (ADL-054)'}
+    intents: [stabilise]
+    family: none
+    bench: false
+    estimates: ['diameter 25 mm (small soup meatballs, e.g. Italian wedding soup, are ~2-2.5 cm): estimate',
+                'density 1.05 g/cm3 (cooked ground meat ~1.0-1.1): estimate; mass = 8.2 cm3 x 1.05 = 8.6 g']
+    notes: 'STAND-IN for the soup''s solids: the liquid is not modelled in ADL-054 (no particles); the balls give the
+      stirring a physical effect to check (they move only when the spoon pushes them). Round pieces were chosen over
+      19 mm diced cubes after a stirring rig: at today''s object friction
+      (1.0, MuJoCo max rule) a tilted spoon bowl wedged a cube onto the 4 mm pot floor and tunnelled it; balls roll away
+      from the bowl.'

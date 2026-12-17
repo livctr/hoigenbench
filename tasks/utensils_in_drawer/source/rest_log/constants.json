@@ -1,0 +1,772 @@
+{
+ "task": "utensils_in_drawer",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "drawer": {
+   "entity": "drawer",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.005,
+   "height": 0.141,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.005,
+    "length": 0.141,
+    "projection": 0.033,
+    "clearance": 0.023,
+    "centres": 0.128,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0705
+    ],
+    "out_local": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "joint": {
+    "name": "drawer_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.17049999999999998,
+     0.23300000000000004,
+     0.8688
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "drawer_mount",
+    "pos": [
+     -0.1,
+     0.28,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      -0.1,
+      0.48000000000000004,
+      0.84
+     ],
+     "half": [
+      0.21,
+      0.2,
+      0.1
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "drawer_drawer",
+    "mass": 3.1179696800000003
+   },
+   "parts": [
+    "drawer_drawer",
+    "drawer_mount"
+   ],
+   "model": {},
+   "params": {
+    "width": 0.42,
+    "depth": 0.4,
+    "height": 0.2,
+    "panel": 0.015,
+    "front_thickness": 0.019,
+    "front_gap": 0.004,
+    "slide_clear": 0.0127,
+    "travel": 0.3,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "contents_kg": 0.0,
+    "soft_close": false,
+    "soft_close_N": 15.0,
+    "soft_close_engage": 0.05,
+    "soft_close_c": 300.0,
+    "pull": "bar",
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "knob_radius": 0.0175,
+    "knob_length": 0.035,
+    "pull_height": 0.65,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "jain2010",
+    "bhma_a1569",
+    "gs_l52145",
+    "ikea_bagganas",
+    "hafele_bar",
+    "richelieu_128",
+    "mdf_density"
+   ]
+  },
+  "tray": {
+   "entity": "tray",
+   "kind": "cutlery_tray",
+   "parts": [
+    "tray"
+   ],
+   "size": [
+    0.33,
+    0.34,
+    0.05
+   ],
+   "wall": 0.004,
+   "floor": 0.003,
+   "slots": {
+    "knife": {
+     "x_lo": -0.161,
+     "x_hi": -0.08275,
+     "y_lo": -0.166,
+     "y_hi": 0.166
+    },
+    "fork": {
+     "x_lo": -0.07975,
+     "x_hi": -0.0015000000000000013,
+     "y_lo": -0.166,
+     "y_hi": 0.166
+    },
+    "spoon": {
+     "x_lo": 0.0014999999999999987,
+     "x_hi": 0.07975,
+     "y_lo": -0.166,
+     "y_hi": 0.166
+    },
+    "teaspoon": {
+     "x_lo": 0.08275,
+     "x_hi": 0.161,
+     "y_lo": -0.166,
+     "y_hi": 0.166
+    }
+   },
+   "slot_order": [
+    "knife",
+    "fork",
+    "spoon",
+    "teaspoon"
+   ],
+   "mass": 0.35,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "params": {
+    "width": 0.33,
+    "depth": 0.34,
+    "height": 0.05,
+    "wall": 0.004,
+    "divider": 0.003,
+    "floor": 0.003,
+    "slots": [
+     "knife",
+     "fork",
+     "spoon",
+     "teaspoon"
+    ],
+    "mass": 0.35
+   },
+   "refs": [
+    "cutlery organizer ~0.30-0.38 m x ~5 cm (retail listings; estimate)",
+    "walls / mass (estimates)"
+   ]
+  },
+  "cup": {
+   "entity": "cup",
+   "kind": "holder_cup",
+   "parts": [
+    "cup"
+   ],
+   "pos": [
+    0.22,
+    0.18,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radius": 0.05,
+   "height": 0.12,
+   "wall": 0.002,
+   "floor": 0.008,
+   "floor_z_world": 0.748,
+   "rim_z_world": 0.86,
+   "free": false,
+   "mass": null,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "params": {
+    "radius": 0.05,
+    "height": 0.12,
+    "wall": 0.002,
+    "floor": 0.008,
+    "n_seg": 24,
+    "free": false,
+    "mass": 0.08,
+    "cross": true,
+    "cross_height": 0.09
+   },
+   "refs": [
+    "holder sizes 8-10 cm x 11-14 cm (estimate)",
+    "walls / floor (estimates)"
+   ]
+  },
+  "fork_a": {
+   "entity": "fork_a",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_fork",
+   "mass": 0.034,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 90.0,
+    "note": "pointing away from the subject, handle near (a place setting); tasks start them in a drawer, a utensil cup (upright) or on a napkin"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "box",
+     "size": [
+      0.0525,
+      0.0065,
+      0.0015
+     ],
+     "pos": [
+      -0.0465,
+      0.0,
+      0.0065
+     ],
+     "quat": [
+      0.99889,
+      0.0,
+      0.04711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "tines",
+     "primitive": "box",
+     "size": [
+      0.0465,
+      0.0125,
+      0.001
+     ],
+     "pos": [
+      0.0525,
+      0.0,
+      0.001
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "head"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0989081412068639,
+     -0.0125,
+     0.0
+    ],
+    [
+     0.099,
+     0.0125,
+     0.01293439839052446
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1979081412068639,
+     0.025,
+     0.01293439839052446
+    ],
+    "largest": 0.1979081412068639,
+    "smallest": 0.01293439839052446,
+    "height": 0.01293439839052446
+   }
+  },
+  "spoon_a": {
+   "entity": "spoon_a",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_spoon",
+   "mass": 0.03,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 90.0,
+    "note": "pointing away from the subject, handle near (a place setting); tasks start them in a drawer, a utensil cup (upright) or on a napkin"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "box",
+     "size": [
+      0.0525,
+      0.0065,
+      0.0015
+     ],
+     "pos": [
+      -0.045,
+      0.0,
+      0.0065
+     ],
+     "quat": [
+      0.99889,
+      0.0,
+      0.04711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "neck",
+     "primitive": "box",
+     "size": [
+      0.018,
+      0.005,
+      0.0015
+     ],
+     "pos": [
+      0.0175,
+      0.0,
+      0.0015
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "neck"
+    },
+    {
+     "name": "bowl",
+     "primitive": "ellipsoid",
+     "size": [
+      0.031,
+      0.02,
+      0.006
+     ],
+     "pos": [
+      0.0665,
+      0.0,
+      0.006
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "head"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0974081412068639,
+     -0.02,
+     0.0
+    ],
+    [
+     0.0975,
+     0.02,
+     0.01293439839052446
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1949081412068639,
+     0.04,
+     0.01293439839052446
+    ],
+    "largest": 0.1949081412068639,
+    "smallest": 0.01293439839052446,
+    "height": 0.01293439839052446
+   }
+  },
+  "fork_b": {
+   "entity": "fork_b",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_fork",
+   "mass": 0.034,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 90.0,
+    "note": "pointing away from the subject, handle near (a place setting); tasks start them in a drawer, a utensil cup (upright) or on a napkin"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "box",
+     "size": [
+      0.0525,
+      0.0065,
+      0.0015
+     ],
+     "pos": [
+      -0.0465,
+      0.0,
+      0.0065
+     ],
+     "quat": [
+      0.99889,
+      0.0,
+      0.04711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "tines",
+     "primitive": "box",
+     "size": [
+      0.0465,
+      0.0125,
+      0.001
+     ],
+     "pos": [
+      0.0525,
+      0.0,
+      0.001
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "head"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0989081412068639,
+     -0.0125,
+     0.0
+    ],
+    [
+     0.099,
+     0.0125,
+     0.01293439839052446
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1979081412068639,
+     0.025,
+     0.01293439839052446
+    ],
+    "largest": 0.1979081412068639,
+    "smallest": 0.01293439839052446,
+    "height": 0.01293439839052446
+   }
+  },
+  "spoon_b": {
+   "entity": "spoon_b",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_spoon",
+   "mass": 0.03,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 90.0,
+    "note": "pointing away from the subject, handle near (a place setting); tasks start them in a drawer, a utensil cup (upright) or on a napkin"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "box",
+     "size": [
+      0.0525,
+      0.0065,
+      0.0015
+     ],
+     "pos": [
+      -0.045,
+      0.0,
+      0.0065
+     ],
+     "quat": [
+      0.99889,
+      0.0,
+      0.04711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "neck",
+     "primitive": "box",
+     "size": [
+      0.018,
+      0.005,
+      0.0015
+     ],
+     "pos": [
+      0.0175,
+      0.0,
+      0.0015
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "neck"
+    },
+    {
+     "name": "bowl",
+     "primitive": "ellipsoid",
+     "size": [
+      0.031,
+      0.02,
+      0.006
+     ],
+     "pos": [
+      0.0665,
+      0.0,
+      0.006
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "head"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0974081412068639,
+     -0.02,
+     0.0
+    ],
+    [
+     0.0975,
+     0.02,
+     0.01293439839052446
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1949081412068639,
+     0.04,
+     0.01293439839052446
+    ],
+    "largest": 0.1949081412068639,
+    "smallest": 0.01293439839052446,
+    "height": 0.01293439839052446
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

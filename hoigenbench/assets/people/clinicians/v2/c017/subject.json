@@ -1,0 +1,102 @@
+{
+  "subject_id": "c017",
+  "who": {
+    "location": "Nigeria",
+    "iso3": "NGA",
+    "region": "Western sub-Saharan Africa",
+    "super_region": "Sub-Saharan Africa"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 31.516,
+    "height_cm": 157.071,
+    "weight_kg": 64.55,
+    "bmi": 26.164,
+    "young_height_cm": 157.071,
+    "hand_length_cm": 18.628,
+    "hand_breadth_cm": 7.745,
+    "palm_length_cm": 10.533
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.78763,
+      "muscle": 0.23976,
+      "weight": 0.9214,
+      "height": 0.31227,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.71135,
+      "r-hand-fingers-length-incr": 0.71135,
+      "l-hand-scale-incr": -0.41223,
+      "r-hand-scale-incr": -0.41223
+    }
+  },
+  "achieved": {
+    "stature_cm": 157.071,
+    "shape_mass_kg": 64.55,
+    "model_mass_kg": 64.55,
+    "density_kg_m3": 980.0,
+    "waist_cm": 87.077,
+    "humerus_cm": 23.909,
+    "femur_cm": 37.728,
+    "hand_length_cm": 18.628,
+    "hand_breadth_cm": 7.745
+  },
+  "appearance": {
+    "skin_tone": 8,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "wine"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "wine"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 8,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "toigo_camisole_dress_with_full_skirt",
+        "colour": null
+      },
+      {
+        "item": "dressupdoc_sandals1",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

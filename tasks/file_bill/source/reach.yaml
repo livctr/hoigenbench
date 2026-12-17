@@ -1,0 +1,32 @@
+# file_bill reach contacts. Built scene: file drawer mount front face y = 0.30, x 0.14 (unit x -0.06..0.34,
+# top 1.04); bar pull centre (0.14, 0.253, 0.934) at q = 0, moving -y with the slide; at q = 0.15 (OPEN_MIN) the bar at
+# y 0.103, the drawer front y 0.131-0.150, the "Bills" folder's mouth (10 mm, between y_loc 0.087 and 0.097) at world
+# y 0.237-0.247, z 1.000 (the folder tops are 2 cm below the drawer box's top edge 1.02); the bill (215.9 x 93.1 mm)
+# at (-0.22, 0.0265) with its near edge 20 mm over the desk edge (y = -0.020).
+boxes:
+  - {name: carcass, lo: [-0.06, 0.30, 0.74], hi: [0.34, 0.70, 1.04]}
+  - {name: drawer_front_q15, lo: [-0.056, 0.131, 0.744], hi: [0.336, 0.150, 1.036]}
+  - {name: drawer_box_q15, lo: [-0.033, 0.150, 0.756], hi: [0.313, 0.305, 1.02]}
+contacts:
+  # 2026-11-15: free angles sampled every 15 deg (was [-45, -20, 0, 20, 45]). On MuJoCo 4.0.1 the coarse
+  # set left the trunk solve in a local minimum (D, 224 mm; B on 3.14 with the same code: an engine-sensitive IK start);
+  # the finer set gives B (trunk error 0.4 mm) on 4.0.1.
+  - {cid: bar_closed_R, side: R, kind: hook, p: [0.14, 0.253, 0.934], n: [0, 0, -1], t: [-1, 0, 0], r: 0.005,
+     free: [-60, -45, -30, -15, 0, 15, 30, 45], touch: [carcass], note: 'overhand: palm down over the closed drawer''s bar'}
+  - {cid: bar_closed_L, side: L, kind: hook, p: [0.14, 0.253, 0.934], n: [0, 0, -1], t: [1, 0, 0], r: 0.005,
+     free: [-45, -20, 0, 20, 45], touch: [carcass], required: false}
+  - {cid: bar_open_R, side: R, kind: hook, p: [0.14, 0.103, 0.934], n: [0, 0, -1], t: [-1, 0, 0], r: 0.005,
+     free: [-45, -20, 0, 20, 45], touch: [drawer_front], note: 'drawer out 0.15 m (OPEN_MIN), palm down'}
+  - {cid: push_front_R, side: R, kind: palm, p: [0.14, 0.131, 0.95], n: [0, 1, 0], f: [0, 0, 1], free: [-45, 0, 45],
+     touch: [drawer_front], required: false, note: 'closing: the palm on the open drawer''s front'}
+  - {cid: pinch_bill_start_L, side: L, kind: pinch, p: [-0.22, -0.010, 0.741], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: 'thumb on top of the overhanging near edge, finger pads under it'}
+  - {cid: pinch_bill_start_R, side: R, kind: pinch, p: [-0.22, -0.010, 0.741], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], required: false}
+  - {cid: bill_into_folder_L, side: L, kind: pinch, p: [0.10, 0.242, 1.045], n: [0, 0.7071, -0.7071], f: [0, 0.7071, 0.7071],
+     free: [-60, -30, 0, 30, 60], note: 'the bill hanging edge-down from a pinch at its top edge, 60 % into the mouth; the hand
+     above and behind the edge, palm forward-down (layout probe: palm +y C, palm -y B, palm forward-down A)'}
+  - {cid: bill_into_folder_R, side: R, kind: pinch, p: [0.14, 0.242, 1.045], n: [0, 0.7071, -0.7071], f: [0, 0.7071, 0.7071],
+     free: [-60, -30, 0, 30, 60], required: false}
+  - {cid: bill_into_folder_L_palm_back, side: L, kind: pinch, p: [0.10, 0.242, 1.045], n: [0, -1, 0], f: [0, 0, -1],
+     free: [-60, -30, 0, 30, 60], required: false, note: 'palm toward the subject, fingertips down (B in the probe)'}

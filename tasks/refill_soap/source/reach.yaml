@@ -1,0 +1,30 @@
+# refill_soap reach contacts. Cabinet carcass x 0.148..0.452, y 0.14..0.36, z 0.74..1.064 (panels 15 mm);
+# door hinged at x 0.45; its bar pull (vertical, 141 mm) centre at (0.185, 0.093, 0.902) closed. Refill (r 34 mm,
+# 0.20 m tall) at (0.30, 0.21) on the bottom panel (0.755); dispenser (r 28 mm, 0.13 m tall) at (-0.06, 0.20); the
+# refill's spot on the table after it is taken out (0.04, 0.15).
+boxes:
+  - {name: cab_top, lo: [0.148, 0.14, 1.049], hi: [0.452, 0.36, 1.064]}
+  - {name: cab_left, lo: [0.148, 0.14, 0.74], hi: [0.163, 0.36, 1.064]}
+  - {name: cab_right, lo: [0.437, 0.14, 0.74], hi: [0.452, 0.36, 1.064]}
+  - {name: cab_back, lo: [0.148, 0.345, 0.74], hi: [0.452, 0.36, 1.064]}
+  - {name: cab_bottom, lo: [0.148, 0.14, 0.74], hi: [0.452, 0.36, 0.755]}
+contacts:
+  - {cid: door_bar_closed, side: R, kind: power, p: [0.185, 0.093, 0.902], n: [0, 1, 0], t: [0, 0, 1], r: 0.005,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: door_bar_open60, side: R, kind: power, p: [0.358, -0.113, 0.902], n: [-0.866, 0.5, 0], t: [0, 0, 1], r: 0.005,
+     free: [-60, -30, 0, 30, 60], note: "the door opened 60 deg: the bar beside the right knee"}
+  - {cid: refill_in_cabinet, side: R, kind: power, p: [0.30, 0.21, 0.84], n: [0, 1, 0], t: [0, 0, 1], r: 0.034,
+     free: [-60, -30, 0, 30, 60], touch: [cab_bottom]}
+  - {cid: refill_on_table, side: R, kind: power, p: [0.04, 0.15, 0.82], n: [0, 1, 0], t: [0, 0, 1], r: 0.034,
+     free: [-60, -30, 0, 30, 60], note: "the refill set down at (0.04, 0.15) (text: in front, right of the dispenser); at (0.10, 0.16) the fingers
+     met the cabinet's left panel (class D), at (0.06-0.08, 0.15-0.16) C / C* (reach grid)"}
+  - {cid: dispenser_hold_L, side: L, kind: power, p: [-0.06, 0.20, 0.79], n: [0.707, 0.707, 0], t: [0, 0, 1], r: 0.028,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: refill_hold_L, side: L, kind: power, p: [0.04, 0.15, 0.82], n: [0.707, 0.707, 0], t: [0, 0, 1], r: 0.034,
+     free: [-60, -30, 0, 30, 60], note: "the left hand steadies the refill while the right unscrews its cap"}
+  - {cid: pump_collar_pinch, side: R, kind: pinch, p: [-0.06, 0.20, 0.875], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], note: "fingertips around the collar from above-front"}
+  - {cid: refill_cap_pinch, side: R, kind: pinch, p: [0.04, 0.15, 0.945], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], note: "first layout (0.14, 0.20) with the fingers straight down was class D (50 mm short)"}
+  - {cid: pour_over_dispenser, side: R, kind: power, p: [0.044, 0.20, 0.95], n: [0, 1, 0], t: [-0.866, 0, -0.5],
+     r: 0.034, free: [-60, -30, 0, 30, 60], note: "refill tilted 120 deg, its mouth over the dispenser's mouth"}

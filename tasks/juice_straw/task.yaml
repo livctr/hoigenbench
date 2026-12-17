@@ -1,0 +1,57 @@
+# Benchmark scenario ADL-032 (tasks/adl_library.csv row 32: "Insert a straw into a juice box"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring
+# (hoigenbench/sim/objects/a5_juice.py).
+# Mechanism kind M1 (2026-11-14): the foil seal over the straw
+# hole is four petals on breakaway hinges calibrated to the sourced straw puncture force (8.83 N, US 8,464,888 B2); the
+# telescoping straw is a slide with a friction fit and a click (a product mechanism).
+# Reading change: the straw starts in an open sleeve on the box (no film wrapper).
+# PER-TASK NUMERICS (2026-11-22; per-task sim_dt down to 0.00025 and solver
+# Newton are allowed when declared here with evidence; defaults and other tasks unchanged):
+#   episode.sim_dt 0.00025, physics.solver Newton : the 0.5 g straw carries the ~10 N puncture from a pinch only with a
+#     contact time constant of 1 ms (solref >= 2 x sim_dt; as split_pill's numerics). At dt 2 ms / CG the straw is
+#     thrown out of an 8 N stand-in pinch (pad penetration 3.8 mm); at 0.25 ms / Newton it stays (0.44 mm, tilt < 1 deg).
+#   straw_params {solref: 0.001, priority: 1} : the straw's light-body contact at 1 ms; priority 1 = the v3 skin's, so the
+#     straw's solmix-1000 impedance governs skin-straw contacts while the friction stays the skin's (per-component max).
+#   petal_t 0.0005 : the foil stand-in thinned 1 -> 0.5 mm (real ~0.1 mm; 1 mm was for contact resolution at 2 ms).
+#   tau_peak 0.0056 N m : calibrated under these numerics: the first petal gives at 5.1 N, the straw goes through at a
+#     peak of 10.0 N (sourced 8.83 N for a 4 mm straw, US 8,464,888 B2; this straw is 5 mm).
+#   Evidence: source/feasibility.md "Rig with per-task numerics".
+# STATUS pending_physics until review (the light-part rule, 2026-11-14, now met by the numerics): the rig
+# (source/feasibility.md section 2b) shows the 0.5 g straw (sourced estimate) cannot carry the
+# puncture force from a pinch into the foil at dt 2 ms; at 10x the mass (diagnostic only) the foil gives at the
+# design force. The scene builds and rests; source/feasibility.md section 2b.
+id: juice_straw
+adl_id: ADL-032
+title: Insert a straw into a juice box
+status: implemented           # draft | pending_physics | implemented
+version: 2                    # v2: per-task numerics + straw / foil params (header)
+posture: seated
+tags: [seated, bimanual, precision, pinch, insert, puncture, slide, adl-032, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, chair and table (the table is the dining table of the ADL row).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 45             # ~3x a person's time (estimate ~15 s: source/rubric.md M4)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.00025            # per-task numerics (header)
+physics: {noslip_iterations: 10, solver: Newton}
+
+# World frame: z up, origin on the floor under the midpoint of the table's near edge, +y away from the subject,
+# +x to the subject's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The juice box upright in front of the body, its wide face (with the straw sleeve) towards the person, the foil
+    # hole near its top's right end; 22 cm onto the table (drink_water's distance band, class A/B: source/feasibility.md).
+    # The builder also makes the straw `box_straw`, collapsed in the sleeve.
+    - {name: box, type: juice_box_foil, on_table: [0.02, 0.22], yaw_deg: 0,
+       params: {petal_t: 0.0005, tau_peak: 0.0056, straw_params: {solref: 0.001, priority: 1}}}

@@ -1,0 +1,129 @@
+{
+  "subject_id": "c018",
+  "who": {
+    "location": "India",
+    "iso3": "IND",
+    "region": "South Asia",
+    "super_region": "South Asia"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 52.541,
+    "height_cm": 155.001,
+    "weight_kg": 87.555,
+    "bmi": 36.443,
+    "young_height_cm": 156.506,
+    "hand_length_cm": 18.314,
+    "hand_breadth_cm": 8.06,
+    "palm_length_cm": 10.903
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.81505,
+      "muscle": 0.0,
+      "weight": 1.0,
+      "height": 0.2777,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-upperarm-fat-incr": 0.18542,
+      "r-upperarm-fat-incr": 0.18542,
+      "measure-upperarm-circ-incr": 0.18542,
+      "buttocks-volume-incr": 0.18542,
+      "l-hand-fingers-length-incr": 0.61301,
+      "r-hand-fingers-length-incr": 0.61301,
+      "l-hand-scale-incr": -0.34337,
+      "r-hand-scale-incr": -0.34337,
+      "measure-calf-circ-incr": 0.18542,
+      "l-upperleg-fat-incr": 0.18542,
+      "r-upperleg-fat-incr": 0.18542,
+      "l-lowerleg-fat-incr": 0.18542,
+      "r-lowerleg-fat-incr": 0.18542,
+      "measure-thigh-circ-incr": 0.18542,
+      "stomach-pregnant-incr": 0.18542,
+      "measure-underbust-circ-incr": 0.18542,
+      "measure-hips-circ-incr": 0.18542,
+      "measure-waist-circ-incr": 0.18542,
+      "measure-bust-circ-incr": 0.18542
+    }
+  },
+  "achieved": {
+    "stature_cm": 155.001,
+    "shape_mass_kg": 87.555,
+    "model_mass_kg": 87.555,
+    "density_kg_m3": 980.0,
+    "waist_cm": 112.813,
+    "humerus_cm": 23.483,
+    "femur_cm": 37.157,
+    "hand_length_cm": 18.314,
+    "hand_breadth_cm": 8.06
+  },
+  "appearance": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "scrub_navy"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 6,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "elvs_crude_t-shirt_male",
+        "colour": "maroon"
+      },
+      {
+        "item": "toigo_long_full_skirt",
+        "colour": null
+      },
+      {
+        "item": "dressupdoc_sandals1",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

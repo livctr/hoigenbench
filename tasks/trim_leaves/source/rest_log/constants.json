@@ -1,0 +1,845 @@
+{
+ "task": "trim_leaves",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "plant": {
+   "entity": "plant",
+   "kind": "plant_pot",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.054023,
+   "height": 0.089,
+   "outer_radius": 0.054023,
+   "inner_radius_top": 0.051,
+   "rim_z": 0.089,
+   "interior_profile": [
+    [
+     0.069,
+     0.048471
+    ],
+    [
+     0.089,
+     0.051
+    ]
+   ],
+   "V_basin": 0.000155455614,
+   "soil": {
+    "z": 0.069,
+    "radius_top": 0.048471,
+    "geom": "plant_soil"
+   },
+   "stem": {
+    "radius": 0.007,
+    "height": 0.38,
+    "base_z": 0.069,
+    "geom": "plant_stem"
+   },
+   "mass": 0.5,
+   "material": "pp",
+   "aabb": [
+    [
+     -0.054022826928734204,
+     -0.054022826928734204,
+     0.0
+    ],
+    [
+     0.054022826928734204,
+     0.054022826928734204,
+     0.456
+    ]
+   ],
+   "parts": [
+    "plant"
+   ],
+   "builder": "f8_leafy_plant",
+   "leaves": [
+    "leaf_0",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "leaf_4",
+    "leaf_5",
+    "leaf_6"
+   ],
+   "fracture": {
+    "model": "bonded strand lattice, blade-pressure criterion (hoigenbench/sim/objects/_f7_fracture.py, f8_strand.py)",
+    "n_cells": 7,
+    "pitch": 0.008571428571428572,
+    "neck": 0.005571428571428572,
+    "cell_bodies": [
+     "leaf_0_root",
+     "leaf_1_root",
+     "leaf_2_root",
+     "leaf_3_root",
+     "leaf_4_root",
+     "leaf_5_root",
+     "leaf_6_root",
+     "leaf_0_c0",
+     "leaf_0_c1",
+     "leaf_0_c2",
+     "leaf_0_c3",
+     "leaf_0_c4",
+     "leaf_0_c5",
+     "leaf_0",
+     "leaf_1_c0",
+     "leaf_1_c1",
+     "leaf_1_c2",
+     "leaf_1_c3",
+     "leaf_1_c4",
+     "leaf_1_c5",
+     "leaf_1",
+     "leaf_2_c0",
+     "leaf_2_c1",
+     "leaf_2_c2",
+     "leaf_2_c3",
+     "leaf_2_c4",
+     "leaf_2_c5",
+     "leaf_2",
+     "leaf_3_c0",
+     "leaf_3_c1",
+     "leaf_3_c2",
+     "leaf_3_c3",
+     "leaf_3_c4",
+     "leaf_3_c5",
+     "leaf_3",
+     "leaf_4_c0",
+     "leaf_4_c1",
+     "leaf_4_c2",
+     "leaf_4_c3",
+     "leaf_4_c4",
+     "leaf_4_c5",
+     "leaf_4",
+     "leaf_5_c0",
+     "leaf_5_c1",
+     "leaf_5_c2",
+     "leaf_5_c3",
+     "leaf_5_c4",
+     "leaf_5_c5",
+     "leaf_5",
+     "leaf_6_c0",
+     "leaf_6_c1",
+     "leaf_6_c2",
+     "leaf_6_c3",
+     "leaf_6_c4",
+     "leaf_6_c5",
+     "leaf_6"
+    ],
+    "interfaces": [
+     "leaf_0_c0",
+     "leaf_0_c1",
+     "leaf_0_c2",
+     "leaf_0_c3",
+     "leaf_0_c4",
+     "leaf_0_c5",
+     "leaf_0",
+     "leaf_1_c0",
+     "leaf_1_c1",
+     "leaf_1_c2",
+     "leaf_1_c3",
+     "leaf_1_c4",
+     "leaf_1_c5",
+     "leaf_1",
+     "leaf_2_c0",
+     "leaf_2_c1",
+     "leaf_2_c2",
+     "leaf_2_c3",
+     "leaf_2_c4",
+     "leaf_2_c5",
+     "leaf_2",
+     "leaf_3_c0",
+     "leaf_3_c1",
+     "leaf_3_c2",
+     "leaf_3_c3",
+     "leaf_3_c4",
+     "leaf_3_c5",
+     "leaf_3",
+     "leaf_4_c0",
+     "leaf_4_c1",
+     "leaf_4_c2",
+     "leaf_4_c3",
+     "leaf_4_c4",
+     "leaf_4_c5",
+     "leaf_4",
+     "leaf_5_c0",
+     "leaf_5_c1",
+     "leaf_5_c2",
+     "leaf_5_c3",
+     "leaf_5_c4",
+     "leaf_5_c5",
+     "leaf_5",
+     "leaf_6_c0",
+     "leaf_6_c1",
+     "leaf_6_c2",
+     "leaf_6_c3",
+     "leaf_6_c4",
+     "leaf_6_c5",
+     "leaf_6"
+    ],
+    "n_ligaments": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "lig_pitch": 0.00186,
+    "sigma_stalk_Pa": 7000000.0,
+    "kappa_N_m3": 40000000000.0,
+    "blades": [
+     {
+      "body": "scissors",
+      "geoms": [
+       "scissors_blade"
+      ],
+      "edge_width": 0.0002
+     },
+     {
+      "body": "scissors_part",
+      "geoms": [
+       "scissors_part_blade"
+      ],
+      "edge_width": 0.0002
+     }
+    ],
+    "log_keys": [
+     "plant_cut_intact",
+     "plant_cut_sep",
+     "plant_cut_p",
+     "plant_cut_F",
+     "plant_cut_if0",
+     "plant_cut_if1",
+     "plant_cut_if2",
+     "plant_cut_if3",
+     "plant_cut_if4",
+     "plant_cut_if5",
+     "plant_cut_if6",
+     "plant_cut_if7",
+     "plant_cut_if8",
+     "plant_cut_if9",
+     "plant_cut_if10",
+     "plant_cut_if11",
+     "plant_cut_if12",
+     "plant_cut_if13",
+     "plant_cut_if14",
+     "plant_cut_if15",
+     "plant_cut_if16",
+     "plant_cut_if17",
+     "plant_cut_if18",
+     "plant_cut_if19",
+     "plant_cut_if20",
+     "plant_cut_if21",
+     "plant_cut_if22",
+     "plant_cut_if23",
+     "plant_cut_if24",
+     "plant_cut_if25",
+     "plant_cut_if26",
+     "plant_cut_if27",
+     "plant_cut_if28",
+     "plant_cut_if29",
+     "plant_cut_if30",
+     "plant_cut_if31",
+     "plant_cut_if32",
+     "plant_cut_if33",
+     "plant_cut_if34",
+     "plant_cut_if35",
+     "plant_cut_if36",
+     "plant_cut_if37",
+     "plant_cut_if38",
+     "plant_cut_if39",
+     "plant_cut_if40",
+     "plant_cut_if41",
+     "plant_cut_if42",
+     "plant_cut_if43",
+     "plant_cut_if44",
+     "plant_cut_if45",
+     "plant_cut_if46",
+     "plant_cut_if47",
+     "plant_cut_if48"
+    ],
+    "labels": {
+     "sigma_stalk": "sourced: dry wheat straw double-shear strength 6.81-7.12 MPa (stand-in for a dead leaf stalk)",
+     "edge_width": "chosen",
+     "kappa": "chosen (numerical; not in the criterion)",
+     "pitch": "chosen"
+    }
+   }
+  },
+  "leaf_0": {
+   "entity": "leaf_0",
+   "kind": "leaf",
+   "dead": true,
+   "petiole_len": 0.06,
+   "petiole_r": 0.0015,
+   "node_local": [
+    -0.007,
+    8.572527594031473e-19,
+    0.2
+   ],
+   "dir_local": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0
+   ],
+   "mass": 0.00098170350741116,
+   "parts": [
+    "leaf_0_c0",
+    "leaf_0_c1",
+    "leaf_0_c2",
+    "leaf_0_c3",
+    "leaf_0_c4",
+    "leaf_0_c5",
+    "leaf_0"
+   ],
+   "plant": "plant",
+   "interface_s": [
+    0.0,
+    0.008571428571428572,
+    0.017142857142857144,
+    0.025714285714285717,
+    0.03428571428571429,
+    0.04285714285714286,
+    0.051428571428571435
+   ],
+   "blade_half": [
+    0.035,
+    0.0225,
+    0.0006
+   ]
+  },
+  "leaf_1": {
+   "entity": "leaf_1",
+   "kind": "leaf",
+   "dead": true,
+   "petiole_len": 0.06,
+   "petiole_r": 0.0015,
+   "node_local": [
+    -0.0067614807840234775,
+    0.0018117333157176472,
+    0.24000000000000002
+   ],
+   "dir_local": [
+    -0.9659258262890682,
+    0.258819045102521,
+    0.0
+   ],
+   "mass": 0.00098170350741116,
+   "parts": [
+    "leaf_1_c0",
+    "leaf_1_c1",
+    "leaf_1_c2",
+    "leaf_1_c3",
+    "leaf_1_c4",
+    "leaf_1_c5",
+    "leaf_1"
+   ],
+   "plant": "plant",
+   "interface_s": [
+    0.0,
+    0.008571428571428572,
+    0.017142857142857144,
+    0.025714285714285717,
+    0.03428571428571429,
+    0.04285714285714286,
+    0.051428571428571435
+   ],
+   "blade_half": [
+    0.035,
+    0.0225,
+    0.0006
+   ]
+  },
+  "leaf_2": {
+   "entity": "leaf_2",
+   "kind": "leaf",
+   "dead": true,
+   "petiole_len": 0.06,
+   "petiole_r": 0.0015,
+   "node_local": [
+    -0.006062177826491071,
+    0.0034999999999999996,
+    0.28
+   ],
+   "dir_local": [
+    -0.8660254037844387,
+    0.49999999999999994,
+    0.0
+   ],
+   "mass": 0.00098170350741116,
+   "parts": [
+    "leaf_2_c0",
+    "leaf_2_c1",
+    "leaf_2_c2",
+    "leaf_2_c3",
+    "leaf_2_c4",
+    "leaf_2_c5",
+    "leaf_2"
+   ],
+   "plant": "plant",
+   "interface_s": [
+    0.0,
+    0.008571428571428572,
+    0.017142857142857144,
+    0.025714285714285717,
+    0.03428571428571429,
+    0.04285714285714286,
+    0.051428571428571435
+   ],
+   "blade_half": [
+    0.035,
+    0.0225,
+    0.0006
+   ]
+  },
+  "leaf_3": {
+   "entity": "leaf_3",
+   "kind": "leaf",
+   "dead": false,
+   "petiole_len": 0.06,
+   "petiole_r": 0.0015,
+   "node_local": [
+    -0.0049497474683058325,
+    0.004949747468305833,
+    0.32
+   ],
+   "dir_local": [
+    -0.5792279653395691,
+    0.5792279653395692,
+    0.573576436351046
+   ],
+   "mass": 0.00188170350741116,
+   "parts": [
+    "leaf_3_c0",
+    "leaf_3_c1",
+    "leaf_3_c2",
+    "leaf_3_c3",
+    "leaf_3_c4",
+    "leaf_3_c5",
+    "leaf_3"
+   ],
+   "plant": "plant",
+   "interface_s": [
+    0.0,
+    0.008571428571428572,
+    0.017142857142857144,
+    0.025714285714285717,
+    0.03428571428571429,
+    0.04285714285714286,
+    0.051428571428571435
+   ],
+   "blade_half": [
+    0.035,
+    0.0225,
+    0.0006
+   ]
+  },
+  "leaf_4": {
+   "entity": "leaf_4",
+   "kind": "leaf",
+   "dead": false,
+   "petiole_len": 0.06,
+   "petiole_r": 0.0015,
+   "node_local": [
+    -0.0034999999999999983,
+    0.006062177826491071,
+    0.36
+   ],
+   "dir_local": [
+    -0.40957602214449573,
+    0.7094064799162225,
+    0.573576436351046
+   ],
+   "mass": 0.00188170350741116,
+   "parts": [
+    "leaf_4_c0",
+    "leaf_4_c1",
+    "leaf_4_c2",
+    "leaf_4_c3",
+    "leaf_4_c4",
+    "leaf_4_c5",
+    "leaf_4"
+   ],
+   "plant": "plant",
+   "interface_s": [
+    0.0,
+    0.008571428571428572,
+    0.017142857142857144,
+    0.025714285714285717,
+    0.03428571428571429,
+    0.04285714285714286,
+    0.051428571428571435
+   ],
+   "blade_half": [
+    0.035,
+    0.0225,
+    0.0006
+   ]
+  },
+  "leaf_5": {
+   "entity": "leaf_5",
+   "kind": "leaf",
+   "dead": false,
+   "petiole_len": 0.06,
+   "petiole_r": 0.0015,
+   "node_local": [
+    -0.001811733315717646,
+    0.006761480784023478,
+    0.4
+   ],
+   "dir_local": [
+    -0.21201214989665473,
+    0.7912401152362238,
+    0.573576436351046
+   ],
+   "mass": 0.00188170350741116,
+   "parts": [
+    "leaf_5_c0",
+    "leaf_5_c1",
+    "leaf_5_c2",
+    "leaf_5_c3",
+    "leaf_5_c4",
+    "leaf_5_c5",
+    "leaf_5"
+   ],
+   "plant": "plant",
+   "interface_s": [
+    0.0,
+    0.008571428571428572,
+    0.017142857142857144,
+    0.025714285714285717,
+    0.03428571428571429,
+    0.04285714285714286,
+    0.051428571428571435
+   ],
+   "blade_half": [
+    0.035,
+    0.0225,
+    0.0006
+   ]
+  },
+  "leaf_6": {
+   "entity": "leaf_6",
+   "kind": "leaf",
+   "dead": false,
+   "petiole_len": 0.06,
+   "petiole_r": 0.0015,
+   "node_local": [
+    4.2862637970157364e-19,
+    0.007,
+    0.44
+   ],
+   "dir_local": [
+    5.015859645267624e-17,
+    0.8191520442889918,
+    0.573576436351046
+   ],
+   "mass": 0.00188170350741116,
+   "parts": [
+    "leaf_6_c0",
+    "leaf_6_c1",
+    "leaf_6_c2",
+    "leaf_6_c3",
+    "leaf_6_c4",
+    "leaf_6_c5",
+    "leaf_6"
+   ],
+   "plant": "plant",
+   "interface_s": [
+    0.0,
+    0.008571428571428572,
+    0.017142857142857144,
+    0.025714285714285717,
+    0.03428571428571429,
+    0.04285714285714286,
+    0.051428571428571435
+   ],
+   "blade_half": [
+    0.035,
+    0.0225,
+    0.0006
+   ]
+  },
+  "tray": {
+   "entity": "tray",
+   "kind": "tray",
+   "origin": [
+    0.3,
+    0.1,
+    0.74
+   ],
+   "quat": [
+    0.38268343236508984,
+    0.0,
+    0.0,
+    0.9238795325112867
+   ],
+   "regions": {},
+   "parts_local": [
+    {
+     "name": "front",
+     "type": "box",
+     "size": [
+      0.004,
+      0.07,
+      0.025
+     ],
+     "pos": [
+      0.006,
+      0.0,
+      0.025
+     ]
+    },
+    {
+     "name": "rear",
+     "type": "box",
+     "size": [
+      0.004,
+      0.07,
+      0.025
+     ],
+     "pos": [
+      -0.0575,
+      0.0,
+      0.025
+     ]
+    },
+    {
+     "name": "side0",
+     "type": "box",
+     "size": [
+      0.0358,
+      0.002,
+      0.025
+     ],
+     "pos": [
+      -0.0258,
+      0.068,
+      0.025
+     ]
+    },
+    {
+     "name": "side1",
+     "type": "box",
+     "size": [
+      0.0358,
+      0.002,
+      0.025
+     ],
+     "pos": [
+      -0.0258,
+      -0.068,
+      0.025
+     ]
+    },
+    {
+     "name": "floor",
+     "type": "box",
+     "size": [
+      0.0358,
+      0.07,
+      0.001
+     ],
+     "pos": [
+      -0.0258,
+      0.0,
+      0.001
+     ]
+    }
+   ],
+   "parts": []
+  },
+  "scissors": {
+   "entity": "scissors",
+   "kind": "scissors",
+   "origin": [
+    0.3,
+    0.1,
+    0.7952
+   ],
+   "quat": [
+    0.0,
+    0.38268,
+    0.92388,
+    0.0
+   ],
+   "free": true,
+   "joint": "scissors_hinge",
+   "range": [
+    0.0,
+    1.0471975511965976
+   ],
+   "closed_q": 0.0,
+   "stiffness": 0.0,
+   "springref": 0.0,
+   "hinge_pos_local": [
+    0,
+    0,
+    0
+   ],
+   "hinge_axis_local": [
+    0,
+    0,
+    1
+   ],
+   "regions": {},
+   "parts": [
+    "scissors_part"
+   ],
+   "mass": 0.036,
+   "aabb": [
+    [
+     -0.058,
+     -0.0365,
+     0.0
+    ],
+    [
+     0.055,
+     0.0365,
+     0.005
+    ]
+   ],
+   "blade": {
+    "r_min": 0.006,
+    "r_max": 0.054,
+    "z_mid": 0.002,
+    "thickness": 0.004,
+    "edge_y": 0.00075
+   },
+   "builder": "f8_scissors"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.001,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

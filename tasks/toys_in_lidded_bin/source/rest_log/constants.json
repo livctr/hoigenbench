@@ -1,0 +1,419 @@
+{
+ "task": "toys_in_lidded_bin",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "toy_box": {
+   "entity": "toy_box",
+   "box_entity": "toy_box_box",
+   "kind": "lidded_box",
+   "parts": [
+    "toy_box",
+    "toy_box_box"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "joint": {
+    "name": "toy_box_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     1.6580627893946132
+    ],
+    "q_closed": 0.0,
+    "axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "pivot_world": [
+     0.15,
+     0.31,
+     0.94
+    ],
+    "frictionloss": 0.4379985967500001,
+    "damping": 0.02,
+    "direction": "+q lifts the lid's front edge"
+   },
+   "box": {
+    "pos": [
+     0.15,
+     0.06,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "outer": [
+     0.4,
+     0.25,
+     0.2
+    ],
+    "wall": 0.006
+   },
+   "interior": {
+    "centre_world": [
+     0.15,
+     0.185,
+     0.843
+    ],
+    "half": [
+     0.194,
+     0.119,
+     0.097
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "lid": {
+    "size": [
+     0.4,
+     0.25,
+     0.01
+    ],
+    "mass": 0.274758,
+    "tab": {
+     "centre_local": [
+      0.0,
+      -0.2575,
+      0.005
+     ],
+     "half": [
+      0.04,
+      0.0075,
+      0.005
+     ]
+    }
+   },
+   "rim_z_world": 0.94,
+   "params": {
+    "width": 0.4,
+    "depth": 0.25,
+    "height": 0.2,
+    "wall": 0.006,
+    "lid_thickness": 0.01,
+    "lid_wall_eff": 0.003,
+    "lid_mass": null,
+    "tab_width": 0.08,
+    "tab_depth": 0.015,
+    "max_open_deg": 95.0,
+    "hold_factor": 1.3,
+    "frictionloss": null,
+    "damping": 0.02
+   },
+   "refs": [
+    "S's seated draft ADL-073 (box size, chosen)",
+    "PP density 900-910 kg/m3 (datasheets, abstract-level)",
+    "ASTM F834 toy chest lid support (unverified)"
+   ]
+  },
+  "plush": {
+   "entity": "plush",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "toy_plush_rigid",
+   "mass": 0.1,
+   "material": "fabric",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "lying on its flattest side"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "body",
+     "primitive": "ellipsoid",
+     "size": [
+      0.08,
+      0.06,
+      0.05
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "material": "fabric",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.08,
+     -0.06,
+     0.0
+    ],
+    [
+     0.08,
+     0.06,
+     0.1
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.16,
+     0.12,
+     0.1
+    ],
+    "largest": 0.16,
+    "smallest": 0.1,
+    "height": 0.1
+   }
+  },
+  "block_a": {
+   "entity": "block_a",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "toy_block",
+   "mass": 0.0108,
+   "material": "wood_finished",
+   "support": {
+    "pose": "flat",
+    "on": "floor",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.013,
+      0.013,
+      0.013
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.013
+     ],
+     "material": "wood_finished",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.013,
+     -0.013,
+     0.0
+    ],
+    [
+     0.013,
+     0.013,
+     0.026
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.026,
+     0.026,
+     0.026
+    ],
+    "largest": 0.026,
+    "smallest": 0.026,
+    "height": 0.026
+   }
+  },
+  "block_b": {
+   "entity": "block_b",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "toy_block",
+   "mass": 0.0108,
+   "material": "wood_finished",
+   "support": {
+    "pose": "flat",
+    "on": "floor",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.013,
+      0.013,
+      0.013
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.013
+     ],
+     "material": "wood_finished",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.013,
+     -0.013,
+     0.0
+    ],
+    [
+     0.013,
+     0.013,
+     0.026
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.026,
+     0.026,
+     0.026
+    ],
+    "largest": 0.026,
+    "smallest": 0.026,
+    "height": 0.026
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

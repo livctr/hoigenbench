@@ -1,0 +1,45 @@
+# Example skill test (API.md section 10). Copy it, change the object names to objects of your scene, the plan to
+# the skills you want to test, then: python tools/skilltest.py run my_test.yaml --jobs 2
+name: example_wrap_lift
+description: left hand wraps the bottle, lifts it 5 cm, puts it back, lets go, returns to the lap
+water: false                      # no-water mode for speed (same bottle mass); confirm with water: true before relying on it
+episode: {duration_s: 25.0, settle_s: 0.5}
+scene:
+  placement:
+    bottle: {dxy: 0.01}           # each seed moves the bottle up to 1 cm in x and y (seeded, reproducible)
+seeds: {tuned: [0, 1, 2], held_out: [10, 11, 12]}   # tune on the first list; report the second separately
+params:                           # "$name" in the plan below uses these; low/high make them searchable
+  h: {default: 0.05, low: 0.03, high: 0.08}         # palm height above the bottle's base (m)
+  lift_dz: {default: 0.05, low: 0.03, high: 0.08}
+shapes:
+  wrap: {side: L, kind: wrap, radius: {$radius_at: [bottle, $h]}, obj: bottle, opts: {thumb: body}}
+goals:
+  bottle: {$obj_xy: bottle}       # where it should end up (metric objects.bottle.goal_err_mm)
+focus: [bottle]
+plan:
+  steps:
+    - name: reach
+      skill: Reach
+      lane: L
+      args: {side: L, goal: {$candidates: {shape: wrap, obj: bottle, h: $h}}, shape: wrap,
+             size: {$diameter_at: [bottle, $h]}, trunk: true, obj: bottle}
+    - {name: grasp, skill: WrapGrasp, lane: L, after: reach, overlap_s: 0.2, args: {side: L, obj: bottle, shape: wrap}}
+    - {name: hold, skill: Hold, lane: L_hand, after: grasp, until: {$step_done: place},
+       args: {side: L, obj: bottle, shape: wrap, mass_kg: {$mass: bottle}}}
+    - {name: lift, skill: Lift, lane: L, after: grasp, args: {side: L, obj: bottle, dz: $lift_dz, trunk: true}}
+    - {name: place, skill: Place, lane: L, after: lift, overlap_s: 0.25,
+       args: {side: L, obj: bottle, spot_xy: {$goal: bottle}, trunk: true}}
+    - {name: release, skill: Release, lane: L, after: place, when: {$step_over: hold}, args: {side: L, obj: bottle, shape: wrap}}
+    - {name: home, skill: Home, lane: L, after: release, overlap_s: 0.2, args: {side: L, trunk: true}}
+success:
+  - {no_error: true}
+  - {steps: all, status: done}
+  - {metric: objects.bottle.lift_max_mm, ge: 35.0}
+  - {metric: objects.bottle.end_tilt_deg, lt: 5.0}
+  - {metric: objects.bottle.goal_err_mm, le: 25.0}
+  - {metric: objects.bottle.end_hand_N, lt: 0.05}
+objective:                        # what `search` maximises (mean over the tuned seeds)
+  terms:
+    - {success: 100}
+    - {metric: grip.bottle.slip_held.pos_mm_max, w: -1.0, clip: [0, 30]}
+runner: {keyframes: first, keyframe_cams: [hand_left, cam_hands]}

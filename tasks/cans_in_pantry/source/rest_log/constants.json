@@ -1,0 +1,546 @@
+{
+ "task": "cans_in_pantry",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "pantry": {
+   "entity": "pantry",
+   "kind": "fixture",
+   "fixture": "cabinet_door",
+   "mass": 0.05,
+   "radius": 0.005,
+   "height": 0.141,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.005,
+    "length": 0.141,
+    "projection": 0.033,
+    "clearance": 0.023,
+    "centres": 0.128,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0705
+    ],
+    "out_local": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "hinge_radius": 0.265
+   },
+   "joint": {
+    "name": "pantry_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     1.9198621771937625
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.1,
+    "damping": 0.05,
+    "direction": "open toward the user",
+    "hinge_side": "left",
+    "axis_world": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pivot_world": [
+     -0.27,
+     0.14,
+     0.742
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.004999999999999977,
+     0.09300000000000001,
+     0.8515
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "pantry_mount",
+    "pos": [
+     -0.12,
+     0.14,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      -0.12,
+      0.29000000000000004,
+      0.9219999999999999
+     ],
+     "half": [
+      0.152,
+      0.15,
+      0.182
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "pantry_door",
+    "mass": 1.5889999999999997
+   },
+   "parts": [
+    "pantry_door",
+    "pantry_mount"
+   ],
+   "model": {
+    "catch": {
+     "F_rated": 2.0089285714285716,
+     "gap_rated": 0.002,
+     "level": "low",
+     "gap0": 0.002,
+     "lam": 0.0015,
+     "r": 0.27999999999999997
+    }
+   },
+   "params": {
+    "width": 0.3,
+    "height": 0.36,
+    "thickness": 0.019,
+    "depth": 0.3,
+    "panel": 0.015,
+    "hinge_side": "left",
+    "max_open_deg": 110.0,
+    "frictionloss": 0.1,
+    "damping": 0.05,
+    "catch": true,
+    "catch_N": 19.6,
+    "catch_gap_rated": 0.002,
+    "catch_level": "low",
+    "catch_low_handle_N": 2.5,
+    "catch_gap0": 0.002,
+    "catch_lambda": 0.0015,
+    "catch_inset": 0.02,
+    "self_close": false,
+    "self_close_peak_Nm": 1.0,
+    "self_close_peak_deg": 4.0,
+    "self_close_end_deg": 35.0,
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "pull_inset": 0.035,
+    "pull_height": 0.5,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "jain2010",
+    "hafele_catch",
+    "sugatsune_mc",
+    "hettich_sensys",
+    "blum_hinges",
+    "mdf_density"
+   ]
+  },
+  "tote": {
+   "entity": "tote",
+   "kind": "tote",
+   "inner_half": [
+    0.177,
+    0.107
+   ],
+   "floor_z_local": 0.003,
+   "wall_height": 0.12,
+   "mass": 0.3,
+   "up_axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "can_a": {
+   "entity": "can_a",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "food_can_labelled",
+   "mass": 0.349,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "body",
+     "primitive": "cylinder",
+     "size": [
+      0.033,
+      0.0505
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0505
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "label_front",
+     "primitive": "box",
+     "size": [
+      0.0004,
+      0.018,
+      0.03
+     ],
+     "pos": [
+      0.0328,
+      0.0,
+      0.0505
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.033,
+     -0.033,
+     0.0
+    ],
+    [
+     0.0332,
+     0.033,
+     0.101
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.06620000000000001,
+     0.066,
+     0.101
+    ],
+    "largest": 0.101,
+    "smallest": 0.066,
+    "height": 0.101
+   },
+   "radius": 0.033,
+   "height": 0.101,
+   "round_part": "body"
+  },
+  "can_b": {
+   "entity": "can_b",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "food_can_labelled",
+   "mass": 0.349,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "body",
+     "primitive": "cylinder",
+     "size": [
+      0.033,
+      0.0505
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0505
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "label_front",
+     "primitive": "box",
+     "size": [
+      0.0004,
+      0.018,
+      0.03
+     ],
+     "pos": [
+      0.0328,
+      0.0,
+      0.0505
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.033,
+     -0.033,
+     0.0
+    ],
+    [
+     0.0332,
+     0.033,
+     0.101
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.06620000000000001,
+     0.066,
+     0.101
+    ],
+    "largest": 0.101,
+    "smallest": 0.066,
+    "height": 0.101
+   },
+   "radius": 0.033,
+   "height": 0.101,
+   "round_part": "body"
+  },
+  "can_c": {
+   "entity": "can_c",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "food_can_labelled",
+   "mass": 0.349,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "body",
+     "primitive": "cylinder",
+     "size": [
+      0.033,
+      0.0505
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0505
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "label_front",
+     "primitive": "box",
+     "size": [
+      0.0004,
+      0.018,
+      0.03
+     ],
+     "pos": [
+      0.0328,
+      0.0,
+      0.0505
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.033,
+     -0.033,
+     0.0
+    ],
+    [
+     0.0332,
+     0.033,
+     0.101
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.06620000000000001,
+     0.066,
+     0.101
+    ],
+    "largest": 0.101,
+    "smallest": 0.066,
+    "height": 0.101
+   },
+   "radius": 0.033,
+   "height": 0.101,
+   "round_part": "body"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

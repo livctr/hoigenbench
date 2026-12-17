@@ -1,0 +1,360 @@
+{
+ "task": "fill_bathtub",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "bathtub": {
+  "entity": "tub",
+  "interior_world": {
+   "lo": [
+    -0.72,
+    0.04,
+    0.05
+   ],
+   "hi": [
+    0.72,
+    0.72,
+    0.43
+   ]
+  },
+  "floor_area_m2": 0.9792000000000001,
+  "rim_z": 0.43,
+  "bottom_z": 0.05,
+  "drain_world": [
+   -0.6,
+   0.38,
+   0.05
+  ],
+  "spout_world": [
+   -0.5599999999999999,
+   0.38,
+   0.55
+  ],
+  "water": {
+   "planned": false,
+   "model": "computed level (BathWaterHook; declared plumbing mechanism)",
+   "drain_lpm": 30.0,
+   "seat_tol_m": 0.001,
+   "extras": [
+    "tub_water_level_m",
+    "tub_water_temp_c",
+    "tub_flow_lpm",
+    "tub_water_volume_l"
+   ]
+  },
+  "drain_control": "overflow_lever"
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "tub_stopper": {
+   "entity": "tub_stopper",
+   "kind": "fixture",
+   "fixture": "drain_stopper",
+   "mass": 0.04,
+   "radius": 0.009,
+   "height": 0.026,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "knob",
+    "radius": 0.009,
+    "length": 0.026,
+    "projection": 0.026,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.01
+   },
+   "joint": {
+    "name": "tub_stopper_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.012
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 2.0,
+    "damping": 0.5,
+    "stiffness": 0.0,
+    "direction": "+ = up (open)",
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.74,
+     0.38,
+     0.020000000000000004
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "tub",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.0,
+      0.38,
+      0.215
+     ],
+     "half": [
+      0.76,
+      0.38,
+      0.215
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "tub_stopper",
+    "mass": 0.045
+   },
+   "parts": [
+    "tub_stopper",
+    "tub"
+   ],
+   "model": {},
+   "refs": [
+    "estimate"
+   ],
+   "seat_tol_m": 0.001,
+   "trip_lever": {
+    "joint": "tub_trip_hinge",
+    "pivot_mount": [
+     -0.709,
+     0.38,
+     0.37
+    ],
+    "lever_start_m": 0.012,
+    "axis_mount": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "len": 0.022,
+    "rest_dir_mount": [
+     0.9396926207859084,
+     0.0,
+     -0.3420201433256687
+    ],
+    "travel_rad": 0.6981317007977318,
+    "closed": "q = travel (lever up)",
+    "plunger_mount": [
+     -0.74,
+     0.38,
+     0.020000000000000004
+    ],
+    "linkage": "slide = lift (1 - q / travel) (joint equality)",
+    "overflow_world_note": "mount frame = world at the task's pose",
+    "refs": [
+     "kohler_k7160tf (overflow height)",
+     "estimate (lever, travel)"
+    ],
+    "pivot_world": [
+     -0.709,
+     0.38,
+     0.37
+    ],
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "rest_dir_world": [
+     0.9396926207859084,
+     0.0,
+     -0.3420201433256687
+    ]
+   }
+  },
+  "tub_faucet": {
+   "entity": "tub_faucet",
+   "kind": "fixture",
+   "fixture": "faucet_lever",
+   "mass": 0.05,
+   "radius": 0.008,
+   "height": 0.11,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "lever",
+    "radius": 0.008,
+    "length": 0.11,
+    "projection": 0.05,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.03
+   },
+   "joint": {
+    "name": "tub_faucet_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     4.71238898038469
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.3,
+    "damping": 0.01,
+    "stiffness": 0.0,
+    "direction": "+ = on: cold -> warm -> hot",
+    "axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "pivot_world": [
+     -0.72,
+     0.26,
+     0.8
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.6699999999999999,
+     0.26,
+     0.8
+    ],
+    "quat": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "tub",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.0,
+      0.38,
+      0.215
+     ],
+     "half": [
+      0.76,
+      0.38,
+      0.215
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "tub_faucet",
+    "mass": 0.1
+   },
+   "parts": [
+    "tub_faucet",
+    "tub"
+   ],
+   "model": {},
+   "refs": [
+    "sedal_en35",
+    "genebre_d35",
+    "estimate"
+   ],
+   "flow_model": {
+    "planned": false,
+    "on_deg": 30.0,
+    "flow_lpm_full": 18.0,
+    "temp_cold_c": 15.0,
+    "temp_hot_c": 49.0,
+    "law": "flow = full above on_deg (a pressure-balance valve opens fully, the angle sets the mix); temp = cold + (hot - cold) (q - on) / (range - on)"
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

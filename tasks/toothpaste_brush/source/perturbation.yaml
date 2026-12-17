@@ -1,0 +1,29 @@
+# toothpaste_brush: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (tube [0.12, 0.20] yaw 0; the cup with the brush at [-0.20, 0.24]). PERTURBED: mean and
+# minimum over the 8 scoring starts; tuners also report the 8 held-out starts. What moves (uniform; chosen): the tube dx,
+# dy +-3 cm and yaw +-30 deg (tv_remote's ranges for a small object). The cup and the brush leaning in it stay (a
+# moved leaning brush must be re-settled; the cup is a fixed bathroom item). Footprint circles: tube r 0.09 vs cup r
+# 0.037 at 0.32 m apart: no overlap possible.
+# Drawn with numpy default_rng(3) (scoring), default_rng(1003) (held out).
+# v4: the tube is a stand-up tube given by pos + quat; dx / dy move it, dyaw_deg is NOT applied
+# (taskkit.perturb sets yaw_deg, which the scene builder ignores when a quat is given).
+official: {tube: {pos: [0.14, 0.156, 0.8295], quat: [-0.5, -0.5, -0.5, 0.5]}}
+ranges: {tube_dxy_m: [-0.03, 0.03], tube_dyaw_deg: [-30, 30]}
+scoring:
+  - {id: s1, moves: {tube: {dx: -0.025, dy: -0.016, dyaw_deg: +18.1}}}
+  - {id: s2, moves: {tube: {dx: +0.005, dy: -0.024, dyaw_deg: -4.0}}}
+  - {id: s3, moves: {tube: {dx: -0.001, dy: -0.020, dyaw_deg: +14.1}}}
+  - {id: s4, moves: {tube: {dx: -0.023, dy: -0.007, dyaw_deg: +1.0}}}
+  - {id: s5, moves: {tube: {dx: -0.004, dy: +0.005, dyaw_deg: +14.3}}}
+  - {id: s6, moves: {tube: {dx: +0.027, dy: -0.013, dyaw_deg: +8.9}}}
+  - {id: s7, moves: {tube: {dx: +0.012, dy: -0.012, dyaw_deg: -29.9}}}
+  - {id: s8, moves: {tube: {dx: +0.028, dy: -0.012, dyaw_deg: -11.2}}}
+held_out:
+  - {id: h1, moves: {tube: {dx: -0.019, dy: -0.015, dyaw_deg: -0.3}}}
+  - {id: h2, moves: {tube: {dx: +0.010, dy: +0.015, dyaw_deg: +13.4}}}
+  - {id: h3, moves: {tube: {dx: -0.010, dy: +0.006, dyaw_deg: +28.2}}}
+  - {id: h4, moves: {tube: {dx: +0.012, dy: -0.017, dyaw_deg: -21.6}}}
+  - {id: h5, moves: {tube: {dx: +0.012, dy: +0.022, dyaw_deg: -6.6}}}
+  - {id: h6, moves: {tube: {dx: -0.023, dy: +0.002, dyaw_deg: +1.7}}}
+  - {id: h7, moves: {tube: {dx: +0.020, dy: -0.023, dyaw_deg: +28.2}}}
+  - {id: h8, moves: {tube: {dx: +0.013, dy: -0.025, dyaw_deg: +20.3}}}

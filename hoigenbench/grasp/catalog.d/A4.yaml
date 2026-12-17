@@ -1,0 +1,89 @@
+# Catalog extension (other deformables: bags, film, cords, soft food, plants, pets, leisure). Same
+# schema as ../catalog.yaml (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every
+# dimension and mass has a ref or is listed under `estimates`. Loaded by api.load_catalog() after
+# catalog.yaml (first definition wins). Created 2026-11-14 with the make_toast (ADL-008) entries only.
+version: 1
+refs:
+  cookscountry_white_bread: {cite: 'Cook''s Country (America''s Test Kitchen), "White Sandwich Bread" taste test, table:
+      Freihofer''s Country White 4.75 x 4.25 in, 1/2 in thick (121 x 108 x 12.7 mm)',
+    url: 'https://www.americastestkitchen.com/cookscountry/taste_tests/270-white-sandwich-bread', verified: web,
+    note: 'V'}
+  usda_white_bread: {cite: 'USDA FoodData Central, Foundation 325871 "Bread, white, commercially prepared": 1 slice = 27.3 g',
+    url: 'https://api.nal.usda.gov/fdc/v1/food/325871', verified: web, note: 'V'}
+  kwiklok_jsrc: {cite: 'Kwik Lok, Series JSRC dispenser product page: closure 7/8 in (22.2 mm) wide x 27/32 in (21.4 mm)
+      long, for breads and tortillas', url: 'https://www.kwiklok.com/product/series-jsrc-dispenser', verified: web,
+    note: 'V'}
+objects:
+  - name: bread_slice_rigid
+    label: slice of white sandwich bread (light rigid stand-in)
+    kind: free
+    geometry_class: flat_slab
+    triage_names: [bread slice]
+    tasks:
+      - {id: ADL-008, step: 'take one slice out of the bread bag, stand it in a toaster slot'}
+    frame: origin at the centre of the bottom face (lying flat), z up (the slice's thickness), +x along its 121 mm side
+    parts:
+      - {name: slab, primitive: box, size: [0.0605, 0.054, 0.00635], pos: [0.0, 0.0, 0.00635], material: food,
+         graspable: true, role: body}
+    mass: 0.0273
+    material: food
+    support: {pose: flat, 'on': table, yaw_deg: 0.0, note: 'in ADL-008 two slices lie stacked inside the bread bag'}
+    intents: [lift-hold-place, insert]
+    grasps:
+      - {feix: 16, name: Lateral, at: 'thumb on one face, the index side on the other, at the crust', source: [bullock2013]}
+    family: precision
+    alt_families: [flat]
+    dims_refs: [cookscountry_white_bread]
+    mass_refs: [usda_white_bread]
+    notes: 'RIGID STAND-IN for a soft bread slice (catalog bread_slice: rigid_standin 120 x 110 x 12 mm): the toaster
+      insertion is the point, not the crumb; a real slice squashes under a pinch (no grip-force limit is modelled by the
+      body, the rubric caps the grip / load ratio).'
+  - name: bread_clip_kwiklok
+    label: plastic bread-bag clip (Kwik Lok type), rigid
+    kind: free
+    geometry_class: flat_slab
+    triage_names: [twist tie]
+    tasks:
+      - {id: ADL-008, step: 'take the clip off the bread bag''s gathered neck, put it back on after closing the bag'}
+    frame: origin at the centre of the bottom face (lying flat), z up, +y from the slot's mouth to its closed end; the
+      slot (4.2 mm wide) runs from the -y edge to the centre, where the gathered neck sits
+    parts:
+      - {name: back, primitive: box, size: [0.0111, 0.0055, 0.0006], pos: [0.0, 0.0052, 0.0006], material: pp,
+         graspable: true, role: body}
+      - {name: arm_l, primitive: box, size: [0.0045, 0.0052, 0.0006], pos: [-0.0066, -0.0055, 0.0006], material: pp,
+         graspable: true, role: body}
+      - {name: arm_r, primitive: box, size: [0.0045, 0.0052, 0.0006], pos: [0.0066, -0.0055, 0.0006], material: pp,
+         graspable: true, role: body}
+    mass: 0.0008
+    material: pp
+    support: {pose: flat, 'on': table, yaw_deg: 0.0, note: 'in ADL-008 it starts on the bag''s gathered neck'}
+    intents: [lift-hold-place, insert]
+    grasps:
+      - {feix: 24, name: Tip Pinch, at: 'thumb and index on its two faces', source: [feix2016]}
+    family: precision
+    dims_refs: [kwiklok_jsrc]
+    estimates: ['thickness 1.2 mm (a polystyrene closure tab: estimate)', 'slot 4.2 mm wide to the centre, a U instead of
+        the real V-entry and round hole (estimate)', 'mass 0.8 g (polystyrene, ~0.5 cm3 incl. tolerance: estimate)']
+    notes: 'Replaces the twist tie of ADL-008 (a tie holds by plastic bending, which MuJoCo 4.0 1D flexes do not model:
+      "1D flexes do not support plasticity", sources.md 9): a real closure of the same class, rigid.'
+  - name: bread_loaf_rest_rigid
+    label: the rest of a sliced white sandwich loaf (8 slices' length), rigid stand-in
+    kind: free
+    geometry_class: box
+    triage_names: [bread loaf]
+    tasks:
+      - {id: ADL-008, step: 'v2 (2026-12-07): stands on the bread board; the cut slices lean against its cut face'}
+    frame: origin at the centre of the bottom face (standing as a loaf, crust up), z up, +x normal to its cut faces
+      (along the loaf), +y along its 121 mm width
+    parts:
+      - {name: loaf, primitive: box, size: [0.0508, 0.0605, 0.054], pos: [0.0, 0.0, 0.054], material: food,
+         graspable: false, role: body}
+    mass: 0.218
+    material: food
+    support: {pose: upright, 'on': table, yaw_deg: 0.0, note: 'make_toast v2: on the bread board'}
+    intents: [lift-hold-place]
+    family: power
+    dims_refs: [cookscountry_white_bread]
+    mass_refs: [usda_white_bread]
+    estimates: ['length 101.6 mm = 8 slices of 12.7 mm, mass 218 g = 8 x 27.3 g (derived from the refs)']
+    notes: 'Added for make_toast v2: a rigid support the slices lean on; never grasped.'

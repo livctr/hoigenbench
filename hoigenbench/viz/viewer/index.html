@@ -1,0 +1,1162 @@
+<title>Body Physics Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a lab instrument. Scope (3D replay) with its transport strip on the left, the test card (scenario,
+   verdicts, what accurate means) on the right, the trace recorder (four strip charts) underneath. */
+:root {
+  --bg: #e9edf0;          /* bench: cool grey with a blue bias */
+  --panel: #f7f9fa;       /* instrument faceplate */
+  --ink: #15202a;
+  --muted: #586774;
+  --rule: #c7d0d7;
+  --accent: #2350c4;      /* signal cobalt: contacts, force, cursor, focus */
+  --accent-soft: #2350c41f;
+  --scope: #dfe5ea;       /* 3D background */
+  --grid: #b7c2cb;
+  --skin: #c9a48d;
+  --pad: #c4577a;
+  --water: #3f86d8;
+  --ok: #2c7d4f;
+  --warn: #b26d12;
+  --fail: #c03a2b;
+  --ok-soft: #2c7d4f1a;
+  --warn-soft: #b26d121f;
+  --fail-soft: #c03a2b1c;
+  --f-display: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141a; --panel: #141c24; --ink: #e2e8ed; --muted: #92a0ac; --rule: #283440;
+    --accent: #7aa2ff; --accent-soft: #7aa2ff26; --scope: #10171e; --grid: #2b3743; --skin: #c9a48d; --pad: #e07a9b; --water: #5aa2f0;
+    --ok: #57b97f; --warn: #e0a243; --fail: #f0705e; --ok-soft: #57b97f1f; --warn-soft: #e0a2431f; --fail-soft: #f0705e24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141a; --panel: #141c24; --ink: #e2e8ed; --muted: #92a0ac; --rule: #283440;
+  --accent: #7aa2ff; --accent-soft: #7aa2ff26; --scope: #10171e; --grid: #2b3743; --skin: #c9a48d; --pad: #e07a9b; --water: #5aa2f0;
+  --ok: #57b97f; --warn: #e0a243; --fail: #f0705e; --ok-soft: #57b97f1f; --warn-soft: #e0a2431f; --fail-soft: #f0705e24;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.5; }
+.app {
+  max-width: 1480px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 32px;
+  display: grid; gap: 14px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: 1.9rem; letter-spacing: 0.01em; margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 small { font-weight: 500; color: var(--muted); font-size: 1rem; margin-left: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+.subject { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.field { display: grid; gap: 3px; }
+.label { font-family: var(--f-display); font-weight: 600; font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+select, button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 5px 9px; }
+select { padding-right: 6px; max-width: 100%; }
+button { cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.check input { accent-color: var(--accent); width: 15px; height: 15px; }
+.check input:disabled + span { color: var(--muted); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 14px; align-items: start; }
+@media (max-width: 920px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.scope { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; min-width: 0; }
+.viewport { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 68vh; background: var(--scope); }
+.viewport canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hud { position: absolute; left: 10px; top: 10px; font-family: var(--f-mono); font-size: 11.5px; line-height: 1.45;
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px;
+  pointer-events: none; max-width: calc(100% - 20px); }
+.hud b { font-weight: 500; }
+.hud .row { display: flex; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud .k { color: var(--muted); min-width: 64px; }
+.split-label { position: absolute; top: 10px; font-family: var(--f-display); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px; pointer-events: none; }
+.notice { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+.views { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; }
+.views button { font-size: 12px; padding: 3px 8px; background: color-mix(in srgb, var(--panel) 88%, transparent); }
+.transport { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--rule); }
+.play { width: 38px; height: 32px; display: grid; place-items: center; padding: 0; }
+.play svg { width: 14px; height: 14px; fill: var(--ink); }
+.time { font-family: var(--f-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 92px; }
+.scrub { position: relative; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--accent); margin: 0; }
+.ticks { position: relative; height: 8px; }
+.ticks i { position: absolute; top: 1px; width: 1px; height: 7px; background: var(--muted); opacity: 0.7; }
+.phase { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); min-height: 1.4em; }
+.phase b { color: var(--ink); font-weight: 500; }
+@media (max-width: 520px) {
+  .transport { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .time { grid-column: 1 / -1; grid-row: 2; }
+}
+aside.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 12px; min-width: 0; }
+.card h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; margin: 0; line-height: 1.15; text-wrap: balance; }
+.card .demo { color: var(--muted); margin: 2px 0 0; font-size: 13px; }
+.accurate { margin: 0; padding: 10px 12px; background: var(--accent-soft); border-radius: 4px; font-size: 13.5px; }
+.accurate .label { display: block; color: var(--accent); margin-bottom: 2px; }
+.verdicts { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.verdicts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 6px 8px; border-radius: 4px; border-left: 3px solid var(--rule); background: var(--bg); }
+.verdicts li.ok { border-left-color: var(--ok); }
+.verdicts li.warn { border-left-color: var(--warn); }
+.verdicts li.fail { border-left-color: var(--fail); }
+.verdicts .name { font-size: 12.5px; min-width: 0; }
+.verdicts .val { font-family: var(--f-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; }
+.verdicts .where { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.chip { font-family: var(--f-display); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
+.chip.ok { color: var(--ok); background: var(--ok-soft); }
+.chip.warn { color: var(--warn); background: var(--warn-soft); }
+.chip.fail { color: var(--fail); background: var(--fail-soft); }
+.chip.gap { color: var(--fail); background: transparent; border: 1px solid var(--fail); }
+.chip.pending { color: var(--muted); background: transparent; border: 1px dashed var(--muted); }
+.chip.info { color: var(--muted); background: transparent; border: 1px solid var(--rule); }
+.kind { font-family: var(--f-display); font-weight: 600; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.kind.calibrated { color: var(--warn); border-color: var(--warn); }
+.kind.validated { color: var(--accent); border-color: var(--accent); }
+.kind.derived { border-style: dashed; }
+.lvl { font-family: var(--f-mono); font-size: 10.5px; padding: 0 4px; border-radius: 3px; border: 1px solid var(--rule); color: var(--muted); margin-left: 4px; white-space: nowrap; }
+.lvl.exact, .lvl.close { color: var(--ok); border-color: var(--ok); }
+.lvl.secondary { color: var(--warn); border-color: var(--warn); }
+.lvl.unverified { color: var(--fail); border-color: var(--fail); }
+.c-refs { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 11.5px; }
+.c-flags { margin: 0; padding-left: 16px; font-size: 11.5px; color: var(--warn); }
+.c-tags { display: flex; gap: 6px; align-items: baseline; flex-shrink: 0; }
+.ev-legend { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; max-width: 95ch; }
+.ev-legend li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.ev-legend li.h { display: block; margin-top: 4px; }
+.ev-legend li > :first-child { justify-self: start; }
+.gaps-tbl td:first-child { font-family: var(--f-mono); white-space: nowrap; }
+.keys { display: grid; gap: 5px; font-size: 12.5px; margin: 0; padding: 0; list-style: none; }
+.keys li { display: flex; gap: 8px; align-items: center; }
+.sw { width: 18px; height: 12px; border-radius: 2px; flex: none; border: 1px solid var(--rule); }
+.sw.skin { background: color-mix(in srgb, var(--skin) 55%, transparent); }
+.sw.pad { background: var(--pad); }
+.sw.dot { width: 12px; border-radius: 50%; background: var(--accent); border: none; margin: 0 3px; }
+.sw.arrow { height: 3px; background: var(--accent); border: none; }
+.sw.red { background: var(--fail); }
+.sw.amber { background: transparent; border: 2px solid var(--warn); }
+.sw.water { width: 12px; border-radius: 50%; background: var(--water); border: none; margin: 0 3px; }
+.recorder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .recorder { grid-template-columns: minmax(0, 1fr); } }
+.strip { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px 8px; min-width: 0; display: grid; gap: 6px; }
+.strip header { gap: 4px 10px; align-items: center; }
+.strip h3 { font-family: var(--f-display); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+.strip .now { font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.strip canvas { width: 100%; height: 132px; display: block; cursor: crosshair; touch-action: none; }
+.strip select { font-size: 12px; padding: 2px 6px; }
+.lg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
+.lg span::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--c); margin-right: 5px; vertical-align: middle; }
+.lg span.dash::before { border-top-style: dashed; }
+.jump a { font-family: var(--f-display); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.evidence { display: grid; gap: 14px; scroll-margin-top: 12px; }
+.ev-head { display: grid; gap: 8px; }
+.ev-head h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; margin: 6px 0 0; }
+.ev-intro { margin: 0; color: var(--muted); max-width: 90ch; font-size: 13.5px; }
+.ev-index { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
+.ev-index a { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink); text-decoration: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 8px; }
+.ev-index a:hover { border-color: var(--accent); }
+.ev-list { display: grid; gap: 12px; }
+.ev-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 12px; min-width: 0; scroll-margin-top: 12px; border-left: 4px solid var(--rule); }
+.ev-card.ok { border-left-color: var(--ok); } .ev-card.warn { border-left-color: var(--warn); } .ev-card.fail { border-left-color: var(--fail); }
+.ev-card h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; margin: 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.ev-claim { margin: 0; max-width: 85ch; font-size: 14px; }
+.ev-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .ev-body { grid-template-columns: minmax(0, 1fr); } }
+.ev-body > * { min-width: 0; }
+.ev-metrics { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ev-metrics li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 6px 8px; background: var(--bg); border-radius: 4px; border-left: 3px solid var(--rule); font-size: 12.5px; }
+.ev-metrics li.ok { border-left-color: var(--ok); } .ev-metrics li.warn { border-left-color: var(--warn); } .ev-metrics li.fail { border-left-color: var(--fail); }
+.ev-metrics .v { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 12px; color: var(--ink); overflow-wrap: anywhere; }
+.ev-figs { display: grid; gap: 10px; }
+.ev-chart canvas { width: 100%; height: 190px; display: block; }
+.ev-cap { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+.ev-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ev-imgs figure { margin: 0; }
+.ev-imgs img { width: 100%; height: auto; max-height: 280px; object-fit: contain; display: block; border-radius: 4px; border: 1px solid var(--rule); background: var(--scope); }
+.ev-imgs figcaption { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 12px; }   /* scrolls inside .tbl on phones */
+.tbl td { max-width: 46ch; }
+.tbl caption { caption-side: top; text-align: left; font-size: 12px; color: var(--muted); padding: 6px 8px; }
+.tbl th, .tbl td { padding: 4px 8px; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.tbl th { font-family: var(--f-display); font-weight: 600; letter-spacing: 0.04em; font-size: 11.5px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tbl td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl td.below { color: var(--fail); }
+.ev-gaps { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 90ch; }
+.ev-q { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; scroll-margin-top: 12px; }
+.ev-q h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; margin: 0; }
+.ev-q .tally { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; color: var(--muted); }
+.ev-q .tally .chip { margin-left: 0; }
+.ev-group { font-family: var(--f-display); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+.claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.claim { background: var(--bg); border-radius: 4px; border-left: 3px solid var(--rule); padding: 7px 10px; display: grid; gap: 4px; min-width: 0; }
+.claim.ok { border-left-color: var(--ok); } .claim.warn { border-left-color: var(--warn); } .claim.fail, .claim.gap { border-left-color: var(--fail); }
+.claim.pending { border-left-style: dashed; }
+.c-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.c-claim { font-weight: 600; font-size: 13.5px; }
+.c-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 14px; }
+.c-grid .k { display: block; font-family: var(--f-display); font-weight: 600; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.c-grid .v { font-family: var(--f-mono); font-size: 12px; overflow-wrap: anywhere; }
+.c-meta, .c-note { margin: 0; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.c-note { color: var(--ink); }
+.ev-details { display: grid; gap: 12px; }
+.ev-details > details > summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; font-size: 13px; color: var(--accent); }
+.ev-src { font-size: 11.5px; color: var(--muted); margin: 0; }
+.ev-src code { font-size: 11px; }
+.ev-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-links a { font-size: 12px; color: var(--accent); }
+footer { font-size: 12px; color: var(--muted); max-width: 95ch; }
+footer p { margin: 0 0 6px; }
+code { font-family: var(--f-mono); font-size: 0.92em; }
+@media (max-width: 560px) {
+  .viewport { aspect-ratio: 4 / 5; max-height: 72vh; }
+  .hud { font-size: 10.5px; padding: 4px 6px; left: 6px; top: 6px; }
+  .hud .k { min-width: 52px; }
+  .views { right: 6px; bottom: 6px; }
+  .views button { font-size: 11px; padding: 2px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<div class="app">
+  <header>
+    <h1>Body Physics Replay <small>simulated human, MuJoCo</small></h1>
+    <nav class="jump" aria-label="Sections"><a href="#evidence" id="to-evidence">Evidence: what was checked and how it came out</a></nav>
+    <div class="subject" id="subject">loading the recorded scenarios...</div>
+  </header>
+
+  <div class="controls">
+    <label class="field"><span class="label">Scenario or run</span><select id="scenario"></select></label>
+    <label class="field"><span class="label">Body variant</span><select id="variant"></select></label>
+    <label class="check"><input type="checkbox" id="compare" disabled><span>Side by side</span></label>
+    <label class="check"><input type="checkbox" id="translucent" checked><span>Translucent colliders</span></label>
+    <label class="check"><input type="checkbox" id="resting"><span>Show resting overlaps</span></label>
+    <label class="field"><span class="label">Force arrows</span>
+      <select id="fscale"><option value="0.25">x 0.25</option><option value="0.5">x 0.5</option><option value="1" selected>x 1</option><option value="2">x 2</option><option value="4">x 4</option></select></label>
+  </div>
+
+  <div class="stage">
+    <section class="scope" aria-label="3D replay">
+      <div class="viewport" id="viewport">
+        <div class="notice" id="notice">Loading...</div>
+        <div class="hud" id="hud" hidden></div>
+        <div class="views" id="views">
+          <button type="button" data-view="focus" id="v-focus">Scenario view</button>
+          <button type="button" data-view="hand" id="v-hand">Right hand</button>
+          <button type="button" data-view="body" id="v-body">Whole body</button>
+        </div>
+      </div>
+      <div class="transport">
+        <button type="button" class="play" id="play" aria-label="Play"></button>
+        <div class="time" id="time">0.00 / 0.00 s</div>
+        <div class="scrub">
+          <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Time">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <label class="field"><span class="label" style="position:absolute;left:-9999px">Speed</span>
+          <select id="speed" aria-label="Playback speed"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></label>
+        <div class="phase" id="phase"></div>
+      </div>
+    </section>
+
+    <aside class="card" id="card">
+      <div>
+        <h2 id="s-title">Scenario</h2>
+        <p class="demo" id="s-demo"></p>
+      </div>
+      <p class="accurate"><span class="label">Accurate means</span><span id="s-accurate"></span></p>
+      <div>
+        <div class="label" style="margin-bottom:6px">Worst values in this replay</div>
+        <ul class="verdicts" id="verdicts"></ul>
+      </div>
+      <div id="table-wrap" hidden>
+        <div class="label" style="margin-bottom:6px">Run details</div>
+        <ul class="verdicts" id="table"></ul>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:6px">In the 3D view</div>
+        <ul class="keys">
+          <li><span class="sw skin"></span>Collision shapes of the body (what MuJoCo collides)</li>
+          <li><span class="sw pad"></span>Soft fingertip and palm pads (spring-mounted spheres)</li>
+          <li><span class="sw dot"></span>Contact points</li>
+          <li><span class="sw arrow"></span>Contact force, length proportional to newtons (capped at 25 cm)</li>
+          <li><span class="sw red"></span>Penetration over 1 mm caused by the motion</li>
+          <li><span class="sw amber"></span>Excluded pair overlapping as it did at the start</li>
+          <li id="k-water" hidden><span class="sw water"></span>Water particles (3D positions as simulated)</li>
+          <li id="k-proxy" hidden><span class="sw skin"></span><span><b>Display proxies:</b> the trunk's convex pieces are drawn as ellipsoids with each piece's volume, centre and second moments. Their vertices derive from the SMPL-X skin and may not be published; the physics used the pieces themselves, and contacts are drawn where they happened.</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="recorder" aria-label="Traces">
+    <div class="strip">
+      <header><h3>Self-penetration</h3><span class="now" id="n-pen"></span></header>
+      <canvas id="c-pen" aria-label="Self-penetration over time"></canvas>
+      <div class="lg" id="lg-pen"></div>
+    </div>
+    <div class="strip">
+      <header><h3>Joint-limit excess</h3><span class="now" id="n-lim"></span></header>
+      <canvas id="c-lim" aria-label="Joint-limit excess over time"></canvas>
+      <div class="lg" id="lg-lim"></div>
+    </div>
+    <div class="strip">
+      <header><h3>Joint angle and range</h3><select id="joint" aria-label="Joint"></select><span class="now" id="n-joint"></span></header>
+      <canvas id="c-joint" aria-label="Joint angle against its range"></canvas>
+      <div class="lg" id="lg-joint"></div>
+    </div>
+    <div class="strip">
+      <header><h3 id="h-extra">Scenario measure</h3><select id="extra" aria-label="Measure"></select><span class="now" id="n-extra"></span></header>
+      <canvas id="c-extra" aria-label="Scenario measure over time"></canvas>
+      <div class="lg" id="lg-extra"></div>
+    </div>
+  </section>
+
+  <section class="evidence" id="evidence" aria-labelledby="ev-h" hidden>
+    <div class="ev-head">
+      <h2 id="ev-h">Evidence</h2>
+      <p class="ev-intro" id="ev-intro-text">What each part of the body model was checked against, the measured numbers, where they come from, and how they came out.</p>
+      <p class="ev-intro">Built from the workstream outputs on <span id="ev-date"></span>; nothing on this page is re-simulated. SMPL-X runs show the colliders only: SMPL-X's licence does not allow redistributing its meshes, and the convex trunk pieces (derived from its skin) are drawn as display proxies (ellipsoids with the same volume, centre and second moments).</p>
+      <ul class="ev-index" id="ev-index"></ul>
+      <ul class="ev-legend" id="ev-legend" hidden></ul>
+    </div>
+    <div class="ev-list" id="ev-args"></div>
+    <h2 class="ev-group" id="ev-details-h" hidden>Supporting detail: one card per workstream</h2>
+    <div class="ev-list ev-details" id="ev-list"></div>
+  </section>
+
+  <footer>
+    <p>Each scenario was run headless with <code>hoigenbench.viz.replay</code>: MuJoCo at 2 ms steps, the benchmark's own physics step and PD actuators with their torque caps, open-loop targets blended with minimum-jerk interpolation, recorded at 30 frames per second. Self-penetration is the signed distance (<code>mj_geomDistance</code>) between every pair of body colliders that are not joined at a joint. <i>Checked</i> pairs are ones MuJoCo resolves as contacts; <i>excluded</i> pairs are switched off in the body model, so their growth shows parts passing through each other. Thresholds come from the body v3 plan: self-contact within 2 mm (hand on hand within 1 mm), joint limits exceeded by no more than 1 to 2 degrees.</p>
+    <p>Drag in the view to orbit, scroll to zoom, right-drag to pan. Click or drag on a trace to jump to that moment. Space plays and pauses when the page has focus.</p>
+  </footer>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const $ = (id) => document.getElementById(id);
+const LABELS = {
+  pen_checked: ["Self-penetration, checked pairs", "mm"],
+  pen_hand: ["Self-penetration, hand on hand", "mm"],
+  pen_body: ["Self-penetration, other body parts", "mm"],
+  pen_excl_growth: ["Excluded pairs, deeper than at start", "mm"],
+  limit_excess: ["Past a joint limit", "deg"],
+  slip_mm: ["Cylinder slip in the hand", "mm"],
+  seat_depth_mm: ["Seat penetration once settled", "mm"],
+  support_ratio: ["Support / body weight once settled", ""],
+  press_N: ["Press force on the block", "N"],
+  pad_mm: ["Fingertip pad travel", "mm"],
+  hand_self_N: ["Hand-on-hand contact force", "N"],
+  hand_chest_N: ["Palm-on-chest force", "N"],
+  arm_arm_N: ["Forearm-on-arm force", "N"],
+  grip_N: ["Grip force on the cylinder", "N"],
+  lift_mm: ["Cylinder height above start", "mm"],
+  pelvis_speed: ["Pelvis speed", "m/s"],
+};
+const EXTRA_FIRST = ["slip_mm", "cup_slip_mm", "spilled", "press_N", "support_ratio", "grip_N", "load_N", "hand_self_N",
+                     "hand_chest_N", "arm_arm_N"];
+const BODY_GROUP = "Body checks";
+function labelOf(b, k) { return (b && b.meta.labels && b.meta.labels[k]) || LABELS[k] || [k.replace(/^seg_/, "contact force: "), ""]; }
+const num = (y) => y !== null && y !== undefined && isFinite(y);
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const S = { index: null, variant: null, scenario: null, bundles: {}, t: 0, playing: !reduced, speed: 1,
+            compare: false, fscale: 1, translucent: true, resting: false, follow: true, lastFrame: -1 };
+const cache = new Map();
+
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function col(name) { return new THREE.Color(css(name) || "#888"); }
+
+// ---------------------------------------------------------------- renderer
+const vp = $("viewport");
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  vp.prepend(renderer.domElement);
+} catch (e) {
+  $("notice").textContent = "This browser could not start WebGL, so the 3D view is off. The traces below still work.";
+}
+const camera = new THREE.PerspectiveCamera(38, 1.6, 0.01, 40);
+camera.up.set(0, 0, 1);
+camera.position.set(1.2, 1.4, 1.2);
+const controls = renderer ? new OrbitControls(camera, renderer.domElement) : null;
+if (controls) { controls.enableDamping = !reduced; controls.dampingFactor = 0.12; controls.addEventListener("start", () => { S.follow = false; }); }
+
+function resize() {
+  if (!renderer) return;
+  const r = vp.getBoundingClientRect();
+  renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false);
+  camera.aspect = Math.max(0.2, r.width / Math.max(1, r.height)) / (S.compare && r.width >= 560 ? 2 : 1);
+  if (S.compare && r.width < 560) camera.aspect = r.width / Math.max(1, r.height / 2);
+  camera.updateProjectionMatrix();
+  drawCharts();
+}
+new ResizeObserver(resize).observe(vp);
+
+// ---------------------------------------------------------------- bundles
+// A block file is raw binary (local runs) or, on the published site, gzip + base64 text ("*.gz.b64.txt",
+// tools/build_viewer_site.py encode_binaries): artifacts serve no raw binary type.
+async function fetchBinary(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ": HTTP " + r.status);
+  if (!url.endsWith(".b64.txt")) return r.arrayBuffer();
+  const s = atob((await r.text()).trim());
+  const raw = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) raw[i] = s.charCodeAt(i);
+  if (!url.endsWith(".gz.b64.txt")) return raw.buffer;
+  if (typeof DecompressionStream === "undefined") throw new Error("this browser cannot unzip the recordings (no DecompressionStream)");
+  return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+async function loadBundle(variant, name) {
+  const key = variant + "/" + name;
+  if (cache.has(key)) return cache.get(key);
+  const p = (async () => {
+    const base = "data/" + variant + "/" + name + "/";
+    const meta = await (await fetch(base + "bundle.json")).json();
+    const buf = await fetchBinary(base + meta.frames.file);
+    const f32 = new Float32Array(buf);
+    const b = { meta, f32, variant, T: meta.n_frames, B: meta.bodies.length, fps: meta.fps,
+                blk: meta.frames.blocks, tr: meta.traces };
+    if (meta.particles) b.pt = new Int16Array(await fetchBinary(base + meta.particles.file));
+    buildScene(b);
+    return b;
+  })();
+  cache.set(key, p);
+  try { return await p; } catch (e) { cache.delete(key); throw e; }
+}
+
+function geometryFor(g, meta, meshCache) {
+  const s = g.s;
+  let geo;
+  switch (g.t) {
+    case "sphere": geo = new THREE.SphereGeometry(s[0], 14, 10); break;
+    case "capsule": geo = new THREE.CapsuleGeometry(s[0], 2 * s[1], 5, 12); geo.rotateX(Math.PI / 2); break;
+    case "cylinder": geo = new THREE.CylinderGeometry(s[0], s[0], 2 * s[1], 28); geo.rotateX(Math.PI / 2); break;
+    case "box": geo = new THREE.BoxGeometry(2 * s[0], 2 * s[1], 2 * s[2]); break;
+    case "ellipsoid": geo = new THREE.SphereGeometry(1, 16, 12); geo.scale(s[0], s[1], s[2]); break;
+    case "mesh": {
+      if (g.m == null || !meta.meshes || !meta.meshes[g.m]) return null;   // redacted (SMPL-X: primitives only)
+      if (!meshCache.has(g.m)) {
+        const m = meta.meshes[g.m];
+        let mg = new THREE.BufferGeometry();
+        mg.setAttribute("position", new THREE.Float32BufferAttribute(m.v, 3));
+        mg.setIndex(m.f);
+        mg = mg.toNonIndexed();
+        mg.computeVertexNormals();
+        meshCache.set(g.m, mg);
+      }
+      geo = meshCache.get(g.m);
+      break;
+    }
+    default: return null;
+  }
+  return geo;
+}
+
+function baseColor(g) {
+  if (g.g === "body" || g.g === "hand") return col("--skin");
+  if (g.g === "pad") return col("--pad");
+  return new THREE.Color(g.c[0], g.c[1], g.c[2]);
+}
+
+function buildScene(b) {
+  const scene = new THREE.Scene();
+  b.scene = scene;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.25));
+  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(1.2, -1.6, 3.0); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-1.5, 1.5, 1.5); scene.add(fill);
+  const grid = new THREE.GridHelper(6, 60, col("--grid"), col("--grid"));
+  grid.rotation.x = Math.PI / 2; grid.material.transparent = true; grid.material.opacity = 0.55;
+  scene.add(grid); b.grid = grid;
+  b.groups = [];
+  for (let i = 0; i < b.B; i++) { const gr = new THREE.Group(); gr.matrixAutoUpdate = true; scene.add(gr); b.groups.push(gr); }
+  const meshCache = new Map();
+  b.meshes = [];
+  b.meta.geoms.forEach((g, i) => {
+    if (g.t === "plane") { b.meshes.push(null); return; }
+    const geo = geometryFor(g, b.meta, meshCache);
+    if (!geo) { b.meshes.push(null); return; }
+    const human = g.g === "body" || g.g === "hand" || g.g === "pad";
+    const mat = new THREE.MeshStandardMaterial({ color: baseColor(g), roughness: 0.75, metalness: 0.0,
+      flatShading: g.t === "mesh", transparent: true, opacity: 1, depthWrite: true });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(g.p[0], g.p[1], g.p[2]);
+    mesh.quaternion.set(g.q[1], g.q[2], g.q[3], g.q[0]);
+    mesh.userData = { human, base: mat.color.clone(), grp: g.g };
+    (g.b >= 0 ? b.groups[g.b] : scene).add(mesh);
+    b.meshes.push(mesh);
+  });
+  // contacts: dots, force shafts, heads
+  const cidx = blockView(b, "contact_index");
+  let maxC = 1;
+  for (let f = 0; f < b.T; f++) maxC = Math.max(maxC, cidx[f + 1] - cidx[f]);
+  b.maxC = maxC;
+  const acc = col("--accent");
+  b.dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0035, 10, 8), new THREE.MeshBasicMaterial({ color: acc, depthTest: false, transparent: true }), maxC);
+  b.dots.renderOrder = 10; b.dots.frustumCulled = false; scene.add(b.dots);
+  const cone = new THREE.ConeGeometry(0.0055, 0.016, 10); cone.translate(0, -0.008, 0);
+  b.heads = new THREE.InstancedMesh(cone, new THREE.MeshBasicMaterial({ color: acc, depthTest: false, transparent: true }), maxC);
+  b.heads.renderOrder = 10; b.heads.frustumCulled = false; scene.add(b.heads);
+  const lg = new THREE.BufferGeometry();
+  lg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(maxC * 6), 3));
+  b.shafts = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: acc, depthTest: false, transparent: true }));
+  b.shafts.renderOrder = 10; b.shafts.frustumCulled = false; scene.add(b.shafts);
+  if (b.pt) {
+    const P = b.meta.particles;
+    b.ptMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(P.radius, 8, 6),
+      new THREE.MeshStandardMaterial({ color: col("--water"), roughness: 0.35, metalness: 0.0 }), P.shape[1]);
+    b.ptMesh.frustumCulled = false; scene.add(b.ptMesh);
+  }
+  applyLook(b);
+}
+
+function blockView(b, name) {
+  const k = b.blk[name];
+  const n = name === "poses" ? b.T * b.B * 7 : (k.length !== undefined ? k.length : k.count * k.stride);
+  return b.f32.subarray(k.offset, k.offset + n);
+}
+
+function applyLook(b) {
+  const acc = col("--accent");
+  b.meshes.forEach((m) => {
+    if (!m) return;
+    if (m.userData.grp === "body" || m.userData.grp === "hand") m.userData.base = col("--skin");
+    if (m.userData.grp === "pad") m.userData.base = col("--pad");
+    const tr = (m.userData.human || (m.userData.grp === "prop" && b.pt)) && S.translucent;   // see the water inside
+    m.material.opacity = tr ? 0.42 : (m.userData.grp === "furniture" ? 0.92 : 1);
+    m.material.depthWrite = !tr;
+    m.material.color.copy(m.userData.base);
+    m.material.needsUpdate = true;
+  });
+  [b.dots, b.heads, b.shafts].forEach((o) => o.material.color.copy(acc));
+  if (b.ptMesh) b.ptMesh.material.color = col("--water");
+  b.grid.material.color = col("--grid");
+  b.lastFrame = -1;
+}
+
+const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+const RED = new THREE.Color(), AMBER = new THREE.Color(), tmpSize = new THREE.Vector2();
+
+function frameOf(b, t) { return Math.max(0, Math.min(b.T - 1, Math.round(t * b.fps))); }
+
+function setFrame(b, f, pulse) {
+  const P = blockView(b, "poses");
+  for (let i = 0; i < b.B; i++) {
+    const o = (f * b.B + i) * 7;
+    b.groups[i].position.set(P[o], P[o + 1], P[o + 2]);
+    b.groups[i].quaternion.set(P[o + 4], P[o + 5], P[o + 6], P[o + 3]);
+  }
+  // contacts
+  const cidx = blockView(b, "contact_index"), C = blockView(b, "contacts");
+  const c0 = cidx[f], c1 = cidx[f + 1], n = c1 - c0;
+  const pos = b.shafts.geometry.attributes.position.array;
+  const scale = (b.meta.force_scale || 0.004) * S.fscale;
+  let k = 0;
+  for (let i = c0; i < c1; i++, k++) {
+    const o = i * 10;
+    tmpV.set(C[o], C[o + 1], C[o + 2]);
+    tmpM.compose(tmpV, tmpQ.identity(), one); b.dots.setMatrixAt(k, tmpM);
+    const L = Math.min(0.25, C[o + 6] * scale);      // capped: the seat carries ~300 N
+    const nx = C[o + 3], ny = C[o + 4], nz = C[o + 5];
+    pos[k * 6] = C[o]; pos[k * 6 + 1] = C[o + 1]; pos[k * 6 + 2] = C[o + 2];
+    pos[k * 6 + 3] = C[o] + nx * L; pos[k * 6 + 4] = C[o + 1] + ny * L; pos[k * 6 + 5] = C[o + 2] + nz * L;
+    tmpQ.setFromUnitVectors(up, tmpV.set(nx, ny, nz).normalize());
+    const hs = L > 0.004 ? 1 : 0.0001;
+    tmpM.compose(new THREE.Vector3(pos[k * 6 + 3], pos[k * 6 + 4], pos[k * 6 + 5]), tmpQ, new THREE.Vector3(hs, hs, hs));
+    b.heads.setMatrixAt(k, tmpM);
+  }
+  if (b.ptMesh) {
+    const PP = b.meta.particles, N = PP.shape[1], sc = PP.scale_m, fi = PP.frame_index;
+    let M = null;
+    if (fi >= 0) { b.groups[fi].updateMatrix(); M = b.groups[fi].matrix; }
+    for (let i = 0, o = f * N * 3; i < N; i++, o += 3) {
+      tmpV.set(b.pt[o] * sc, b.pt[o + 1] * sc, b.pt[o + 2] * sc);
+      if (M) tmpV.applyMatrix4(M);
+      tmpM.makeTranslation(tmpV.x, tmpV.y, tmpV.z); b.ptMesh.setMatrixAt(i, tmpM);
+    }
+    b.ptMesh.instanceMatrix.needsUpdate = true;
+  }
+  b.dots.count = n; b.heads.count = n;
+  b.dots.instanceMatrix.needsUpdate = true; b.heads.instanceMatrix.needsUpdate = true;
+  b.shafts.geometry.setDrawRange(0, n * 2); b.shafts.geometry.attributes.position.needsUpdate = true;
+  // penetration flags
+  RED.set(css("--fail")); AMBER.set(css("--warn"));
+  b.meshes.forEach((m) => { if (m && m.userData.human) { m.material.color.copy(m.userData.base); m.material.emissive.setRGB(0, 0, 0); } });
+  const pidx = blockView(b, "pen_index"), PN = blockView(b, "pen");
+  let red = 0;
+  for (let i = pidx[f]; i < pidx[f + 1]; i++) {
+    const o = i * 5, kind = PN[o + 4];
+    const flagged = kind < 1.5 ? PN[o + 3] > 1.0 : (S.resting && PN[o + 2] > 1.0);
+    if (!flagged) continue;
+    const c = kind < 1.5 ? RED : AMBER;
+    for (const gi of [PN[o], PN[o + 1]]) {
+      const m = b.meshes[gi | 0];
+      if (!m) continue;
+      m.material.color.copy(c);
+      if (kind < 1.5) { m.material.emissive.copy(c).multiplyScalar(0.35 + 0.35 * pulse); red++; }
+    }
+  }
+  return { contacts: n, red };
+}
+
+// ---------------------------------------------------------------- camera views
+function bodyPos(b, name, f) {
+  const i = b.meta.bodies.indexOf(name);
+  if (i < 0) return new THREE.Vector3(0, -0.3, 0.8);
+  const P = blockView(b, "poses"), o = (f * b.B + i) * 7;
+  return new THREE.Vector3(P[o], P[o + 1], P[o + 2]);
+}
+function setView(kind) {
+  const b = primary(); if (!b) return;
+  const f = frameOf(b, S.t);
+  let c = b.meta.camera || {};
+  if (kind === "hand") c = { focus: "RightHand", distance: 0.5, azimuth: -45, elevation: -18 };
+  if (kind === "body") c = { focus: "Chest", distance: 2.3, azimuth: -60, elevation: -12 };
+  const target = bodyPos(b, c.focus || "Chest", f);
+  const narrow = camera.aspect < 1.0 ? 1.0 / Math.max(camera.aspect, 0.5) : 1.0;     // split or portrait view
+  const az = (c.azimuth ?? -60) * Math.PI / 180, el = (c.elevation ?? -12) * Math.PI / 180,
+        d = (c.distance ?? 1.5) * 1.1 * Math.min(narrow, 1.8);
+  const fwd = new THREE.Vector3(Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el));
+  camera.position.copy(target).addScaledVector(fwd, -d);
+  if (controls) { controls.target.copy(target); controls.update(); } else camera.lookAt(target);
+  S.follow = true;
+}
+document.querySelectorAll("[data-view]").forEach((el) => el.addEventListener("click", () => setView(el.dataset.view)));
+
+// ---------------------------------------------------------------- UI
+function primary() { return S.bundles[S.variant] || null; }
+function partner(v, name) {          // the variant shown beside v: the builder's "compare" choice, else the first other
+  const vs = S.index.variants, pref = (vs[v] && vs[v].compare) || [];
+  return pref.concat(Object.keys(vs)).find((o) => o !== v && vs[o] && vs[o].scenarios[name]) || null;
+}
+function vlabel(v) { return (S.index.variants[v] && S.index.variants[v].label) || v; }
+function secondary() {
+  if (!S.compare) return null;
+  const other = partner(S.variant, S.scenario);
+  return other ? S.bundles[other] || null : null;
+}
+function fmt(v, unit) {
+  if (!num(v)) return "-";
+  const a = Math.abs(v), s = a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : v.toFixed(2);
+  return unit ? s + " " + unit : s;
+}
+
+function fillVerdicts(b) {
+  const ul = $("verdicts"); ul.innerHTML = "";
+  const sm = b.meta.summary, st = b.meta.status, th = b.meta.thresholds;
+  const keys = Object.keys(th).filter((k) => sm[k]);
+  for (const k of keys) {
+    const [name, unit] = labelOf(b, k);
+    const stat = th[k][2] || "max";
+    const v = sm[k][stat];
+    const li = document.createElement("li"); li.className = st[k] || "";
+    const where = sm[k].where ? `${sm[k].where} at ${fmt(sm[k].t)} s` : (stat === "final" ? "at the end" : `at ${fmt(sm[k].t)} s`);
+    li.innerHTML = `<span class="name">${name}</span><span class="val">${fmt(v, unit)}<span class="chip ${st[k]}">${(st[k] || "").toUpperCase()}</span></span>` +
+      `<span class="where">${where}; ok up to ${th[k][0]}${unit ? " " + unit : ""}, warn up to ${th[k][1]}</span>`;
+    ul.appendChild(li);
+  }
+  if ((b.meta.body || {}).selfcol === "v3" && (b.meta.subject || {}).set === "smplx" && sm.pen_body) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="name">Note on body penetration</span><span class="val"></span><span class="where">Body pairs include the arm against the trunk, which follows a soft tissue law (up to 30 mm of compression by design, bone beyond); the 2 mm target above is the rigid-pair target, so a hand or forearm pressed on the trunk reads as a FAIL here. The evidence page judges these raw overlaps against tissue references.</span>`;
+    ul.appendChild(li);
+  }
+  for (const k of Object.keys(b.tr.extra || {})) {
+    if (th[k] || !sm[k] || k.startsWith("seg_")) continue;
+    const [name, unit] = labelOf(b, k);
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="name">${name}</span><span class="val">${fmt(sm[k].max, unit)} max</span><span class="where">${fmt(sm[k].final, unit)} at the end</span>`;
+    ul.appendChild(li);
+  }
+}
+
+function fillScenarioCard(b) {
+  const m = b.meta;
+  $("s-title").textContent = m.title;
+  const dm = m.demonstrates || "";
+  $("s-demo").textContent = dm ? dm[0].toUpperCase() + dm.slice(1) + (dm.endsWith(".") ? "" : ".") : "";
+  $("s-accurate").textContent = m.accurate || "See the traces below.";
+  $("s-accurate").parentElement.hidden = !m.accurate;
+  fillVerdicts(b);
+  const rows = m.table || [];
+  $("table-wrap").hidden = !rows.length;
+  $("table").innerHTML = rows.map((r) => `<li class="${r.status || ""}"><span class="name">${r.label}</span><span class="val">${r.value}${r.unit ? " " + r.unit : ""}${r.status ? `<span class="chip ${r.status}">${r.status.toUpperCase()}</span>` : ""}</span>${r.note ? `<span class="where">${r.note}</span>` : ""}</li>`).join("");
+  $("k-water").hidden = !m.particles;
+  $("k-proxy").hidden = !m.display_proxies;
+  const opts = Object.entries(m.body || {}).filter(([, v]) => typeof v !== "object").map(([k, v]) => `${k} ${v === true ? "on" : v}`).join(" \u00b7 ");
+  const sj = m.subject || {};
+  $("subject").textContent = `subject ${sj.set}/${sj.version}/${sj.id} \u00b7 ${sj.mass_kg} kg \u00b7 ${sj.stature_m} m \u00b7 ${opts} \u00b7 MuJoCo ${m.mujoco}` +
+    (m.licence ? " \u00b7 colliders only, no skin mesh (SMPL-X licence)" : "") +
+    (m.display_proxies ? ` \u00b7 ${m.display_proxies} trunk pieces drawn as display proxies (ellipsoids)` : "");
+  // phase ticks
+  const ticks = $("ticks"); ticks.innerHTML = "";
+  for (const p of m.phases) { const i = document.createElement("i"); i.style.left = (100 * p.t / m.duration_s) + "%"; i.title = p.label; ticks.appendChild(i); }
+  // joint selector
+  const js = $("joint"); js.innerHTML = "";
+  if (b.tr.active_joint.some((x) => x >= 0)) js.add(new Option("joint under test", "follow"));
+  b.tr.joints.forEach((j, i) => js.add(new Option(j.name, String(i))));
+  js.value = js.options.length ? js.options[0].value : "";
+  // extra selector
+  const es = $("extra"); es.innerHTML = "";
+  const ex = Object.keys(b.tr.extra || {});
+  const rank = (k) => (m.thresholds[k] ? 0 : 100) + (EXTRA_FIRST.includes(k) ? EXTRA_FIRST.indexOf(k) : 50) + (k.startsWith("seg_") ? 200 : 0);
+  ex.sort((a, c) => rank(a) - rank(c));
+  ex.forEach((k) => es.add(new Option(labelOf(b, k)[0], k)));
+  es.add(new Option("Contact count", "ncon"));
+  es.value = es.options[0].value;
+}
+
+// ---------------------------------------------------------------- charts
+function niceTicks(lo, hi, n = 4) {
+  const span = hi - lo || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((x) => x * mag).find((x) => span / x <= n) || mag * 10;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function chart(cv, spec) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const L = 40, R = 8, T = 6, B = 18, pw = w - L - R, ph = h - T - B;
+  let lo = spec.lo ?? Infinity, hi = spec.hi ?? -Infinity;
+  for (const s of spec.series) if (!s.clip) for (const y of s.y) { if (num(y)) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
+  if (spec.band) { lo = Math.min(lo, spec.band[0]); hi = Math.max(hi, spec.band[1]); }
+  for (const th of spec.thresholds || []) hi = Math.max(hi, th.y * 1.15);
+  if (!isFinite(lo)) { lo = 0; hi = 1; }
+  if (hi - lo < 1e-6) hi = lo + 1;
+  const pad = (hi - lo) * 0.06; lo -= spec.lo === 0 ? 0 : pad; hi += pad;
+  const tMax = spec.tMax || 1;
+  const X = (t) => L + pw * t / tMax, Y = (v) => T + ph * (1 - (v - lo) / (hi - lo));
+  g.font = "10.5px " + css("--f-mono"); g.fillStyle = css("--muted"); g.strokeStyle = css("--rule"); g.lineWidth = 1;
+  if (spec.band) { g.fillStyle = css("--ok-soft"); g.fillRect(L, Y(spec.band[1]), pw, Y(spec.band[0]) - Y(spec.band[1])); g.fillStyle = css("--muted"); }
+  for (const v of niceTicks(lo, hi)) { const y = Math.round(Y(v)) + 0.5; g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.globalAlpha = 0.6; g.stroke(); g.globalAlpha = 1; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(Number.isInteger(v) ? String(v) : fmt(v), L - 5, y); }
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (const t of niceTicks(0, tMax, 6)) { const x = X(t); g.fillText(t + " s", Math.min(Math.max(x, L + 10), L + pw - 10), T + ph + 4); }
+  for (const th of spec.thresholds || []) {
+    g.save(); g.strokeStyle = css(th.c); g.setLineDash([3, 3]); g.globalAlpha = 0.8; const y = Y(th.y);
+    g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke(); g.restore();
+  }
+  if (spec.band) {
+    g.save(); g.strokeStyle = css("--ok"); g.globalAlpha = 0.9;
+    for (const v of spec.band) { const y = Y(v); g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke(); }
+    g.restore();
+  }
+  for (const s of spec.series) {
+    g.save(); g.strokeStyle = css(s.c); g.lineWidth = s.w || 1.6; if (s.dash) g.setLineDash([5, 3]);
+    g.beginPath(); let started = false;
+    for (let i = 0; i < s.y.length; i++) { let y = s.y[i]; if (!num(y)) { started = false; continue; } if (s.clip) y = Math.min(y, hi); const x = X(s.t[i]); if (!started) { g.moveTo(x, Y(y)); started = true; } else g.lineTo(x, Y(y)); }
+    g.stroke(); g.restore();
+  }
+  const cx = Math.round(X(Math.min(spec.cursor, tMax))) + 0.5;
+  g.save(); g.strokeStyle = css("--accent"); g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx, T); g.lineTo(cx, T + ph); g.stroke(); g.restore();
+  cv._map = { L, pw, tMax };
+}
+function legend(el, items) { el.innerHTML = items.map((i) => `<span class="${i.dash ? "dash" : ""}" style="--c:var(${i.c})">${i.label}</span>`).join(""); }
+
+function jointIndex(b) {
+  const v = $("joint").value;
+  if (v === "follow") { const f = frameOf(b, S.t); const a = b.tr.active_joint[f]; if (a >= 0) return a; const prev = b.tr.active_joint.slice(0, f + 1).reverse().find((x) => x >= 0); return prev ?? 0; }
+  return Math.max(0, parseInt(v || "0", 10));
+}
+
+function drawCharts() {
+  const b = primary(); if (!b) return;
+  const b2 = secondary();
+  const tr = b.tr, tMax = b.meta.duration_s, cur = S.t, f = frameOf(b, S.t);
+  const v2 = b2 ? vlabel(b2.variant) : null;
+  const sec = (key, src) => (b2 && src(b2.tr) ? [{ t: b2.tr.t, y: src(b2.tr), c: key, dash: true, w: 1.3 }] : []);
+  chart($("c-pen"), { tMax, cursor: cur, lo: 0, thresholds: [{ y: 1, c: "--warn" }, { y: 2, c: "--fail" }],
+    series: [{ t: tr.t, y: tr.pen_excl_growth, c: "--muted", w: 1.2, clip: true }, { t: tr.t, y: tr.pen_checked, c: "--accent" },
+             ...sec("--accent", (x) => x.pen_checked)] });
+  legend($("lg-pen"), [{ c: "--accent", label: "checked pairs, mm" }, { c: "--muted", label: "excluded pairs, growth since start (clipped at the top)" },
+    ...(b2 ? [{ c: "--accent", dash: true, label: v2 + " checked" }] : []), { c: "--warn", dash: true, label: "1 mm" }, { c: "--fail", dash: true, label: "2 mm" }]);
+  $("n-pen").textContent = `${fmt(tr.pen_checked[f])} mm` + (tr.pen_checked_pair[f] >= 0 ? ` \u00b7 ${tr.pairs[tr.pen_checked_pair[f]]}` : "");
+  chart($("c-lim"), { tMax, cursor: cur, lo: 0, thresholds: [{ y: 1, c: "--warn" }, { y: 2, c: "--fail" }],
+    series: [{ t: tr.t, y: tr.limit_excess, c: "--accent" }, ...sec("--accent", (x) => x.limit_excess)] });
+  legend($("lg-lim"), [{ c: "--accent", label: "deg past the nearest range end, worst joint" }, ...(b2 ? [{ c: "--accent", dash: true, label: v2 }] : []), { c: "--warn", dash: true, label: "1 deg" }, { c: "--fail", dash: true, label: "2 deg" }]);
+  $("n-lim").textContent = `${fmt(tr.limit_excess[f])} deg` + (tr.limit_joint[f] >= 0 ? ` \u00b7 ${tr.limit_joints[tr.limit_joint[f]]}` : "");
+  if (tr.joints.length) {
+    const ji = jointIndex(b), j = tr.joints[ji];
+    const j2 = b2 ? b2.tr.joints.find((x) => x.name === j.name) : null;
+    chart($("c-joint"), { tMax, cursor: cur, band: [j.lo, j.hi], series: [{ t: tr.t, y: j.deg, c: "--accent" }, ...(j2 ? [{ t: b2.tr.t, y: j2.deg, c: "--accent", dash: true, w: 1.3 }] : [])] });
+    legend($("lg-joint"), [{ c: "--accent", label: j.name + ", deg" }, ...(j2 ? [{ c: "--accent", dash: true, label: v2 }] : []), { c: "--ok", label: `range ${j.lo} to ${j.hi} deg` }]);
+    $("n-joint").textContent = `${fmt(j.deg[f])} deg`;
+  }
+  const ek = $("extra").value;
+  const ey = ek === "ncon" ? tr.ncon : (tr.extra || {})[ek];
+  if (ey) {
+    const th = b.meta.thresholds[ek];
+    const unit = ek === "ncon" ? "" : labelOf(b, ek)[1];
+    const y2 = b2 ? (ek === "ncon" ? b2.tr.ncon : (b2.tr.extra || {})[ek]) : null;
+    chart($("c-extra"), { tMax, cursor: cur, lo: Math.min(0, ...ey.filter(num)), thresholds: th ? [{ y: th[0], c: "--warn" }, { y: th[1], c: "--fail" }] : [],
+      series: [{ t: tr.t, y: ey, c: "--accent" }, ...(y2 ? [{ t: b2.tr.t, y: y2, c: "--accent", dash: true, w: 1.3 }] : [])] });
+    legend($("lg-extra"), [{ c: "--accent", label: ek === "ncon" ? "contacts in the frame (particles excluded)" : labelOf(b, ek)[0] + (unit ? ", " + unit : "") }, ...(y2 ? [{ c: "--accent", dash: true, label: v2 }] : []),
+      ...(th ? [{ c: "--warn", dash: true, label: "ok limit" }, { c: "--fail", dash: true, label: "warn limit" }] : [])]);
+    $("n-extra").textContent = fmt(ey[f], unit);
+  }
+}
+["c-pen", "c-lim", "c-joint", "c-extra"].forEach((id) => {
+  const cv = $(id);
+  const seek = (e) => { const m = cv._map; if (!m) return; const r = cv.getBoundingClientRect(); const t = (e.clientX - r.left - m.L) / m.pw * m.tMax; setTime(Math.max(0, Math.min(m.tMax, t))); };
+  cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); seek(e); cv._drag = true; });
+  cv.addEventListener("pointermove", (e) => { if (cv._drag) seek(e); });
+  cv.addEventListener("pointerup", () => { cv._drag = false; });
+});
+$("joint").addEventListener("change", drawCharts);
+$("extra").addEventListener("change", drawCharts);
+
+// ---------------------------------------------------------------- transport
+const ICON_PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg>';
+function setPlaying(p) { S.playing = p; $("play").innerHTML = p ? ICON_PAUSE : ICON_PLAY; $("play").setAttribute("aria-label", p ? "Pause" : "Play"); }
+$("play").addEventListener("click", () => setPlaying(!S.playing));
+$("speed").addEventListener("change", (e) => { S.speed = parseFloat(e.target.value); });
+$("scrub").addEventListener("input", (e) => { const b = primary(); if (b) setTime(b.meta.duration_s * e.target.value / 1000); });
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space" && !["SELECT", "INPUT", "BUTTON"].includes(document.activeElement?.tagName)) { e.preventDefault(); setPlaying(!S.playing); }
+});
+function setTime(t) { S.t = t; S.lastFrame = -1; updateReadouts(); drawCharts(); }
+
+function updateReadouts() {
+  const b = primary(); if (!b) return;
+  const dur = b.meta.duration_s;
+  $("time").textContent = `${S.t.toFixed(2)} / ${dur.toFixed(2)} s`;
+  $("scrub").value = String(Math.round(1000 * S.t / dur));
+  let ph = ""; for (const p of b.meta.phases) if (S.t >= p.t) ph = p.label;
+  $("phase").innerHTML = ph ? `Phase: <b>${ph}</b>` : "";
+}
+
+// ---------------------------------------------------------------- selection
+async function selectScenario(name) {
+  S.scenario = name;
+  fillVariantOptions(name);
+  if (location.hash !== "#evidence" && !location.hash.startsWith("#ev-")) {
+    try { history.replaceState(null, "", "#" + runHash(name, S.variant)); } catch (e) { /* hash routing is a convenience */ }
+  }
+  $("notice").hidden = false; $("notice").textContent = "Loading " + name + "...";
+  const vars = [S.variant];
+  if (S.compare) { const o = partner(S.variant, name); if (o) vars.push(o); }
+  try {
+    const bs = await Promise.all(vars.map((v) => loadBundle(v, name)));
+    if (S.scenario !== name) return;
+    S.bundles = {}; bs.forEach((b) => { S.bundles[b.variant] = b; });
+  } catch (e) {
+    $("notice").textContent = "Could not load the recording for " + name + " (" + e.message + "). Run hoigenbench.viz.replay to create it.";
+    return;
+  }
+  $("notice").hidden = !!renderer;
+  if (!renderer) $("notice").textContent = "This browser could not start WebGL, so the 3D view is off. The traces below still work.";
+  S.t = 0; S.lastFrame = -1;
+  fillScenarioCard(primary());
+  Object.values(S.bundles).forEach(applyLook);
+  setView("focus");
+  resize(); updateReadouts(); drawCharts();
+  document.querySelectorAll(".split-label").forEach((e) => e.remove());
+  if (secondary()) {
+    const w = vp.clientWidth >= 560;
+    [[S.variant, w ? "10px" : "10px", w ? "auto" : "auto"], [secondary().variant]].forEach(([v], i) => {
+      const el = document.createElement("div"); el.className = "split-label"; el.textContent = vlabel(v);
+      if (w) { el.style.left = i ? "calc(50% + 10px)" : "auto"; el.style.right = i ? "auto" : "calc(50% + 10px)"; }
+      else { el.style.right = "10px"; el.style.top = i ? "calc(50% + 10px)" : "10px"; }
+      vp.appendChild(el);
+    });
+  }
+}
+$("scenario").addEventListener("change", (e) => selectScenario(e.target.value));
+$("variant").addEventListener("change", (e) => { S.variant = e.target.value; selectScenario(S.scenario); });
+$("compare").addEventListener("change", (e) => { S.compare = e.target.checked; selectScenario(S.scenario); });
+$("translucent").addEventListener("change", (e) => { S.translucent = e.target.checked; Object.values(S.bundles).forEach(applyLook); S.lastFrame = -1; });
+$("resting").addEventListener("change", (e) => { S.resting = e.target.checked; S.lastFrame = -1; });
+$("fscale").addEventListener("change", (e) => { S.fscale = parseFloat(e.target.value); S.lastFrame = -1; });
+
+function catalog() {
+  const cat = new Map();                       // run name -> {title, group, variants}
+  for (const [v, info] of Object.entries(S.index.variants)) {
+    for (const [n, e] of Object.entries(info.scenarios)) {
+      // the run's title without the body / noslip (those belong to the variant picker): "Cup of water (seed 0)"
+      const title = (e.title || n).replace(/body [^,)]*,\s*/, "").replace(/noslip \d+,\s*/, "");
+      if (!cat.has(n)) cat.set(n, { name: n, title, group: e.group || BODY_GROUP, variants: [] });
+      cat.get(n).variants.push(v);
+    }
+  }
+  return cat;
+}
+function fillScenarioOptions() {
+  const sel = $("scenario"), keep = sel.value, order = S.index.order || [];
+  sel.innerHTML = "";
+  const items = [...catalog().values()];
+  const gr = (g) => (g === BODY_GROUP ? "0" : "1" + g);
+  const ix = (n) => (order.includes(n) ? order.indexOf(n) : 999);
+  items.sort((a, c) => gr(a.group).localeCompare(gr(c.group)) || ix(a.name) - ix(c.name) || a.name.localeCompare(c.name));
+  let og = null;
+  for (const it of items) {
+    if (!og || og.label !== it.group) { og = document.createElement("optgroup"); og.label = it.group; sel.appendChild(og); }
+    og.appendChild(new Option(it.title, it.name));
+  }
+  sel.value = items.some((i) => i.name === keep) ? keep : (items[0] ? items[0].name : "");
+}
+function fillVariantOptions(name) {
+  const it = catalog().get(name), avail = it ? it.variants : [];
+  const vsel = $("variant");
+  for (const o of vsel.options) {
+    const ok = avail.includes(o.value);
+    o.disabled = !ok;
+    o.textContent = (S.index.variants[o.value].label || o.value) + (ok ? "" : " (not recorded)");
+    const body = S.index.variants[o.value].body || {};
+    o.title = Object.entries(body).filter(([, v]) => typeof v !== "object").map(([k, v]) => `${k} ${v === true ? "on" : v}`).join(", ");
+  }
+  if (!avail.includes(S.variant)) {
+    const pref = (S.index.prefer || []).find((v) => avail.includes(v));
+    S.variant = pref || (avail.includes("v2") ? "v2" : avail[0]);
+  }
+  vsel.value = S.variant;
+  $("compare").disabled = avail.length < 2;
+  if (avail.length < 2) { $("compare").checked = false; S.compare = false; }
+  $("compare").parentElement.title = avail.length < 2 ? "Needs this run recorded for a second body variant (for example v3)" : "";
+}
+
+// theme changes: recolour
+function retheme() { Object.values(S.bundles).forEach(applyLook); for (const p of cache.values()) p.then(applyLook).catch(() => {}); drawCharts(); drawEvidenceCharts(); }
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+// ---------------------------------------------------------------- loop
+let last = performance.now(), hudAt = 0;
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const b = primary();
+  if (b) {
+    const dur = b.meta.duration_s;
+    if (S.playing) { S.t += dt * S.speed; if (S.t > dur) S.t = 0; }
+    const f = frameOf(b, S.t);
+    const pulse = reduced || !S.playing ? 1 : 0.5 + 0.5 * Math.sin(now / 110);
+    const info = setFrame(b, f, pulse);
+    const b2 = secondary();
+    if (b2) setFrame(b2, frameOf(b2, S.t), pulse);
+    if (S.follow && controls && b.meta.camera) {
+      const tgt = bodyPos(b, b.meta.camera.focus || "Chest", f);
+      const d = tgt.clone().sub(controls.target);
+      if (d.lengthSq() > 1e-8) { controls.target.add(d); camera.position.add(d); }
+    }
+    if (f !== S.lastFrame) {
+      S.lastFrame = f; updateReadouts();
+      if (S.playing && now - hudAt > 90) { drawCharts(); hudAt = now; }
+      const tr = b.tr;
+      const hud = $("hud"); hud.hidden = !renderer;
+      hud.innerHTML = `<div class="row"><span class="k">time</span><b>${S.t.toFixed(2)} s</b></div>` +
+        `<div class="row"><span class="k">self-pen</span><b>${fmt(tr.pen_checked[f], "mm")}</b></div>` +
+        `<div class="row"><span class="k">limit</span><b>${fmt(tr.limit_excess[f], "deg")}</b></div>` +
+        `<div class="row"><span class="k">contacts</span><b>${info.contacts}</b>${info.red ? ` <span style="color:var(--fail)">${info.red} parts over 1 mm</span>` : ""}</div>`;
+    }
+    if (renderer) {
+      if (controls) controls.update();
+      const r = vp.getBoundingClientRect(), W = r.width, H = r.height;
+      const sz = renderer.getSize(tmpSize);
+      if (Math.abs(sz.x - W) > 0.5 || Math.abs(sz.y - H) > 0.5) resize();   // layout settled after the last resize
+      renderer.setClearColor(col("--scope"));
+      if (b2) {
+        const wide = W >= 560;
+        renderer.setScissorTest(true);
+        const rects = wide ? [[0, 0, W / 2, H], [W / 2, 0, W / 2, H]] : [[0, H / 2, W, H / 2], [0, 0, W, H / 2]];
+        [b, b2].forEach((bb, i) => { const [x, y, w, h] = rects[i]; renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); renderer.render(bb.scene, camera); });
+        renderer.setScissorTest(false);
+      } else {
+        renderer.setViewport(0, 0, W, H);
+        renderer.render(b.scene, camera);
+      }
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+// ---------------------------------------------------------------- boot
+async function boot() {
+  setPlaying(S.playing);
+  try {
+    S.index = await (await fetch("data/index.json")).json();
+  } catch (e) {
+    $("notice").textContent = "No recordings found next to this page (data/index.json). Create them with: python -m hoigenbench.viz.replay --out data/v2";
+    return;
+  }
+  const vs = Object.keys(S.index.variants);
+  const vsel = $("variant");
+  vs.forEach((v) => vsel.add(new Option(vlabel(v), v)));
+  S.variant = (S.index.prefer || []).find((v) => vs.includes(v)) || (vs.includes("v2") ? "v2" : vs[0]);
+  const st = S.index.start;                    // the builder's opening run (used when the URL has no #hash)
+  if (st && S.index.variants[st.variant]) S.variant = st.variant;
+  vsel.value = S.variant;
+  fillScenarioOptions();
+  const h = parseHash();
+  if (h) { $("scenario").value = h.name; if (h.variant) S.variant = h.variant; }
+  else if (st && catalog().has(st.name)) $("scenario").value = st.name;
+  loadEvidence();
+  await selectScenario($("scenario").value);
+  requestAnimationFrame(loop);
+}
+function runHash(name, variant) { return (name + "--" + variant).replace(/_/g, "-"); }
+function parseHash() {
+  const raw = location.hash.slice(1);
+  if (!raw || !S.index) return null;
+  const [np, vp] = raw.split("--");
+  const name = np.replace(/-/g, "_");
+  if (!catalog().has(name)) return null;
+  const variant = vp ? Object.keys(S.index.variants).find((v) => v.replace(/_/g, "-") === vp) : null;
+  return { name, variant };
+}
+window.addEventListener("hashchange", () => {
+  const h = parseHash();
+  if (!h) return;
+  if (h.name !== S.scenario || (h.variant && h.variant !== S.variant)) {
+    if (h.variant) S.variant = h.variant;
+    $("scenario").value = h.name; selectScenario(h.name);
+    document.querySelector(".controls").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }
+});
+
+// ---------------------------------------------------------------- evidence (evidence.json, built by tools/build_viewer_site.py)
+const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const evCharts = [];
+async function loadEvidence() {
+  let ev;
+  try { ev = await (await fetch("evidence.json")).json(); } catch (e) { $("to-evidence").parentElement.hidden = true; return; }
+  $("ev-date").textContent = (ev.generated || "").replace("T", " ");
+  const list = $("ev-list"), index = $("ev-index"), args = $("ev-args");
+  if (ev.intro) $("ev-intro-text").textContent = ev.intro;
+  const chip = (v) => v ? `<span class="chip ${esc(v)}">${esc(v === "pending" ? "NOT MEASURED YET" : v === "gap" ? "NOT VALIDATED" : v === "info" ? "REPORTED ONLY" : v.toUpperCase())}</span>` : "";
+  const kindTag = (k) => k ? `<span class="kind ${esc(k)}" title="${esc((ev.kinds || {})[k] || "")}">${esc(k)}</span>` : "";
+  const lvl = (l) => l && l !== "n/a" ? `<span class="lvl ${esc(l)}" title="${esc((ev.levels || {})[l] || "")}">${esc(l)}</span>` : "";
+  if (ev.kinds) {
+    const lg = $("ev-legend");
+    lg.innerHTML = `<li class="h"><b>Kinds of claim:</b></li>` + Object.entries(ev.kinds).map(([k, d]) => `<li>${kindTag(k)}<span>${esc(d)}</span></li>`).join("") +
+      (ev.levels ? `<li class="h"><b>Reference verification</b> (results/body_v3/references.json):</li>` + Object.entries(ev.levels).map(([k, d]) => `<li>${lvl(k)}<span>${esc(d)}</span></li>`).join("") : "") +
+      `<li>${chip("info")}<span>a number with no applicable reference, reported only</span></li>`;
+    lg.hidden = false;
+  }
+  for (const q of ev.questions || []) {
+    const id = "ev-" + q.id;
+    const t = q.tally || {};
+    index.insertAdjacentHTML("beforeend", `<li><a href="#${id}">${esc(q.title)}</a></li>`);
+    let html = `<h3>${esc(q.title)}</h3><p class="ev-claim">${esc(q.framing || "")}</p>`;
+    html += `<div class="tally">${["ok", "warn", "fail", "gap", "info", "pending"].filter((k) => t[k]).map((k) => `${chip(k)}<span>${t[k]}</span>`).join(" ")}</div>`;
+    if (q.kinds) html += `<div class="tally">${Object.entries(q.kinds).filter(([, n]) => n).map(([k, n]) => `${kindTag(k)}<span>${n}</span>`).join(" ")}</div>`;
+    let group = null, items = [];
+    const flush = () => { if (items.length) html += `<ul class="claims">${items.join("")}</ul>`; items = []; };
+    for (const r of q.rows || []) {
+      if (r.group !== group) { flush(); group = r.group; html += `<h4 class="ev-group">${esc(group)}</h4>`; }
+      const cells = [`<div><span class="k">Ours (SMPL-X neutral)</span><span class="v">${esc(r.ours)}</span></div>`,
+        `<div><span class="k">People / reference</span><span class="v">${esc(r.reference)}</span></div>`];
+      if (r.c000) cells.push(`<div><span class="k">SOMA-X c000</span><span class="v">${esc(r.c000)}</span></div>`);
+      const refs = (r.refs || []).filter((x) => x.level !== "n/a");
+      items.push(`<li class="claim ${esc(r.verdict)}"><div class="c-head"><span class="c-claim">${esc(r.claim)}</span><span class="c-tags">${kindTag(r.kind)}${chip(r.verdict)}</span></div>` +
+        `<div class="c-grid">${cells.join("")}</div>` +
+        (refs.length ? `<ul class="c-refs">${refs.map((x) => `<li>${esc(x.cite)}${lvl(x.level)}${x.population ? ` <span class="c-meta" style="display:inline">(${esc(x.population)})</span>` : ""}${x.note ? ` <span class="c-meta" style="display:inline">: ${esc(x.note)}</span>` : ""}</li>`).join("")}</ul>` : "") +
+        ((r.flags || []).length ? `<ul class="c-flags">${r.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "") +
+        (r.note ? `<p class="c-note">${esc(r.note)}</p>` : "") +
+        `<p class="c-meta">${esc(r.measure)}${r.source ? ` &middot; source: ${esc(r.source)}` : ""}</p>` +
+        ((r.replay || []).length ? `<div class="ev-links">${r.replay.map((l) => `<a href="#${esc(l.hash)}">Replay: ${esc(l.label)}</a>`).join("")}</div>` : "") + `</li>`);
+    }
+    flush();
+    if ((q.charts || []).length) html += `<h4 class="ev-group">Curves against the measurements</h4><div class="ev-imgs">${q.charts.map((c, i) => `<figure class="ev-chart" style="margin:0"><canvas id="${id}-c${i}" aria-label="${esc(c.caption)}"></canvas><div class="lg" id="${id}-l${i}"></div><figcaption class="ev-cap">${esc(c.caption)}</figcaption></figure>`).join("")}</div>`;
+    const sec = document.createElement("article");
+    sec.className = "ev-q"; sec.id = id; sec.innerHTML = html;
+    args.appendChild(sec);
+    (q.charts || []).forEach((c, i) => evCharts.push({ cv: $(`${id}-c${i}`), lg: $(`${id}-l${i}`), spec: c }));
+  }
+  if (ev.closing) {
+    const c = ev.closing, id = "ev-" + (c.id || "not-modelled");
+    index.insertAdjacentHTML("beforeend", `<li><a href="#${id}">${esc(c.title)}</a></li>`);
+    let html = `<h3>${esc(c.title)}</h3>`;
+    if ((c.gaps || []).length) html += `<h4 class="ev-group">Known gaps (${c.gaps.length})</h4><div class="tbl"><table class="gaps-tbl"><thead><tr><th scope="col">#</th><th scope="col">area</th><th scope="col">gap</th><th scope="col">source</th></tr></thead><tbody>` +
+      c.gaps.map((g) => `<tr><td>${esc(g.n)}</td><td>${esc(g.area)}</td><td>${esc(g.gap)}</td><td>${esc(g.source)}</td></tr>`).join("") + `</tbody></table></div>`;
+    html += `<h4 class="ev-group">What is not modelled</h4><ul class="ev-gaps">${(c.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+    if ((c.pending || []).length) html += `<h4 class="ev-group">Not measured on this body yet</h4><ul class="ev-gaps">${c.pending.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+    const sec = document.createElement("article");
+    sec.className = "ev-q"; sec.id = id; sec.innerHTML = html;
+    args.appendChild(sec);
+  }
+  if ((ev.sections || []).length) $("ev-details-h").hidden = false;
+  for (const s of ev.sections) {
+    const id = "ev-" + s.id;
+    index.insertAdjacentHTML("beforeend", `<li><a href="#${id}">${esc(s.title)}${s.status ? `<span class="chip ${s.status}">${s.status.toUpperCase()}</span>` : ""}</a></li>`);
+    const card = document.createElement("article");
+    card.className = "ev-card " + (s.status || ""); card.id = id;
+    let html = `<h3>${esc(s.title)}${s.status ? `<span class="chip ${s.status}">${s.status.toUpperCase()}</span>` : ""}</h3>`;
+    if (s.claim) html += `<p class="ev-claim">${esc(s.claim)}</p>`;
+    if (s.items) html += `<ul class="ev-gaps">${s.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+    const left = [], right = [];
+    if (s.metrics && s.metrics.length) left.push(`<ul class="ev-metrics">${s.metrics.map((m) => `<li class="${m.status || ""}"><span>${esc(m.label)}</span>${m.status ? `<span class="chip ${m.status}">${m.status.toUpperCase()}</span>` : "<span></span>"}<span class="v">${esc(m.value)}</span></li>`).join("")}</ul>`);
+    (s.charts || []).forEach((c, i) => right.push(`<figure class="ev-chart" style="margin:0"><canvas id="${id}-c${i}" aria-label="${esc(c.caption)}"></canvas><div class="lg" id="${id}-l${i}"></div><figcaption class="ev-cap">${esc(c.caption)}</figcaption></figure>`));
+    if (s.images && s.images.length) right.push(`<div class="ev-imgs">${s.images.map((im) => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy"><figcaption>${esc(im.caption)}</figcaption></figure>`).join("")}</div>`);
+    if (s.notes && s.notes.length) left.push(s.notes.map((n) => `<p class="ev-cap">${esc(n)}</p>`).join(""));
+    if (s.links && s.links.length) left.push(`<div><div class="label" style="margin-bottom:4px">Replays</div><div class="ev-links">${s.links.map((l) => `<a href="#${esc(l.hash)}">${esc(l.label)}</a>`).join("")}</div></div>`);
+    if (left.length || right.length) html += `<div class="ev-body"><div style="display:grid;gap:10px">${left.join("")}</div><div class="ev-figs">${right.join("")}</div></div>`;
+    for (const t of s.tables || []) {
+      html += `<div class="tbl"><table><caption>${esc(t.caption)}</caption><thead><tr>${t.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+        t.rows.map((r) => `<tr>${r.map((v, j) => { const n = typeof v === "number"; const below = n && t.target_col === j && v < t.target; return `<td class="${n ? "num" : ""}${below ? " below" : ""}">${esc(n ? (Number.isInteger(v) ? v : v.toFixed(2).replace(/\.?0+$/, "")) : v)}</td>`; }).join("")}</tr>`).join("") + `</tbody></table></div>`;
+    }
+    if (s.sources && s.sources.length) html += `<p class="ev-src">Source: ${s.sources.map((x) => esc(x.label) + (x.file ? ` <code>${esc(x.file)}</code>` : "")).join("; ")}</p>`;
+    card.innerHTML = (ev.questions || []).length ? `<details><summary>${esc(s.title)}${s.status ? ` (${esc(s.status.toUpperCase())})` : ""}: open the card</summary><div style="display:grid;gap:12px;margin-top:10px">${html}</div></details>` : html;
+    list.appendChild(card);
+    (s.charts || []).forEach((c, i) => evCharts.push({ cv: $(`${id}-c${i}`), lg: $(`${id}-l${i}`), spec: c }));
+  }
+  $("evidence").hidden = false;
+  drawEvidenceCharts();
+  if (location.hash === "#evidence" || location.hash.startsWith("#ev-")) {
+    const el = document.querySelector(location.hash);
+    if (el) el.scrollIntoView();
+  }
+}
+const SERIES_STYLE = { ref: { c: "--muted", w: 1.6, dash: false }, v3: { c: "--accent", w: 2.0, dash: false }, v2: { c: "--warn", w: 1.4, dash: true } };
+function drawEvidenceCharts() {
+  for (const { cv, lg, spec } of evCharts) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) continue;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const L = 40, R = 10, T = 8, B = 30, pw = w - L - R, ph = h - T - B;
+    const xs = spec.series.flatMap((s) => s.x), ys = spec.series.flatMap((s) => [...s.y, ...(s.lo || []), ...(s.hi || [])]).filter(num);
+    const fx = spec.x_log ? Math.log10 : (v) => v;
+    const x0 = fx(Math.min(...xs)), x1 = fx(Math.max(...xs));
+    let y0 = 0, y1 = Math.max(...ys) * 1.12;
+    const X = (v) => L + pw * (fx(v) - x0) / ((x1 - x0) || 1), Y = (v) => T + ph * (1 - (v - y0) / ((y1 - y0) || 1));
+    g.font = "10.5px " + css("--f-mono"); g.fillStyle = css("--muted"); g.strokeStyle = css("--rule"); g.lineWidth = 1;
+    for (const v of niceTicks(y0, y1)) { const y = Math.round(Y(v)) + 0.5; g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.globalAlpha = 0.6; g.stroke(); g.globalAlpha = 1; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(String(+v.toFixed(2)), L - 5, y); }
+    g.textAlign = "center"; g.textBaseline = "top";
+    for (const v of [...new Set(xs)].sort((a, b) => a - b)) g.fillText(String(v), X(v), T + ph + 4);
+    g.fillText(spec.x_label || "", L + pw / 2, T + ph + 17);
+    g.save(); g.translate(10, T + ph / 2); g.rotate(-Math.PI / 2); g.textBaseline = "top"; g.fillText(spec.y_label || "", 0, -6); g.restore();
+    for (const s of spec.series) {
+      const st = SERIES_STYLE[s.kind] || SERIES_STYLE.v3;
+      if (s.lo && s.hi) {
+        g.save(); g.fillStyle = css(st.c); g.globalAlpha = 0.16; g.beginPath();
+        s.x.forEach((x, i) => (i ? g.lineTo(X(x), Y(s.hi[i])) : g.moveTo(X(x), Y(s.hi[i]))));
+        [...s.x].reverse().forEach((x, i) => g.lineTo(X(x), Y(s.lo[s.x.length - 1 - i])));
+        g.closePath(); g.fill(); g.restore();
+      }
+      g.save(); g.strokeStyle = css(st.c); g.fillStyle = css(st.c); g.lineWidth = st.w; if (st.dash) g.setLineDash([5, 3]);
+      g.beginPath(); s.x.forEach((x, i) => (i ? g.lineTo(X(x), Y(s.y[i])) : g.moveTo(X(x), Y(s.y[i])))); g.stroke();
+      g.setLineDash([]); s.x.forEach((x, i) => { g.beginPath(); g.arc(X(x), Y(s.y[i]), 2.6, 0, 7); g.fill(); });
+      g.restore();
+    }
+    lg.innerHTML = spec.series.map((s) => { const st = SERIES_STYLE[s.kind] || SERIES_STYLE.v3; return `<span class="${st.dash ? "dash" : ""}" style="--c:var(${st.c})">${esc(s.label)}</span>`; }).join("");
+  }
+}
+new ResizeObserver(() => drawEvidenceCharts()).observe($("ev-list"));
+new ResizeObserver(() => drawEvidenceCharts()).observe($("ev-args"));
+boot();
+</script>

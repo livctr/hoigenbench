@@ -1,0 +1,34 @@
+# dry_pot_towel: the perturbation protocol (docs/AUTHORING.md section 10). Applied by tasks/dry_pot_towel/perturb.py.
+#
+# The OFFICIAL score is the fixed start of task.yaml (drainer centre [-0.15, 0.3255] on the table; the pot upside down on
+# its wires at [-0.15, 0.28], handle pointing at the person). The PERTURBED score is the mean (and the minimum) of the
+# rubric totals over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones.
+#
+# What moves: the drainer AND the pot together as one rigid pair: dx, dy uniform in [-3, +3] cm (chosen: a drainer
+# "next to the sink" lands within a few cm) and a turn dyaw uniform in [-15, +15] deg about the pot's vertical axis
+# (chosen: the handle points roughly at the person). The pair turns together because the pot turned alone on the wires
+# slid at some yaws (first --starts run: s1, s6, h4, h6 moved 3-11 mm). The towel bar, the planned towel on it, the furniture and the
+# body never move. Fixed numbers drawn once with numpy default_rng(57) (scoring) and default_rng(1057) (held out)
+# (dxy 0.03, dyaw 15), rounded to mm / 0.1 deg. Reach at the shifted handle: the official
+# handle grasp is class B (source/feasibility.md); a +3 cm shift away from the person is not re-classified (taskcheck
+# classifies the official start only): an open item.
+official: {dish_rack: [-0.15, 0.4055], pot: [-0.15, 0.32], pot_yaw_deg: -150}   # v3: pot yaw -150, 4 cm forward; v2: drainer +8 cm back, pot upright
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, dx: +0.011, dy: -0.002, dyaw_deg: +10.2}
+  - {id: s2, dx: -0.010, dy: -0.006, dyaw_deg: -10.3}
+  - {id: s3, dx: -0.004, dy: +0.014, dyaw_deg: -6.3}
+  - {id: s4, dx: -0.010, dy: -0.019, dyaw_deg: -0.5}
+  - {id: s5, dx: +0.027, dy: +0.028, dyaw_deg: +1.5}
+  - {id: s6, dx: +0.009, dy: -0.026, dyaw_deg: -7.5}
+  - {id: s7, dx: +0.003, dy: -0.000, dyaw_deg: -4.6}
+  - {id: s8, dx: +0.018, dy: +0.028, dyaw_deg: +2.7}
+held_out:
+  - {id: h1, dx: -0.006, dy: -0.001, dyaw_deg: -5.2}
+  - {id: h2, dx: -0.020, dy: -0.007, dyaw_deg: +6.9}
+  - {id: h3, dx: +0.024, dy: +0.002, dyaw_deg: -14.6}
+  - {id: h4, dx: -0.020, dy: +0.025, dyaw_deg: +7.9}
+  - {id: h5, dx: -0.014, dy: +0.023, dyaw_deg: -3.0}
+  - {id: h6, dx: -0.007, dy: -0.022, dyaw_deg: +7.8}
+  - {id: h7, dx: +0.005, dy: -0.026, dyaw_deg: -13.3}
+  - {id: h8, dx: -0.018, dy: -0.018, dyaw_deg: -1.9}

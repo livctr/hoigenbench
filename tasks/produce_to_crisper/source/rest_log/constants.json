@@ -1,0 +1,803 @@
+{
+ "task": "produce_to_crisper",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.91,
+  "polygon": [
+   [
+    -0.4,
+    0.0
+   ],
+   [
+    0.4,
+    0.0
+   ],
+   [
+    0.4,
+    0.635
+   ],
+   [
+    -0.4,
+    0.635
+   ]
+  ],
+  "thickness": 0.04,
+  "z_underside": 0.87,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "refrigerator": {
+  "entity": "fridge",
+  "pos": [
+   0.8,
+   0.07,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "width": 0.762,
+  "height": 1.7,
+  "depth": 0.65,
+  "door": "fridge_door",
+  "crispers": [
+   "fridge_crisper_l",
+   "fridge_crisper_r"
+  ],
+  "shelves": [
+   {
+    "z": 1.1,
+    "y_range": [
+     0.27,
+     0.6799999999999999
+    ]
+   },
+   {
+    "z": 1.36,
+    "y_range": [
+     0.27,
+     0.6799999999999999
+    ]
+   }
+  ],
+  "compartment": {
+   "x": [
+    0.459,
+    1.141
+   ],
+   "y": [
+    0.07,
+    0.6799999999999999
+   ],
+   "z": [
+    0.77,
+    1.66
+   ]
+  },
+  "params": {
+   "width": 0.762,
+   "height": 1.7,
+   "depth": 0.65,
+   "wall": 0.04,
+   "hinge_side": "right",
+   "door_bottom": 0.77,
+   "door_height": 0.92,
+   "door_thickness": 0.07,
+   "door_mass": 11.0,
+   "door_gap": 0.006,
+   "door_max_deg": 120.0,
+   "door_frictionloss": 1.0,
+   "door_damping": 0.5,
+   "self_close_peak_Nm": 2.0,
+   "self_close_peak_deg": 8.0,
+   "self_close_end_deg": 20.0,
+   "gasket_handle_N": 40.0,
+   "gasket_lambda": 0.006,
+   "gasket_gap0": 0.001,
+   "bin_depth": 0.11,
+   "bin_lip": 0.08,
+   "bin_floors": [
+    0.9,
+    1.18,
+    1.44
+   ],
+   "bin_margin": 0.06,
+   "bin_margin_free": 0.4,
+   "handle_length": 0.3,
+   "handle_radius": 0.0125,
+   "handle_projection": 0.05,
+   "handle_z": 1.1,
+   "handle_inset": 0.04,
+   "shelf_z": [
+    1.1,
+    1.36
+   ],
+   "shelf_thickness": 0.006,
+   "crisper_w": 0.33,
+   "crisper_d": 0.43,
+   "crisper_h": 0.2,
+   "crisper_z": 0.79,
+   "crisper_y0": 0.15,
+   "crisper_travel": 0.3,
+   "crisper_frictionloss": 4.0,
+   "crisper_damping": 5.0,
+   "crisper_mass": 1.2,
+   "crisper_wall": 0.006
+  }
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "fridge_door": {
+   "entity": "fridge_door",
+   "kind": "fixture",
+   "fixture": "fridge_door",
+   "mass": 0.3,
+   "radius": 0.0125,
+   "height": 0.3,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.0125,
+    "length": 0.3,
+    "projection": 0.05,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.037500000000000006
+   },
+   "joint": {
+    "name": "fridge_door_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     2.0943951023931953
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 1.0,
+    "damping": 0.5,
+    "stiffness": 0.0,
+    "direction": "+ = opens toward the subject",
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_world": [
+     1.181,
+     0.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.4650000000000001,
+     -0.05,
+     0.9500000000000001
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "fridge",
+    "pos": [
+     0.8,
+     0.07,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.8,
+      0.395,
+      0.85
+     ],
+     "half": [
+      0.381,
+      0.325,
+      0.85
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "fridge_door_leaf",
+    "mass": 11.0
+   },
+   "parts": [
+    "fridge_door_leaf",
+    "fridge"
+   ],
+   "model": {
+    "catch": {
+     "F_rated": 75.76719576719577,
+     "gap_rated": 0.001,
+     "gap0": 0.001,
+     "lam": 0.006,
+     "r": 0.378
+    },
+    "self_close": {
+     "tau_peak": 2.0,
+     "q_peak": 0.13962634015954636,
+     "q_end": 0.3490658503988659
+    }
+   },
+   "refs": [
+    "us11029078_background",
+    "cfr16_1750_6",
+    "estimate"
+   ],
+   "door_frame": "the door BODY frame: the mount's axes at q = 0, origin on the hinge axis (pivot_world); it turns with the door about the hinge axis (the bins are given in it)",
+   "bins": [
+    {
+     "name": "bin0",
+     "centre": [
+      -0.208,
+      0.122,
+      1.0150000000000001
+     ],
+     "half": [
+      0.148,
+      0.052,
+      0.125
+     ],
+     "floor_z": 0.9,
+     "lip_top_z": 0.98
+    },
+    {
+     "name": "bin1",
+     "centre": [
+      -0.208,
+      0.122,
+      1.295
+     ],
+     "half": [
+      0.148,
+      0.052,
+      0.125
+     ],
+     "floor_z": 1.18,
+     "lip_top_z": 1.26
+    },
+    {
+     "name": "bin2",
+     "centre": [
+      -0.208,
+      0.122,
+      1.555
+     ],
+     "half": [
+      0.148,
+      0.052,
+      0.125
+     ],
+     "floor_z": 1.44,
+     "lip_top_z": 1.52
+    }
+   ],
+   "door_width": 0.756,
+   "door_thickness": 0.07,
+   "hinge_side": "right",
+   "door_x_sign": -1.0,
+   "gasket_F_rated_N": 75.76719576719577,
+   "gasket_handle_N": 40.0
+  },
+  "fridge_crisper_l": {
+   "entity": "fridge_crisper_l",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.008,
+   "height": 0.27,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.008,
+    "length": 0.27,
+    "projection": 0.012,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.012
+   },
+   "joint": {
+    "name": "fridge_crisper_l_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 4.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.494,
+     0.208,
+     0.978
+    ],
+    "quat": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "mount": {
+    "entity": "fridge",
+    "pos": [
+     0.8,
+     0.07,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.8,
+      0.395,
+      0.85
+     ],
+     "half": [
+      0.381,
+      0.325,
+      0.85
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "fridge_crisper_l_box",
+    "mass": 1.2
+   },
+   "parts": [
+    "fridge_crisper_l_box",
+    "fridge"
+   ],
+   "model": {},
+   "refs": [
+    "jain2010",
+    "estimate"
+   ],
+   "interior": {
+    "frame": "drawer body at q = 0: origin on the front's bottom middle, y inward",
+    "centre_world_q0": [
+     0.629,
+     0.435,
+     0.89
+    ],
+    "half": [
+     0.159,
+     0.209,
+     0.1
+    ],
+    "floor_z": 0.796
+   }
+  },
+  "fridge_crisper_r": {
+   "entity": "fridge_crisper_r",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.008,
+   "height": 0.27,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.008,
+    "length": 0.27,
+    "projection": 0.012,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.012
+   },
+   "joint": {
+    "name": "fridge_crisper_r_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 4.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.8360000000000001,
+     0.208,
+     0.978
+    ],
+    "quat": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "mount": {
+    "entity": "fridge",
+    "pos": [
+     0.8,
+     0.07,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.8,
+      0.395,
+      0.85
+     ],
+     "half": [
+      0.381,
+      0.325,
+      0.85
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "fridge_crisper_r_box",
+    "mass": 1.2
+   },
+   "parts": [
+    "fridge_crisper_r_box",
+    "fridge"
+   ],
+   "model": {},
+   "refs": [
+    "jain2010",
+    "estimate"
+   ],
+   "interior": {
+    "frame": "drawer body at q = 0: origin on the front's bottom middle, y inward",
+    "centre_world_q0": [
+     0.9710000000000001,
+     0.435,
+     0.89
+    ],
+    "half": [
+     0.159,
+     0.209,
+     0.1
+    ],
+    "floor_z": 0.796
+   }
+  },
+  "apple1": {
+   "entity": "apple1",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "apple_oblate",
+   "mass": 0.182,
+   "material": "food",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "fruit",
+     "primitive": "ellipsoid",
+     "size": [
+      0.038,
+      0.038,
+      0.033
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.033
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.038,
+     -0.038,
+     0.0
+    ],
+    [
+     0.038,
+     0.038,
+     0.066
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.076,
+     0.076,
+     0.066
+    ],
+    "largest": 0.076,
+    "smallest": 0.066,
+    "height": 0.066
+   }
+  },
+  "apple2": {
+   "entity": "apple2",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "apple_oblate",
+   "mass": 0.182,
+   "material": "food",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "fruit",
+     "primitive": "ellipsoid",
+     "size": [
+      0.038,
+      0.038,
+      0.033
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.033
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.038,
+     -0.038,
+     0.0
+    ],
+    [
+     0.038,
+     0.038,
+     0.066
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.076,
+     0.076,
+     0.066
+    ],
+    "largest": 0.076,
+    "smallest": 0.066,
+    "height": 0.066
+   }
+  },
+  "lettuce": {
+   "entity": "lettuce",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "lettuce_small_light",
+   "mass": 0.11,
+   "material": "food",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "head",
+     "primitive": "ellipsoid",
+     "size": [
+      0.0525,
+      0.0525,
+      0.045
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.045
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0525,
+     -0.0525,
+     0.0
+    ],
+    [
+     0.0525,
+     0.0525,
+     0.09
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.105,
+     0.105,
+     0.09
+    ],
+    "largest": 0.105,
+    "smallest": 0.09,
+    "height": 0.09
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

@@ -1,0 +1,62 @@
+# Catalog extension (rigid rest-of-home and standing ADLs). Same
+# schema as ../catalog.yaml (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension
+# and mass has a ref or is listed under `estimates`. Loaded by api.load_catalog() after catalog.yaml.
+version: 1
+refs:
+  letter_trifold: {cite: 'ANSI letter 8.5 x 11 in (215.9 x 279.4 mm) folded in thirds for a #10 envelope: 215.9 x 93.1 mm;
+      20 lb bond 75 g/m2, ~0.1 mm per sheet', verified: search, note: 'standard sizes (as A7 ansi_paper / bond_20lb), read
+      2026-11-14 (A9)'}
+objects:
+  - name: bill_trifold_a9
+    label: a paper bill (one letter sheet folded in thirds; rigid stand-in)
+    kind: free
+    geometry_class: flat_slab
+    triage_names: [paper sheet]
+    tasks:
+      - {id: ADL-082, step: 'pick the bill up by its edge, lower it into the labelled hanging folder'}
+    frame: 'origin at the centre of the bottom face, z up, +x along the long side (215.9 mm), +y along the short side
+      (93.1 mm)'
+    parts:
+      - {name: sheet, primitive: box, size: [0.10795, 0.04655, 0.0005], pos: [0.0, 0.0, 0.0005], material: paper,
+         graspable: true, role: body}
+    mass: 0.0045
+    material: paper
+    support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, insert]
+    grasps:
+      - {feix: 16, name: Lateral, at: 'edge pinch, thumb on top, the index side under the overhanging edge',
+         source: [bullock2013]}
+      - {feix: 9, name: Palmar Pinch, at: 'thumb on top, finger pads under the edge', source: [feix2016]}
+    family: precision
+    alt_families: [flat]
+    bench: false
+    dims_refs: [letter_trifold]
+    mass_refs: [letter_trifold]
+    estimates: ['3 layers x 0.1 mm = 0.3 mm; collision thickness 1.0 mm (thin plates need ~1 mm in MuJoCo); mass 0.2159 x
+        0.2794 m2 x 75 g/m2 = 4.5 g (derived)']
+    notes: 'RIGID STAND-IN for a folded paper bill (tasks/file_bill/text.md adaptation 1).'
+  - name: aa_cell_a9
+    label: AA battery as a capsule (Energizer E91 size; contact stand-in for the cylinder)
+    kind: free
+    geometry_class: tiny_part
+    triage_names: [battery]
+    tasks:
+      - {id: ADL-023, step: 'pick a new cell up from the table, turn it to match the +/- marking, lay it into its well'}
+    frame: 'origin under the middle lying on the table, x along the cell (+x = the + terminal)'
+    parts:
+      - {name: cell, primitive: capsule, size: [0.00725, 0.018], pos: [0.0, 0.0, 0.00725], quat: [0.70711, 0.0, 0.70711, 0.0],
+         material: stainless_steel, graspable: true, role: body}
+    mass: 0.023
+    material: stainless_steel
+    support: {pose: on_side, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, insert, rotate_in_hand]
+    grasps:
+      - {feix: 9, name: Palmar Pinch, at: 'palmar pinch', source: [feix2016]}
+      - {feix: 14, name: Tripod, at: 'tripod', source: [bullock2013]}
+    family: precision
+    bench: false
+    dims_refs: [energizer_e91]
+    mass_refs: [energizer_e91]
+    estimates: ['capsule radius 7.25 mm, overall length 50.5 mm (the cylinder part 36 mm): the flat ends are rounded']
+    notes: 'CONTACT STAND-IN for catalog aa_battery: in MuJoCo 3.14 a lying cylinder on a box rolls away (A9 probe: 0.76 m in
+      3 s); a capsule rests (tasks/remote_batteries/text.md adaptation).'

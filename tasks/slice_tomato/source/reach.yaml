@@ -1,0 +1,16 @@
+# slice_tomato reach declarations (hoigenbench/taskkit/reach.py). Board [-0.04, 0.26] (top z 0.755),
+# tomato [-0.33, 0.22] (66 x 56 mm), set on the board's right part at ~[0.04, 0.25]; knife [0.34, 0.16] on its side,
+# tip to the right, its handle centre at ~[0.27, 0.16]. Contacts: take the tomato (left power sphere), steady it on the
+# board (left fingertips on its left side), take the knife by the handle (right power, handle across), the cutting grip
+# (right, the handle running forward-right at ~30 deg, the palm turned down-in, the blade's middle over the tomato), lay
+# the knife on the board (right, handle across). Variants tried (2026-11-15): a handle along y with the palm down was
+# class D at every spot (wrist deviation), so the layout puts the handle across the body.
+contacts:
+  - {cid: take_tomato, side: L, kind: power, p: [-0.33, 0.22, 0.77], n: [0, 0, -1], t: [1, 0, 0], r: 0.033}
+  - {cid: steady_tomato, side: L, kind: pinch, p: [0.0, 0.25, 0.79], n: [1, 0, 0], f: [0, 0, -1]}
+  # v3 (2026-11-24): knife [0.26, 0.18] yaw 90 (handle toward the person, tip away); handle centre
+  # ~[0.26, 0.11]; thumb toward the blade, the hand 55 deg oblique to the handle: class A. Square to the
+  # handle (t [0, 1, 0]) and the other obliquity (t [0.82, 0.57, 0]) are class D. The header describes v1 / v2.
+  - {cid: take_knife, side: R, kind: power, p: [0.26, 0.11, 0.75], n: [0, 0, -1], t: [-0.82, 0.57, 0], r: 0.011}
+  - {cid: cut_grip, side: R, kind: power, p: [-0.03, 0.12, 0.86], n: [-0.7, 0, -0.7], t: [0.5, 0.86, 0], r: 0.011}
+  - {cid: lay_knife, side: R, kind: power, p: [0.05, 0.16, 0.77], n: [0, 0, -1], t: [-1, 0, 0], r: 0.011}

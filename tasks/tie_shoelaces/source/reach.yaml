@@ -1,0 +1,14 @@
+# tie_shoelaces reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Shoe at [0.0, 0.10] yaw 90
+# (toe away, +y); top eyelets at (-+0.02, 0.16, 0.82). Planned lace: the free ends lie on the table either side of the
+# heel (taken ~22 cm from the eyelets at (-+0.13, 0.03)); the half knot is pulled with the hands ~13 cm out at z 0.87;
+# the first loop is pinched at its neck just above the throat (left), the second loop at its far end (right); the shoe
+# is lifted by its heel counter (right power grasp across the 84 mm heel, from the side) to 12 cm up.
+contacts:
+  - {cid: take_left_end, side: L, kind: pinch, p: [-0.13, 0.03, 0.745], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: take_right_end, side: R, kind: pinch, p: [0.13, 0.03, 0.745], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: pull_half_knot_L, side: L, kind: pinch, p: [-0.13, 0.15, 0.87], n: [1, 0, 0], f: [0, 1, 0]}
+  - {cid: pull_half_knot_R, side: R, kind: pinch, p: [0.13, 0.15, 0.87], n: [-1, 0, 0], f: [0, 1, 0]}
+  - {cid: loop_neck_L, side: L, kind: pinch, p: [-0.02, 0.156, 0.83], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: loop_tip_R, side: R, kind: pinch, p: [0.075, 0.16, 0.86], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lift_heel, side: R, kind: power, p: [0.042, 0.11, 0.785], n: [-1, 0, 0], t: [0, 0, 1], r: 0.042}
+  - {cid: hold_lifted, side: R, kind: power, p: [0.042, 0.11, 0.905], n: [-1, 0, 0], t: [0, 0, 1], r: 0.042}

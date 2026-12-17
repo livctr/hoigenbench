@@ -1,0 +1,468 @@
+{
+ "task": "hair_dryer",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "drawer": {
+   "entity": "drawer",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.005,
+   "height": 0.141,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.005,
+    "length": 0.141,
+    "projection": 0.033,
+    "clearance": 0.023,
+    "centres": 0.128,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0705
+    ],
+    "out_local": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "joint": {
+    "name": "drawer_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.2505,
+     0.173,
+     0.82
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "drawer_mount",
+    "pos": [
+     -0.18,
+     0.22,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      -0.18,
+      0.42000000000000004,
+      0.82
+     ],
+     "half": [
+      0.21,
+      0.2,
+      0.08
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "drawer_drawer",
+    "mass": 2.53368584
+   },
+   "parts": [
+    "drawer_drawer",
+    "drawer_mount"
+   ],
+   "model": {},
+   "params": {
+    "width": 0.42,
+    "depth": 0.4,
+    "height": 0.16,
+    "panel": 0.015,
+    "front_thickness": 0.019,
+    "front_gap": 0.004,
+    "slide_clear": 0.0127,
+    "travel": 0.3,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "contents_kg": 0.0,
+    "soft_close": false,
+    "soft_close_N": 15.0,
+    "soft_close_engage": 0.05,
+    "soft_close_c": 300.0,
+    "pull": "bar",
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "knob_radius": 0.0175,
+    "knob_length": 0.035,
+    "pull_height": 0.5,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "jain2010",
+    "bhma_a1569",
+    "gs_l52145",
+    "ikea_bagganas",
+    "hafele_bar",
+    "richelieu_128",
+    "mdf_density"
+   ]
+  },
+  "dryer": {
+   "kind": "hair_dryer",
+   "entity": "dryer",
+   "catalog": "hair_dryer",
+   "mass": 0.55,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "frame": "catalog hair_dryer: lying on its side, origin under the barrel, x along the barrel (+x = nozzle), the grip along +y",
+   "barrel": {
+    "r": 0.04,
+    "half": 0.08,
+    "axis_local": [
+     1,
+     0,
+     0
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.04
+    ]
+   },
+   "grip": {
+    "r": 0.016,
+    "half": 0.05,
+    "a_local": [
+     -0.04,
+     0.05,
+     0.016
+    ],
+    "b_local": [
+     -0.04,
+     0.15000000000000002,
+     0.016
+    ],
+    "axis_local": [
+     0,
+     1,
+     0
+    ]
+   },
+   "aabb": [
+    [
+     -0.12,
+     -0.04,
+     0.0
+    ],
+    [
+     0.12,
+     0.16600000000000004,
+     0.08
+    ]
+   ],
+   "cord": {
+    "flex": "dryer_cord",
+    "entity": "dryer_cord",
+    "nodes": 56,
+    "length": 0.55,
+    "segment_rest_m": [
+     0.004350908381628798,
+     0.01000000000000003
+    ],
+    "radius": 0.0035,
+    "mass": 0.03,
+    "root_vertex": 0,
+    "plug_vertex": 55,
+    "root_local": [
+     -0.04,
+     0.17050000000000004,
+     0.016
+    ],
+    "extra_key": "dryer_cord_verts",
+    "model_limit": "inextensible edges with light vertices: stretches under tension (cord probe: 0.7 / 34 / 197 mm at 1 / 5 / 15 N pulled through the cord)"
+   },
+   "coupling": "equality connect dryer_cordplug: the cord's last vertex to the plug (molded-in cord, object-internal); vertex 0 pinned in the dryer body (the cord leaves the grip's butt)",
+   "parts": [
+    "dryer"
+   ],
+   "params": {
+    "barrel_r": 0.04,
+    "barrel_half": 0.08,
+    "grip_r": 0.016,
+    "grip_half": 0.05,
+    "grip_x": -0.04,
+    "grip_y": 0.1,
+    "grip_z": 0.016,
+    "m_barrel": 0.42,
+    "m_grip": 0.13,
+    "cord_length": 0.55,
+    "cord_seg": 0.01,
+    "cord_r": 0.0035,
+    "cord_mass": 0.03,
+    "cord_friction": 0.6,
+    "outlet_pos": [
+     0.4,
+     0.15
+    ],
+    "outlet_yaw_deg": 0,
+    "outlet_height": 0.15,
+    "leaf_k": 4000.0,
+    "leaf_preload": 28.0,
+    "leaf_armature": 0.05,
+    "leaf_damping": 20.0,
+    "plug_name": "plug",
+    "outlet_name": "outlet",
+    "plug_half": [
+     0.017,
+     0.02,
+     0.01
+    ],
+    "plug_mass": 0.045,
+    "cord_side": -1.0
+   },
+   "refs": [
+    "conair_256",
+    "nema_wd6_1_15",
+    "ul_498_withdrawal"
+   ]
+  },
+  "plug": {
+   "kind": "nema_1_15_plug",
+   "entity": "plug",
+   "mass": 0.049,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "frame": "outlet frame orientation: y = along the blades (into the outlet), z up when seated",
+   "aabb": [
+    [
+     -0.017,
+     -0.02,
+     -0.01
+    ],
+    [
+     0.017,
+     0.0359,
+     0.01
+    ]
+   ],
+   "body_half": [
+    0.017,
+    0.02,
+    0.01
+   ],
+   "blade": {
+    "length": 0.0159,
+    "width": 0.00635,
+    "thickness": 0.0015,
+    "spacing": 0.0127
+   },
+   "seated_pos": [
+    0.4,
+    0.1235,
+    0.89
+   ],
+   "seated_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "outlet": "outlet",
+   "exit_d": 0.015399999999999999,
+   "pull_axis_world": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "note": "withdrawal d = (p - seated_pos) . pull_axis_world; the blades clear the face plate at d >= exit_d"
+  },
+  "outlet": {
+   "kind": "receptacle_box",
+   "entity": "outlet",
+   "face_centre": [
+    0.4,
+    0.15,
+    0.89
+   ],
+   "face_normal_world": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "height_above_table": 0.15,
+   "leaf_k_N_per_m": 4000.0,
+   "leaf_preload_N": 28.0,
+   "blade_mu": 0.3,
+   "withdrawal_N_rig": [
+    15.2,
+    15.6
+   ],
+   "aabb_world": [
+    [
+     0.365,
+     0.15,
+     0.74
+    ],
+    [
+     0.43500000000000005,
+     0.15,
+     0.928
+    ]
+   ],
+   "parts": [
+    "outlet"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

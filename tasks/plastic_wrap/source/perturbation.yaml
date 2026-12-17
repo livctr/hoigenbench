@@ -1,0 +1,27 @@
+# plastic_wrap: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (bowl [-0.14, 0.26] yaw 0; the drawer unit and the box in it do not move: the box is
+# inside the drawer, and the drawer is furniture-like). PERTURBED: mean and minimum over the 8 scoring starts; tuners
+# also report the 8 held-out starts. What moves (uniform; chosen): the bowl dx, dy +-3 cm (tv_remote's range; a round
+# bowl's yaw is irrelevant). Footprints: bowl 80 mm, drawer unit (its left edge at x 0.09) as a fixed circle of 0.21 m
+# at [0.30, 0.40]; >= 5 mm apart (recurring hole 6).
+# Drawn with numpy default_rng(58) (scoring), default_rng(1058) (held out).
+official: {bowl: {on_table: [-0.14, 0.26]}}
+ranges: {bowl_dxy_m: [-0.03, 0.03]}
+scoring:
+  - {id: s1, moves: {bowl: {dx: -0.011, dy: +0.023}}}
+  - {id: s2, moves: {bowl: {dx: -0.017, dy: +0.021}}}
+  - {id: s3, moves: {bowl: {dx: -0.012, dy: -0.022}}}
+  - {id: s4, moves: {bowl: {dx: +0.026, dy: +0.002}}}
+  - {id: s5, moves: {bowl: {dx: +0.027, dy: -0.005}}}
+  - {id: s6, moves: {bowl: {dx: +0.004, dy: +0.027}}}
+  - {id: s7, moves: {bowl: {dx: -0.003, dy: -0.018}}}
+  - {id: s8, moves: {bowl: {dx: -0.029, dy: +0.011}}}
+held_out:
+  - {id: h1, moves: {bowl: {dx: -0.027, dy: -0.021}}}
+  - {id: h2, moves: {bowl: {dx: +0.017, dy: -0.001}}}
+  - {id: h3, moves: {bowl: {dx: -0.009, dy: -0.007}}}
+  - {id: h4, moves: {bowl: {dx: +0.017, dy: +0.025}}}
+  - {id: h5, moves: {bowl: {dx: +0.022, dy: -0.018}}}
+  - {id: h6, moves: {bowl: {dx: +0.016, dy: +0.007}}}
+  - {id: h7, moves: {bowl: {dx: +0.010, dy: -0.008}}}
+  - {id: h8, moves: {bowl: {dx: -0.014, dy: +0.016}}}

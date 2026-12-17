@@ -1,0 +1,35 @@
+# door_locks: the perturbation protocol (lesson: one start is not a benchmark). 2026-11-15.
+# Read by hoigenbench.taskkit.perturb.overrides (the `moves` form).
+#
+# The OFFICIAL score is the fixed start of task.yaml (door at [0, 0, 0], yaw 0; the person's heels at [-0.055, -0.40]: task v3; v1-v2 [0.22, -0.40]).
+# Next to it a run reports the PERTURBED score: the mean and the minimum of the rubric totals over the 8 "scoring"
+# starts, each a separate episode with the same policy. The 8 "held_out" starts are for whoever tunes on the scoring
+# starts.
+#
+# What moves: only the door assembly (wall, leaf, thumb turn, chain guard: one object), independently and uniformly:
+# dx, dy in [-3, +3] cm and its yaw in [-3, +3] deg about the vertical through its origin (the leaf's middle). Chosen
+# ranges: where a person stops in front of a door varies by a few cm and degrees (open_lever_door used the same
+# +-3 cm); the yaw is kept to +-3 deg so that the locks, 0.4-0.5 m from the origin, move <= 2.6 cm more. The chain
+# hangs straight down in every start (a yaw about the vertical keeps it plumb). The body never moves.
+# Fixed numbers drawn once with numpy default_rng(24) (scoring) and default_rng(1024) (held out): dx, dy =
+# uniform(-0.03, 0.03, 2), yaw = uniform(-3, 3), rounded. All 16 reach checks: right hand, arm only (see feasibility.md).
+official: {door: {pos: [0.0, 0.0, 0.0], yaw_deg: 0.0}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-3, 3]}
+scoring:
+  - {id: s1, moves: {door: {dx: -0.010, dy: -0.006, dyaw_deg: +0.4}}}
+  - {id: s2, moves: {door: {dx: +0.000, dy: +0.004, dyaw_deg: +0.4}}}
+  - {id: s3, moves: {door: {dx: +0.022, dy: -0.025, dyaw_deg: +1.4}}}
+  - {id: s4, moves: {door: {dx: +0.019, dy: +0.013, dyaw_deg: -0.5}}}
+  - {id: s5, moves: {door: {dx: +0.027, dy: -0.028, dyaw_deg: +1.8}}}
+  - {id: s6, moves: {door: {dx: +0.006, dy: -0.028, dyaw_deg: -1.0}}}
+  - {id: s7, moves: {door: {dx: -0.007, dy: -0.019, dyaw_deg: +0.8}}}
+  - {id: s8, moves: {door: {dx: -0.004, dy: +0.013, dyaw_deg: -0.8}}}
+held_out:
+  - {id: h1, moves: {door: {dx: -0.011, dy: -0.014, dyaw_deg: -0.8}}}
+  - {id: h2, moves: {door: {dx: +0.023, dy: +0.007, dyaw_deg: -2.8}}}
+  - {id: h3, moves: {door: {dx: +0.023, dy: +0.019, dyaw_deg: +1.1}}}
+  - {id: h4, moves: {door: {dx: -0.016, dy: +0.021, dyaw_deg: -0.5}}}
+  - {id: h5, moves: {door: {dx: +0.029, dy: -0.003, dyaw_deg: +0.1}}}
+  - {id: h6, moves: {door: {dx: -0.003, dy: +0.005, dyaw_deg: +1.4}}}
+  - {id: h7, moves: {door: {dx: +0.018, dy: -0.024, dyaw_deg: +1.2}}}
+  - {id: h8, moves: {door: {dx: -0.028, dy: +0.017, dyaw_deg: +1.2}}}

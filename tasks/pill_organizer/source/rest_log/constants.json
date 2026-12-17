@@ -1,0 +1,544 @@
+{
+ "task": "pill_organizer",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "pills",
+  "N": 12,
+  "radius": 0.0045,
+  "v_p": 3.5e-07,
+  "start_container": "bottle",
+  "mass_each": 0.00035,
+  "total_volume": 4.2e-06
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "organizer": {
+   "entity": "organizer",
+   "kind": "pill_organizer",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "size": [
+    0.18,
+    0.04,
+    0.022
+   ],
+   "n": 7,
+   "compartments": [
+    {
+     "day": 0,
+     "centre_local": [
+      -0.0765,
+      0.0,
+      0.002
+     ],
+     "half_local": [
+      0.012,
+      0.0185,
+      0.01
+     ]
+    },
+    {
+     "day": 1,
+     "centre_local": [
+      -0.051,
+      0.0,
+      0.002
+     ],
+     "half_local": [
+      0.012,
+      0.0185,
+      0.01
+     ]
+    },
+    {
+     "day": 2,
+     "centre_local": [
+      -0.0255,
+      0.0,
+      0.002
+     ],
+     "half_local": [
+      0.012,
+      0.0185,
+      0.01
+     ]
+    },
+    {
+     "day": 3,
+     "centre_local": [
+      0.0,
+      0.0,
+      0.002
+     ],
+     "half_local": [
+      0.012,
+      0.0185,
+      0.01
+     ]
+    },
+    {
+     "day": 4,
+     "centre_local": [
+      0.0255,
+      0.0,
+      0.002
+     ],
+     "half_local": [
+      0.012,
+      0.0185,
+      0.01
+     ]
+    },
+    {
+     "day": 5,
+     "centre_local": [
+      0.051,
+      0.0,
+      0.002
+     ],
+     "half_local": [
+      0.012,
+      0.0185,
+      0.01
+     ]
+    },
+    {
+     "day": 6,
+     "centre_local": [
+      0.0765,
+      0.0,
+      0.002
+     ],
+     "half_local": [
+      0.012,
+      0.0185,
+      0.01
+     ]
+    }
+   ],
+   "lid_joints": [
+    "organizer_lid0_hinge",
+    "organizer_lid1_hinge",
+    "organizer_lid2_hinge",
+    "organizer_lid3_hinge",
+    "organizer_lid4_hinge",
+    "organizer_lid5_hinge",
+    "organizer_lid6_hinge"
+   ],
+   "lid_closed_q": 0.0,
+   "lid_range_deg": 120.0,
+   "lid_friction_Nm": 0.004,
+   "mass": 0.060500000000000005,
+   "parts": [
+    "organizer_lid0",
+    "organizer_lid1",
+    "organizer_lid2",
+    "organizer_lid3",
+    "organizer_lid4",
+    "organizer_lid5",
+    "organizer_lid6"
+   ],
+   "note": "lids hinge along the back top edge (axis -x: + opens upward); extra/<name>_lid<k>_q",
+   "aabb": [
+    [
+     -0.09,
+     -0.02,
+     0.0
+    ],
+    [
+     0.09,
+     0.02,
+     0.022
+    ]
+   ],
+   "lid_frames": [
+    "organizer_lid0",
+    "organizer_lid1",
+    "organizer_lid2",
+    "organizer_lid3",
+    "organizer_lid4",
+    "organizer_lid5",
+    "organizer_lid6"
+   ]
+  },
+  "organizer_lid0": {
+   "entity": "organizer_lid0",
+   "kind": "organizer_lid",
+   "parent": "organizer",
+   "day": 0,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.011999999999999999,
+     -0.04,
+     0.0
+    ],
+    [
+     0.011999999999999999,
+     0.0,
+     0.0015
+    ]
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "closed_q": 0.0,
+   "note": "frame on the hinge line (back top edge); + rotation about -x opens the lid"
+  },
+  "organizer_lid1": {
+   "entity": "organizer_lid1",
+   "kind": "organizer_lid",
+   "parent": "organizer",
+   "day": 1,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.011999999999999999,
+     -0.04,
+     0.0
+    ],
+    [
+     0.011999999999999999,
+     0.0,
+     0.0015
+    ]
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "closed_q": 0.0,
+   "note": "frame on the hinge line (back top edge); + rotation about -x opens the lid"
+  },
+  "organizer_lid2": {
+   "entity": "organizer_lid2",
+   "kind": "organizer_lid",
+   "parent": "organizer",
+   "day": 2,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.011999999999999999,
+     -0.04,
+     0.0
+    ],
+    [
+     0.011999999999999999,
+     0.0,
+     0.0015
+    ]
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "closed_q": 0.0,
+   "note": "frame on the hinge line (back top edge); + rotation about -x opens the lid"
+  },
+  "organizer_lid3": {
+   "entity": "organizer_lid3",
+   "kind": "organizer_lid",
+   "parent": "organizer",
+   "day": 3,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.011999999999999999,
+     -0.04,
+     0.0
+    ],
+    [
+     0.011999999999999999,
+     0.0,
+     0.0015
+    ]
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "closed_q": 0.0,
+   "note": "frame on the hinge line (back top edge); + rotation about -x opens the lid"
+  },
+  "organizer_lid4": {
+   "entity": "organizer_lid4",
+   "kind": "organizer_lid",
+   "parent": "organizer",
+   "day": 4,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.011999999999999999,
+     -0.04,
+     0.0
+    ],
+    [
+     0.011999999999999999,
+     0.0,
+     0.0015
+    ]
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "closed_q": 0.0,
+   "note": "frame on the hinge line (back top edge); + rotation about -x opens the lid"
+  },
+  "organizer_lid5": {
+   "entity": "organizer_lid5",
+   "kind": "organizer_lid",
+   "parent": "organizer",
+   "day": 5,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.011999999999999999,
+     -0.04,
+     0.0
+    ],
+    [
+     0.011999999999999999,
+     0.0,
+     0.0015
+    ]
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "closed_q": 0.0,
+   "note": "frame on the hinge line (back top edge); + rotation about -x opens the lid"
+  },
+  "organizer_lid6": {
+   "entity": "organizer_lid6",
+   "kind": "organizer_lid",
+   "parent": "organizer",
+   "day": 6,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.011999999999999999,
+     -0.04,
+     0.0
+    ],
+    [
+     0.011999999999999999,
+     0.0,
+     0.0015
+    ]
+   ],
+   "hinge_axis_local": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "closed_q": 0.0,
+   "note": "frame on the hinge line (back top edge); + rotation about -x opens the lid"
+  },
+  "bottle": {
+   "entity": "bottle",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.024,
+   "height": 0.105,
+   "shoulder_z": 0.065,
+   "mouth_z": 0.1033,
+   "mouth_radius": 0.0109,
+   "neck_radius": 0.0137,
+   "interior_profile": [
+    [
+     0.004,
+     0.0225
+    ],
+    [
+     0.065,
+     0.0225
+    ],
+    [
+     0.0704,
+     0.021108
+    ],
+    [
+     0.0774,
+     0.01612
+    ],
+    [
+     0.085,
+     0.0109
+    ],
+    [
+     0.1033,
+     0.0109
+    ]
+   ],
+   "V_interior": 0.000123991981,
+   "mass": 0.02,
+   "neck_version": 3,
+   "smooth_walls": true
+  },
+  "cap": {
+   "entity": "cap",
+   "parent": "bottle",
+   "R_cap": 0.0152,
+   "height": 0.016,
+   "h_seat": 0.089,
+   "h_free": 0.092467,
+   "phi_eng": 6.806784,
+   "pitch": 0.0032,
+   "breakaway_torque": 0.12,
+   "running_torque": 0.06,
+   "mass": 0.003,
+   "cr": {
+    "kind": "push_and_turn",
+    "shell_body": "cap_shell",
+    "shell_radius": 0.0167,
+    "shell_top_z": 0.0225,
+    "lug_gap": 0.001,
+    "travel": 0.0025,
+    "preload_N": 8.0,
+    "stiffness_N_per_m": 1333.0,
+    "engage_N": 9.333,
+    "full_N": 11.332,
+    "n_lugs": 6,
+    "lug_mu": 0.3,
+    "spin_friction_Nm": 0.002,
+    "closing": "push needed both ways",
+    "extra": [
+     "cap_push",
+     "cap_shell_spin"
+    ],
+    "note": "outer shell on a native spring slide + free spin hinge; torque only through lug contact pairs"
+   },
+   "R_grip": 0.0167,
+   "height_with_shell": 0.0235
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

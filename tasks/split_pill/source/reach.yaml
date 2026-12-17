@@ -1,0 +1,11 @@
+# split_pill reach declarations (hoigenbench/taskkit/reach.py; hgb taskcheck runs them for seated tasks).
+# Every contact the text implies: lifting the lid's free end (a pinch from above at the press point), the tip pinch on
+# the tablet on the table (fingers pointing down), the tablet set into the V-slot (pinch over the slot), the thumb press
+# on the closed lid's free end. Cutter at [-0.03, 0.22] (base top z 0.752, lid top 0.762); pill at [0.10, 0.20].
+# v4 (2026-12-04): cutter [0.03, 0.14] yaw 20, pill [0.12, 0.14]: lid pinch point 64.5 mm from the hinge, slot centre,
+# lid front (press_local_closed); the v1 points were [-0.03, 0.22] / [0.10, 0.20].
+contacts:
+  - {cid: lift_lid_front, side: R, kind: pinch, p: [0.058, 0.150, 0.763], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: pinch_pill_table, side: R, kind: pinch, p: [0.12, 0.14, 0.742], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: place_pill_slot, side: R, kind: pinch, p: [0.035, 0.142, 0.754], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: press_lid_front, side: R, kind: press, p: [0.058, 0.150, 0.763], n: [0, 0, -1], f: [0, 1, 0]}

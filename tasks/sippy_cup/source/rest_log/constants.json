@@ -1,0 +1,225 @@
+{
+ "task": "sippy_cup",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "milk",
+  "N": 750,
+  "radius": 0.0035,
+  "v_p": 2.8e-07,
+  "start_container": "jug",
+  "mass_each": 4.6667e-05,
+  "total_volume": 0.00021
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "jug": {
+   "entity": "jug",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.034,
+   "height": 0.2,
+   "shoulder_z": 0.15,
+   "mouth_z": 0.1983,
+   "mouth_radius": 0.0109,
+   "neck_radius": 0.0137,
+   "interior_profile": [
+    [
+     0.004,
+     0.0325
+    ],
+    [
+     0.15,
+     0.0325
+    ],
+    [
+     0.1581,
+     0.029908
+    ],
+    [
+     0.1686,
+     0.02062
+    ],
+    [
+     0.18,
+     0.0109
+    ],
+    [
+     0.1983,
+     0.0109
+    ]
+   ],
+   "V_interior": 0.00054656398,
+   "mass": 0.2,
+   "neck_version": 3,
+   "smooth_walls": true
+  },
+  "jug_cap": {
+   "entity": "jug_cap",
+   "parent": "jug",
+   "R_cap": 0.0152,
+   "height": 0.016,
+   "h_seat": 0.184,
+   "h_free": 0.187467,
+   "phi_eng": 6.806784,
+   "pitch": 0.0032,
+   "breakaway_torque": 0.12,
+   "running_torque": 0.06,
+   "mass": 0.003
+  },
+  "cup": {
+   "entity": "cup",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "outer_radius": 0.035003,
+   "rim_z": 0.075,
+   "inner_height": 0.07,
+   "interior_profile": [
+    [
+     0.005,
+     0.029
+    ],
+    [
+     0.075,
+     0.032
+    ]
+   ],
+   "V_cup": 0.000204737593,
+   "mass": 0.06,
+   "smooth_walls": true,
+   "kind": "sippy_cup",
+   "builder": "a15_sippy_cup",
+   "lid": "cup_lid",
+   "bead": {
+    "rc": 0.034603,
+    "r": 0.0015,
+    "z": 0.0685
+   }
+  },
+  "cup_lid": {
+   "kind": "snap_lid",
+   "entity": "cup_lid",
+   "parent": "cup",
+   "radius": 0.037703,
+   "height": 0.042842,
+   "mass": 0.015,
+   "snap": {
+    "lid_z_on_cup": 0.064658,
+    "ledge_z": 0.010342,
+    "fbead_rc": 0.036703,
+    "interference_m": 0.0009,
+    "n_fingers": 12,
+    "finger_k": 0.108
+   },
+   "spout_local": [
+    0.0,
+    0.020737
+   ],
+   "fingers": [
+    "cup_lid_f0",
+    "cup_lid_f1",
+    "cup_lid_f2",
+    "cup_lid_f3",
+    "cup_lid_f4",
+    "cup_lid_f5",
+    "cup_lid_f6",
+    "cup_lid_f7",
+    "cup_lid_f8",
+    "cup_lid_f9",
+    "cup_lid_f10",
+    "cup_lid_f11"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

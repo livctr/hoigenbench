@@ -1,0 +1,30 @@
+# slice_tomato: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (board [-0.04, 0.26], tomato [-0.33, 0.22], knife [0.26, 0.18] yaw 90; v3: the moves below are unchanged deltas on the new knife pose). PERTURBED: mean
+# and minimum over the 8 scoring starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): board dx, dy +-2 cm, yaw +-10 deg; tomato dx, dy +-2 cm; knife dx, dy +-2 cm, yaw
+# +-15 deg. Every draw was checked for >= 5 mm between the tomato / knife footprints and the board BEFORE acceptance
+# (recurring hole 6; gaps per start in the comments). numpy default_rng(49) (scoring), default_rng(1049) (held out).
+# v3 (2026-11-24): gaps re-measured on the built v3 scenes (mj_geomDistance, tomato-board / knife-board); min 29 / 51 mm.
+# v4 (2026-12-07): the knife lies in the knife slot `krest` (same xy origin, yaw 135); every knife move below is
+# applied to krest too; knife / krest dyaw scaled 1/3 (range +-5 deg: at +13 deg the slot block's far corner meets the board, s2)
+# - (same dx, dy, dyaw about the shared origin) so the knife stays sheathed. Old gap comments are v3's.
+official: {board: {on_table: [-0.04, 0.26], yaw_deg: 0}, tomato: {on_table: [-0.33, 0.22], yaw_deg: 0}, knife: {pos: [0.3505, 0.0995, 0.8005], yaw_deg: 135}, krest: {on_table: [0.3505, 0.0995], yaw_deg: 135}}
+ranges: {board_dxy_m: [-0.02, 0.02], board_dyaw_deg: [-10, 10], tomato_dxy_m: [-0.02, 0.02], knife_dxy_m: [-0.02, 0.02], knife_dyaw_deg: [-5, 5]}
+scoring:
+  - {id: s1, moves: {board: {dx: -0.005, dy: +0.004, dyaw_deg: +9.9}, tomato: {dx: -0.004, dy: +0.005}, knife: {dx: +0.006, dy: -0.019, dyaw_deg: +2.8}, krest: {dx: +0.006, dy: -0.019, dyaw_deg: +2.8}}}   # gaps 70 / 87 mm
+  - {id: s2, moves: {board: {dx: +0.000, dy: -0.016, dyaw_deg: +1.4}, tomato: {dx: +0.016, dy: +0.005}, knife: {dx: -0.005, dy: +0.009, dyaw_deg: +4.3}, krest: {dx: -0.005, dy: +0.009, dyaw_deg: +4.3}}}   # gaps 53 / 51 mm
+  - {id: s3, moves: {board: {dx: -0.019, dy: -0.014, dyaw_deg: -8.0}, tomato: {dx: +0.012, dy: -0.018}, knife: {dx: +0.014, dy: -0.004, dyaw_deg: -4.7}, krest: {dx: +0.014, dy: -0.004, dyaw_deg: -4.7}}}   # gaps 29 / 127 mm
+  - {id: s4, moves: {board: {dx: +0.014, dy: +0.003, dyaw_deg: +1.4}, tomato: {dx: +0.015, dy: +0.007}, knife: {dx: +0.014, dy: -0.010, dyaw_deg: -4.4}, krest: {dx: +0.014, dy: -0.010, dyaw_deg: -4.4}}}   # gaps 68 / 87 mm
+  - {id: s5, moves: {board: {dx: -0.017, dy: -0.013, dyaw_deg: -1.5}, tomato: {dx: +0.011, dy: +0.001}, knife: {dx: +0.015, dy: +0.002, dyaw_deg: +1.2}, krest: {dx: +0.015, dy: +0.002, dyaw_deg: +1.2}}}   # gaps 40 / 114 mm
+  - {id: s6, moves: {board: {dx: +0.007, dy: -0.008, dyaw_deg: +8.5}, tomato: {dx: -0.005, dy: +0.020}, knife: {dx: -0.012, dy: +0.002, dyaw_deg: +0.3}, krest: {dx: -0.012, dy: +0.002, dyaw_deg: +0.3}}}   # gaps 79 / 64 mm
+  - {id: s7, moves: {board: {dx: -0.003, dy: -0.014, dyaw_deg: +8.4}, tomato: {dx: +0.015, dy: -0.008}, knife: {dx: +0.009, dy: +0.011, dyaw_deg: -3.8}, krest: {dx: +0.009, dy: +0.011, dyaw_deg: -3.8}}}   # gaps 52 / 85 mm
+  - {id: s8, moves: {board: {dx: -0.017, dy: +0.016, dyaw_deg: +2.0}, tomato: {dx: +0.013, dy: +0.004}, knife: {dx: -0.003, dy: -0.003, dyaw_deg: -4.1}, krest: {dx: -0.003, dy: -0.003, dyaw_deg: -4.1}}}   # gaps 40 / 102 mm
+held_out:
+  - {id: h1, moves: {board: {dx: -0.010, dy: +0.002, dyaw_deg: +8.4}, tomato: {dx: +0.011, dy: +0.009}, knife: {dx: -0.003, dy: +0.001, dyaw_deg: -0.4}, krest: {dx: -0.003, dy: +0.001, dyaw_deg: -0.4}}}   # gaps 49 / 89 mm
+  - {id: h2, moves: {board: {dx: +0.010, dy: -0.007, dyaw_deg: +2.7}, tomato: {dx: +0.005, dy: -0.001}, knife: {dx: +0.013, dy: -0.008, dyaw_deg: -0.8}, krest: {dx: +0.013, dy: -0.008, dyaw_deg: -0.8}}}   # gaps 75 / 95 mm
+  - {id: h3, moves: {board: {dx: -0.010, dy: +0.004, dyaw_deg: +3.4}, tomato: {dx: -0.017, dy: +0.012}, knife: {dx: -0.004, dy: +0.008, dyaw_deg: -3.3}, krest: {dx: -0.004, dy: +0.008, dyaw_deg: -3.3}}}   # gaps 77 / 90 mm
+  - {id: h4, moves: {board: {dx: -0.018, dy: +0.010, dyaw_deg: +5.2}, tomato: {dx: +0.014, dy: -0.004}, knife: {dx: +0.003, dy: -0.002, dyaw_deg: -3.7}, krest: {dx: +0.003, dy: -0.002, dyaw_deg: -3.7}}}   # gaps 40 / 104 mm
+  - {id: h5, moves: {board: {dx: +0.000, dy: +0.019, dyaw_deg: -7.9}, tomato: {dx: +0.009, dy: +0.008}, knife: {dx: +0.013, dy: -0.010, dyaw_deg: +4.4}, krest: {dx: +0.013, dy: -0.010, dyaw_deg: +4.4}}}   # gaps 50 / 51 mm
+  - {id: h6, moves: {board: {dx: -0.012, dy: -0.015, dyaw_deg: -3.2}, tomato: {dx: -0.000, dy: +0.015}, knife: {dx: +0.006, dy: +0.010, dyaw_deg: +4.7}, krest: {dx: +0.006, dy: +0.010, dyaw_deg: +4.7}}}   # gaps 56 / 64 mm
+  - {id: h7, moves: {board: {dx: -0.016, dy: +0.010, dyaw_deg: +3.4}, tomato: {dx: -0.001, dy: +0.011}, knife: {dx: -0.001, dy: +0.011, dyaw_deg: -1.3}, krest: {dx: -0.001, dy: +0.011, dyaw_deg: -1.3}}}   # gaps 55 / 104 mm
+  - {id: h8, moves: {board: {dx: -0.011, dy: +0.008, dyaw_deg: -1.0}, tomato: {dx: +0.003, dy: +0.002}, knife: {dx: -0.014, dy: -0.001, dyaw_deg: -4.4}, krest: {dx: -0.014, dy: -0.001, dyaw_deg: -4.4}}}   # gaps 54 / 86 mm

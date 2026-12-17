@@ -1,0 +1,380 @@
+{
+ "task": "earbuds_in_case",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "case": {
+   "kind": "a7_bud_case",
+   "entity": "case",
+   "lid_entity": "case_lid",
+   "parts": [
+    "case",
+    "case_lid"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "mass": 0.051,
+   "material": "abs",
+   "joint": {
+    "name": "case_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     1.9198621771937625
+    ],
+    "q_closed": 0.0,
+    "axis_local": [
+     -1,
+     0,
+     0
+    ],
+    "pivot_local": [
+     0.0,
+     0.013,
+     0.03
+    ],
+    "frictionloss": 0.002486835,
+    "direction": "+q lifts the lid's front edge"
+   },
+   "wells": {
+    "L": {
+     "lo": [
+      -0.026500000000000003,
+      -0.0115,
+      0.0015
+     ],
+     "hi": [
+      -0.0015,
+      0.0115,
+      0.03
+     ]
+    },
+    "R": {
+     "lo": [
+      0.0015,
+      -0.0115,
+      0.0015
+     ],
+     "hi": [
+      0.026500000000000003,
+      0.0115,
+      0.03
+     ]
+    }
+   },
+   "rim_z_local": 0.03,
+   "lid_hollow_m": 0.0135,
+   "tab_local": [
+    0.0,
+    -0.014499999999999999,
+    0.043
+   ],
+   "aabb": [
+    [
+     -0.031,
+     -0.013,
+     0.0
+    ],
+    [
+     0.031,
+     0.013,
+     0.045
+    ]
+   ],
+   "params": {
+    "width": 0.062,
+    "depth": 0.026,
+    "base_h": 0.03,
+    "lid_h": 0.015,
+    "wall": 0.0015,
+    "divider": 0.003,
+    "well_w": 0.025,
+    "tab": 0.003,
+    "mass_base": 0.036,
+    "mass_lid": 0.015,
+    "hold_factor": 1.3,
+    "damping": 0.0005,
+    "max_open_deg": 110.0
+   },
+   "refs": [
+    "grasp catalog earbud_case (apple_airpodspro2) [V-cit]",
+    "estimates in a7_desk.py a7_bud_case"
+   ]
+  },
+  "bud_L": {
+   "entity": "bud_L",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "earbud_a7",
+   "mass": 0.0053,
+   "material": "abs",
+   "support": {
+    "pose": "on_side",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "head",
+     "primitive": "ellipsoid",
+     "size": [
+      0.011,
+      0.0109,
+      0.009
+     ],
+     "pos": [
+      -0.008,
+      0.0,
+      0.009
+     ],
+     "material": "abs",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "stem",
+     "primitive": "capsule",
+     "size": [
+      0.0035,
+      0.0042
+     ],
+     "pos": [
+      0.0042,
+      0.0,
+      0.0035
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "abs",
+     "graspable": true,
+     "role": "stem"
+    }
+   ],
+   "aabb": [
+    [
+     -0.019,
+     -0.0109,
+     -1.734723475976807e-18
+    ],
+    [
+     0.0119,
+     0.0109,
+     0.018
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.0309,
+     0.0218,
+     0.018000000000000002
+    ],
+    "largest": 0.0309,
+    "smallest": 0.018000000000000002,
+    "height": 0.018000000000000002
+   }
+  },
+  "bud_R": {
+   "entity": "bud_R",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "earbud_a7",
+   "mass": 0.0053,
+   "material": "abs",
+   "support": {
+    "pose": "on_side",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "head",
+     "primitive": "ellipsoid",
+     "size": [
+      0.011,
+      0.0109,
+      0.009
+     ],
+     "pos": [
+      -0.008,
+      0.0,
+      0.009
+     ],
+     "material": "abs",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "stem",
+     "primitive": "capsule",
+     "size": [
+      0.0035,
+      0.0042
+     ],
+     "pos": [
+      0.0042,
+      0.0,
+      0.0035
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "abs",
+     "graspable": true,
+     "role": "stem"
+    }
+   ],
+   "aabb": [
+    [
+     -0.019,
+     -0.0109,
+     -1.734723475976807e-18
+    ],
+    [
+     0.0119,
+     0.0109,
+     0.018
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.0309,
+     0.0218,
+     0.018000000000000002
+    ],
+    "largest": 0.0309,
+    "smallest": 0.018000000000000002,
+    "height": 0.018000000000000002
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

@@ -1,0 +1,200 @@
+{
+ "task": "tie_shoelaces",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "shoe": {
+   "entity": "shoe",
+   "kind": "shoe",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "toe_axis": [
+    1,
+    0,
+    0
+   ],
+   "length": 0.288,
+   "x_heel_back": -0.042,
+   "x_toe_tip": 0.246,
+   "width_ball": 0.092,
+   "width_upper": 0.084,
+   "instep_height": 0.085,
+   "upper": {
+    "origin": [
+     0.0,
+     0.0,
+     0.043000000000000003
+    ],
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.042,
+    "length": 0.13
+   },
+   "com": [
+    0.08,
+    0.0,
+    0.035
+   ],
+   "mass": 0.32,
+   "aabb": [
+    [
+     -0.042,
+     -0.046,
+     0.0
+    ],
+    [
+     0.246,
+     0.046,
+     0.085
+    ]
+   ],
+   "colliders": [
+    {
+     "type": "capsule",
+     "fromto": [
+      0.0,
+      0.0,
+      0.043000000000000003,
+      0.13,
+      0.0,
+      0.043000000000000003
+     ],
+     "size": [
+      0.042
+     ]
+    },
+    {
+     "type": "box",
+     "pos": [
+      0.09000000000000001,
+      0.0,
+      0.006
+     ],
+     "size": [
+      0.11,
+      0.04,
+      0.006
+     ]
+    },
+    {
+     "type": "box",
+     "pos": [
+      0.165,
+      0.0,
+      0.0275
+     ],
+     "size": [
+      0.035,
+      0.046,
+      0.0275
+     ]
+    },
+    {
+     "type": "cylinder",
+     "pos": [
+      0.2,
+      0.0,
+      0.027
+     ],
+     "size": [
+      0.046,
+      0.023
+     ]
+    }
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

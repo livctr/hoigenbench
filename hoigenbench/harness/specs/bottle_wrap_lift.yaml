@@ -1,0 +1,70 @@
+name: bottle_wrap_lift
+description: >
+  Left-hand wrap of the threaded bottle at 5 cm: Reach (trunk, forearm-table clearance 6 mm, 2 cm approach from
+  above, thumb opened 20 deg) -> WrapGrasp -> Hold (grip regulator) with Lift 6 cm -> Place back on its spot ->
+  Release -> Home. Port of B1's "bottle" scenario (hoigenbench/agents/adl/harness/b1_harness.py plan_bottle, cfg {}).
+provenance:
+  ported_from: hoigenbench/agents/adl/harness/b1_harness.py plan_bottle / build_env / _success
+  published: "internal results (not released): 6/6 (seeds 0-2 tuned, 10-12 held out; 2026-11-13 evening code); lift 61.8-75.8 mm, place err 4.7-13.8 mm, slip in hand 10.1-14.6 mm"
+task: drink_water
+water: true                       # b1 kept the water mode with fill_count 0: a bottle without particles or fill mass
+episode: {duration_s: 30.0, settle_s: 0.5}
+scene:
+  keep: [bottle, cup]
+  objects:
+    bottle: {params: {fill_count: 0}}
+  placement:
+    bottle: {dxy: 0.01}           # +-1 cm around the task's spot (b1_harness.seed_xy)
+seeds: {tuned: [0, 1, 2], held_out: [10, 11, 12]}
+params:
+  h: {default: 0.05, low: 0.04, high: 0.065}              # palm height on the bottle (m)
+  forearm_clear: {default: 0.006, low: 0.0, high: 0.02}
+  approach_up: {default: 0.02, low: 0.0, high: 0.05}
+  thumb_open_deg: {default: 20.0, low: 0.0, high: 35.0}
+  lift_dz: {default: 0.06, low: 0.04, high: 0.09}
+  lift_T: {default: 0.8, low: 0.5, high: 1.4}
+  place_T: 0.8
+shapes:
+  wrap: {side: L, kind: wrap, radius: {$radius_at: [bottle, $h]}, obj: bottle, opts: {thumb: body}}
+goals:
+  bottle: {$obj_xy: bottle}       # placed back where it stood
+focus: [bottle]
+plan:
+  steps:
+    - name: reach
+      skill: Reach
+      lane: L
+      args: {side: L, goal: {$candidates: {shape: wrap, obj: bottle, h: $h}}, shape: wrap,
+             size: {$diameter_at: [bottle, $h]}, trunk: true, obj: bottle, forearm_clear: $forearm_clear,
+             approach_up: $approach_up, thumb_open_deg: $thumb_open_deg}
+    - {name: grasp, skill: WrapGrasp, lane: L, after: reach, overlap_s: 0.2, args: {side: L, obj: bottle, shape: wrap}}
+    - name: hold
+      skill: Hold
+      lane: L_hand
+      after: grasp
+      until: {$step_done: place}
+      args: {side: L, obj: bottle, shape: wrap, mass_kg: {$mass: bottle}}
+    - {name: lift, skill: Lift, lane: L, after: grasp, args: {side: L, obj: bottle, dz: $lift_dz, T: $lift_T, trunk: true}}
+    - name: place
+      skill: Place
+      lane: L
+      after: lift
+      overlap_s: 0.25
+      args: {side: L, obj: bottle, spot_xy: {$goal: bottle}, T: $place_T, trunk: true}
+    - {name: release, skill: Release, lane: L, after: place, when: {$step_over: hold}, args: {side: L, obj: bottle, shape: wrap}}
+    - {name: home, skill: Home, lane: L, after: release, overlap_s: 0.2, args: {side: L, trunk: true}}
+success:                          # b1's _success for "bottle" (the author's choice, not a validation)
+  - {no_error: true}
+  - {steps: all, status: done}
+  - {metric: objects.bottle.lift_max_mm, ge: 45.0}
+  - {metric: objects.bottle.end_tilt_deg, lt: 5.0}
+  - {metric: objects.bottle.end_on_support, eq: true}
+  - {metric: objects.bottle.goal_err_mm, le: 25.0}
+  - {metric: objects.bottle.end_hand_N, lt: 0.05}
+  - {audit_ok: true}
+objective:
+  terms:
+    - {success: 100}
+    - {metric: grip.bottle.slip_held.pos_mm_max, w: -1.0, clip: [0, 30]}
+    - {metric: grip.bottle.grip_load_med, w: -1.0, clip: [0, 30]}
+runner: {kin_sync: build, max_seconds: 30.0, keyframes: first, keyframe_cams: [hand_left, cam_hands]}

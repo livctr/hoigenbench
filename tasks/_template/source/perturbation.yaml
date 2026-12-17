@@ -1,0 +1,27 @@
+# TEMPLATE perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is the fixed start of task.yaml (the glass at [0.13, 0.22], yaw 0). Next to it a run reports the
+# PERTURBED score: the mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the
+# scoring ones. What moves: only the glass, independently and uniformly, dx, dy in [-3, +3] cm and yaw in [-20, +20] deg
+# (chosen as tv_remote: an object "in front of you" lands anywhere within a few cm; the glass is round, so its yaw only
+# turns the catalog frame). The lists are fixed numbers drawn once with numpy default_rng(0) and default_rng(1000): per start dx, dy = uniform(-0.03, 0.03, 2), then dyaw = uniform(-20, 20).
+official: {glass: {on_table: [0.13, 0.22], yaw_deg: 0}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}
+object: glass
+scoring:
+  - {id: s1, dx: +0.008, dy: -0.014, dyaw_deg: -18.4}
+  - {id: s2, dx: -0.029, dy: +0.019, dyaw_deg: +16.5}
+  - {id: s3, dx: +0.006, dy: +0.014, dyaw_deg: +1.7}
+  - {id: s4, dx: +0.026, dy: +0.019, dyaw_deg: -19.9}
+  - {id: s5, dx: +0.021, dy: -0.028, dyaw_deg: +9.2}
+  - {id: s6, dx: -0.019, dy: +0.022, dyaw_deg: +1.7}
+  - {id: s7, dx: -0.012, dy: -0.005, dyaw_deg: -18.9}
+  - {id: s8, dx: -0.023, dy: +0.010, dyaw_deg: +5.9}
+held_out:
+  - {id: h1, dx: +0.001, dy: +0.006, dyaw_deg: -1.2}
+  - {id: h2, dx: -0.018, dy: +0.002, dyaw_deg: -12.4}
+  - {id: h3, dx: -0.013, dy: +0.015, dyaw_deg: +2.1}
+  - {id: h4, dx: +0.022, dy: +0.018, dyaw_deg: -10.1}
+  - {id: h5, dx: -0.019, dy: +0.029, dyaw_deg: +6.8}
+  - {id: h6, dx: -0.013, dy: -0.018, dyaw_deg: +5.0}
+  - {id: h7, dx: +0.009, dy: +0.024, dyaw_deg: +19.0}
+  - {id: h8, dx: -0.021, dy: +0.012, dyaw_deg: -2.1}

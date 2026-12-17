@@ -1,0 +1,35 @@
+# water_plant: the perturbation protocol (one start is not a benchmark). DRAFT (2026-11-14).
+# Applied by tasks/water_plant/perturb.py: overrides(start_id) -> task overrides (the moves form of AUTHORING.md s.10).
+#
+# The OFFICIAL score is the fixed start of task.yaml (can [0.33, 0.10] yaw 180 deg, pot [0.12, 0.23]). Next to it a
+# run reports the PERTURBED score: the mean (and the minimum) of the rubric totals over the 8 "scoring" starts, each a
+# separate episode with the same policy. The 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: the can and the pot, independently: dx, dy in [-3, +3] cm each (world frame, on the table), the can's
+# yaw in [-10, +10] deg (chosen: a can and a pot "on the table" land anywhere within a few cm; the yaw range is half
+# tv_remote's 20 deg because a 20 deg turn of the 0.23 m spout toward the pot would put its tip in the pot's wall).
+# A draw is rejected when the spout or the can comes within 1.5 cm of the pot in plan view (nominal clearance 4.1 cm).
+# Fixed numbers drawn once with numpy default_rng(28) (scoring) and default_rng(1028) (held out); the comments give each start's clearance. Furniture and the body
+# never move. Reach (source/feasibility.md): every contact is class A at the official start; with the pot 3 cm farther
+# away (y 0.26) a pour over the pot's centre needs a 10-13 deg trunk lean (class B), one over the near half of the soil
+# (outlet target y ~0.20-0.23, still inside the rim) stays class A (reach layouts g / h / i).
+official: {can: {on_table: [0.33, 0.10], yaw_deg: 180}, pot: {on_table: [0.12, 0.23]}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], can_dyaw_deg: [-10, 10], min_clearance_m: 0.015}
+scoring:
+  - {id: s1, moves: {can: {dx: -0.010, dy: +0.023, dyaw_deg: +5.7}, pot: {dx: +0.027, dy: +0.002}}}   # clearance 3.7 cm
+  - {id: s2, moves: {can: {dx: -0.010, dy: +0.019, dyaw_deg: +9.3}, pot: {dx: +0.019, dy: -0.026}}}   # clearance 2.4 cm
+  - {id: s3, moves: {can: {dx: -0.009, dy: -0.019, dyaw_deg: -9.7}, pot: {dx: +0.001, dy: +0.007}}}   # clearance 3.2 cm
+  - {id: s4, moves: {can: {dx: -0.021, dy: -0.009, dyaw_deg: -8.3}, pot: {dx: -0.017, dy: +0.006}}}   # clearance 2.5 cm
+  - {id: s5, moves: {can: {dx: +0.014, dy: -0.001, dyaw_deg: +9.7}, pot: {dx: -0.012, dy: +0.028}}}   # clearance 10.8 cm
+  - {id: s6, moves: {can: {dx: -0.002, dy: +0.026, dyaw_deg: +3.4}, pot: {dx: +0.002, dy: +0.027}}}   # clearance 5.4 cm
+  - {id: s7, moves: {can: {dx: +0.028, dy: +0.006, dyaw_deg: +8.7}, pot: {dx: +0.002, dy: +0.030}}}   # clearance 9.8 cm
+  - {id: s8, moves: {can: {dx: +0.002, dy: +0.028, dyaw_deg: +4.1}, pot: {dx: +0.010, dy: +0.019}}}   # clearance 4.6 cm
+held_out:
+  - {id: h1, moves: {can: {dx: +0.019, dy: -0.007, dyaw_deg: +6.8}, pot: {dx: +0.011, dy: -0.019}}}   # clearance 5.4 cm
+  - {id: h2, moves: {can: {dx: -0.001, dy: -0.014, dyaw_deg: -2.0}, pot: {dx: -0.021, dy: -0.001}}}   # clearance 4.7 cm
+  - {id: h3, moves: {can: {dx: +0.023, dy: +0.018, dyaw_deg: -2.5}, pot: {dx: +0.007, dy: +0.016}}}   # clearance 2.9 cm
+  - {id: h4, moves: {can: {dx: +0.015, dy: +0.022, dyaw_deg: +4.7}, pot: {dx: +0.013, dy: +0.029}}}   # clearance 6.4 cm
+  - {id: h5, moves: {can: {dx: +0.023, dy: +0.016, dyaw_deg: +1.1}, pot: {dx: +0.012, dy: +0.000}}}   # clearance 2.9 cm
+  - {id: h6, moves: {can: {dx: -0.021, dy: -0.022, dyaw_deg: +3.7}, pot: {dx: +0.011, dy: +0.001}}}   # clearance 7.6 cm
+  - {id: h7, moves: {can: {dx: +0.008, dy: -0.021, dyaw_deg: +0.7}, pot: {dx: +0.022, dy: -0.015}}}   # clearance 4.9 cm
+  - {id: h8, moves: {can: {dx: -0.015, dy: -0.027, dyaw_deg: -1.9}, pot: {dx: -0.022, dy: -0.021}}}   # clearance 4.0 cm

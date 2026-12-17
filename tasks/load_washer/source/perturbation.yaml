@@ -1,0 +1,31 @@
+# load_washer: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (laundry_pair at the origin, the basket on its 0.80 m stand at [0.52, -0.26], the planned
+# towel and shirt bunched in the basket at [0.43, -0.29] / [0.51, -0.23]). PERTURBED: mean and minimum over the 8 scoring
+# starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): the machines as one unit dx, dy +-3 cm (where a person stops in front of them, as
+# washer_to_dryer); the planned items dx, dy +-2 cm inside the basket (taskkit.perturb moves pending_objects by pos).
+# The basket, its stand and the body do not move. Gaps: the machines' front (y >= -0.08 with the door) stays >= 2 cm
+# from the basket's back wall (y -0.10); the items stay inside the basket (bunch radius 9 cm, walls +-21 / +-15 cm from
+# the basket centre): footprints given as 0, the printed gap is the items' centre distance.
+# Drawn with numpy default_rng(18) (scoring), default_rng(1018) (held out);
+# redrawn after the stand and the items moved (same seeds).
+official: {laundry: {pos: [0.0, 0.0, 0.0]}, towel: {pos: [0.37, -0.27, 0.81]}, shirt: {pos: [0.51, -0.26, 0.81]}}
+ranges: {laundry_dxy_m: [-0.03, 0.03], items_dxy_m: [-0.02, 0.02]}
+scoring:
+  - {id: s1, moves: {laundry: {dx: -0.006, dy: +0.013}, towel: {dx: -0.017, dy: +0.019}, shirt: {dx: +0.006, dy: +0.003}}}   # item centres 112 mm apart
+  - {id: s2, moves: {laundry: {dx: -0.023, dy: -0.011}, towel: {dx: +0.016, dy: +0.016}, shirt: {dx: -0.019, dy: +0.010}}}   # item centres 70 mm apart
+  - {id: s3, moves: {laundry: {dx: +0.008, dy: +0.008}, towel: {dx: +0.005, dy: +0.011}, shirt: {dx: +0.017, dy: -0.015}}}   # item centres 98 mm apart
+  - {id: s4, moves: {laundry: {dx: +0.003, dy: +0.006}, towel: {dx: -0.004, dy: +0.015}, shirt: {dx: +0.015, dy: -0.007}}}   # item centres 106 mm apart
+  - {id: s5, moves: {laundry: {dx: +0.021, dy: -0.023}, towel: {dx: +0.009, dy: -0.015}, shirt: {dx: -0.012, dy: -0.004}}}   # item centres 92 mm apart
+  - {id: s6, moves: {laundry: {dx: +0.012, dy: -0.017}, towel: {dx: -0.018, dy: -0.019}, shirt: {dx: +0.010, dy: -0.006}}}   # item centres 130 mm apart
+  - {id: s7, moves: {laundry: {dx: -0.009, dy: -0.016}, towel: {dx: +0.018, dy: +0.017}, shirt: {dx: +0.006, dy: +0.003}}}   # item centres 82 mm apart
+  - {id: s8, moves: {laundry: {dx: +0.012, dy: +0.002}, towel: {dx: +0.009, dy: +0.005}, shirt: {dx: +0.009, dy: +0.010}}}   # item centres 103 mm apart
+held_out:
+  - {id: h1, moves: {laundry: {dx: +0.006, dy: -0.003}, towel: {dx: +0.013, dy: +0.001}, shirt: {dx: -0.008, dy: +0.004}}}   # item centres 86 mm apart
+  - {id: h2, moves: {laundry: {dx: +0.009, dy: +0.018}, towel: {dx: -0.017, dy: +0.006}, shirt: {dx: -0.005, dy: -0.019}}}   # item centres 97 mm apart
+  - {id: h3, moves: {laundry: {dx: +0.024, dy: -0.005}, towel: {dx: -0.004, dy: -0.007}, shirt: {dx: -0.004, dy: +0.007}}}   # item centres 108 mm apart
+  - {id: h4, moves: {laundry: {dx: -0.012, dy: -0.023}, towel: {dx: +0.011, dy: +0.012}, shirt: {dx: -0.016, dy: -0.011}}}   # item centres 65 mm apart
+  - {id: h5, moves: {laundry: {dx: -0.012, dy: -0.002}, towel: {dx: -0.017, dy: -0.001}, shirt: {dx: -0.003, dy: +0.011}}}   # item centres 118 mm apart
+  - {id: h6, moves: {laundry: {dx: +0.001, dy: +0.029}, towel: {dx: -0.004, dy: +0.002}, shirt: {dx: -0.002, dy: +0.001}}}   # item centres 101 mm apart
+  - {id: h7, moves: {laundry: {dx: +0.009, dy: -0.014}, towel: {dx: +0.010, dy: -0.020}, shirt: {dx: -0.017, dy: +0.001}}}   # item centres 97 mm apart
+  - {id: h8, moves: {laundry: {dx: -0.019, dy: +0.021}, towel: {dx: -0.011, dy: -0.019}, shirt: {dx: +0.012, dy: -0.007}}}   # item centres 126 mm apart

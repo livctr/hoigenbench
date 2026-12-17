@@ -1,0 +1,26 @@
+# utensils_in_drawer: contacts the text implies; classes from hgb taskcheck.
+# Geometry from the built scene: drawer bar centre (-0.10, 0.233, 0.869) at q = 0, moving -y with the slide; the tray's
+# fork / spoon slots centred at x -0.141 / -0.059, y 0.456 - q, utensils lying at z ~0.78; the cup at (0.22, 0.18), the
+# utensils' handle tops at z ~0.93 (after the scene settles).
+contacts:
+  - {cid: bar_closed_R, side: R, kind: hook, p: [-0.10, 0.233, 0.869], n: [0, 0, -1], t: [-1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [drawer], note: 'overhand: palm down over the closed drawer''s bar, fingers hooked behind it'}
+  - {cid: bar_closed_R_45, side: R, kind: hook, p: [-0.10, 0.233, 0.869], n: [0, 0.7071, -0.7071], t: [-1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [drawer], required: false}
+  - {cid: bar_closed_R_front, side: R, kind: hook, p: [-0.10, 0.233, 0.869], n: [0, 1, 0], t: [-1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [drawer], required: false, note: palm facing the drawer (class D in the first check)}
+  - {cid: bar_closed_L, side: L, kind: hook, p: [-0.10, 0.233, 0.869], n: [0, 0, -1], t: [1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [drawer], required: false}
+  - {cid: bar_open_R, side: R, kind: hook, p: [-0.10, 0.083, 0.869], n: [0, 0, -1], t: [-1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], note: 'drawer pulled out 0.15 m (OPEN_MIN), palm down', decided: 'class D accepted as a model artefact: D only with the drawer-front keep-out, shortfall 8.2 mm at every y and either hand = the reach model''s hook finger envelope (~31 mm) vs the pull''s real 23 mm bar clearance (fixture defaults); without the front box the same contact is class A and the closed pull B (probe); the handle grasp family''s simulated bar wrap opens this pull 20/20.'}
+  - {cid: bar_open_L, side: L, kind: hook, p: [-0.10, 0.083, 0.869], n: [0, 0, -1], t: [1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], required: false}
+  - {cid: push_top_R, side: R, kind: palm, p: [-0.10, 0.075, 0.936], n: [0, 0.5, -0.866], f: [0, 1, 0], free: [-45, 0, 45], required: false, note: 'heel of the hand on the open front''s top edge (closing)'}
+  - {cid: pick_fork_a, side: R, kind: pinch, p: [0.245, 0.196, 0.91], n: [0, 1, 0], f: [0, 0, -1], free: [-45, 0, 45], touch: [cup], note: 'handle pinched from the front, fingertips down'}
+  - {cid: pick_spoon_a, side: R, kind: pinch, p: [0.199, 0.202, 0.91], n: [0, 1, 0], f: [0, 0, -1], free: [-45, 0, 45], touch: [cup]}
+  - {cid: pick_fork_b, side: R, kind: pinch, p: [0.195, 0.164, 0.91], n: [0, 1, 0], f: [0, 0, -1], free: [-45, 0, 45], touch: [cup]}
+  - {cid: pick_spoon_b, side: R, kind: pinch, p: [0.241, 0.158, 0.91], n: [0, 1, 0], f: [0, 0, -1], free: [-45, 0, 45], touch: [cup]}
+  - {cid: pick_top_fork_a, side: R, kind: pinch, p: [0.245, 0.196, 0.93], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], required: false, note: from above}
+  - {cid: place_fork_slot, side: R, kind: pinch, p: [-0.141, 0.20, 0.78], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [drawer, tray], note: 'utensil slid into the fork slot (drawer out 0.15 m), its handle pinched from above at y 0.20'}
+  - {cid: place_spoon_slot, side: R, kind: pinch, p: [-0.059, 0.20, 0.78], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [drawer, tray]}
+  - {cid: place_fork_slot_L, side: L, kind: pinch, p: [-0.141, 0.20, 0.78], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [drawer, tray], required: false}
+boxes:
+  - {name: drawer_carcass, lo: [-0.31, 0.28, 0.74], hi: [0.11, 0.68, 0.94]}
+  - {name: drawer_side_l, lo: [-0.2823, 0.13, 0.76], hi: [-0.2703, 0.495, 0.92]}
+  - {name: drawer_side_r, lo: [0.0703, 0.13, 0.76], hi: [0.0823, 0.495, 0.92]}
+  - {name: drawer_front, lo: [-0.307, 0.111, 0.744], hi: [0.107, 0.13, 0.936]}
+  - {name: cup, lo: [0.178, 0.138, 0.74], hi: [0.262, 0.222, 0.86]}

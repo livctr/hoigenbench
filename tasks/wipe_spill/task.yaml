@@ -1,0 +1,45 @@
+# Benchmark scenario ADL-015 (tasks/adl_library.csv row 15: "Wipe up a spill on the counter"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, hoigenbench/sim/objects/a5_cleaning.py.
+# Mechanism kind M0 + an ordinary product mechanism (the spray trigger's pump spring,
+# 2026-11-14). No tearing (a pop-up towel dispenser presents a folded towel: a reading change), no liquid:
+# "counter dry" is scored as a measured proxy (the spill area wiped twice over by the towel under pressure).
+id: wipe_spill
+adl_id: ADL-015
+title: Wipe up a spill on the counter
+status: implemented
+version: 3    # v2 (2026-11-21, CHOICE WS-3): support_friction on; towel material paper; v3 (2026-11-22): towel inertia_scale 10
+posture: seated
+tags: [seated, unimanual, trigger, wipe, discard, adl-015]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 75, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}    # ~3x a person's ~25 s (estimate, M4)
+physics: {noslip_iterations: 10}
+
+# Seated at drink_water's table, the counter stand-in (ADL-015 seated_variant yes). World frame as drink_water.
+scene:
+  furniture:
+    # support_friction (CHOICE WS-3): object-on-table pairs at the sourced SUPPORT_MU (the towel: paper 0.45)
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The spill (visual only): a 12 cm wet patch in front of the body, 20 cm onto the counter (the far and left
+    # edges of a patch further out were class C for a flat palm: feasibility.md).
+    - {name: spill, type: spill_zone, on_table: [0.0, 0.20], params: {radius: 0.06}}
+    # Spray bottle in front of the right hand, nozzle pointing away from the person (yaw 90), 30 cm onto the counter
+    # (the ADL's "back of the counter by the sink" is out of seated reach: layout adaptation).
+    - {name: bottle, type: spray_bottle_trigger, on_table: [0.17, 0.30], yaw_deg: 90, params: {}}
+    # Pop-up towel dispenser right of the bottle; the presented towel stands in its slot.
+    - {name: dispenser, type: popup_towel_dispenser, on_table: [0.35, 0.18], yaw_deg: 0, params: {}}
+    - name: towel
+      type: towel_pad
+      # inertia_scale 10 (2026-11-22): press numerics of the rigid stand-in for a flexible folded sheet
+      # (mass 3 g and friction unchanged): at 1 the pressed plate rocks on its edges, digs up to 36 mm into the table and
+      # is thrown (rig 1/6); at 10, 0/6, depth <= 1.9 mm (a5_cleaning.py docstring).
+      params: {in_slot: {xy: [0.35, 0.18], slot_floor_z: 0.035, yaw_deg: 0}, inertia_scale: 10}
+    # Trash can on the floor to the right of the chair (seated: "beside the chair", tasks/adl_triage.csv).
+    - {name: can, type: trash_can_open, pos: [0.45, -0.18, 0.0], params: {}}

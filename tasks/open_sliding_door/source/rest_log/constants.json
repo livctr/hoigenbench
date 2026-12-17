@@ -1,0 +1,298 @@
+{
+ "task": "open_sliding_door",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "patio": {
+   "entity": "patio",
+   "kind": "sliding_door",
+   "fixture": "sliding_door",
+   "mass": 0.2,
+   "radius": 0.012,
+   "height": 0.18,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.012,
+    "length": 0.18,
+    "projection": 0.057,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.045
+   },
+   "joint": {
+    "name": "patio_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.85
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 20.0,
+    "damping": 20.0,
+    "stiffness": 0.0,
+    "direction": "+ = opens (toward the subject's right)",
+    "axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.855,
+     -0.10200000000000001,
+     0.89
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "patio_frame",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.0,
+      0.0,
+      1.015
+     ],
+     "half": [
+      0.915,
+      0.06,
+      1.015
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "patio_panel",
+    "mass": 40.0
+   },
+   "parts": [
+    "patio_panel",
+    "patio_frame"
+   ],
+   "model": {},
+   "refs": [
+    "pella_spec_sheets",
+    "astm_e2068",
+    "estimate"
+   ],
+   "latch": "patio_latch",
+   "open_success_m": 0.6,
+   "panel_width": 0.93,
+   "params": {
+    "width": 1.83,
+    "height": 2.03,
+    "panel_thickness": 0.04,
+    "overlap": 0.03,
+    "panel_mass": 40.0,
+    "track_offset": 0.025,
+    "sill": 0.02,
+    "jamb": 0.035,
+    "gap": 0.003,
+    "frictionloss": 20.0,
+    "damping": 20.0,
+    "travel": 0.85,
+    "handle_len": 0.18,
+    "handle_radius": 0.012,
+    "handle_projection": 0.057,
+    "handle_z": 0.98,
+    "handle_inset": 0.06,
+    "latch_z": 1.12,
+    "latch_axis_inset": 0.02,
+    "tab_len": 0.03,
+    "hook_len": 0.045,
+    "tooth": 0.022,
+    "keeper_r": 0.004,
+    "latch_range_deg": 60.0,
+    "latch_frictionloss": 0.05,
+    "latch_damping": 0.002,
+    "wall_extent": 1.0,
+    "wall_thickness": 0.12,
+    "wall_height": 2.4
+   }
+  },
+  "patio_latch": {
+   "entity": "patio_latch",
+   "kind": "fixture",
+   "fixture": "latch_lever",
+   "mass": 0.01,
+   "radius": 0.005,
+   "height": 0.03,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "lever",
+    "radius": 0.005,
+    "length": 0.03,
+    "projection": 0.012,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "clearance": 0.008
+   },
+   "joint": {
+    "name": "patio_latch_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     1.0471975511965976
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.05,
+    "damping": 0.002,
+    "stiffness": 0.0,
+    "direction": "+ = tab flipped up (unlocked beyond release_deg)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "pivot_world": [
+     -0.895,
+     -0.025,
+     1.12
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.889,
+     -0.057,
+     1.12
+    ],
+    "quat": [
+     0.0,
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475
+    ]
+   },
+   "mount": {
+    "entity": "patio_panel",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.0,
+      0.0,
+      1.015
+     ],
+     "half": [
+      0.915,
+      0.06,
+      1.015
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "patio_latch",
+    "mass": 0.022
+   },
+   "parts": [
+    "patio_latch",
+    "patio_panel"
+   ],
+   "model": {},
+   "refs": [
+    "geometry"
+   ],
+   "release_deg": 19.6,
+   "rides_on": "patio"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

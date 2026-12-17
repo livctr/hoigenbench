@@ -1,0 +1,37 @@
+# chip_bag_clip: the perturbation protocol (docs/AUTHORING.md section 10). Applied by hoigenbench.taskkit.perturb
+# (single-object form; `object: chip_bag` moves the PLANNED bag of scene.pending_objects: its pos x, y and yaw).
+#
+# The OFFICIAL score is the fixed start of task.yaml (the bag's bottom seam midpoint at [0.0, 0.49], yaw 180: the open
+# top at y = 0.16; the clip at [0.18, 0.20], yaw 90). The PERTURBED score is the mean (and the minimum) of the rubric
+# totals over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones.
+#
+# What moves: the bag, dx, dy uniform in [-3, +3] cm and yaw in [-10, +10] deg about its bottom seam's midpoint (chosen:
+# a bag "lying on the counter in front of you" lands within a few cm and degrees; +-3 cm keeps the top corners inside
+# the seated reach classes of source/reach.yaml, whose worst contact is class B at the official start; -3 cm in y
+# brings the open top to 13 cm onto the table, still above the near-edge band found unreachable only for
+# grasps under ~10 cm). The clip, the furniture and the body never move (the clip's spot is a second factor, not drawn
+# here). Fixed numbers drawn once with numpy default_rng(77) (scoring) and default_rng(1077)
+# (held out), rounded to mm / 0.1 deg. Because the bag is
+# pending, `hgb taskcheck --starts` builds only the 3.14 part (furniture + clip) for every start; the bag's starts are
+# checked after the 4.0.1 flip.
+object: chip_bag
+official: {pos: [0.0, 0.49, 0.74], yaw_deg: 180, clip: {on_table: [0.18, 0.20], yaw_deg: 90}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-10, 10]}
+scoring:
+  - {id: s1, dx: +0.017, dy: +0.003, dyaw_deg: -5.1}
+  - {id: s2, dx: -0.010, dy: -0.011, dyaw_deg: -2.2}
+  - {id: s3, dx: +0.018, dy: -0.025, dyaw_deg: -2.5}
+  - {id: s4, dx: +0.017, dy: +0.016, dyaw_deg: +2.1}
+  - {id: s5, dx: -0.022, dy: -0.008, dyaw_deg: +7.4}
+  - {id: s6, dx: +0.029, dy: +0.012, dyaw_deg: -6.8}
+  - {id: s7, dx: +0.023, dy: -0.020, dyaw_deg: -3.2}
+  - {id: s8, dx: -0.009, dy: -0.007, dyaw_deg: -7.7}
+held_out:
+  - {id: h1, dx: +0.025, dy: -0.027, dyaw_deg: -5.4}
+  - {id: h2, dx: +0.013, dy: +0.028, dyaw_deg: +4.9}
+  - {id: h3, dx: +0.025, dy: -0.001, dyaw_deg: +7.6}
+  - {id: h4, dx: +0.000, dy: +0.025, dyaw_deg: -8.3}
+  - {id: h5, dx: -0.002, dy: -0.002, dyaw_deg: +2.3}
+  - {id: h6, dx: +0.002, dy: +0.008, dyaw_deg: +3.6}
+  - {id: h7, dx: -0.017, dy: -0.009, dyaw_deg: -2.8}
+  - {id: h8, dx: -0.001, dy: +0.020, dyaw_deg: +6.6}

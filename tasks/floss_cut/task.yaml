@@ -1,0 +1,100 @@
+# Benchmark scenario ADL-037 (tasks/adl_library.csv row 37: "Pull and cut a length of dental floss"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md.
+# STATUS pending_physics: the floss is a thin cord paid out from a spool and cut on the dispenser's blade. MuJoCo 4.0.1
+# runs a limp 1D flex cord under the body's solver but cannot cut it, and emulated
+# cutting with welds or hooks is not allowed. What builds today: the table and chair and the dispenser with its flip lid on a real
+# hinge (a4_hinged, free base). The floss strand is scene.pending_objects (planned builder `a13_floss_strand`: a
+# 0.8 m 1D flex strand fed through the dispenser's exit, separable at the cutter). The rubric reads the lid angle,
+# contacts and the planned strand's vertices (fakes.py: superseded, the fakes were rewired to the built strand 2026-11-22).
+# v3 (2026-11-22): the strand is BUILT (f8_floss_dispenser: bead-cell floss on the shared stress-driven fracture law,
+# _f7_fracture.py; the pending note above is superseded). Per-task numerics (2026-11-21), declared with evidence:
+#   episode.sim_dt 0.00025 : the floss's real 0.018 g cells need their own contact time constant 0.5 ms (a softer one lets
+#     a pad or the cutter pass through the r 0.6 mm floss: 0.72 mm per N at d 0.95; rig 2), and solref >= 2 dt;
+#   physics.solver Newton  : every floss rig ran Newton (rigs 1-4); the chain's stiff bond slides (numerical armature
+#     K / 300^2) beside 0.018 g beads need the converged solver. The scene's elliptic cone / impratio 10 match rig 4's r1.
+# Evidence: source/feasibility.md rigs 2-5.
+id: floss_cut
+adl_id: ADL-037
+title: Pull and cut a length of dental floss
+status: implemented           # draft | pending_physics | implemented
+version: 5                    # v5 (2026-11-30): E4 needs the fracture hook's separation record; v4 (2026-11-22): real floss mass (linear_density 131 tex) + bend_damping 2e-4 numerical regulariser; v3 (2026-11-22): built floss strand (f8_floss_dispenser), sim_dt 0.00025 + Newton; v2 (2026-11-22): thin flip cap + deck; v1: full-height lid block
+posture: seated
+tags: [seated, bimanual, flip-lid, cord, pull, cut, adl-037, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}  # the planned strand (limp 1D flex); the dispenser and furniture build today
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 30             # ~3x a person's ~10 s (estimate: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.00025            # per-task numerics (2026-11-21; evidence in the header note below)
+physics: {noslip_iterations: 10, solver: Newton}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A floss dispenser (Glide-class: 44 x 50 x 15 mm, ~20 g with the spool: estimates, source/feasibility.md s.2) lying
+    # on its back, the lid end away from the person. Item frame: x across, y along the dispenser (lid end +y), z up. The
+    # lid is a thin flip CAP (v2: a 3 mm top plate over the far 18 mm, with a 6 x 3 x 2 mm thumb tab overhanging
+    # the near block 2 mm above its top), hinged on the top face's far edge; it flips up and over (0 = closed, + = open,
+    # 0-120 deg); dry friction at the hinge holds it where it is left (a real lid snaps; source/feasibility.md s.2). Under
+    # the closed cap: a 10 mm deck carrying the exit and the cutter (2 mm cavity). v1's full-height 18 mm lid block could
+    # not swing (its near-bottom edge, 23.4 mm from the axis, passed up to 5.25 mm through the body at 0.2-56 deg, hidden
+    # by the parent-child contact filter; a review sweep); the cap clears the body at every angle
+    # (min 0.15 mm at 9.4 deg). Sizes are estimates (E), like the body's.
+    - name: dispenser
+      type: f8_floss_dispenser   # v3: a4_hinged + the cuttable floss (hoigenbench/sim/objects/f8_floss.py)
+      on_table: [0.10, 0.20]
+      yaw_deg: 0
+      params:
+        kind: floss_dispenser
+        base:
+          free: true
+          mass: 0.017
+          rgba: [0.90, 0.92, 0.95, 1.0]
+          parts:
+            - {name: body, type: box, size: [0.022, 0.016, 0.0075], pos: [0.0, -0.009, 0.0075]}
+            - {name: deck, type: box, size: [0.022, 0.009, 0.005], pos: [0.0, 0.016, 0.005]}       # under the cap, top z 0.010
+        hinge: {axis: [-1, 0, 0], pos: [0.0, 0.025, 0.015], range_deg: [0, 120], stiffness: 0.0, damping: 0.0002, frictionloss: 0.002, armature: 0.000005}
+        part:
+          mass: 0.003
+          rgba: [0.35, 0.65, 0.90, 1.0]
+          parts:
+            - {name: lid, type: box, size: [0.022, 0.0088, 0.0015], pos: [0.0, -0.0088, -0.0015]}  # 3 mm top plate (hinge-relative)
+            - {name: lid_tab, type: box, size: [0.006, 0.0015, 0.001], pos: [0.0, -0.0181, 0.003]}  # thumb tab over the near block
+        constants:
+          aabb: [[-0.022, -0.025, 0.0], [0.022, 0.025, 0.019]]   # v2: top = the cap tab's top
+          exit_local: [0.0, 0.0075, 0.011]      # where the floss leaves the body: the near block's far face, in the cavity under the cap
+          cutter_local: [0.014, 0.009, 0.0105]  # the blade tab on the deck beside the exit, under the closed cap
+          lid_lip_local: [0.0, 0.0063, 0.017]   # the thumb push point under the cap's tab when closed
+        # v3: the floss, built (was scene.pending_objects a13_floss_strand). A 0.80 m chain of 1 cm bead cells
+        # (81 logged vertices, extra/floss_verts; the free end = vertex 80) on the shared fracture law: it parts only where
+        # the cutter's contact pressure on its fibers exceeds the sourced PTFE strength (sigma). The spool is a slide on
+        # the feed line with the pay-out drag; stored floss meets only its hidden duct until it passes the exit.
+        floss:
+          length: 0.80                # m modelled (the rest of the 40 m spool is not)
+          spacing: 0.01               # m between vertices (chosen: cell pitch)
+          radius: 0.0006              # round stand-in for PTFE tape ~1.4 mm x 60 um (estimate)
+          width: 0.0014               # tape width shared by the 4 ligaments (estimate)
+          linear_density: 1.31e-4     # kg/m, sourced: ePTFE floss 131 tex (US 5,518,012 Example 1; examples 128-137 tex);
+                                      # sets the round stand-in's bead density (was density 1600 on r 0.6 mm = 14x too heavy)
+          tail_out: 0.02              # m of free end out of the exit at the start
+          payout_force_N: 0.3         # spool drag (estimate)
+          feed_dir: [0.25, 0.0, 0.37] # item frame: the plan's pull line through the exit (rig U, rig 2 ALIGN)
+          sigma: 2.5e7                # Pa, sourced: Roechling Fibracon PTFE virgin TDS (ASTM D4894) 25 N/mm2
+          kappa: 2.2e10               # N/m^3, chosen (numerical bond stiffness, not in the criterion)
+          lig_ring: 0.1               # chosen: limp bond (rig 1)
+          edge_width: 2.0e-5          # m, chosen: sharp cutter tab (a 0.2 mm dull edge never cuts: rig 2 r24, rig 3 h9)
+          cut_dir_deg: 70             # chosen: the tab's spine -> edge direction in the item x-z plane (rig CDA, rig 3 h8)
+          bend_damping: 2.0e-4        # N m s/rad per 1 cm bond, chosen: NUMERICAL regulariser of the 1 cm bead discretisation
+                                      # (~1700x the material <= 1.2e-7; point pinch on rigid cells vs the tape's flat contact),
+                                      # 2026-11-22; smallest value of the real-mass sweep that cut and held
+                                      # (feasibility rig 7)

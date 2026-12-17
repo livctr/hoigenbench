@@ -1,0 +1,40 @@
+# Benchmark scenario ADL-086 "Turn off the burner and turn the pot handle inward" (tasks/adl_library.csv row 86),
+# seated (adl_triage: seated_variant yes, the cooktop at table height). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, hoigenbench/sim/objects/a2_stove.py, fixtures.py (the knob) and the
+# catalog's saucepan_2qt.
+id: burner_off_pot
+adl_id: ADL-086
+title: Turn off the burner and turn the pot handle inward
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, unimanual, knob, turn, handle, slide, safety, adl-086]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 30             # ~3x a person's ~8-10 s (source/rubric.md M4)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+    # A cooktop slab on the table (its top 0.78 m), front edge 0.10 m onto the table, right of the midline; its
+    # front-left burner at (0.08, 0.20).
+    - {name: cooktop, type: cooktop, on_table: [0.20, 0.30], params: {}}
+  objects:
+    # The burner's knob on a small control pad (12 x 6 x 1.5 cm) at the cooktop's front-right corner, ON (150 deg).
+    - {name: knob, type: burner_knob, pos: [0.36, 0.10, 0.78], params: {q0_deg: 150, panel_width: 0.12, panel_thickness: 0.015}}
+    # A 2 qt saucepan (catalog saucepan_2qt, empty, 0.857 kg) on the front-left burner, its stick handle pointing at
+    # the person's front-right (yaw -45: the handle's +x = world (0.71, -0.71)), its end 8 cm past the front edge.
+    - {name: pot, type: grasp_object, pos: [0.08, 0.20, 0.78], yaw_deg: -45, params: {catalog: saucepan_2qt}}

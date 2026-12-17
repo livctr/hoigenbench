@@ -1,0 +1,15 @@
+# laptop_charger reach contacts. Laptop (304 x 215 mm) closed at (0.08, 0.15): lid front edge (with its
+# 3 mm overhang) at y 0.0395, z 0.7513; hinge at y 0.2575, z 0.7465; at 110 deg the lid's upper part is near
+# (0.08, 0.30-0.32, 0.86-0.92). Port mouth (left side, mid-depth) at (-0.072, 0.15, 0.743), facing -x; the planned plug
+# lying at (-0.17, 0.12).
+contacts:
+  - {cid: lid_front_R, side: R, kind: press, p: [0.08, 0.040, 0.748], n: [0, 0, 1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "a fingertip under the lid's front overhang, lifting"}
+  - {cid: lid_90_top_R, side: R, kind: palm, p: [0.08, 0.2575, 0.95], n: [0, 1, 0], f: [0, 0, 1],
+     free: [-60, -30, 0, 30, 60], note: "pushing the upright lid on back"}
+  - {cid: lid_110_mid_R, side: R, kind: palm, p: [0.08, 0.295, 0.86], n: [0, 0.94, -0.34], f: [0, 0.34, 0.94],
+     free: [-60, -30, 0, 30, 60], note: "the lid at 110 deg, palm on its back face, mid-height"}
+  - {cid: plug_pick_L, side: L, kind: pinch, p: [-0.181, 0.12, 0.744], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: plug_port_L, side: L, kind: pinch, p: [-0.083, 0.15, 0.744], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "the plug seated: housing centre 11 mm outside the mouth"}

@@ -1,0 +1,25 @@
+# Benchmark scenario ADL-045 (tasks/adl_library.csv row 45). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring (hoigenbench/sim/objects/a9_toilet.py).
+id: toilet_flush
+adl_id: ADL-045
+title: Lower the seat and lid and flush
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: standing
+tags: [standing, unimanual, hinge, lever, press, whole-body, adl-045]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+# standing body with balance v2 (every standing task declares it)
+body: {preset: v3, stance: standing, balance: v2}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.46, 0.48]}   # beside the bowl, at its right side, facing the wall (feasibility.md)
+episode: {duration_s: 30, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # 1.5x the 20 s time band's full credit (M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture: []
+  objects:
+    # a two-piece toilet to the front left of the person: the seat hinge 0.62 m ahead of the origin, the bowl's
+    # front 0.19 m ahead; seat and lid UP; the flush lever on the tank's front right at 0.80 m
+    - {name: toilet, type: a9_toilet, pos: [0.0, 0.62, 0.0], yaw_deg: 0, params: {}}

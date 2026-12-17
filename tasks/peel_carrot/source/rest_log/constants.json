@@ -1,0 +1,230 @@
+{
+ "task": "peel_carrot",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "board": {
+   "entity": "board",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "cutting_board",
+   "mass": 1.0,
+   "material": "wood_finished",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "board",
+     "primitive": "box",
+     "size": [
+      0.19,
+      0.125,
+      0.0075
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0075
+     ],
+     "material": "wood_finished",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.19,
+     -0.125,
+     0.0
+    ],
+    [
+     0.19,
+     0.125,
+     0.015
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.38,
+     0.25,
+     0.015
+    ],
+    "largest": 0.38,
+    "smallest": 0.015,
+    "height": 0.015
+   }
+  },
+  "carrot": {
+   "entity": "carrot",
+   "kind": "carrot",
+   "length": 0.18,
+   "r_crown": 0.014,
+   "r_tip": 0.005,
+   "mass": 0.061,
+   "axis_local": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "crown_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tip_local": [
+    0.18,
+    0.0,
+    0.0
+   ],
+   "refs": [
+    "USDA FoodData Central FDC 170393 (carrots, raw): medium 61 g (V-cit)",
+    "radii: estimate"
+   ]
+  },
+  "peeler": {
+   "entity": "peeler",
+   "kind": "swivel_peeler",
+   "mass": 0.04,
+   "parts": [
+    "peeler_blade"
+   ],
+   "blade_drop": 0.003,
+   "handle": {
+    "radius": 0.011,
+    "length": 0.108,
+    "axis_local": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "blade": {
+    "entity": "peeler_blade",
+    "joint": "peeler_swivel",
+    "centre_local": [
+     0.135,
+     0.0,
+     -0.003
+    ],
+    "axis_local": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "edge_half_length": 0.023,
+    "width": 0.01,
+    "swivel_range_deg": 35.0,
+    "swivel_k": 0.003
+   },
+   "refs": [
+    "catalog peeler_swivel (estimates: 180 mm, 22 mm handle, 40 g)",
+    "swivel range / spring: estimate"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

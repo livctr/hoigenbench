@@ -1,0 +1,121 @@
+# Benchmark scenario ADL-074 (tasks/adl_library.csv row 74): "Hang a coat on a wall hook". Drafted 2026-11-14.
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md, the builders'
+# docstrings (hoigenbench/sim/objects/a4_props.py a4_static, a4_flex.py a4_cloth) and
+# an authoring source list for every scene number.
+# STATUS draft (2026-11-15, MuJoCo 4.0.1): the coat is a real 2D flex in scene.objects (a32_cloth over
+# a4_cloth with its hanging loop: inextensible, no bending; vertex damping gamma = 1/s;
+# the cloth screen's core rig: the coat stays on a 5 mm cylinder hook by its loop). The hook
+# shanks and tips are CYLINDERS (a flex meets a capsule only at its vertices and falls through a thin one: cloth screen F1).
+# Was pending_physics (2026-11-14).
+# v2 SCENE SWITCH (2026-11-21): the coat starts UNFOLDED, lying flat on an entryway console table to the person's right with its collar band
+# hanging 8 cm over the table's near (-x) end, instead of folded over a chair back. Why: lifting the coat off the chair
+# back pulls its 58 cm rear side over the top against the capstan (mu 0.5, ~180 deg: ~36 N) and rig pads wedge under
+# that load (best 4 of 11; source/feasibility.md "Rig 3"). On the table the pick-up is a pinch of the hanging
+# band and a peel: E2 11 of 12 perturbed, threading 11 of 11 (feasibility "Rig 4"). The coat builder is
+# c7b_cloth (a4_cloth's grid and loop in the same vertex order plus a graded 1.25 cm refine zone at the pinch site).
+id: hang_coat
+adl_id: ADL-074
+title: Hang a coat on a wall hook
+status: implemented                 # draft | pending_physics | implemented
+version: 5                    # 5: hook rail 7 cm lower, tips 1.45 m (no clavicle shrug at the hook); 4: E4 / E5 / X5 "rests on the partition" is a force share; 3: ledge-partition start in front (2026-12-12); 2: table start (2026-11-21); 1: over a chair back
+posture: standing             # tasks/adl_triage.csv seated_variant "no": hooks at hanging height need standing
+tags: [standing, bimanual, cloth, pinch, loop, hook, hang, adl-074]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}         # the flex coat (2D flex contacts work from 3.16; the repo runs 4.0.1)
+# SMPL-X v1.1 neutral, betas 0 (healthy adult), body v3, STANDING (static stance: feet planted, no stepping;
+# a lost stance ends the episode). hoigenbench.taskkit.scenes.floor(): no furniture template; heels' midpoint at
+# (0, -0.30), facing +y (the wall).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.0, -0.30]}
+body: {preset: v3, stance: standing}
+# init_settle_s 4 (v2 table start; v1's fold over the chair back needed 8 s, a settle
+# probe): the coat is built flat on the table top with its collar band hanging
+# round the near end, close to its rest shape; the rigs settle it 2 s before the pinch
+# (feasibility "Rig 4"), 4 s here for margin (checked by taskcheck "objects rest"). Runs once per scene (cached).
+episode: {duration_s: 30, settle_s: 1.5, control_hz: 60, sim_dt: 0.002, init_settle_s: 4.0}   # ~3x the 3-6 s estimate (rubric.md M3)
+# Standard air at 20 C (every cloth scene declares it) and CG 300 (the cloth
+# screen solver; drink_water's particle scenes use 300 too).
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-5}
+# World frame (CONTRACT section 3): z up, origin on the floor, +y away from the person (toward the wall), +x to the
+# person's right.
+scene:
+  furniture: []
+  objects:
+    # v3 (2026-12-12): the start support is a
+    # hall partition with a ledge IN FRONT of the person, between them and the hook wall, replacing v2's console table
+    # (whose collar pinch the standing body cannot reach in orientation). A solid wooden half-wall 0.72 m
+    # wide, its top 1.30 m high in v5 (1.35 m in v3-v4, the ledge 16 cm tall (was 21) and the collar fold one grid row shorter so the loop stays at ~1.07 m; ESTIMATE: room dividers / bar-height partitions are 1.0-1.4 m), y 0.11..0.19 at the top
+    # (the top 0.41..0.49 m in front of the heels): the top 21 cm is a ledge block 8 cm deep (near face y 0.11, z 1.14..1.35),
+    # below it a 2.4 cm panel flush with the FAR face (y 0.166..0.19) down to the floor, so the space under the ledge on
+    # the person's side (5.6 cm deep) is free: the coat's loop hangs there and fingers can go behind it. Why this
+    # shape (measured): the cloth meets boxes at its VERTICES only, so any underside the hanging cloth can swing
+    # beneath catches it when it is drawn up (a 4 cm bar on posts: a flap row went under the bar and locked at
+    # 129-165 N, a3; a board 1.15..1.35: the far side caught under its bottom edge, 100-213 N, a6). Here the far face
+    # has no underside above the hem and the near fascia covers the whole collar flap.
+    # The entity keeps v2's name `table` and its region `top` (the rubric's "rests on its starting support" vertex
+    # test, fakes.py and perturb.py read them): the region is the ledge's top face. Static.
+    - name: table
+      type: a4_static
+      pos: [0.00, 0.15, 0.0]
+      yaw_deg: 0
+      params:
+        kind: ledge_partition
+        rgba: [0.55, 0.42, 0.30, 1.0]
+        parts:
+          - {name: bar, type: box, size: [0.36, 0.04, 0.0800], pos: [0.0, 0.0, 1.2200]}
+          - {name: panel, type: box, size: [0.36, 0.012, 0.5600], pos: [0.0, 0.028, 0.5800]}
+          - {name: foot_l, type: box, size: [0.02, 0.15, 0.01], pos: [-0.345, 0.0, 0.01]}
+          - {name: foot_r, type: box, size: [0.02, 0.15, 0.01], pos: [0.345, 0.0, 0.01]}
+        regions:
+          top: {box: [[-0.36, -0.044, 1.290], [0.36, 0.044, 1.306]]}
+    # The entry wall in front of the person (its face at y 0.32: 0.62 m in front of the heels, ~0.40 m in front of the
+    # toes) with a coat-hook rail: a 0.60 x 0.09 x 0.02 m board (estimate) and three single hooks 0.20 m apart in v5 (8 in, inside the 8-12 in spacing guides; 0.15 m in v1-v4), their
+    # shanks 10 mm thick (estimate) projecting 70 mm (estimate) at 1.45 m above the floor (v5: 57 in, inside the 54-60 in entryway / mudroom band of hook-height guides; was 1.52 m = 60 in, the low end of the
+    # 60-66 in residential range, U; the 2010 ADA reach range maximum is 48 in = 1.22 m, V), each
+    # ending in a 25 mm upturned tip (estimate). Static, origin at the world origin (item frame = world). Shanks and
+    # tips are cylinders with the capsules' former extents (shank y 0.225..0.305, tip z 1.445..1.48 in v5): cloth screen F1.
+    - name: coat_hooks
+      type: a4_static
+      pos: [0.0, 0.0, 0.0]
+      yaw_deg: 0
+      params:
+        kind: coat_hooks
+        rgba: [0.86, 0.84, 0.80, 1.0]
+        parts:
+          - {name: wall, type: box, size: [0.60, 0.01, 1.20], pos: [0.0, 0.33, 1.20]}
+          - {name: rail, type: box, size: [0.30, 0.01, 0.045], pos: [0.0, 0.31, 1.45], rgba: [0.55, 0.40, 0.25, 1.0]}
+          - {name: shank_l, type: cylinder, size: [0.005, 0.04], pos: [-0.20, 0.265, 1.45], quat: [0.70710678, 0.70710678, 0.0, 0.0], rgba: [0.25, 0.25, 0.27, 1.0]}
+          - {name: tip_l, type: cylinder, size: [0.005, 0.0175], pos: [-0.20, 0.23, 1.4625], rgba: [0.25, 0.25, 0.27, 1.0]}
+          - {name: shank_m, type: cylinder, size: [0.005, 0.04], pos: [0.0, 0.265, 1.45], quat: [0.70710678, 0.70710678, 0.0, 0.0], rgba: [0.25, 0.25, 0.27, 1.0]}
+          - {name: tip_m, type: cylinder, size: [0.005, 0.0175], pos: [0.0, 0.23, 1.4625], rgba: [0.25, 0.25, 0.27, 1.0]}
+          - {name: shank_r, type: cylinder, size: [0.005, 0.04], pos: [0.20, 0.265, 1.45], quat: [0.70710678, 0.70710678, 0.0, 0.0], rgba: [0.25, 0.25, 0.27, 1.0]}
+          - {name: tip_r, type: cylinder, size: [0.005, 0.0175], pos: [0.20, 0.23, 1.4625], rgba: [0.25, 0.25, 0.27, 1.0]}
+        constants:
+          hooks:
+            - {name: hook_l, base: [-0.20, 0.30, 1.45], tip: [-0.20, 0.23, 1.45], radius: 0.005, tip_top: 1.48}
+            - {name: hook_m, base: [0.0, 0.30, 1.45], tip: [0.0, 0.23, 1.45], radius: 0.005, tip_top: 1.48}
+            - {name: hook_r, base: [0.20, 0.30, 1.45], tip: [0.20, 0.23, 1.45], radius: 0.005, tip_top: 1.48}
+    # A hip-length jacket as one cloth panel 0.60 x 0.80 m (a size-L jacket's back width and length: estimate) of
+    # 1.05 kg (an outer jacket, size L: 1052 g, Kuklane & Toma 2021 Table 1, V). v3 start
+    # (2026-12-12): draped over the partition's ledge (a4_cloth "hang_over" with a 4.5 cm fold radius: the cloth starts
+    # as an arch over the 8 cm top and settles onto it in the init settle), the fold at 0.6875 of its length (a grid
+    # row: the cloth meets the support at its vertices only, one row must lie on the top). At rest
+    # (measured): the collar side hangs 22 cm down the near face (collar edge z 1.129, 1 cm below the fascia), the
+    # long side 52 cm down the far face (hem z 0.83), nothing slides (page-turn pivot about the top row).
+    # The hanging loop (a4_cloth loop) hangs open BELOW the collar edge under the ledge: an arch 5 cm deep over the
+    # collar's middle two grid cells (10 cm), apex z 1.071, 13 vertices per arch (v2: 5) so that the tape edges
+    # (0.9 cm) are shorter than a finger is thick (a flex meets the hand at its vertices only: cloth screen F1; a 2 cm tape edge
+    # can pass through a finger). A real hanger tape is ~6-8 cm long; the 5 cm grid makes the loop 10 cm wide.
+    # yaw 180: the collar (the sheet's y1 edge) on the person's (-y) side. Friction 0.5 against the partition and hooks
+    # (fabric on wood 0.4-0.6, estimate). Builder c7b_cloth with no refine zone (the hands pinch the loop's tape, never
+    # the 5 cm grid). Edge equality, no bending; vertex damping gamma 1/s; selfcollide "auto" (inert: cloth contact off).
+    - name: coat
+      type: c7b_cloth
+      pos: [0.00, 0.15, 1.300]
+      yaw_deg: 180
+      params: {gamma: 1.0, kind: coat, size: [0.60, 0.80], count: [13, 17], mass: 1.05, friction: 0.5, shape: hang_over,
+               bar: {axis: x, radius: 0.045, at: 0.75}, loop: {n: 13, height: 0.05, width: 0.01},
+               selfcollide: auto, rgba: [0.30, 0.35, 0.45, 1.0]}

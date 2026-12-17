@@ -1,0 +1,308 @@
+{
+  "bodies": {
+    "created": "2026-11-02T22:44:27-05:00",
+    "command": "people make --preset clinicians --version v2 --n 20 --seed 0",
+    "params": {
+      "n": 20,
+      "seed": 0,
+      "body_model": "anny_soma",
+      "spec": "spec.yaml",
+      "spec_sha256": "24cb22cbce1c2b7d31e9c4c919ed2def4bc57c318dd5c87dff0c48645b1a95e7",
+      "preset": "config/people/clinicians.yaml",
+      "preset_sha256": "57cb0282c7ae77f272128ea4480f677044ff63c616514ded6c4f3a19df6cc322"
+    },
+    "software": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "py-soma-x": "0.1.0",
+      "anny": "0.6.1",
+      "mujoco": "3.14.0",
+      "torch": "2.14.1+cpu",
+      "soma_assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427"
+    },
+    "sources": [
+      "gbd2021",
+      "wpp2024",
+      "ncdrisc2016",
+      "ncdrisc2026",
+      "holt2023",
+      "erfc2012",
+      "ansur2_2014",
+      "ansur2_csv_2017",
+      "sobol1967",
+      "owen1998",
+      "virtanen2020",
+      "nchs_anthro2017",
+      "bregier2026",
+      "saito2026",
+      "tessler2025",
+      "todorov2012",
+      "deleva1996",
+      "ibrahim2024",
+      "white2018",
+      "jenkins1998"
+    ]
+  },
+  "appearance": {
+    "created": "2026-11-02T22:45:22-05:00",
+    "command": "people appearance choose --set clinicians --version v2 --workers 6",
+    "params": {
+      "model": "claude-opus-5-5",
+      "prompt": "prompts/people/appearance_clinician.md",
+      "prompt_sha256": "eebb1ae5e4a78a79c9774fa90f2ced74d091823402dc789ec455421456b0d721",
+      "catalogue": "config/appearance.yaml",
+      "catalogue_sha256": "b14f740784b5e497bfce27abcae4eb3810b5cc1e3237abec4a05365a9b4a72e2"
+    },
+    "software": {
+      "claude-agent-sdk": "0.2.163"
+    },
+    "sources": [
+      "monk2022",
+      "anthropic2026opus55"
+    ]
+  },
+  "dress": {
+    "created": "2026-11-02T22:46:41-05:00",
+    "command": "people appearance dress --set clinicians --version v2",
+    "params": {
+      "catalogue": "config/appearance.yaml",
+      "catalogue_sha256": "b14f740784b5e497bfce27abcae4eb3810b5cc1e3237abec4a05365a9b4a72e2",
+      "defaults": {
+        "eyes": "low-poly",
+        "eyebrows": "eyebrow001",
+        "eyelashes": "eyelashes01"
+      },
+      "layers": [
+        [
+          "shoes"
+        ],
+        [
+          "bottom"
+        ],
+        [
+          "top",
+          "full"
+        ],
+        [
+          "outer"
+        ],
+        [
+          "hair",
+          "facial_hair"
+        ],
+        [
+          "hat"
+        ]
+      ],
+      "on_body_only": [
+        "glasses"
+      ],
+      "layer_margin_m": 0.003,
+      "layer_radius_m": 0.03,
+      "glb_texture_px": {
+        "skin_and_alpha": 1024,
+        "other": 512
+      },
+      "derived_px": 1024,
+      "iris": "#5a3a24",
+      "skinning": {
+        "influences_usd": 8,
+        "influences_glb": 4,
+        "touch_m": 0.02,
+        "smooth_m": 0.05
+      },
+      "packs": {
+        "makehuman_system_assets": "CC0",
+        "hair01": "CC0",
+        "bodyparts05": "CC0",
+        "shirts01": "CC0",
+        "shirts02": "CC BY",
+        "pants01": "CC0",
+        "pants02": "CC BY",
+        "skirts01": "CC0",
+        "dress01": "CC0",
+        "shoes01": "CC0",
+        "shoes02": "CC BY",
+        "glasses01": "CC0",
+        "hats01": "CC0",
+        "scrubs_shirt": "CC BY",
+        "scrub_pants": "CC BY",
+        "wristwatch": "CC0"
+      },
+      "attributions": [
+        "elvs_hooded_sweat_jacket1 by Elvaerwyn (MakeHuman asset pack shirts02, CC-BY)",
+        "janexx_old_female_sweater by janexx (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_cardigan_long_open_front by Mindfront (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_knitted_sweater_01 by Mindfront (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_lusekofta by Mindfront (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_male_trousers_1 by Mindfront (MakeHuman asset pack pants02, CC-BY)",
+        "mindfront_male_trousers_2 by Mindfront (MakeHuman asset pack pants02, CC-BY)",
+        "punkduck_female_tight_jeans by punkduck (MakeHuman asset pack pants02, CC-BY)",
+        "punkduck_male_classic_jeans by punkduck (MakeHuman asset pack pants02, CC-BY)",
+        "dressupdoc_sandals1 by DressUpDoc (MakeHuman asset pack shoes02, CC-BY)",
+        "mindfront_shoes_oxford_male by Mindfront (MakeHuman asset pack shoes02, CC-BY)",
+        "punkduck_comfortable_sneakers by punkduck (MakeHuman asset pack shoes02, CC-BY)",
+        "scrubs_shirt by WojackOWL (MakeHuman asset repository, http://www.makehumancommunity.org/clothes/scrubs_shirt.html, CC BY)",
+        "scrub_pants by WojackOWL (MakeHuman asset repository, http://www.makehumancommunity.org/clothes/scrub_pants.html, CC BY)"
+      ]
+    },
+    "software": {
+      "py-soma-x": "0.1.0",
+      "anny": "0.6.1",
+      "numpy": "2.5.3",
+      "pillow": "12.3.0",
+      "scipy": "1.18.1"
+    },
+    "sources": [
+      "bregier2026",
+      "saito2026",
+      "makehuman2020",
+      "makehumanassets2026",
+      "makehuman_shirts02",
+      "makehuman_pants02",
+      "makehuman_shoes02",
+      "makehuman_repo_scrubs",
+      "makehuman_repo_wristwatch",
+      "monk2022",
+      "w3c_csscolor4",
+      "moller1997",
+      "gltf2_2021",
+      "openusd2026"
+    ]
+  },
+  "appearance_casual": {
+    "created": "2026-11-02T22:46:58-05:00",
+    "command": "people appearance choose --set clinicians --version v2 --look casual --workers 6",
+    "params": {
+      "model": "claude-opus-5-5",
+      "prompt": "prompts/people/appearance_casual.md",
+      "prompt_sha256": "861529cf3855835b536f7e93b25976b25416e4ae6b934a3086c7c7ea9c3231d4",
+      "catalogue": "config/appearance.yaml",
+      "catalogue_sha256": "b14f740784b5e497bfce27abcae4eb3810b5cc1e3237abec4a05365a9b4a72e2",
+      "kept": {
+        "appearance": [
+          "skin_tone",
+          "hair",
+          "hair_colour",
+          "facial_hair"
+        ]
+      }
+    },
+    "software": {
+      "claude-agent-sdk": "0.2.163"
+    },
+    "sources": [
+      "monk2022",
+      "anthropic2026opus55"
+    ]
+  },
+  "dress_casual": {
+    "created": "2026-11-02T22:48:02-05:00",
+    "command": "people appearance dress --set clinicians --version v2 --look casual",
+    "params": {
+      "catalogue": "config/appearance.yaml",
+      "catalogue_sha256": "b14f740784b5e497bfce27abcae4eb3810b5cc1e3237abec4a05365a9b4a72e2",
+      "defaults": {
+        "eyes": "low-poly",
+        "eyebrows": "eyebrow001",
+        "eyelashes": "eyelashes01"
+      },
+      "layers": [
+        [
+          "shoes"
+        ],
+        [
+          "bottom"
+        ],
+        [
+          "top",
+          "full"
+        ],
+        [
+          "outer"
+        ],
+        [
+          "hair",
+          "facial_hair"
+        ],
+        [
+          "hat"
+        ]
+      ],
+      "on_body_only": [
+        "glasses"
+      ],
+      "layer_margin_m": 0.003,
+      "layer_radius_m": 0.03,
+      "glb_texture_px": {
+        "skin_and_alpha": 1024,
+        "other": 512
+      },
+      "derived_px": 1024,
+      "iris": "#5a3a24",
+      "skinning": {
+        "influences_usd": 8,
+        "influences_glb": 4,
+        "touch_m": 0.02,
+        "smooth_m": 0.05
+      },
+      "packs": {
+        "makehuman_system_assets": "CC0",
+        "hair01": "CC0",
+        "bodyparts05": "CC0",
+        "shirts01": "CC0",
+        "shirts02": "CC BY",
+        "pants01": "CC0",
+        "pants02": "CC BY",
+        "skirts01": "CC0",
+        "dress01": "CC0",
+        "shoes01": "CC0",
+        "shoes02": "CC BY",
+        "glasses01": "CC0",
+        "hats01": "CC0",
+        "scrubs_shirt": "CC BY",
+        "scrub_pants": "CC BY",
+        "wristwatch": "CC0"
+      },
+      "attributions": [
+        "elvs_hooded_sweat_jacket1 by Elvaerwyn (MakeHuman asset pack shirts02, CC-BY)",
+        "janexx_old_female_sweater by janexx (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_cardigan_long_open_front by Mindfront (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_knitted_sweater_01 by Mindfront (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_lusekofta by Mindfront (MakeHuman asset pack shirts02, CC-BY)",
+        "mindfront_male_trousers_1 by Mindfront (MakeHuman asset pack pants02, CC-BY)",
+        "mindfront_male_trousers_2 by Mindfront (MakeHuman asset pack pants02, CC-BY)",
+        "punkduck_female_tight_jeans by punkduck (MakeHuman asset pack pants02, CC-BY)",
+        "punkduck_male_classic_jeans by punkduck (MakeHuman asset pack pants02, CC-BY)",
+        "dressupdoc_sandals1 by DressUpDoc (MakeHuman asset pack shoes02, CC-BY)",
+        "mindfront_shoes_oxford_male by Mindfront (MakeHuman asset pack shoes02, CC-BY)",
+        "punkduck_comfortable_sneakers by punkduck (MakeHuman asset pack shoes02, CC-BY)",
+        "scrubs_shirt by WojackOWL (MakeHuman asset repository, http://www.makehumancommunity.org/clothes/scrubs_shirt.html, CC BY)",
+        "scrub_pants by WojackOWL (MakeHuman asset repository, http://www.makehumancommunity.org/clothes/scrub_pants.html, CC BY)"
+      ]
+    },
+    "software": {
+      "py-soma-x": "0.1.0",
+      "anny": "0.6.1",
+      "numpy": "2.5.3",
+      "pillow": "12.3.0",
+      "scipy": "1.18.1"
+    },
+    "sources": [
+      "bregier2026",
+      "saito2026",
+      "makehuman2020",
+      "makehumanassets2026",
+      "makehuman_shirts02",
+      "makehuman_pants02",
+      "makehuman_shoes02",
+      "makehuman_repo_scrubs",
+      "makehuman_repo_wristwatch",
+      "monk2022",
+      "w3c_csscolor4",
+      "moller1997",
+      "gltf2_2021",
+      "openusd2026"
+    ]
+  }
+}

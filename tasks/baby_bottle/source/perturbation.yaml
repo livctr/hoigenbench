@@ -1,0 +1,29 @@
+# Perturbation protocol for baby_bottle (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start (bottle at [-0.03, 0.24], yaw 0; cap at [0.15, 0.20]; ring one turn from
+# tight). The PERTURBED score is the mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for
+# whoever tunes on the scoring ones. What moves: the bottle object (bottle with its ring on the thread: the cap's spot is
+# a builder parameter and stays), dx, dy in [-2, +2] cm and yaw in [-30, +30] deg (chosen: a bottle "in front of you"
+# lands within a few cm; the yaw turns the ring's start angle with it). Fixed numbers drawn once with numpy
+# default_rng(27) (scoring) and default_rng(1027) (held out): per start dx, dy = uniform(-0.02, 0.02, 2), dyaw =
+# uniform(-30, 30).
+official: {bottle: {on_table: [-0.03, 0.24], yaw_deg: 0}}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-30, 30]}
+object: bottle
+scoring:
+  - {id: s1, dx: +0.008, dy: -0.007, dyaw_deg: -22.7}
+  - {id: s2, dx: -0.007, dy: +0.017, dyaw_deg: +17.4}
+  - {id: s3, dx: -0.020, dy: -0.012, dyaw_deg: -12.4}
+  - {id: s4, dx: +0.018, dy: -0.004, dyaw_deg: -19.1}
+  - {id: s5, dx: +0.014, dy: +0.016, dyaw_deg: -11.9}
+  - {id: s6, dx: -0.006, dy: +0.010, dyaw_deg: -13.9}
+  - {id: s7, dx: +0.012, dy: -0.002, dyaw_deg: +8.8}
+  - {id: s8, dx: +0.016, dy: -0.019, dyaw_deg: -9.3}
+held_out:
+  - {id: h1, dx: -0.019, dy: +0.002, dyaw_deg: +3.9}
+  - {id: h2, dx: -0.020, dy: +0.016, dyaw_deg: +29.5}
+  - {id: h3, dx: -0.006, dy: -0.016, dyaw_deg: -27.5}
+  - {id: h4, dx: +0.014, dy: +0.000, dyaw_deg: +10.5}
+  - {id: h5, dx: +0.001, dy: +0.015, dyaw_deg: -15.9}
+  - {id: h6, dx: +0.002, dy: +0.012, dyaw_deg: +13.9}
+  - {id: h7, dx: +0.018, dy: +0.016, dyaw_deg: -19.8}
+  - {id: h8, dx: -0.011, dy: -0.018, dyaw_deg: -7.7}

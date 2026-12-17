@@ -1,0 +1,30 @@
+# trim_leaves: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (plant [-0.02, 0.22] yaw 0, scissors [0.24, 0.14] yaw 0). PERTURBED: mean and minimum over
+# the 8 scoring starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): the plant dx, dy +-2 cm and yaw +-30 deg (turns the dead leaves' directions; the planned
+# leaves move with it: taskkit.perturb moves pending_objects attached to it); the scissors dx, dy +-2 cm, yaw +-15 deg.
+# Footprints for the gap check: pot 79 mm radius, scissors 60 mm (half length); >= 5 mm apart (recurring hole 6).
+# Drawn with numpy default_rng(94) (scoring), default_rng(1094) (held out).
+# v5 (2026-12-10): the scissors lie across a tray; the tray moves WITH the scissors (same dx, dy); their yaw is no
+# longer perturbed (the scissors' pose is a quat; a yaw move would not turn the tray with them). Plant: as v4, about its new spot.
+# v6 (2026-12-10): plant official spot [-0.04, 0.13] (4 in pot, 54 mm radius: the gaps below grow); moves unchanged.
+official: {plant: {on_table: [-0.04, 0.13], yaw_deg: 0}, scissors: {pos: [0.30, 0.10, 0.7952]}, tray: {on_table: [0.30, 0.10], yaw_deg: 135}}
+ranges: {plant_dxy_m: [-0.02, 0.02], plant_dyaw_deg: [-30, 30], scissors_dxy_m: [-0.02, 0.02], scissors_dyaw_deg: [0, 0]}   # tray: same dx, dy as the scissors
+scoring:
+  - {id: s1, moves: {plant: {dx: -0.010, dy: +0.012, dyaw_deg: +13.3}, scissors: {dx: -0.018, dy: -0.007}, tray: {dx: -0.018, dy: -0.007}}}   # gaps 132 mm
+  - {id: s2, moves: {plant: {dx: +0.003, dy: +0.015, dyaw_deg: -11.7}, scissors: {dx: +0.019, dy: -0.000}, tray: {dx: +0.019, dy: -0.000}}}   # gaps 153 mm
+  - {id: s3, moves: {plant: {dx: +0.015, dy: -0.014, dyaw_deg: -1.6}, scissors: {dx: -0.006, dy: +0.001}, tray: {dx: -0.006, dy: +0.001}}}   # gaps 109 mm
+  - {id: s4, moves: {plant: {dx: -0.013, dy: -0.007, dyaw_deg: +7.0}, scissors: {dx: -0.014, dy: +0.017}, tray: {dx: -0.014, dy: +0.017}}}   # gaps 126 mm
+  - {id: s5, moves: {plant: {dx: +0.001, dy: -0.000, dyaw_deg: +11.9}, scissors: {dx: -0.003, dy: +0.003}, tray: {dx: -0.003, dy: +0.003}}}   # gaps 128 mm
+  - {id: s6, moves: {plant: {dx: +0.016, dy: +0.012, dyaw_deg: +18.5}, scissors: {dx: +0.014, dy: -0.005}, tray: {dx: +0.014, dy: -0.005}}}   # gaps 136 mm
+  - {id: s7, moves: {plant: {dx: +0.001, dy: -0.009, dyaw_deg: -4.8}, scissors: {dx: +0.012, dy: +0.013}, tray: {dx: +0.012, dy: +0.013}}}   # gaps 138 mm
+  - {id: s8, moves: {plant: {dx: -0.012, dy: +0.002, dyaw_deg: +27.9}, scissors: {dx: -0.008, dy: -0.010}, tray: {dx: -0.008, dy: -0.010}}}   # gaps 140 mm
+held_out:
+  - {id: h1, moves: {plant: {dx: +0.009, dy: -0.011, dyaw_deg: -19.7}, scissors: {dx: +0.015, dy: -0.018}, tray: {dx: +0.015, dy: -0.018}}}   # gaps 140 mm
+  - {id: h2, moves: {plant: {dx: +0.012, dy: -0.015, dyaw_deg: -17.1}, scissors: {dx: +0.006, dy: -0.016}, tray: {dx: +0.006, dy: -0.016}}}   # gaps 128 mm
+  - {id: h3, moves: {plant: {dx: -0.013, dy: +0.006, dyaw_deg: +9.1}, scissors: {dx: +0.007, dy: -0.017}, tray: {dx: +0.007, dy: -0.017}}}   # gaps 160 mm
+  - {id: h4, moves: {plant: {dx: +0.017, dy: +0.012, dyaw_deg: -1.4}, scissors: {dx: +0.003, dy: -0.012}, tray: {dx: +0.003, dy: -0.012}}}   # gaps 128 mm
+  - {id: h5, moves: {plant: {dx: +0.004, dy: +0.015, dyaw_deg: -9.5}, scissors: {dx: -0.012, dy: -0.018}, tray: {dx: -0.012, dy: -0.018}}}   # gaps 129 mm
+  - {id: h6, moves: {plant: {dx: -0.014, dy: -0.016, dyaw_deg: +15.9}, scissors: {dx: -0.020, dy: -0.006}, tray: {dx: -0.020, dy: -0.006}}}   # gaps 125 mm
+  - {id: h7, moves: {plant: {dx: +0.007, dy: +0.017, dyaw_deg: -11.7}, scissors: {dx: -0.016, dy: -0.001}, tray: {dx: -0.016, dy: -0.001}}}   # gaps 117 mm
+  - {id: h8, moves: {plant: {dx: -0.002, dy: +0.016, dyaw_deg: -7.2}, scissors: {dx: -0.009, dy: +0.008}, tray: {dx: -0.009, dy: +0.008}}}   # gaps 129 mm

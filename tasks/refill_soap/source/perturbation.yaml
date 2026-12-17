@@ -1,0 +1,30 @@
+# refill_soap: the perturbation protocol. DRAFT (2026-11-14). Applied by hoigenbench.taskkit.perturb.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the dispenser on the table (dx, dy in [-3, +3] cm, yaw in [-30, +30] deg: as tv_remote's +-3 cm / +-20 deg,
+# the yaw wider because a round bottle's yaw only turns its thread start) and the refill on the cabinet's floor (dx in
+# [-3, +3] cm, dy in [-2, +2] cm: the floor is 0.274 m wide and the refill stays >= 1.6 cm behind the door and >= 9 cm
+# from the side panels; yaw +-30 deg). The cabinet, the table, the chair and the body never move. Fixed numbers drawn
+# once with numpy default_rng(36) (scoring) and default_rng(1036) (held out), order: dispenser dx, dy, yaw, refill dx,
+# dy, yaw.
+official: {dispenser: {on_table: [-0.06, 0.20]}, refill: {pos: [0.30, 0.21, 0.756]}}
+ranges: {dispenser: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-30, 30]},
+         refill: {dx_m: [-0.03, 0.03], dy_m: [-0.02, 0.02], dyaw_deg: [-30, 30]}}
+scoring:
+  - {id: s1, moves: {dispenser: {dx: -0.019, dy: -0.006, dyaw_deg: -6}, refill: {dx: +0.011, dy: +0.000, dyaw_deg: +2}}}
+  - {id: s2, moves: {dispenser: {dx: +0.023, dy: -0.015, dyaw_deg: -10}, refill: {dx: -0.005, dy: +0.006, dyaw_deg: +26}}}
+  - {id: s3, moves: {dispenser: {dx: -0.017, dy: -0.013, dyaw_deg: -1}, refill: {dx: -0.014, dy: +0.010, dyaw_deg: +25}}}
+  - {id: s4, moves: {dispenser: {dx: +0.008, dy: -0.029, dyaw_deg: +4}, refill: {dx: -0.014, dy: -0.004, dyaw_deg: -4}}}
+  - {id: s5, moves: {dispenser: {dx: -0.020, dy: -0.025, dyaw_deg: +18}, refill: {dx: -0.013, dy: +0.005, dyaw_deg: -28}}}
+  - {id: s6, moves: {dispenser: {dx: +0.023, dy: +0.024, dyaw_deg: -10}, refill: {dx: -0.006, dy: -0.012, dyaw_deg: -20}}}
+  - {id: s7, moves: {dispenser: {dx: -0.016, dy: +0.004, dyaw_deg: +3}, refill: {dx: -0.019, dy: -0.002, dyaw_deg: +13}}}
+  - {id: s8, moves: {dispenser: {dx: -0.011, dy: -0.006, dyaw_deg: +3}, refill: {dx: +0.022, dy: +0.015, dyaw_deg: -11}}}
+held_out:
+  - {id: h1, moves: {dispenser: {dx: -0.012, dy: +0.018, dyaw_deg: -28}, refill: {dx: -0.014, dy: -0.005, dyaw_deg: -23}}}
+  - {id: h2, moves: {dispenser: {dx: +0.018, dy: +0.010, dyaw_deg: +3}, refill: {dx: +0.002, dy: +0.007, dyaw_deg: +21}}}
+  - {id: h3, moves: {dispenser: {dx: -0.027, dy: -0.011, dyaw_deg: -28}, refill: {dx: -0.001, dy: -0.007, dyaw_deg: -18}}}
+  - {id: h4, moves: {dispenser: {dx: -0.016, dy: -0.016, dyaw_deg: +29}, refill: {dx: -0.006, dy: -0.019, dyaw_deg: -24}}}
+  - {id: h5, moves: {dispenser: {dx: +0.016, dy: +0.009, dyaw_deg: -18}, refill: {dx: +0.027, dy: +0.016, dyaw_deg: -11}}}
+  - {id: h6, moves: {dispenser: {dx: +0.001, dy: +0.013, dyaw_deg: +3}, refill: {dx: -0.018, dy: +0.009, dyaw_deg: -2}}}
+  - {id: h7, moves: {dispenser: {dx: +0.020, dy: -0.013, dyaw_deg: +5}, refill: {dx: -0.021, dy: +0.009, dyaw_deg: +12}}}
+  - {id: h8, moves: {dispenser: {dx: +0.017, dy: -0.017, dyaw_deg: +5}, refill: {dx: -0.005, dy: +0.009, dyaw_deg: +4}}}

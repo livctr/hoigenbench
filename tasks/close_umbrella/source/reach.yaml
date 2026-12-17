@@ -1,0 +1,13 @@
+# close_umbrella reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Planned umbrella: handle foot
+# at [0.22, 0.08] (table front right), shaft tilted 35 deg up toward +y, canopy beyond. Contacts: take the handle (right
+# power grasp), hold it upright beside the table (handle at (0.30, 0.02, 0.83), shaft toward (0.35, 0.35, 0.87)), the
+# left hand on the runner at its open stop (0.40 m up the shaft) and at its closed stop (0.15 m), the wrap round the
+# bundle 0.30 m up, the snap ~0.085 m up, and the right hand laying the umbrella on the table (handle at (0.25, 0.24)).
+contacts:
+  - {cid: take_handle, side: R, kind: power, p: [0.22, 0.10, 0.79], n: [-1, 0, 0], t: [0, 0.82, 0.57], r: 0.015}
+  - {cid: hold_upright, side: R, kind: power, p: [0.315, 0.035, 0.84], n: [-1, 0, 0], t: [0.35, 0.35, 0.87], r: 0.015}
+  - {cid: runner_open, side: L, kind: pinch, p: [0.44, 0.16, 1.15], n: [1, 0, 0], f: [0.35, 0.35, 0.87]}
+  - {cid: runner_closed, side: L, kind: pinch, p: [0.35, 0.07, 0.93], n: [1, 0, 0], f: [0.35, 0.35, 0.87]}
+  - {cid: wrap_bundle, side: L, kind: pinch, p: [0.37, 0.12, 1.04], n: [1, 0, 0], f: [0.35, 0.35, 0.87]}
+  - {cid: press_snap, side: L, kind: pinch, p: [0.33, 0.06, 0.87], n: [1, 0, 0], f: [0.35, 0.35, 0.87]}
+  - {cid: lay_down, side: R, kind: power, p: [0.20, 0.24, 0.78], n: [0, 0, -1], t: [-1, 0, 0], r: 0.015}

@@ -1,0 +1,67 @@
+# Benchmark scenario ADL-020 (tasks/adl_library.csv row 20: "Put a milk carton in the fridge"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/
+# objects/refrigerator.py, grocery_tote.py, grasp catalog milk_carton_halfgal) for every scene number.
+id: milk_to_fridge
+adl_id: ADL-020
+title: Put a milk carton in the fridge
+status: implemented           # draft | pending_physics | implemented
+pending: "the standing body's balance for the refrigerator door's gasket breakaway (sourced 40 N at the handle; the rig
+  opens it at 48 N) with its sudden release: measured on the standing body, a 48 N pull
+  for 0.2 s and 40 N for 0.5 s both LOST (step back at the release, also with a 20 mm lean back); the balance
+  controller has no feed-forward (anticipatory postural adjustment). Everything else is within the standing envelope.
+  The gasket is NOT weakened; scene, text and rubric are complete and run today."
+version: 5                    # v5 2026-11-24: rubric only, "on a door shelf" needs the carton's base on the bin's floor (scene = v4); v4 2026-11-24: door bins 1 / 2 raised 4 cm for the hand on the carton's top; v3 2026-11-21: start stance 20 cm left; v2 2026-11-21: balance v2 (every standing task, 2026-11-14) + door bins re-spaced (feasibility.md "Rig, 2026-11-21")
+posture: standing
+tags: [standing, unimanual, power-grasp, hinge, gasket, place, whole-body, adl-020]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# SMPL-X v1.1 neutral, betas 0 (healthy adult), body v3, STANDING (the static stance: no stepping; a lost stance
+# ends the episode). The person stands at the counter's right end, just left of the refrigerator.
+subject: {set: smplx, version: v1_1, id: neutral}
+body: {preset: v3, stance: standing, balance: v2}   # 2026-11-14: every standing task declares v2
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.00, -0.36]}   # v3 (2026-11-21): 20 cm left of the earlier [0.20, -0.36] (the bar's swing and the free edge's arc clear the body; carton lift A); that layout: 8 cm back
+
+episode:
+  duration_s: 40             # ~3x a person's time (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the middle of the counter's front edge, +y away from the person, +x to
+# the person's right. The refrigerator stands right of the counter, its door flush with the counter front.
+scene:
+  furniture:
+    # kitchen counter: 36 in = 0.91 m high (the usual US counter height, NKBA guideline 36 in; the standing kit uses
+    # 0.91 m), 25 in deep; a table-type box (legs, open below: the toes fit under it as under a toe kick)
+    - {name: table, type: table, params: {width: 0.80, depth: 0.635, height: 0.91, top_thickness: 0.04}}
+  objects:
+    # counter-depth bottom-freezer refrigerator, door hinged on the right (opens toward the person's front-right)
+    - name: fridge
+      type: refrigerator
+      pos: [0.80, 0.07, 0.0]
+      # v2 (2026-11-21): door bin floors 0.90 / 1.30 / 1.52 m (builder default 0.90 / 1.18 / 1.44). With the default the gap from
+      # the lowest bin's lip top (0.98) to the next bin's underside (1.174) is 0.194 m, less than the 0.25 m carton: no
+      # carton can enter that bin upright (rig test). Derived pitch:
+      # carton 0.25 + lip 0.08 + ~3 cm clearance above and below = 0.39 m -> 0.40 m (a real door's lowest bin is the
+      # gallon bin with the most headroom; door bin heights are user-adjustable) [D / E]
+      # v4 (2026-11-24, rule c): bins 1 / 2 at 1.34 / 1.56 (v2-v3: 1.30 / 1.52, select them with
+      # bin_floors: [0.90, 1.30, 1.52]). The v2 pitch left no room for the hand: the tote's 0.20 m walls leave only the
+      # carton's top to hold, so it is carried from above. Opening over bin 0's lip = carton 0.25 + 0.045 hand
+      # clearance (bare hand plus object: X + 45 mm, MIL-STD-1472D via FAA HFDS 2003 Exhibit 4.4.3.3) + v2's 0.03
+      # below and above = 0.355 m (was 0.314): bin 1's floor 0.98 + 0.355 + 0.006 = 1.34; bin 2 keeps its 0.22 m
+      # pitch (lip top 1.64 < the door's top 1.69). Real doors' bin spacing: no published figure found [D]
+      params: {bin_floors: [0.90, 1.34, 1.56]}
+    # the grocery bag: an open stiff tote (stand-in), the milk standing inside it
+    - name: tote
+      type: grocery_tote
+      on_table: [0.20, 0.13]       # IK reach check
+      params: {}
+    - name: milk
+      type: grasp_object
+      pos: [0.28, 0.12, 0.913]     # at the tote's right end (IK reach check)
+      yaw_deg: 0
+      params: {catalog: milk_carton_halfgal}

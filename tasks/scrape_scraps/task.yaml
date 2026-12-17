@@ -1,0 +1,47 @@
+# Benchmark scenario ADL-055 (tasks/adl_library.csv row 55: "Scrape leftovers into the trash"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings for every scene number
+# (hoigenbench/sim/objects/a17_kitchen.py, lidded_box.py, grasp_object.py + hoigenbench/grasp/catalog.yaml).
+# Seated relocation (tasks/adl_triage.csv ADL-055 seated_variant: "lidded bin beside the chair"):
+# the step-pedal can is a lidded countertop scrap bin within reach (adaptation 1); scraps = six rigid lumps (the
+# triage's stand-in); "by the sink" = a marked drying mat (adaptation 3).
+id: scrape_scraps
+adl_id: ADL-055
+title: Scrape leftovers into the trash
+status: implemented                 # draft | pending_physics | implemented
+version: 3                    # v3 (2026-12-14): the fork is held with the thumb opposing >= 1 long finger (was 2). v2 (2026-11-29): scrap contacts logged per piece (builder group entity removed; implementation bug fix, rubric intent unchanged)
+posture: seated
+tags: [seated, bimanual, lid, tool-use, scrape, adl-055]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}     # the stock SMPL-X neutral, betas 0 (healthy adult)
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 75, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~25 s (estimate, M3)
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The dinner plate (catalog: YCB enamel plate, 258 mm, 279 g) in front of the person, 22 cm onto the counter.
+    - {name: plate, type: grasp_object, on_table: [0.0, 0.22], params: {catalog: dinner_plate}}
+    # Six food scraps (rigid 22 x 16 x 12 mm lumps, 4 g) on the plate's flat top (24 mm above the counter).
+    - name: scraps
+      type: a17_scraps
+      pos: [0.0, 0.22, 0.764]
+      params:
+        offsets: [[-0.045, 0.020], [-0.010, 0.045], [0.030, 0.030], [0.045, -0.010], [0.000, -0.035], [-0.035, -0.030]]
+        yaws: [10, 75, -30, 45, 0, -60]
+    # The dinner fork (catalog) on the counter right of the plate, tines away from the person (a place setting).
+    - {name: fork, type: grasp_object, on_table: [0.185, 0.12], yaw_deg: 90, params: {catalog: dinner_fork}}
+    # The scrap bin: a lidded countertop bin (the lidded_box builder, 0.20 x 0.20 x 0.17 m; the lid hinged at the back, a
+    # finger tab at the front, friction holds it where it is left) at the right, its front face 6 cm onto the counter (so that
+    # its open lid can be pulled shut: reach.yaml); the lid stops at 80 deg (chosen: a stop short of vertical, so the open
+    # lid stays within reach).
+    - {name: bin, type: lidded_box, on_table: [0.34, 0.06], yaw_deg: 0, params: {width: 0.20, depth: 0.20, height: 0.17, max_open_deg: 80}}
+    # "By the sink": a drying mat marked at the left of the counter (visual only).
+    - {name: sink_mat, type: a17_zone, on_table: [-0.26, 0.14], params: {size: [0.30, 0.26], label: "by the sink"}}

@@ -1,0 +1,50 @@
+# Benchmark scenario ADL-028 "Water a houseplant" (tasks/adl_library.csv row 28), seated variant (seated relocation in
+# tasks/adl_triage.csv: table-top). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/objects/plant_care.py)
+# for every scene number.
+id: water_plant
+adl_id: ADL-028
+title: Water a houseplant
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, unimanual, handle, granular, pouring, aimed-pour, pick-and-place, adl-028]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, pose, chair and table (so its calibrations carry over): the stock SMPL-X v1.1 neutral
+# model at betas 0 (a healthy adult), body v3, seat 0.40 m, table 0.74 m.
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 45             # ~3x a person's ~15 s (source/rubric.md item M5)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+# contact v3 needs the noslip pass; 900 particles need CG iterations 300 (drink_water's header)
+physics: {noslip_iterations: 10, iterations: 300}
+
+# World frame (CONTRACT.md section 3): z up, origin on the floor under the midpoint of the table's near edge, +y away
+# from the subject, +x to the subject's right. `on_table` = [x, y] of the object's base on the table top.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A 1.7 L class indoor watering can, partly filled (900 particles = 252 mL), standing to the right, its spout toward
+    # the subject's left (yaw 180 deg: can +x = world -x), the top handle 0.51 m from the right shoulder (class A).
+    - name: can
+      type: watering_can
+      on_table: [0.33, 0.10]
+      yaw_deg: 180
+      params: {}             # defaults: plant_care.CAN_DEFAULTS (r 60 mm, 150 mm tall, 22 mm spout bore, 30 deg, 170 mm)
+    # A 6-inch nursery pot with soil and a small plant, in front of the right hand, 4 cm clear of the spout. Pouring
+    # with the outlet over its centre keeps the hand class A (source/feasibility.md).
+    - name: pot
+      type: plant_pot
+      on_table: [0.12, 0.23]
+      params: {}             # defaults: plant_care.POT_DEFAULTS (152 mm rim, 135 mm tall, soil 25 mm below the rim)

@@ -1,0 +1,40 @@
+# Contacts the text implies (world frame, m), seated_reach.Contact fields, for the STANDING reach check
+# (hoigenbench/validation/standing_tasks.py ReachChecker; taskcheck classifies seated tasks only and skips this file for a
+# standing task). 2026-11-16. Check script and results: an authoring rig (not released); summary in
+# source/feasibility.md 'Reach and drape rigs'.
+# Body: standing, heels' midpoint (0, -0.30) (task.yaml initial_pose_args); right shoulder (0.158, -0.208, 1.385), left
+# (-0.158, -0.208, 1.385) (the standing rest pose, as hang_coat's reach.yaml).
+# Scene (task.yaml): counter x -0.543..0.143, y 0..0.61, top 0.91; drying_airer hinge (0.2, 0.3, 1.0) along y, rungs
+# along y from y 0.05 to 0.55 (r 6.35 mm); wing up (q -5 deg): top rung at x 0.162, z 1.438; half open (45 deg): x 0.511,
+# z 1.311; open (90 deg, on its stop): the four rungs at z 1.0, x 0.31 / 0.42 / 0.53 / 0.64. The sheet lies on the
+# counter with its shoulder edge hanging 9 cm over the front edge, corners at x 0.06 / -0.46, z 0.822 (rest log).
+# Points for the drape follow the authoring drape rig (rung 1, x 0.42, held edge 0.44 m
+# along the rung, centred on the rung's middle y 0.30).
+contacts:
+  # 1) unfold the rack: grip the wing's top rung near its near end and swing it over toward +x
+  - {cid: grip_wing_top, side: R, kind: power, p: [0.162, 0.08, 1.438], n: [1, 0, 0], t: [0, -1, 0], r: 0.00635}
+  - {cid: wing_half_open, side: R, kind: power, p: [0.511, 0.08, 1.311], n: [0, 0, -1], t: [0, -1, 0], r: 0.00635}
+  - {cid: wing_on_stop, side: R, kind: power, p: [0.64, 0.08, 1.0], n: [0, 0, -1], t: [0, -1, 0], r: 0.00635, required: false,
+     note: "the wing rests on its stop by gravity; a hand need not follow it all the way down"}
+  # 2) pinch the two shoulder corners where they hang over the counter's front edge (3.5 cm above the tips)
+  - {cid: pinch_shoulder_R, side: R, kind: pinch, p: [0.045, -0.002, 0.857], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: pinch_shoulder_L, side: L, kind: pinch, p: [-0.445, -0.002, 0.857], n: [0, 1, 0], f: [0, 0, -1], pair: pinch_shoulder_R}
+  # 3) held up (the shoulder edge spread, 0.52 m between the hands) and shaken out in front of the chest
+  - {cid: hold_up_R, side: R, kind: pinch, p: [0.10, 0.05, 1.20], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: hold_up_L, side: L, kind: pinch, p: [-0.42, 0.05, 1.20], n: [0, 1, 0], f: [0, 0, -1], pair: hold_up_R}
+  # 4) the held edge along rung 1 on its near side, above it (the left hand at the near end, the right at the far end)
+  - {cid: edge_over_rung_near_L, side: L, kind: pinch, p: [0.35, 0.08, 1.13], n: [1, 0, 0], f: [0, 0, -1]}
+  - {cid: edge_over_rung_far_R, side: R, kind: pinch, p: [0.35, 0.52, 1.13], n: [1, 0, 0], f: [0, 0, -1], pair: edge_over_rung_near_L}
+  # 5) carried over the rung and lowered on the far side until level with the hem (z 0.67), then released
+  - {cid: edge_lowered_near_L, side: L, kind: pinch, p: [0.49, 0.08, 0.67], n: [-1, 0, 0], f: [0, 0, -1]}
+  - {cid: edge_lowered_far_R, side: R, kind: pinch, p: [0.49, 0.52, 0.67], n: [-1, 0, 0], f: [0, 0, -1], pair: edge_lowered_near_L}
+  # 6) the same on the NEAREST rung (rung 0, x 0.31) with the held edge on the rung's near part only (y 0.06..0.42,
+  #    the shortest span that meets the rubric's extent >= 0.7 x 0.52 m), released at z 0.75 (drop ratio ~0.7)
+  - {cid: edge_over_rung0_near_L, side: L, kind: pinch, p: [0.25, 0.06, 1.13], n: [1, 0, 0], f: [0, 0, -1], required: false}
+  - {cid: edge_over_rung0_far_R, side: R, kind: pinch, p: [0.25, 0.42, 1.13], n: [1, 0, 0], f: [0, 0, -1], required: false}
+  - {cid: edge_lowered_rung0_near_L, side: L, kind: pinch, p: [0.37, 0.06, 0.75], n: [-1, 0, 0], f: [0, 0, -1], required: false}
+  - {cid: edge_lowered_rung0_far_R, side: R, kind: pinch, p: [0.37, 0.42, 0.75], n: [-1, 0, 0], f: [0, 0, -1], required: false}
+boxes:
+  - {name: counter, lo: [-0.543, 0.0, 0.0], hi: [0.143, 0.61, 0.91]}
+  - {name: rack_post0, lo: [0.185, 0.004, 0.0], hi: [0.215, 0.034, 1.0]}
+  - {name: rack_post1, lo: [0.185, 0.566, 0.0], hi: [0.215, 0.596, 1.0]}

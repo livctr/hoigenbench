@@ -1,0 +1,86 @@
+# Benchmark scenario 1 of 100. Format: tasks/README.md
+id: drink_water
+title: Unscrew a water bottle, pour three-quarters of a cup, re-screw the cap
+status: implemented          # implemented | draft | stub
+# version 2 (2026-11-13): the SMPL-X neutral body on body v3 (capsule colliders, contact v3,
+# selfcol v3, limits v3), seat 0.40 m. Version 1 (2026-11-06 .. 11-13) was SOMA-X clinicians/v2/c000 on body v2
+# (hand v2, pads, stiff limits), seat 0.40 m: every Fable score before 2026-11-13 and the
+# assisted reference's 95.93 are version-1 numbers and do not compare with version 2. To re-run version 1: overrides {"subject": {set: clinicians, version: v2, id: c000}, "body": {hand: v2,
+# pads: on, limits: stiff}} (tests pin it so: tests/fixtures/drink_water_v1.py).
+# version 3 (2026-11-14): realistic object-on-support friction (support_friction: true, SUPPORT_MU);
+# scores of earlier versions were at mu 1.0 and do not compare.
+# version 4 (2026-11-15): MuJoCo 4.0.1 + the physics re-tunes for it; earlier versions were MuJoCo 3.14.
+version: 4
+tags: [seated, bimanual, threads, granular, pouring, tripod-pinch, cylindrical-grasp]
+text: text.md                # given to the model under test
+rubric: rubric.py            # build_rubric() -> hoigenbench.rubric.Rubric (100 points)
+sources: [source/hmg_rubric.md]
+
+# The stock SMPL-X v1.1 neutral model at betas 0 (a healthy adult, 172.9 cm, 75.2 kg). SMPL-X may not be
+# redistributed: this task needs the user's own model files (`hgb smplx install ~/Downloads/models_smplx_v1_1.zip`);
+# hoigenbench/sim/smplx_body.py generates the body (SOMA-style links, c000's actuator names and order, hand v2 from
+# SMPL-X's own hand) into gitignored folders on first use. Without them the scene build stops with a FileNotFoundError
+# that says how to install them. The model under test gets the generated subject, never the model files.
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table              # hoigenbench.sim.poses
+body: {preset: v3}          # = {hand: v2, pads: on, colliders: capsule, contact: v3, selfcol: v3, limits: v3}
+# body v3 (docs/CONTRACT.md section 10.6): skin-fitted capsule colliders, the contact model (needs the noslip pass
+# below), explicit self-collision pairs, human joint limits (passive ROM, coupled limits, end-range torques; the hand
+# keeps version 1's stiff limit impedance).
+
+episode:
+  duration_s: 120            # max policy time; the runner then holds the last action for settle_s
+  settle_s: 1.0
+  control_hz: 60             # policy rate = log rate
+  sim_dt: 0.002
+
+# MuJoCo noslip removes the grasp creep of soft friction constraints (a held bottle slid 10.7 mm in 6.4 s and
+# dropped after ~15 s without it; 0.5 mm with 10 iterations, 5 did not help), at ~1.4x the cost while in contact.
+# CG iterations 300 (default 100): with ~3000 particle contacts CG hit the 100 cap on 60-74 % of steps while the bottle
+# was hand-held, and the unconverged forces "boiled" the water (0.09 g particles at 6 m/s relative to a bottle moving
+# < 0.2 m/s), throwing 9-92 particles through the bottle wall after cap-off and ~30 at the re-presentation. At 300
+# the cap is hit on 0.1 % of steps and no particle leaves (11 + 7 perturbed replays); the pour calibration (v_p) is
+# unchanged. Cost ~+15-40 % physics time while the water is held.
+physics: {noslip_iterations: 10, iterations: 300}
+
+# World frame: z up, origin on the floor under the midpoint of the table's near edge, +y away from the subject,
+# +x to the subject's right. Positions under `on_table` are [x, y] on the table top in that frame.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    # seat 0.40 m (version 2; SMPL-X neutral, popliteal height 42.5 cm; the same seat as version 1). The pose solver puts
+    # the buttocks and the thighs on the pan together with the soles flat on the floor by tilting the pelvis back and
+    # letting Spine1 keep the chest upright; with the seated soft tissue (contact v3, the start 10 mm deep) that is a
+    # 13.4 deg tilt and 75.8 deg of hip flexion, the load 42 % buttocks / 43 % thighs / 15 % feet (Drummond: 41 / 42 /
+    # 18). Before the soft tissue this body needed 20 deg (hip 67) here, more than the solver's +-12 deg search (now up
+    # to 30), and 0.41 m (26 / 59) was the highest seat with buttocks support. The 0.43-0.44 m that matched c000's hip
+    # angle (78-80 deg) assumed an untilted pelvis, i.e. the buttocks 42 mm over the pan at 0.44: settling, the pelvis
+    # rocked back onto them, slid 27 mm into the backrest and lifted the feet off the floor. (Keegan 1953, J Bone Joint
+    # Surg Am 35:589: upright sitting flexes the hip ~60 deg and rotates the pelvis back ~30 deg.)
+    # Chair position as in version 1: knees ~10 cm under the table, thighs ~11 cm below its underside, shoulder to
+    # bottle 0.60 m, to cup 0.64 m (c000: 0.60 / 0.64).
+    # (version 1: c000's popliteal height; at 0.46 its buttocks hung 5 cm over the pan.)
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    - name: bottle
+      type: threaded_bottle
+      on_table: [-0.17, 0.20]
+      params: {body_radius: 0.034, body_height: 0.15, neck_radius: 0.0137, mouth_radius: 0.0109, cap_radius: 0.0152,
+               phi_eng_deg: 390, pitch_mm: 3.2, breakaway_torque: 0.12, running_torque: 0.06,
+               fill_count: 900, particle_radius: 0.0035, neck_version: 3, smooth_walls: true, thread_coast_stop: true}
+      # neck_version 3 + thread_coast_stop (2026-11-14): the free cap needs a >= 0.1 N press while turning CW to catch the thread (v2: a cap set on the
+      # mouth screwed itself on), isotropic 0.2 cap-neck friction (v2's pair was 0.6 / 0.005 by a 3-number typo), and an
+      # engaged cap that nothing touches stops at once instead of coasting on the hinge's numerical armature (~460x a real
+      # cap's inertia). Both make the sim harder, not easier. Earlier runs used neck v2, no coast stop.
+      # the cap is part of the bottle object: it appears as entity `cap`, the particles as entity `water`
+      # neck_version 2 and smooth_walls (2026-11-13, before any version-2 model-under-test run): a chamfered neck top, a cap skirt lead-in and a rib that cannot jam
+      # (v1: pressing 1-2 N while turning jammed a free cap 7 of 18 times; a held cap never caught from >= 2 mm off),
+      # and one smooth hidden hull for skin contact on the bottle body / shoulder and the cap's grip (v1's rings of
+      # boxes wedged fingertips on their seams: tap peaks median 315 N, worst 704 N vs ~7.5 N now). The box rings
+      # still hold the water. Catch window, thread torques, obs `extra` and the rubric signals are unchanged.
+    - name: cup
+      type: cup
+      on_table: [0.13, 0.22]
+      params: {inner_radius_bottom: 0.027, inner_radius_top: 0.032, inner_height: 0.075, wall: 0.003, smooth_walls: true}
+      # smooth_walls: one hidden convex frustum for skin contact (v1's box ring: tap peaks median 74 N, worst 1921 N vs
+      # ~6.2 N now); the box ring still holds the water.

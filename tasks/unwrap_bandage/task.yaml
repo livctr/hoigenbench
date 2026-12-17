@@ -1,0 +1,59 @@
+# Benchmark scenario ADL-060 (tasks/adl_library.csv row 61: "Unwrap an adhesive bandage"). Drafted 2026-11-15 (part
+# of the cut / tear / peel batch). Sources: source/rubric.md, source/feasibility.md.
+# STATUS pending_physics: the wrapper is torn (or peeled) open, the two backing tabs are peeled off the adhesive, and the
+# strip must not stick to itself. That needs a thin adhesive strip (adhesion on a flexible film), a tearable or
+# peel-sealed paper wrapper, and 0.05 g release-liner tabs; the light-part check FAILS a free 0.05 g tab pinched at
+# 2 N (0.64 mm vs 0.3 mm at d 0.999), light parts stayed pending_physics, and flex films have no adhesion
+# in MuJoCo 4.0.1. The scene builds today (table, chair, the bandage box as a closed rigid stand-in) and the rubric is
+# written against the planned physics: it reads the box's frame, the planned flap angle (extra/box_flap_q), the planned
+# objects wrapper / bandage / tab_1 / tab_2, the strip's landmarks (extra/bandage_verts) and contacts, so it runs on
+# the planned scene unchanged.
+# v2 (2026-11-22): the planned objects are BUILT (s8_bandage_kit, below; source/feasibility.md "Rig (2026-11-22)"):
+# constant sourced adhesion for the wrapper's peel seal and the strip's liner tabs (audit R1), free tabs, light-part
+# numerics. The pending_physics notes above are history.
+id: unwrap_bandage
+adl_id: ADL-060
+title: Unwrap an adhesive bandage
+status: implemented           # draft | pending_physics | implemented
+version: 5                    # v5 (2026-12-11): seal_release + 82 mm wrapper / 11 mm pull edge / 72 mm strip;
+                              # v4 (2026-11-30): pull edge 3 -> 5 mm, sealed side bands block the strip, E4 needs the
+                              # wrapper opened; v3 (2026-11-25): E3 also needs the wrapper wholly outside the box; v2: objects built
+posture: seated
+tags: [seated, bimanual, pinch, peel, adhesive, adl-060, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 75             # ~3x a person's time (estimate ~20-25 s: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.00025            # v2: per-task numerics (allowed since 2026-11-21), see the comment below
+# PER-TASK NUMERICS (2026-11-22; juice_straw / fridge_note precedent): sim_dt 0.00025 + Newton for the light
+# free parts (0.05 g tabs, 0.3 g wrapper sheets, 0.4 g strip). Probe
+# (tab probe): a free 0.05 g tab in a 2 N skin pinch is LOST at dt 2 ms / CG (pad force collapses to 0.08 N) and
+# held at 0.25 ms / Newton (0.18 mm penetration). Evidence for this scene: source/feasibility.md "Rig (2026-11-22)".
+physics: {noslip_iterations: 10, solver: Newton}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # v2 (2026-11-22): the planned physics is built (hoigenbench/sim/objects/s8_bandage.py, one builder
+    # for the box + flap fold hinge + one wrapped bandage): logged objects box, wrapper, bandage (the pad's frame),
+    # tab_1 (-x end), tab_2 (+x end); extra/box_flap_q, extra/bandage_verts. The box stands upright (66 x 45 x 96 mm,
+    # flap on top, as real bandage boxes stand: text.md adaptation); the wrapper's peel seal and the strip's adhesive
+    # are constant, sourced adhesion (audit R1); the tabs are FREE (peeling is real separation).
+    # v4 (2026-11-30): pull 0.005 = the front sheet's free pull edge 5 mm past the back sheet (was 3 mm,
+    # unsourced): existing bandage wrappers' pull-apart tabs are 'usually about 3-5 millimeters' (US 9,101,510 B2,
+    # background), 5 mm = the top of that range; 10 mm (proposed) stands through the closed flap at reset. seal_wall:
+    # the sealed side bands are paper walls between the sheets on the front sheet, so the strip cannot slide out of a
+    # closed wrapper sideways (v3 gap). 2026-11-30.
+    - {name: box, type: s8_bandage_kit, on_table: [0.02, 0.24], yaw_deg: 0, params: {pull: 0.011, seal_wall: true, wrap: [0.082, 0.040], strip: [0.072, 0.019], tab_over: 0.002, seal_x: [-0.037, 0.029], seal_release: 1}}
+    # v5 (2026-12-11): a peeled seal segment never re-bonds (seal_release); wrapper 88 -> 82 mm
+    # with an 11 mm pull edge (front-sheet top unchanged at 93 mm; 11 mm is CHOSEN, outside the 3-5 mm cited above), strip 76 -> 72 mm, tab grab edge 4 -> 2 mm (72 + 4 overlapped the 2 mm fold rail: 9 N jam at reset).

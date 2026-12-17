@@ -1,0 +1,31 @@
+# scrub_toilet perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is the fixed start of task.yaml (the brush set at [0.32, 0.23, 0], yaw 0). Next to it a run reports
+# the PERTURBED score: the mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on
+# the scoring ones. What moves: only the brush set (the holder with the brush seated in it, one scene item, so the two
+# move together), dx, dy in [-3, +3] cm and yaw in [-20, +20] deg (chosen as tv_remote: an object beside you lands
+# anywhere within a few cm; the holder is round, so its yaw only turns the frames). The toilet and the body never move.
+# The lists are fixed numbers drawn once with numpy default_rng(0) (scoring) and default_rng(1000) (held-out): per start
+# dx, dy = uniform(-0.03, 0.03, 2), then dyaw = uniform(-20, 20); draws were rejected (none was) when the holder's base
+# came within 15 mm of the right toe (tip approximated as a 45 mm disk at (0.24, 0.09) from the rest log's RightToeBase)
+# or within 30 mm of the bowl's skirt (hole 6). The gap to the toe is noted per start.
+official: {brush: {pos: [0.32, 0.23, 0.0], yaw_deg: 0}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}
+object: brush
+scoring:
+  - {id: s1, moves: {brush: {dx: +0.008, dy: -0.014, dyaw_deg: -18.4}}}   # toe gap 45 mm
+  - {id: s2, moves: {brush: {dx: -0.029, dy: +0.019, dyaw_deg: +16.5}}}   # toe gap 58 mm
+  - {id: s3, moves: {brush: {dx: +0.006, dy: +0.014, dyaw_deg: +1.7}}}    # toe gap 67 mm
+  - {id: s4, moves: {brush: {dx: +0.026, dy: +0.019, dyaw_deg: -19.9}}}   # toe gap 82 mm
+  - {id: s5, moves: {brush: {dx: +0.021, dy: -0.028, dyaw_deg: +9.2}}}    # toe gap 42 mm
+  - {id: s6, moves: {brush: {dx: -0.019, dy: +0.022, dyaw_deg: +1.7}}}    # toe gap 64 mm
+  - {id: s7, moves: {brush: {dx: -0.012, dy: -0.005, dyaw_deg: -18.9}}}   # toe gap 42 mm
+  - {id: s8, moves: {brush: {dx: -0.023, dy: +0.010, dyaw_deg: +5.9}}}    # toe gap 52 mm
+held_out:
+  - {id: h1, moves: {brush: {dx: +0.001, dy: +0.006, dyaw_deg: -1.2}}}    # toe gap 58 mm
+  - {id: h2, moves: {brush: {dx: -0.018, dy: +0.002, dyaw_deg: -12.4}}}   # toe gap 46 mm
+  - {id: h3, moves: {brush: {dx: -0.013, dy: +0.015, dyaw_deg: +2.1}}}    # toe gap 60 mm
+  - {id: h4, moves: {brush: {dx: +0.022, dy: +0.018, dyaw_deg: -10.1}}}   # toe gap 79 mm
+  - {id: h5, moves: {brush: {dx: -0.019, dy: +0.029, dyaw_deg: +6.8}}}    # toe gap 71 mm
+  - {id: h6, moves: {brush: {dx: -0.013, dy: -0.018, dyaw_deg: +5.0}}}    # toe gap 30 mm
+  - {id: h7, moves: {brush: {dx: +0.009, dy: +0.024, dyaw_deg: +19.0}}}   # toe gap 78 mm
+  - {id: h8, moves: {brush: {dx: -0.021, dy: +0.012, dyaw_deg: -2.1}}}    # toe gap 54 mm

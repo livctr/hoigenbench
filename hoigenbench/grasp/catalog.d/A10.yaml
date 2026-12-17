@@ -1,0 +1,33 @@
+# Catalog extension (cut / tear / peel ADLs). Same schema as ../catalog.yaml
+# (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension and mass has a ref or
+# is listed under `estimates`. Created 2026-11-15.
+version: 1
+refs:
+  usda_tomato: {cite: 'USDA FoodData Central, SR Legacy 11529 "Tomatoes, red, ripe, raw, year round average": 1 medium
+      whole (2-3/5 in dia) = 123 g', url: 'https://fdc.nal.usda.gov/', verified: 'no', note: 'standard portion weight;
+      not re-opened this round (U)'}
+objects:
+  - name: tomato_rigid
+    label: medium tomato, rigid stand-in (the slicing needs separation physics; ADL-049 is pending_physics)
+    kind: free
+    geometry_class: food_fracture
+    triage_names: [cuttable food (tomato)]
+    tasks:
+      - {id: ADL-049, step: 'take the tomato, set it on the board, hold it steady while it is cut into ~5 slices'}
+    frame: origin at the lowest point (resting stem end up), z up
+    parts:
+      - {name: body, primitive: ellipsoid, size: [0.033, 0.033, 0.028], pos: [0.0, 0.0, 0.028], material: food,
+         graspable: true, role: body}
+    mass: 0.123
+    material: food
+    support: {pose: upright, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, stabilise]
+    grasps:
+      - {feix: 11, name: Power Sphere, at: pick it up, source: [o_judgment]}
+      - {feix: 13, name: Precision Sphere, at: 'steady it on the board (a claw of fingertips)', source: [o_judgment]}
+    family: power
+    dims_refs: [usda_tomato]
+    mass_refs: [usda_tomato]
+    estimates: ['height 56 mm (oblate, a medium tomato is wider than tall): estimate']
+    notes: 'RIGID STAND-IN for the cuttable tomato: on MuJoCo 3.14 / 4.0.1 the knife cannot pass through it (no
+      separation; emulated cutting is not used), which is why tasks/slice_tomato is pending_physics.'

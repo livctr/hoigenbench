@@ -1,0 +1,29 @@
+# open_sliding_door: the perturbation protocol. 2026-11-14, DRAFT. Applied by perturb.py.
+# OFFICIAL: task.yaml's fixed start. PERTURBED: mean and minimum over the 8 "scoring" starts; 8 "held_out" for whoever
+# tunes on them. What moves: the door unit (frame, panels, latch) as one: dx, dy in [-3, +3] cm, yaw in [-5, +5] deg
+# (chosen, as open_lever_door: where a person stops in front of a door varies by a few cm); the body never moves.
+# Fixed numbers drawn with numpy default_rng(47) (scoring) and default_rng(1047) (held out), rounded.
+# CHOICE 7 (2026-11-14): the yaw turns the door unit about the closed pull handle (its object-frame x, y below), the
+# point a person walks up to, instead of the unit's centre 0.86 m away (which moved the handle up to 7.5 cm nearer or
+# farther and put it out of the right hand's IK reach on 5 of 17 starts); the draws are unchanged.
+yaw_pivot_local: {patio: [-0.855, -0.08]}
+official: {patio: {pos: [0.0, 0.0, 0.0], yaw_deg: 0.0}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-5, 5]}
+scoring:
+  - {id: s1, moves: {patio: {dx: +0.015, dy: +0.015, dyaw_deg: -0.3}}}
+  - {id: s2, moves: {patio: {dx: -0.024, dy: +0.028, dyaw_deg: -1.8}}}
+  - {id: s3, moves: {patio: {dx: -0.018, dy: +0.021, dyaw_deg: +0.1}}}
+  - {id: s4, moves: {patio: {dx: -0.019, dy: +0.015, dyaw_deg: +2.9}}}
+  - {id: s5, moves: {patio: {dx: +0.003, dy: +0.019, dyaw_deg: +1.1}}}
+  - {id: s6, moves: {patio: {dx: -0.004, dy: -0.011, dyaw_deg: +2.1}}}
+  - {id: s7, moves: {patio: {dx: +0.024, dy: -0.018, dyaw_deg: +1.1}}}
+  - {id: s8, moves: {patio: {dx: -0.026, dy: +0.003, dyaw_deg: -3.9}}}
+held_out:
+  - {id: h1, moves: {patio: {dx: +0.003, dy: -0.004, dyaw_deg: -1.7}}}
+  - {id: h2, moves: {patio: {dx: +0.004, dy: +0.017, dyaw_deg: -2.3}}}
+  - {id: h3, moves: {patio: {dx: -0.027, dy: +0.012, dyaw_deg: +3.9}}}
+  - {id: h4, moves: {patio: {dx: -0.007, dy: +0.016, dyaw_deg: +3.4}}}
+  - {id: h5, moves: {patio: {dx: +0.023, dy: -0.025, dyaw_deg: -1.2}}}
+  - {id: h6, moves: {patio: {dx: +0.030, dy: +0.000, dyaw_deg: -1.5}}}
+  - {id: h7, moves: {patio: {dx: +0.009, dy: -0.009, dyaw_deg: -3.8}}}
+  - {id: h8, moves: {patio: {dx: -0.024, dy: +0.023, dyaw_deg: -4.8}}}

@@ -1,0 +1,34 @@
+# pack_handbag perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is the fixed start of task.yaml (bag at [0.0, 0.25], yaw 0; wallet [0.25, 0.14]; phone
+# [-0.24, 0.13]). Next to it a run reports the PERTURBED score: mean and minimum over the 8 "scoring" starts; the 8
+# "held_out" starts are for whoever tunes on the scoring ones. What moves: the bag dx, dy in [-1.5, +1.5] cm and yaw in
+# [-6, +6] deg; the wallet and the phone dx, dy in [-2, +2] cm and yaw in [-15, +15] deg (chosen: drink_water's +-2 cm,
+# the bag narrowed so the phone keeps >= 5 mm from the bag's pull tab). The key holder with the keys on its peg is fixed
+# like furniture (the hook by the door); the table, chair and body never move.
+# Fixed numbers drawn once with numpy default_rng(25) (per start:
+# bag dx, dy, dyaw; wallet dx, dy, dyaw; phone dx, dy, dyaw); a draw with a footprint gap < 5 mm is redrawn (hole 6).
+# Gaps over the 16 starts (computed before the runs): bag (with 15 mm for the pull tab) to phone >= 5.7 mm, to wallet
+# >= 29.8 mm, to the key stand >= 49.2 mm (official: 30 / 55 / 62 mm).
+official: {bag: {on_table: [0.0, 0.25], yaw_deg: 0}, wallet: {on_table: [0.25, 0.14], yaw_deg: 0},
+           phone: {on_table: [-0.24, 0.13], yaw_deg: 0}}
+ranges: {dx_m: {bag: [-0.015, 0.015], wallet: [-0.02, 0.02], phone: [-0.02, 0.02]},
+         dy_m: {bag: [-0.015, 0.015], wallet: [-0.02, 0.02], phone: [-0.02, 0.02]},
+         dyaw_deg: {bag: [-6, 6], wallet: [-15, 15], phone: [-15, 15]}}
+scoring:
+  - {id: s1, moves: {bag: {dx: -0.010, dy: -0.015, dyaw_deg: -3.4}, wallet: {dx: -0.005, dy: -0.020, dyaw_deg: -9.2}, phone: {dx: +0.020, dy: +0.011, dyaw_deg: -11.4}}}
+  - {id: s2, moves: {bag: {dx: -0.008, dy: +0.008, dyaw_deg: +5.0}, wallet: {dx: -0.006, dy: +0.011, dyaw_deg: -10.6}, phone: {dx: +0.002, dy: +0.004, dyaw_deg: +8.7}}}
+  - {id: s3, moves: {bag: {dx: -0.007, dy: -0.003, dyaw_deg: -1.5}, wallet: {dx: -0.014, dy: +0.007, dyaw_deg: +1.7}, phone: {dx: +0.000, dy: +0.005, dyaw_deg: +3.2}}}
+  - {id: s4, moves: {bag: {dx: -0.013, dy: -0.006, dyaw_deg: -1.2}, wallet: {dx: -0.012, dy: +0.009, dyaw_deg: +5.2}, phone: {dx: +0.011, dy: -0.019, dyaw_deg: -12.1}}}
+  - {id: s5, moves: {bag: {dx: -0.008, dy: +0.001, dyaw_deg: -5.1}, wallet: {dx: +0.017, dy: -0.019, dyaw_deg: +4.0}, phone: {dx: +0.010, dy: +0.003, dyaw_deg: -3.4}}}
+  - {id: s6, moves: {bag: {dx: +0.011, dy: -0.006, dyaw_deg: -3.8}, wallet: {dx: +0.002, dy: -0.015, dyaw_deg: -12.5}, phone: {dx: +0.018, dy: -0.001, dyaw_deg: -8.3}}}
+  - {id: s7, moves: {bag: {dx: +0.006, dy: +0.012, dyaw_deg: -5.0}, wallet: {dx: -0.004, dy: -0.007, dyaw_deg: +11.9}, phone: {dx: -0.013, dy: -0.009, dyaw_deg: -12.5}}}
+  - {id: s8, moves: {bag: {dx: +0.003, dy: -0.009, dyaw_deg: +2.1}, wallet: {dx: -0.010, dy: +0.013, dyaw_deg: +6.4}, phone: {dx: +0.017, dy: -0.003, dyaw_deg: -10.1}}}
+held_out:
+  - {id: h1, moves: {bag: {dx: +0.013, dy: +0.004, dyaw_deg: +4.9}, wallet: {dx: -0.000, dy: +0.011, dyaw_deg: -0.2}, phone: {dx: -0.006, dy: +0.010, dyaw_deg: -7.7}}}
+  - {id: h2, moves: {bag: {dx: -0.013, dy: -0.001, dyaw_deg: -5.9}, wallet: {dx: -0.019, dy: +0.009, dyaw_deg: -0.1}, phone: {dx: -0.014, dy: +0.005, dyaw_deg: -1.6}}}
+  - {id: h3, moves: {bag: {dx: -0.007, dy: -0.006, dyaw_deg: +3.3}, wallet: {dx: -0.009, dy: -0.017, dyaw_deg: +13.0}, phone: {dx: -0.009, dy: +0.002, dyaw_deg: -1.9}}}
+  - {id: h4, moves: {bag: {dx: +0.012, dy: -0.011, dyaw_deg: -3.5}, wallet: {dx: +0.000, dy: -0.003, dyaw_deg: +1.0}, phone: {dx: +0.016, dy: +0.007, dyaw_deg: -2.0}}}
+  - {id: h5, moves: {bag: {dx: +0.008, dy: -0.005, dyaw_deg: -0.4}, wallet: {dx: +0.015, dy: -0.014, dyaw_deg: +1.8}, phone: {dx: +0.017, dy: +0.012, dyaw_deg: +0.5}}}
+  - {id: h6, moves: {bag: {dx: +0.013, dy: +0.013, dyaw_deg: +1.5}, wallet: {dx: -0.015, dy: +0.002, dyaw_deg: -6.9}, phone: {dx: -0.009, dy: -0.011, dyaw_deg: -10.6}}}
+  - {id: h7, moves: {bag: {dx: +0.013, dy: +0.008, dyaw_deg: -0.8}, wallet: {dx: -0.016, dy: +0.019, dyaw_deg: -7.8}, phone: {dx: +0.018, dy: +0.006, dyaw_deg: -12.2}}}
+  - {id: h8, moves: {bag: {dx: -0.008, dy: -0.002, dyaw_deg: -0.5}, wallet: {dx: +0.010, dy: -0.017, dyaw_deg: -7.9}, phone: {dx: +0.011, dy: -0.017, dyaw_deg: +13.1}}}

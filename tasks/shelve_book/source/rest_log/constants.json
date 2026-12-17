@@ -1,0 +1,784 @@
+{
+ "task": "shelve_book",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "hutch": {
+   "entity": "hutch",
+   "kind": "book_hutch",
+   "parts": [
+    "hutch"
+   ],
+   "pos": [
+    -0.1,
+    0.15,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "width": 0.5,
+   "depth": 0.24,
+   "board": 0.018,
+   "back": 0.006,
+   "height": 0.306,
+   "boards": [
+    {
+     "z_bottom_world": 0.74,
+     "z_top_world": 0.758
+    },
+    {
+     "z_bottom_world": 1.028,
+     "z_top_world": 1.046
+    }
+   ],
+   "interior": {
+    "x_lo": -0.232,
+    "x_hi": 0.232,
+    "y_lo": 0.0,
+    "y_hi": 0.24
+   },
+   "bookends": [
+    [
+     -0.072,
+     -0.06
+    ],
+    [
+     0.146,
+     0.158
+    ]
+   ],
+   "front_normal_world": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "params": {
+    "width": 0.5,
+    "depth": 0.24,
+    "tiers": [
+     0.27
+    ],
+    "board": 0.018,
+    "back": 0.006,
+    "bookends": [
+     [
+      -0.072,
+      -0.06
+     ],
+     [
+      0.146,
+      0.158
+     ]
+    ],
+    "bookend_depth": 0.14,
+    "bookend_inset": 0.02,
+    "bookend_height": 0.16
+   },
+   "refs": [
+    "seated variant draft, narrowed (chosen)",
+    "bookcase shelf spacing 10-12 in (estimate)",
+    "board / back / bookend sizes (estimates)"
+   ]
+  },
+  "nb_l1": {
+   "entity": "nb_l1",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "book_hardcover_spined",
+   "mass": 0.65,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.08,
+      0.014
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "spine",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.0004,
+      0.012
+     ],
+     "pos": [
+      0.0,
+      -0.0798,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1175,
+     -0.0802,
+     0.0
+    ],
+    [
+     0.1175,
+     0.08,
+     0.028
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.235,
+     0.1602,
+     0.028
+    ],
+    "largest": 0.235,
+    "smallest": 0.028,
+    "height": 0.028
+   }
+  },
+  "nb_l2": {
+   "entity": "nb_l2",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "book_hardcover_spined",
+   "mass": 0.65,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.08,
+      0.014
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "spine",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.0004,
+      0.012
+     ],
+     "pos": [
+      0.0,
+      -0.0798,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1175,
+     -0.0802,
+     0.0
+    ],
+    [
+     0.1175,
+     0.08,
+     0.028
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.235,
+     0.1602,
+     0.028
+    ],
+    "largest": 0.235,
+    "smallest": 0.028,
+    "height": 0.028
+   }
+  },
+  "nb_l3": {
+   "entity": "nb_l3",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "book_hardcover_spined",
+   "mass": 0.65,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.08,
+      0.014
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "spine",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.0004,
+      0.012
+     ],
+     "pos": [
+      0.0,
+      -0.0798,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1175,
+     -0.0802,
+     0.0
+    ],
+    [
+     0.1175,
+     0.08,
+     0.028
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.235,
+     0.1602,
+     0.028
+    ],
+    "largest": 0.235,
+    "smallest": 0.028,
+    "height": 0.028
+   }
+  },
+  "nb_r1": {
+   "entity": "nb_r1",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "book_hardcover_spined",
+   "mass": 0.65,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.08,
+      0.014
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "spine",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.0004,
+      0.012
+     ],
+     "pos": [
+      0.0,
+      -0.0798,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1175,
+     -0.0802,
+     0.0
+    ],
+    [
+     0.1175,
+     0.08,
+     0.028
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.235,
+     0.1602,
+     0.028
+    ],
+    "largest": 0.235,
+    "smallest": 0.028,
+    "height": 0.028
+   }
+  },
+  "nb_r2": {
+   "entity": "nb_r2",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "book_hardcover_spined",
+   "mass": 0.65,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.08,
+      0.014
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "spine",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.0004,
+      0.012
+     ],
+     "pos": [
+      0.0,
+      -0.0798,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1175,
+     -0.0802,
+     0.0
+    ],
+    [
+     0.1175,
+     0.08,
+     0.028
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.235,
+     0.1602,
+     0.028
+    ],
+    "largest": 0.235,
+    "smallest": 0.028,
+    "height": 0.028
+   }
+  },
+  "nb_r3": {
+   "entity": "nb_r3",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "book_hardcover_spined",
+   "mass": 0.65,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.08,
+      0.014
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "spine",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.0004,
+      0.012
+     ],
+     "pos": [
+      0.0,
+      -0.0798,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1175,
+     -0.0802,
+     0.0
+    ],
+    [
+     0.1175,
+     0.08,
+     0.028
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.235,
+     0.1602,
+     0.028
+    ],
+    "largest": 0.235,
+    "smallest": 0.028,
+    "height": 0.028
+   }
+  },
+  "book": {
+   "entity": "book",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "book_hardcover_spined",
+   "mass": 0.65,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "block",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.08,
+      0.014
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "spine",
+     "primitive": "box",
+     "size": [
+      0.1175,
+      0.0004,
+      0.012
+     ],
+     "pos": [
+      0.0,
+      -0.0798,
+      0.014
+     ],
+     "material": "paperboard",
+     "graspable": false,
+     "role": "marker"
+    }
+   ],
+   "aabb": [
+    [
+     -0.1175,
+     -0.0802,
+     0.0
+    ],
+    [
+     0.1175,
+     0.08,
+     0.028
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.235,
+     0.1602,
+     0.028
+    ],
+    "largest": 0.235,
+    "smallest": 0.028,
+    "height": 0.028
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

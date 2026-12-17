@@ -1,0 +1,32 @@
+# open_book: the perturbation protocol (docs/AUTHORING.md section 10). Applied by hoigenbench.taskkit.perturb.
+#
+# The OFFICIAL score is the fixed start of task.yaml (book centre [0.03, 0.24] on the table, yaw 0; the bookmark placed
+# by the book's layout). The PERTURBED score is the mean (and the minimum) of the rubric totals over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring ones.
+#
+# What moves: the book AND its bookmark together (the bookmark is placed by the book's own layout, so both get the same
+# dx, dy, dyaw; tasks/open_book/perturb.py builds the overrides), dx, dy uniform in [-3, +3] cm and yaw in [-15, +15]
+# deg about the book's centre (chosen: a book "lying on the table in front of you" lands within a few cm and degrees;
+# the 6 x 6 cm square keeps every contact of source/reach.yaml in its class at the official start, checked with
+# --starts). The furniture and the body never move. Fixed numbers drawn once with numpy default_rng(29) (scoring) and
+# default_rng(1029) (held out), rounded to mm / 0.1 deg.
+official: {on_table: [0.03, 0.24], yaw_deg: 0}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, dx: -0.027, dy: +0.000, dyaw_deg: +0.6}
+  - {id: s2, dx: -0.014, dy: -0.022, dyaw_deg: -14.4}
+  - {id: s3, dx: -0.006, dy: -0.007, dyaw_deg: -14.3}
+  - {id: s4, dx: -0.016, dy: +0.017, dyaw_deg: +3.5}
+  - {id: s5, dx: +0.029, dy: +0.022, dyaw_deg: +3.9}
+  - {id: s6, dx: -0.019, dy: +0.021, dyaw_deg: -2.4}
+  - {id: s7, dx: -0.028, dy: +0.027, dyaw_deg: +13.3}
+  - {id: s8, dx: -0.011, dy: -0.000, dyaw_deg: -6.8}
+held_out:
+  - {id: h1, dx: +0.020, dy: +0.019, dyaw_deg: -13.5}
+  - {id: h2, dx: -0.019, dy: -0.008, dyaw_deg: -0.3}
+  - {id: h3, dx: +0.002, dy: -0.016, dyaw_deg: +9.7}
+  - {id: h4, dx: -0.022, dy: +0.016, dyaw_deg: +11.1}
+  - {id: h5, dx: -0.018, dy: +0.007, dyaw_deg: -14.7}
+  - {id: h6, dx: -0.020, dy: +0.025, dyaw_deg: +10.3}
+  - {id: h7, dx: -0.007, dy: +0.028, dyaw_deg: +2.0}
+  - {id: h8, dx: +0.029, dy: -0.017, dyaw_deg: -1.3}

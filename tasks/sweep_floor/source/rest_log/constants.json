@@ -1,0 +1,208 @@
+{
+ "task": "sweep_floor",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.91,
+  "polygon": [
+   [
+    -0.6,
+    0.55
+   ],
+   [
+    0.6,
+    0.55
+   ],
+   [
+    0.6,
+    1.15
+   ],
+   [
+    -0.6,
+    1.15
+   ]
+  ],
+  "thickness": 0.04,
+  "z_underside": 0.87,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "walls": {
+  "entity": "walls",
+  "kind": "walls",
+  "x_left": -0.85,
+  "x_right": 0.6
+ },
+ "bin": {
+  "entity": "bin",
+  "kind": "trash_bin",
+  "interior_world": {
+   "lo": [
+    -0.505,
+    -0.08449999999999998,
+    0.02
+   ],
+   "hi": [
+    -0.335,
+    0.1645,
+    0.308
+   ]
+  },
+  "rim_z": 0.308
+ },
+ "debris": {
+  "entity": "debris",
+  "n": 30,
+  "piece": [
+   0.012,
+   0.012,
+   0.006
+  ],
+  "mass": 0.00025,
+  "mu": 0.5,
+  "patch": {
+   "centre": [
+    0.32,
+    -0.14,
+    0.0
+   ],
+   "size": [
+    0.22,
+    0.34
+   ]
+  },
+  "refs": [
+   "estimate"
+  ]
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "broom": {
+   "entity": "broom",
+   "kind": "broom",
+   "length": 1.35,
+   "handle_radius": 0.012,
+   "handle_z": [
+    0.12,
+    1.35
+   ],
+   "head": {
+    "width": 0.23,
+    "depth": 0.06,
+    "height": 0.12
+   },
+   "mass": 0.6,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.115,
+     -0.03,
+     0.0
+    ],
+    [
+     0.115,
+     0.03,
+     1.35
+    ]
+   ],
+   "radius": 0.012,
+   "height": 1.35,
+   "refs": [
+    "catalog broom_upright (estimates)",
+    "rigid bristle block: stand-in"
+   ]
+  },
+  "dustpan": {
+   "entity": "dustpan",
+   "kind": "dustpan",
+   "pan": {
+    "width": 0.3,
+    "depth": 0.22,
+    "wall_h": 0.08,
+    "open_side": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "interior": {
+    "lo": [
+     -0.147,
+     -0.104,
+     0.0
+    ],
+    "hi": [
+     0.147,
+     0.107,
+     0.08
+    ]
+   },
+   "handle_top_local": [
+    0.0,
+    0.09,
+    1.0
+   ],
+   "mass": 0.55,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "aabb": [
+    [
+     -0.15,
+     -0.13,
+     0.0
+    ],
+    [
+     0.15,
+     0.11,
+     1.0
+    ]
+   ],
+   "refs": [
+    "estimate: lobby dustpan class"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

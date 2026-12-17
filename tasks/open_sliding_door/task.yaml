@@ -1,0 +1,42 @@
+# Benchmark scenario ADL-047 (tasks/adl_library.csv row 47: "Open a sliding patio door"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring (hoigenbench/sim/objects/
+# patio_slider.py) for every scene number.
+id: open_sliding_door
+adl_id: ADL-047
+title: Open a sliding patio door
+status: implemented                 # draft | pending_physics | implemented
+version: 2
+posture: standing
+tags: [standing, unimanual, latch, slide, sustained-force, whole-body, adl-047]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# SMPL-X v1.1 neutral, betas 0 (healthy adult), body v3, STANDING (static stance: no stepping; a lost stance ends the
+# episode). The person stands in front of the sliding panel's latch side, 0.36 m back from the handle (0.38 m before
+# CHOICE 8 moved the bar 2.2 cm out; CHOICE 7: heels moved 8 cm left and 6.7 cm back from the original (-0.713, -0.393),
+# so the right hand reaches the closed handle; source/feasibility.md section 1).
+subject: {set: smplx, version: v1_1, id: neutral}
+body: {preset: v3, stance: standing}
+initial_pose: standing
+initial_pose_args: {feet_xy: [-0.793, -0.46]}
+
+episode:
+  duration_s: 20             # ~3x a person's time (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the middle of the door unit, on the wall plane; +y outside (away from
+# the person), +x to the person's right. The sliding panel is the left one; it opens to the right.
+scene:
+  furniture: []
+  objects:
+    - name: patio
+      type: patio_slider
+      pos: [0.0, 0.0, 0.0]
+      # CHOICE 8 (rubric.md section 11): a pull bar standing 57 mm off the glass to its axis (45 mm clear behind the
+      # 24 mm bar; the builder's default 35 mm leaves 23 mm, too little for a hand's fingers). Opt-in
+      # builder parameter; other tasks unchanged.
+      params: {handle_projection: 0.057}

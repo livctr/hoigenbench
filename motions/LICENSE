@@ -1,0 +1,12 @@
+The compact motion files in this folder (motions/*.npz and motions/index.json) are licensed under the Creative
+Commons Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+They were recorded in simulation on the SMPL-X v1.1 neutral body. The body's proportions come from SMPL-X, so any use
+of these files must also comply with the SMPL-X licence: https://smpl-x.is.tue.mpg.de/modellicense.html
+They contain no SMPL-X model files, meshes or vertices.
+
+Please cite SMPL-X alongside hoigenbench: G. Pavlakos, V. Choutas, N. Ghorbani, T. Bolkart, A. A. A. Osman,
+D. Tzionas and M. J. Black, "Expressive Body Capture: 3D Hands, Face, and Body from a Single Image", CVPR 2019.
+
+The hoigenbench code is licensed separately under the Apache License 2.0 (../LICENSE).

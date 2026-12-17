@@ -1,0 +1,28 @@
+# Benchmark scenario ADL-027 (tasks/adl_library.csv row 28, "Assemble a baby bottle"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring
+# (hoigenbench/sim/objects/a3_baby_bottle.py) for every scene number. Builds and runs on MuJoCo 3.14 today: the snap fit
+# is contact geometry (compliant cap fingers), the collar thread an object-internal joint pair (drink_water's engaged
+# thread pattern); the ring starts finger-loose on its thread (adaptation 2).
+id: baby_bottle
+adl_id: ADL-027
+title: Assemble a baby bottle
+status: implemented
+version: 1
+posture: seated
+tags: [seated, bimanual, thread, snap-fit, adl-027]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 60, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~15-20 s (estimate; rubric M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the bottle just left of the midline (the left hand holds it), the collar ring with its pre-seated nipple started
+    # finger-loose on the thread (one turn from tight), the snap cap upright on its rim to the right
+    - {name: bottle, type: baby_bottle_set, on_table: [-0.03, 0.24], params: {cap_at: [0.15, 0.20], ring_phi0_deg: 360}}

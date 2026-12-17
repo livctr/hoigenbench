@@ -1,0 +1,26 @@
+# open_envelope: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (envelope [-0.06, 0.24] yaw 0, opener [0.24, 0.12] yaw 180). PERTURBED: mean and minimum
+# over the 8 scoring starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): envelope dx, dy +-2 cm, yaw +-10 deg; opener dx, dy +-2 cm, yaw +-15 deg. Every draw
+# was checked for >= 5 mm between the two footprints BEFORE acceptance (recurring hole 6; min gap per start in the
+# comments). numpy default_rng(22) (scoring), default_rng(1022) (held out).
+official: {envelope: {on_table: [0.0, 0.16], yaw_deg: 0}, opener: {on_table: [0.30, 0.10], yaw_deg: 180}}   # v3 (was [-0.06, 0.24] / [0.24, 0.12])
+ranges: {envelope_dxy_m: [-0.02, 0.02], envelope_dyaw_deg: [-10, 10], opener_dxy_m: [-0.02, 0.02], opener_dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, moves: {envelope: {dx: -0.005, dy: -0.012, dyaw_deg: -8.2}, opener: {dx: +0.006, dy: -0.002, dyaw_deg: +14.6}}}   # min gap 105 mm
+  - {id: s2, moves: {envelope: {dx: +0.014, dy: +0.013, dyaw_deg: -9.0}, opener: {dx: +0.002, dy: +0.004, dyaw_deg: -13.5}}}   # min gap 71 mm
+  - {id: s3, moves: {envelope: {dx: -0.001, dy: -0.007, dyaw_deg: -5.7}, opener: {dx: +0.012, dy: -0.003, dyaw_deg: -11.9}}}   # min gap 89 mm
+  - {id: s4, moves: {envelope: {dx: -0.005, dy: +0.017, dyaw_deg: -2.2}, opener: {dx: -0.013, dy: -0.017, dyaw_deg: +0.4}}}   # min gap 107 mm
+  - {id: s5, moves: {envelope: {dx: +0.007, dy: -0.003, dyaw_deg: +7.0}, opener: {dx: +0.001, dy: +0.012, dyaw_deg: +2.0}}}   # min gap 82 mm
+  - {id: s6, moves: {envelope: {dx: +0.004, dy: -0.004, dyaw_deg: -7.8}, opener: {dx: +0.008, dy: +0.014, dyaw_deg: +6.8}}}   # min gap 86 mm
+  - {id: s7, moves: {envelope: {dx: -0.003, dy: -0.017, dyaw_deg: -6.3}, opener: {dx: +0.002, dy: +0.006, dyaw_deg: -14.2}}}   # min gap 78 mm
+  - {id: s8, moves: {envelope: {dx: +0.018, dy: +0.009, dyaw_deg: +4.4}, opener: {dx: +0.020, dy: +0.005, dyaw_deg: -0.2}}}   # min gap 95 mm
+held_out:
+  - {id: h1, moves: {envelope: {dx: -0.020, dy: +0.017, dyaw_deg: +1.8}, opener: {dx: +0.006, dy: +0.001, dyaw_deg: +7.3}}}   # min gap 128 mm
+  - {id: h2, moves: {envelope: {dx: +0.012, dy: -0.005, dyaw_deg: -7.2}, opener: {dx: +0.010, dy: -0.004, dyaw_deg: +11.2}}}   # min gap 97 mm
+  - {id: h3, moves: {envelope: {dx: +0.014, dy: +0.008, dyaw_deg: -6.8}, opener: {dx: +0.008, dy: +0.010, dyaw_deg: -10.6}}}   # min gap 72 mm
+  - {id: h4, moves: {envelope: {dx: +0.018, dy: +0.011, dyaw_deg: -10.0}, opener: {dx: +0.012, dy: +0.011, dyaw_deg: +12.4}}}   # min gap 94 mm
+  - {id: h5, moves: {envelope: {dx: -0.015, dy: +0.011, dyaw_deg: +5.8}, opener: {dx: -0.007, dy: +0.002, dyaw_deg: +1.6}}}   # min gap 107 mm
+  - {id: h6, moves: {envelope: {dx: +0.007, dy: -0.002, dyaw_deg: +3.0}, opener: {dx: +0.016, dy: -0.014, dyaw_deg: -3.7}}}   # min gap 100 mm
+  - {id: h7, moves: {envelope: {dx: +0.015, dy: +0.002, dyaw_deg: -8.7}, opener: {dx: -0.017, dy: -0.003, dyaw_deg: +2.3}}}   # min gap 66 mm
+  - {id: h8, moves: {envelope: {dx: +0.002, dy: -0.016, dyaw_deg: -1.2}, opener: {dx: +0.007, dy: +0.009, dyaw_deg: +7.9}}}   # min gap 85 mm

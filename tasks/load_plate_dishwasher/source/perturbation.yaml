@@ -1,0 +1,23 @@
+# load_plate_dishwasher (pending_physics): the perturbation protocol. 2026-11-14.
+# What moves: the plate on the counter: dx, dy in [-3, +3] cm, yaw any (a round plate). numpy default_rng(13) /
+# default_rng(1013). Everything else is fixed.
+official: {plate: {on_table: [-0.16, 0.05]}}   # v8 (moved with the stance); v7 [-0.08, 0.05]; v6 [-0.20, 0.10]
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03]}
+scoring:
+  - {id: s1, moves: {plate: {dx: +0.022, dy: +0.021}}}
+  - {id: s2, moves: {plate: {dx: +0.019, dy: -0.014}}}
+  - {id: s3, moves: {plate: {dx: -0.025, dy: +0.027}}}
+  - {id: s4, moves: {plate: {dx: +0.007, dy: -0.030}}}
+  - {id: s5, moves: {plate: {dx: +0.025, dy: +0.029}}}
+  - {id: s6, moves: {plate: {dx: -0.013, dy: +0.019}}}
+  - {id: s7, moves: {plate: {dx: -0.025, dy: -0.004}}}
+  - {id: s8, moves: {plate: {dx: +0.019, dy: -0.005}}}
+held_out:
+  - {id: h1, moves: {plate: {dx: +0.018, dy: -0.025}}}
+  - {id: h2, moves: {plate: {dx: +0.010, dy: -0.003}}}
+  - {id: h3, moves: {plate: {dx: +0.013, dy: -0.016}}}
+  - {id: h4, moves: {plate: {dx: +0.001, dy: +0.004}}}
+  - {id: h5, moves: {plate: {dx: +0.016, dy: +0.003}}}
+  - {id: h6, moves: {plate: {dx: -0.000, dy: -0.025}}}
+  - {id: h7, moves: {plate: {dx: +0.029, dy: +0.015}}}
+  - {id: h8, moves: {plate: {dx: +0.018, dy: +0.021}}}

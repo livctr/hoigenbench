@@ -1,0 +1,47 @@
+# Benchmark scenario ADL-004 "Fill a wash basin with warm water" (tasks/adl_library.csv row 5). Seated relocation at a
+# roll-under bathroom sink (adl_triage seated_variant; the ADL is a two-handed turn at a sink). Started 2026-11-15
+# (the two-valve mixing faucet and its rig);
+# finished the same day: faucet moved into seated reach, the plastic wash basin, text, rubric, fakes, tests.
+# Sources: source/rubric.md, source/feasibility.md, hoigenbench/sim/objects/a23_basin.py (faucet + basin docstrings).
+id: wash_basin
+adl_id: ADL-004
+title: Fill a wash basin with warm water
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, bimanual, symmetric, turn, monitor, faucet, particles, water, adl-004]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 60             # ~2x the ~28 s a person needs at a moderate opening (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10, iterations: 300}   # 300: water particles (AUTHORING 13)
+
+scene:
+  furniture:
+    # roll-under sink (taskkit sink_counter, cabinet false): counter 0.74 m, open below for the knees. The bowl is a
+    # shallow wall-hung-lavatory size moved toward the front (y 0.05-0.31, 0.38 x 0.26 m, 0.12 m deep) so that the
+    # faucet behind it is in seated reach (text.md adaptation 2; source/feasibility.md section 1)
+    - name: table
+      type: sink_counter
+      pos: [0.0, 0.0, 0.0]
+      params: {width: 1.2, depth: 0.61, height: 0.74, basin: [-0.19, 0.19, 0.05, 0.31], basin_depth: 0.12, cabinet: false,
+               support_friction: true}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The a23_basin two-handle mixing faucet (hot lever left, cold right, 102 mm centres), deck plate just behind the bowl;
+    # 900 water particles of 8 mm (v_p 3.46 mL calibrated in this basin,
+    # source/rubric.md); 900 x 3.46 mL = 3.1 L > the basin's 2.85 L brim, so overfilling is possible
+    - {name: faucet, type: a23_mixing_faucet, on_table: [0.0, 0.33],
+       params: {N: 900, particle_radius: 0.008, v_p: 3.46e-6}}
+    # the plastic wash basin standing on the sink bowl's floor (z 0.62) under the spout (outlet at y 0.21)
+    - {name: wash_basin, type: a23_wash_basin, pos: [0.0, 0.185, 0.62]}

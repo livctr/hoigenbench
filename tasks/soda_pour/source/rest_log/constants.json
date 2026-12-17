@@ -1,0 +1,276 @@
+{
+ "task": "soda_pour",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "soda",
+  "N": 900,
+  "radius": 0.0035,
+  "v_p": 2.8e-07,
+  "start_container": "can",
+  "mass_each": 0.00028,
+  "total_volume": 0.000252
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "can": {
+   "entity": "can",
+   "kind": "a21_soda_can",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "radius": 0.033,
+   "height": 0.1222,
+   "inner_radius": 0.0315,
+   "interior_profile": [
+    [
+     0.004,
+     0.0315
+    ],
+    [
+     0.1207,
+     0.0315
+    ]
+   ],
+   "V_interior": 0.000363782528,
+   "mouth": {
+    "x0": 0.006,
+    "x1": 0.026,
+    "half_width": 0.01,
+    "z": 0.1222,
+    "centre_local": [
+     0.016,
+     0.0,
+     0.1222
+    ]
+   },
+   "well": {
+    "x0": -0.03,
+    "x1": -0.014,
+    "half_width": 0.009,
+    "depth": 0.005
+   },
+   "panel": {
+    "entity": "can_panel",
+    "joint": "can_panel_hinge",
+    "hinge_local": [
+     0.006,
+     0.0,
+     0.12145
+    ],
+    "axis_local": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "length": 0.019999999999999997,
+    "half_width": 0.0099,
+    "mass": 0.0005,
+    "law": {
+     "joint": "can_panel_hinge",
+     "key": "panel",
+     "curve": [
+      [
+       0.0,
+       0.14
+      ],
+      [
+       0.3490658503988659,
+       0.02
+      ],
+      [
+       1.349065850398866,
+       0.02
+      ]
+     ],
+     "k_e": 2.673803043943842,
+     "break_x": 0.17453292519943295,
+     "q0": 0.0,
+     "sign": 1.0,
+     "two_sided": false,
+     "peak": 0.14,
+     "refs": [
+      "estimate: ~15 N ring lift opens a can (no published acceptance value found; Crown Cork & Seal 10 lbf = 44 N maximum design target; pop-and-tear testers 0-100 N)",
+      "tau = 15 N x (10 / 17 mm levers) x 4 mm - frictionloss (derived from the estimate)"
+     ]
+    },
+    "frictionloss": 0.02,
+    "armature": 2.9642256043820466e-05,
+    "open_torque": 0.16,
+    "max_deg": 100.0
+   },
+   "tab": {
+    "entity": "can_tab",
+    "joint": "can_tab_hinge",
+    "pivot_local": [
+     0.0,
+     0.0,
+     0.1231
+    ],
+    "axis_local": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "nose_x": [
+     -0.004,
+     0.012
+    ],
+    "ring_len": 0.02,
+    "ring_bend_deg": 30.0,
+    "ring_end_local": [
+     -0.021321,
+     0.0,
+     0.1331
+    ],
+    "lever_ring": 0.021321,
+    "lever_nose": 0.01,
+    "max_deg": 110.0,
+    "frictionloss": 0.005,
+    "mass": 0.001,
+    "ring_lift_estimate_N": 15.0
+   },
+   "mass": 0.13,
+   "mass_full": 0.382,
+   "material": "aluminium",
+   "aabb": [
+    [
+     -0.033,
+     -0.033,
+     0.0
+    ],
+    [
+     0.033,
+     0.033,
+     0.1342
+    ]
+   ],
+   "parts": [
+    "can",
+    "can_tab",
+    "can_panel"
+   ],
+   "refs": [
+    "catalog soda_can_12oz (211 x 413 can)",
+    "bottle.V_P_CALIBRATED (v_p)",
+    "panel law: estimate"
+   ]
+  },
+  "glass": {
+   "entity": "glass",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "outer_radius": 0.035007,
+   "rim_z": 0.08,
+   "inner_height": 0.075,
+   "interior_profile": [
+    [
+     0.005,
+     0.027
+    ],
+    [
+     0.08,
+     0.032
+    ]
+   ],
+   "V_cup": 0.000205538699,
+   "mass": 0.2,
+   "smooth_walls": true
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

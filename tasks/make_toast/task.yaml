@@ -1,0 +1,69 @@
+# Benchmark scenario ADL-008 (tasks/adl_library.csv row 9): "Make toast". Drafted 2026-11-14.
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md,
+# the builder hoigenbench/sim/objects/a4_toaster.py, hoigenbench/grasp/catalog.d/A4.yaml.
+# v2 (2026-12-07): the bread bag and its clip are dropped (the bag's clipped
+# neck cannot be modelled: a rig test); the two slices start out of the bag, leaning against each other on a
+# wooden bread board (text.md adaptation 6).
+id: make_toast
+adl_id: ADL-008
+title: Make toast
+status: implemented           # draft | pending_physics | implemented
+version: 6
+posture: seated               # triage seated_variant: yes (drink_water's table and chair)
+tags: [seated, toaster, latch, insert, press, pinch, adl-008]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 60, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x the ~15-20 s estimate (rubric.md M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    # support_friction: the sourced object-on-support friction, ON for every newly authored task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    # v5: chair 8 cm nearer the table (y -0.24, was -0.32 = drink_water's): the toaster knob was ~0.65 m from the shoulder.
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.24, 0.0]}
+  objects:
+    # A two-slot pop-up toaster (a4_toaster: 280 x 170 x 190 mm housing, 135 x 36 mm slots, lever travel 90 mm,
+    # ~11 N to latch: estimates, builder docstring), turned so its slots run away from the person (yaw -90: toaster
+    # x = world -y) and its lever knob is on the near end; centre 0.20 m right of the midline, 0.27 m onto the table:
+    # the knob at (0.20, 0.115, 0.89), the slots at x 0.165 / 0.235. The ADL's "against the backsplash" would put the
+    # slots out of seated reach (adaptation 2).
+    # v2: turned to face the person the usual way (yaw 180: the slots run left-right, the lever on its LEFT end,
+    # toward the bread) and 7 cm nearer (centre (0.27, 0.20)); at v1's pose the seated reach to stand a slice in a slot
+    # needed a straight elbow (measured). Slots at y 0.165 (near) / 0.235, the knob at x ~0.115.
+    # v3 (12-07): the toaster 3 cm right (centre (0.30, 0.20)) and the board, loaf and slices 5 cm left:
+    # at v2 the pinching hand's little finger hit the lever knob (the seat stall); 16 cm knob-to-slice gap now.
+    # v4 (12-07): lever knob 45 mm out of the end wall (was 30) with its top 5 mm below the housing top
+    # (was 30 mm): real pop-up toaster levers stick out of the end wall and are pressed from above (estimate).
+    # v5 (12-07): turned the other way (yaw 0: the lever on its RIGHT end; real toasters have it on either end), centre
+    # (0.255, 0.20), the knob at (0.42, 0.20, ~0.92) beside the right shoulder line; knob_gap 4 mm off the end wall (a flush knob rubbed the
+    # wall and jammed the slide at yaw 0). At v4 the knob in front of the chest needed a flexed wrist (54-72 deg) to press.
+    # v6 (12-07): turned to yaw 180 (lever on its LEFT end, toward the midline), centre (0.34, 0.095) near the table edge:
+    # the knob at (0.17, 0.095, ~0.92) straight in front of the seated R shoulder (0.16, -0.30, 1.01), ~0.39 m out, so the press is shoulder
+    # flexion + elbow flexion with the elbow low (v5 knob lateral to the shoulder: abduction 54-78 deg, a winged elbow).
+    - {name: toaster, type: a4_toaster, on_table: [0.34, 0.095], yaw_deg: 180, params: {knob_out: 0.045, knob_top_down: 0.005, knob_gap: 0.004}}
+    # A wooden bread board (280 x 200 x 18 mm: the size class of a common bamboo / beech bread board, ~30 x 20 cm,
+    # estimate) on the table left of the toaster; static (it does not move under a 27 g slice).
+    - name: bread_board
+      type: a4_static
+      pos: [-0.11, 0.25, 0.74]
+      yaw_deg: 0
+      params:
+        kind: bread_board
+        rgba: [0.72, 0.55, 0.36, 1.0]
+        parts:
+          - {name: board, type: box, size: [0.14, 0.10, 0.009], pos: [0.0, 0.0, 0.009]}
+        regions:
+          top: {box: [[-0.14, -0.10, 0.018], [0.14, 0.10, 0.024]]}
+    # The rest of the sliced loaf (catalog.d/A4.yaml bread_loaf_rest_rigid: 8 slices' length, 102 x 121 x 108 mm, 218 g,
+    # rigid) standing on the board, its cut face toward the person (y 0.23).
+    - {name: loaf, type: grasp_object, pos: [-0.1400, 0.2808, 0.7580], yaw_deg: 90, params: {catalog: bread_loaf_rest_rigid}}
+    # Two cut slices of white sandwich bread (catalog.d/A4.yaml bread_slice_rigid: 121 x 108 x 12.7 mm, 27.3 g, a light
+    # rigid stand-in) standing on their long edges on the board, facing the person, leaning 18 deg back against the
+    # loaf's cut face, as cut slices are left: slice2 on the loaf, slice1 in front of it, set 5 cm to the right, so
+    # slice1's right end (x 0.02) is free on both faces for a thumb-index pinch. Posed at an 18 deg lean (12 deg fell in the init settle).
+    - {name: slice2, type: grasp_object, pos: [-0.1400, 0.2133, 0.8094], quat: [0.80902, 0.58779, 0.0, 0.0], params: {catalog: bread_slice_rigid}}
+    - {name: slice1, type: grasp_object, pos: [-0.0900, 0.1999, 0.8094], quat: [0.80902, 0.58779, 0.0, 0.0], params: {catalog: bread_slice_rigid}}

@@ -1,0 +1,36 @@
+# produce_to_crisper: the perturbation protocol. 2026-11-14, DRAFT. Applied by perturb.py.
+# OFFICIAL score: task.yaml's fixed start. PERTURBED: mean and minimum over the 8 "scoring" starts; 8 "held_out" for
+# whoever tunes on them. What moves: the three produce items on the counter, independently: dx, dy in [-3, +3] cm
+# (chosen, as tv_remote; every item stays class A-B from the right shoulder, source/feasibility.md), drawn with numpy
+# default_rng(78) (scoring) / default_rng(1078) (held out) and REJECTED when two items would start closer than 1 cm
+# (they would push each other at rest). A round item's yaw does not matter. The fridge, counter and body never move.
+# 2026-11-14: the official spots moved for the IK reach check (feasibility.md 1; feet 8 cm back); the same moves
+# kept, except h4 / h5 (closer than 1 cm at the new spots), redrawn with default_rng(2078) and the same rejection;
+# second pass (apple2 at x 0.36 overhung the counter's right edge; y <= 0.08 failed the IK): the spots below; starts
+# violating the 1 cm gap, apple2's edge (x + r <= 0.392) or the counter front (s3, h1, h2, h3, h4, h5, h6) redrawn with
+# default_rng(4078) (s2 s7 h2 h5 had come from default_rng(3078) in an intermediate pass).
+# 2026-12-03 (task v6): apple2's official spot 0.32, 0.13 -> 0.30, 0.07 (off the fridge corner);
+# the same moves kept: every start still has >= 1 cm between items, apple2 x + r <= 0.392 and y - r >= 0 (h1 3 mm, h3 9 mm).
+# 2026-12-04 (task v10): the lettuce's official spot 0.12, 0.10 -> 0.18, 0.075; the same moves kept,
+# except the lettuce's move in s7 (+0.026, -0.012) and h1 (+0.010, -0.002), closer than 1 cm to apple2 at the new spot, redrawn
+# with default_rng(5078) and the same rejection (1 cm gaps, apple2 x + r <= 0.392, every item y - r >= 0).
+official: {apple1: {on_table: [0.24, 0.20]}, apple2: {on_table: [0.30, 0.07]}, lettuce: {on_table: [0.18, 0.075]}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], min_gap_m: 0.01}
+scoring:
+  - {id: s1, moves: {apple1: {dx: -0.005, dy: +0.025}, apple2: {dx: +0.001, dy: +0.020}, lettuce: {dx: -0.008, dy: +0.004}}}
+  - {id: s2, moves: {apple1: {dx: +0.013, dy: +0.007}, apple2: {dx: +0.003, dy: +0.020}, lettuce: {dx: +0.021, dy: -0.010}}}
+  - {id: s3, moves: {apple1: {dx: -0.024, dy: +0.028}, apple2: {dx: -0.009, dy: -0.003}, lettuce: {dx: -0.009, dy: -0.019}}}
+  - {id: s4, moves: {apple1: {dx: -0.004, dy: +0.026}, apple2: {dx: +0.001, dy: -0.013}, lettuce: {dx: +0.000, dy: -0.001}}}
+  - {id: s5, moves: {apple1: {dx: +0.008, dy: -0.001}, apple2: {dx: +0.024, dy: -0.006}, lettuce: {dx: -0.011, dy: +0.023}}}
+  - {id: s6, moves: {apple1: {dx: +0.025, dy: -0.002}, apple2: {dx: +0.020, dy: -0.015}, lettuce: {dx: +0.002, dy: +0.017}}}
+  - {id: s7, moves: {apple1: {dx: +0.000, dy: +0.011}, apple2: {dx: -0.029, dy: +0.009}, lettuce: {dx: -0.027, dy: +0.023}}}
+  - {id: s8, moves: {apple1: {dx: -0.005, dy: -0.006}, apple2: {dx: +0.022, dy: -0.012}, lettuce: {dx: +0.003, dy: +0.015}}}
+held_out:
+  - {id: h1, moves: {apple1: {dx: +0.029, dy: +0.018}, apple2: {dx: -0.019, dy: -0.029}, lettuce: {dx: -0.023, dy: -0.009}}}
+  - {id: h2, moves: {apple1: {dx: -0.002, dy: +0.022}, apple2: {dx: +0.027, dy: +0.022}, lettuce: {dx: +0.017, dy: +0.011}}}
+  - {id: h3, moves: {apple1: {dx: +0.007, dy: +0.011}, apple2: {dx: +0.026, dy: -0.023}, lettuce: {dx: -0.029, dy: +0.008}}}
+  - {id: h4, moves: {apple1: {dx: -0.001, dy: +0.006}, apple2: {dx: +0.022, dy: +0.025}, lettuce: {dx: +0.020, dy: -0.001}}}
+  - {id: h5, moves: {apple1: {dx: -0.028, dy: +0.028}, apple2: {dx: -0.003, dy: +0.005}, lettuce: {dx: +0.018, dy: +0.024}}}
+  - {id: h6, moves: {apple1: {dx: +0.015, dy: +0.010}, apple2: {dx: -0.001, dy: -0.015}, lettuce: {dx: +0.011, dy: +0.022}}}
+  - {id: h7, moves: {apple1: {dx: +0.026, dy: -0.003}, apple2: {dx: +0.015, dy: +0.006}, lettuce: {dx: -0.014, dy: +0.028}}}
+  - {id: h8, moves: {apple1: {dx: -0.015, dy: -0.001}, apple2: {dx: +0.018, dy: -0.010}, lettuce: {dx: -0.012, dy: +0.017}}}

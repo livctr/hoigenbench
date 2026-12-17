@@ -1,0 +1,48 @@
+# dog_food_bowl reach declarations (hoigenbench/taskkit/reach.py; hgb taskcheck runs them for seated tasks).
+# World frame at the official start. [Layout history; the scoop contacts are now the cup scoop's, see the cup-scoop block.] The scoop's handle (capsule r 11 mm) at its rest pose on the pile from the built
+# scene (60 % along it: bin-relative as built, axis toward the free end [0.983, -0.009, 0.182]); the dig (45 deg
+# front-down, front toward -x) is the kibble bench's; the carry (12 deg front-up) and pour (60 deg front-down) are
+# declared with the scoop turned front-forward over the bowl, handle toward the person (the person's choice), the
+# handle point from a20_kibble.scoop_geometry. Lid: lidded_box's constants (pivot [0.0, 0.262, 0.90], 0.162 m + 7.5 mm
+# tab); the closing push is declared at a 75 deg opening. Layout history: with the bin 0.10-0.12 m left of centre the
+# resting handle (4 cm under the rim, near the bin's right wall) was class D (shoulder rotation / wrist deviation at
+# their limits, 13-15 mm short, five grasp orientations tried): the bin moved to the centre, the bowl to the right.
+# 2026-11-15: the bin 2.5 cm nearer (on_table y 0.075; every bin contact and box shifted -0.025 in y): resting
+# handle C* -> A; the left-hand lid tab at the centre became C*, the right hand 3-4 cm right of centre on the 8 cm tab
+# is B (the checker is non-monotone in the shift: 1.5 cm read D, 3.5 cm B).
+# v2 (2026-12-04): the bin is 26 x 18 x 12.5 cm at on_table [0, 0.02], the lid starts at its 95-deg
+# stop (lid_tab_open removed: the opening is dropped), the scoop's 13 cm bar handle rests across the right rim (from the
+# built scene: handle start (0.0954, 0.1087, 0.8687), axis (0.965, 0.009, 0.261)), the bowl / mat at (0.34, 0.12).
+# The drag rows moved with the interior (y -0.046, z -0.006) and the bowl rows with the bowl (x +0.01, y -0.08); the
+# lid close is declared at 95 deg (free edge (0, 0.216, 1.044)). A ToolFist probe
+# is the body-hand evidence: dig (handle yaw 0) IK 0.1 mm, 30 mm clear; the pick at station -0.012 has a finger 5.8 mm in the wall.
+contacts:
+  - {cid: lid_close_top, side: L, kind: palm, p: [0.0, 0.212, 1.02], n: [0, 0.996, 0.087], f: [0, -0.087, 0.996]}
+  # 2026-11-15: the cup scoop (catalog measuring_cup_1cup; text.md adaptation). Resting handle point 1.2 cm from
+  # its tip, from the built scene (cup base (-0.0445, 0.1558, 0.8217), tilt 3.5 deg). The scoop path is the kibble rig's
+  # path (side mode: mouth sideways 85 deg, axis 1 cm under the pile top 0.817, swept along the bin's
+  # diagonal) mirrored to run from the back-left toward the front-right corner, mouth-first (the bin is symmetric); the
+  # hand pinches the raised handle 1 cm from its top (cup base + 0.046 along the mouth + 0.097 up). Carry over the bowl
+  # with the handle toward the person; pour either by rolling the cup about the handle (forearm rotation) or by tipping
+  # it away. Reach classes: all A (a power grip on the flat handle: B).
+  - {cid: scoop_handle_rest, side: R, kind: pinch, p: [0.19, 0.109, 0.894], n: [0, 0, -1], f: [-1, 0, 0], free: [-90, -45, 0, 45, 90],
+     note: "thumb on top of the flat handle, index under it, 1.2 cm from its tip"}
+  - {cid: scoop_drag_start, side: R, kind: pinch, p: [-0.0130, 0.1170, 0.8980], n: [0.882, -0.470, 0], f: [0, 0, -1], free: [-90, -45, 0, 45, 90],
+     note: "the cup mouth-sideways near the back-left corner, the handle up; thumb and index on the handle's faces"}
+  - {cid: scoop_drag_mid, side: R, kind: pinch, p: [0.0410, 0.0880, 0.8980], n: [0.882, -0.470, 0], f: [0, 0, -1], free: [-90, -45, 0, 45, 90]}
+  - {cid: scoop_drag_end, side: R, kind: pinch, p: [0.0940, 0.0600, 0.8980], n: [0.882, -0.470, 0], f: [0, 0, -1], free: [-90, -45, 0, 45, 90],
+     note: "the end of the mouth-first sweep at the front-right corner, before the roll upright"}
+  - {cid: scoop_over_bowl, side: R, kind: pinch, p: [0.3400, 0.0250, 0.9000], n: [0, 0, -1], f: [0, 1, 0], free: [-90, -45, 0, 45, 90],
+     note: "the cup upright over the bowl, its handle toward the person"}
+  - {cid: scoop_pour, side: R, kind: pinch, p: [0.3400, 0.0250, 0.9000], n: [-0.866, 0, -0.5], f: [0, 1, 0], free: [-90, -45, 0, 45, 90],
+     note: "the cup rolled ~120 deg about its handle over the bowl"}
+  - {cid: scoop_pour_tip, side: R, kind: pinch, p: [0.3400, 0.1860, 0.9300], n: [0, 0.5, 0.866], f: [0, 0.866, -0.5], free: [-90, -45, 0, 45, 90],
+     required: false, note: "alternative: the cup tipped ~120 deg away from the person over the bowl"}
+
+boxes:
+  - {name: bin_front, lo: [-0.130, 0.020, 0.740], hi: [0.130, 0.026, 0.865]}
+  - {name: bin_back, lo: [-0.130, 0.194, 0.740], hi: [0.130, 0.200, 0.865]}
+  - {name: bin_left, lo: [-0.130, 0.020, 0.740], hi: [-0.124, 0.200, 0.865]}
+  - {name: bin_right, lo: [0.124, 0.020, 0.740], hi: [0.130, 0.200, 0.865]}
+  - {name: bin_pile, lo: [-0.124, 0.026, 0.740], hi: [0.124, 0.194, 0.815]}
+  - {name: bowl, lo: [0.252, 0.032, 0.740], hi: [0.428, 0.208, 0.800]}

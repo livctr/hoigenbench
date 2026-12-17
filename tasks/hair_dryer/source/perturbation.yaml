@@ -1,0 +1,31 @@
+# hair_dryer: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# The OFFICIAL score is task.yaml's fixed start; the PERTURBED score is the mean (and minimum) over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: the hair dryer (the a29_hair_dryer_set item: the dryer's pose; the builder re-lays the cord from the
+# grip's butt to the plug for every pose, so the plug stays seated in the receptacle), dx, dy in [-1.5, +1.5] cm and
+# yaw in [-8, +8] deg about its origin. Ranges chosen smaller than tv_remote's +-3 cm / +-20 deg because the dryer's
+# barrel ends 2 cm right of the drawer carcass (x 0.03) and 4 cm in front of the plug: draws whose barrel comes within
+# 5 mm of the carcass are rejected (AUTHORING s.14 hole 6). The receptacle, the drawer unit, the furniture and the body
+# never move. Fixed numbers drawn once with numpy default_rng(39) (scoring) and default_rng(1039) (held out): per start
+# dx, dy = uniform(-0.015, 0.015, 2), then dyaw = uniform(-8, 8); rejected draws skipped; not seeds.
+official: {dryer: {on_table: [0.17, 0.24], yaw_deg: 180}}
+ranges: {dx_m: [-0.015, 0.015], dy_m: [-0.015, 0.015], dyaw_deg: [-8, 8]}
+scoring:
+  - {id: s1, moves: {dryer: {dx: +0.000, dy: +0.001, dyaw_deg: -5.8}}}
+  - {id: s2, moves: {dryer: {dx: -0.006, dy: +0.002, dyaw_deg: +4.7}}}
+  - {id: s3, moves: {dryer: {dx: -0.010, dy: -0.008, dyaw_deg: +7.0}}}
+  - {id: s4, moves: {dryer: {dx: +0.005, dy: +0.008, dyaw_deg: +2.5}}}
+  - {id: s5, moves: {dryer: {dx: -0.009, dy: -0.008, dyaw_deg: -4.4}}}
+  - {id: s6, moves: {dryer: {dx: -0.001, dy: +0.002, dyaw_deg: +7.6}}}
+  - {id: s7, moves: {dryer: {dx: +0.009, dy: -0.011, dyaw_deg: +5.7}}}
+  - {id: s8, moves: {dryer: {dx: -0.007, dy: -0.007, dyaw_deg: -1.4}}}
+held_out:
+  - {id: h1, moves: {dryer: {dx: +0.011, dy: -0.001, dyaw_deg: +0.9}}}
+  - {id: h2, moves: {dryer: {dx: +0.008, dy: +0.006, dyaw_deg: +6.2}}}
+  - {id: h3, moves: {dryer: {dx: +0.005, dy: +0.005, dyaw_deg: +4.2}}}
+  - {id: h4, moves: {dryer: {dx: -0.000, dy: -0.005, dyaw_deg: +1.9}}}
+  - {id: h5, moves: {dryer: {dx: -0.011, dy: +0.004, dyaw_deg: +1.5}}}
+  - {id: h6, moves: {dryer: {dx: -0.007, dy: -0.002, dyaw_deg: -4.2}}}
+  - {id: h7, moves: {dryer: {dx: +0.009, dy: +0.011, dyaw_deg: +6.7}}}
+  - {id: h8, moves: {dryer: {dx: -0.013, dy: -0.010, dyaw_deg: -0.3}}}

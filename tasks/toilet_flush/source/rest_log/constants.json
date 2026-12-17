@@ -1,0 +1,175 @@
+{
+ "task": "toilet_flush",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "toilet": {
+   "kind": "a9_toilet",
+   "entity": "toilet",
+   "mass": 0.0,
+   "rim_z": 0.38,
+   "bowl": {
+    "len": 0.42,
+    "width": 0.36
+   },
+   "tank": {
+    "size": [
+     0.5,
+     0.2,
+     0.84
+    ],
+    "y0": 0.12
+   },
+   "seat": {
+    "axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "pivot_world": [
+     0.0,
+     0.62,
+     0.402
+    ],
+    "up_rad": 1.6406094968746698,
+    "range": [
+     0.0,
+     1.6406094968746698
+    ],
+    "front_local": [
+     0.0,
+     -0.39,
+     -0.011
+    ]
+   },
+   "lid": {
+    "axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "pivot_world": [
+     0.0,
+     0.645,
+     0.42200000000000004
+    ],
+    "up_rad": 1.7802358370342162,
+    "range": [
+     0.0,
+     1.7802358370342162
+    ],
+    "front_local": [
+     0.0,
+     -0.45,
+     -0.009
+    ]
+   },
+   "lever": {
+    "axis_world": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "pivot_world": [
+     0.215,
+     0.736,
+     0.8
+    ],
+    "stroke_rad": 0.7853981633974483,
+    "tip_local": [
+     0.07,
+     -0.016,
+     0.0
+    ],
+    "k": 0.36,
+    "preload": 0.07
+   },
+   "params": {
+    "rim_z": 0.38,
+    "bowl_len": 0.42,
+    "bowl_w": 0.36,
+    "seat_t": 0.022,
+    "lid_t": 0.02,
+    "ring_w": 0.06,
+    "tank": [
+     0.5,
+     0.2,
+     0.84
+    ],
+    "tank_y0": 0.12,
+    "seat_mass": 1.5,
+    "lid_mass": 1.0,
+    "seat_up_deg": 94.0,
+    "lid_up_deg": 102.0,
+    "lid_dy": 0.025,
+    "lid_dz": 0.02,
+    "seat_damping": 4.0,
+    "lid_damping": 3.0,
+    "hinge_friction": 0.05,
+    "lever_x": 0.215,
+    "lever_z": 0.8,
+    "lever_len": 0.07,
+    "lever_stroke_deg": 45.0,
+    "lever_k": 0.36,
+    "lever_preload": 0.07,
+    "lever_damping": 0.01,
+    "lever_mass": 0.03,
+    "lever_armature": 0.0002
+   },
+   "refs": [
+    "standard toilet rim height 15 in; round bowl 16.5 in from the seat bolts [V-cit]",
+    "soft-close seats lower in 3-5 s [V-cit, product listings]",
+    "ADA 309.4 22.2 N ceiling [V]",
+    "masses, tank, lever: estimates (a9_toilet.py docstring)"
+   ]
+  },
+  "toilet_seat": {
+   "kind": "fixture_part",
+   "mass": 0.0
+  },
+  "toilet_lid": {
+   "kind": "fixture_part",
+   "mass": 0.0
+  },
+  "toilet_lever": {
+   "kind": "fixture_part",
+   "mass": 0.0
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

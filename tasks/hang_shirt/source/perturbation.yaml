@@ -1,0 +1,27 @@
+# hang_shirt: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (the hanger on the rod at x 0.72; the planned shirt flat on the counter centred at
+# [0.05, 0.31]). PERTURBED: mean and minimum over the 8 scoring starts; tuners also report the 8 held-out starts.
+# What moves (uniform; chosen): the hanger along the rod only (dx +-5 cm: it stays hooked); the planned shirt dx, dy +-3 cm
+# and yaw +-10 deg (taskkit.perturb moves pending_objects). The counter, rod and body do not move. The hanger (above the
+# counter) and the shirt (on it) cannot overlap: no gap check (footprints given as 0).
+# Drawn with numpy default_rng(5) (scoring), default_rng(1005) (held out).
+official: {hanger: {pos: [0.72, 0.25, 1.5503], yaw_deg: 90}, shirt: {on_table: [0.05, 0.31], yaw_deg: 90}}
+ranges: {hanger_dx_m: [-0.05, 0.05], shirt_dxy_m: [-0.03, 0.03], shirt_dyaw_deg: [-10, 10]}
+scoring:
+  - {id: s1, moves: {hanger: {dx: +0.031, dy: +0.000}, shirt: {dx: -0.013, dy: -0.027, dyaw_deg: -2.3}}}   # gaps 714 mm
+  - {id: s2, moves: {hanger: {dx: -0.009, dy: -0.000}, shirt: {dx: +0.030, dy: +0.009, dyaw_deg: -5.3}}}   # gaps 635 mm
+  - {id: s3, moves: {hanger: {dx: -0.007, dy: +0.000}, shirt: {dx: +0.021, dy: -0.006, dyaw_deg: -0.1}}}   # gaps 645 mm
+  - {id: s4, moves: {hanger: {dx: +0.018, dy: -0.000}, shirt: {dx: -0.014, dy: +0.023, dyaw_deg: -8.7}}}   # gaps 706 mm
+  - {id: s5, moves: {hanger: {dx: +0.018, dy: +0.000}, shirt: {dx: +0.024, dy: +0.022, dyaw_deg: -9.6}}}   # gaps 669 mm
+  - {id: s6, moves: {hanger: {dx: +0.021, dy: -0.000}, shirt: {dx: -0.004, dy: -0.018, dyaw_deg: -3.5}}}   # gaps 696 mm
+  - {id: s7, moves: {hanger: {dx: +0.031, dy: -0.000}, shirt: {dx: +0.012, dy: -0.003, dyaw_deg: +6.0}}}   # gaps 691 mm
+  - {id: s8, moves: {hanger: {dx: -0.026, dy: -0.000}, shirt: {dx: +0.000, dy: +0.000, dyaw_deg: -5.3}}}   # gaps 646 mm
+held_out:
+  - {id: h1, moves: {hanger: {dx: -0.042, dy: +0.000}, shirt: {dx: +0.008, dy: +0.020, dyaw_deg: +9.5}}}   # gaps 625 mm
+  - {id: h2, moves: {hanger: {dx: -0.034, dy: -0.000}, shirt: {dx: -0.010, dy: +0.027, dyaw_deg: -6.6}}}   # gaps 652 mm
+  - {id: h3, moves: {hanger: {dx: +0.017, dy: -0.000}, shirt: {dx: +0.027, dy: +0.015, dyaw_deg: -6.7}}}   # gaps 664 mm
+  - {id: h4, moves: {hanger: {dx: +0.029, dy: +0.000}, shirt: {dx: -0.029, dy: +0.021, dyaw_deg: +5.8}}}   # gaps 732 mm
+  - {id: h5, moves: {hanger: {dx: -0.044, dy: +0.000}, shirt: {dx: -0.004, dy: +0.024, dyaw_deg: -5.7}}}   # gaps 635 mm
+  - {id: h6, moves: {hanger: {dx: +0.044, dy: -0.000}, shirt: {dx: -0.007, dy: +0.001, dyaw_deg: +5.7}}}   # gaps 724 mm
+  - {id: h7, moves: {hanger: {dx: -0.042, dy: -0.000}, shirt: {dx: +0.019, dy: -0.022, dyaw_deg: -7.9}}}   # gaps 610 mm
+  - {id: h8, moves: {hanger: {dx: -0.011, dy: -0.000}, shirt: {dx: -0.007, dy: -0.013, dyaw_deg: -5.9}}}   # gaps 668 mm

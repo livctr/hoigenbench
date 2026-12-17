@@ -1,0 +1,29 @@
+# TEMPLATE task (docs/AUTHORING.md): a complete, working example built with hoigenbench/taskkit. Copy the folder to
+# tasks/<slug>/, set id / adl_id / title, replace the scene, text, rubric and fakes, and DELETE the `tests:` line (your
+# tests live in tests/test_rubric_<slug>.py). Not a benchmark scenario (not in tasks/catalog.yaml).
+# Example: seated at drink_water's table, the right hand moves a drinking glass onto a placemat area to its left.
+# Sources: the template blocks (hoigenbench/taskkit/scenes.py), the catalog entry drinking_glass (its refs), source/*.
+id: _template
+adl_id: ADL-000
+title: "Template: move a glass onto the placemat"
+status: draft                 # draft | pending_physics | implemented
+version: 1
+posture: seated               # seated | standing | floor
+tags: [seated, unimanual, pick-and-place, template]
+text: text.md
+rubric: rubric.py
+tests: tests/test_taskkit_template.py      # TEMPLATE ONLY: delete this line in a real task
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 30, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's time (source/rubric.md M5)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # drink_water's cup spot (0.64 m from the right shoulder, a reach this body makes); the catalog's ~200 ml tumbler
+    - {name: glass, type: grasp_object, on_table: [0.13, 0.22], yaw_deg: 0, params: {catalog: drinking_glass}}

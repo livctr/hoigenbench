@@ -1,0 +1,32 @@
+# hair_dryer: contacts the text implies; classes in the taskcheck output.
+# Geometry from the built scene (task.yaml official start): drawer bar centre (-0.18, 0.173, 0.82) closed, moving -y
+# with the slide (open 0.28 m: y -0.107); plug body centre (0.34, 0.3445, 0.84), 34 x 18 x 26 mm, blades along +y into
+# the receptacle; dryer grip centre (0.21, 0.14, 0.756), axis along y, r 16 mm, lying on the table; the wrap: the dryer
+# held up with its grip along x at (0.12, 0.20, 0.98) (feasibility.md s.1), the cord carried round it at ~50 mm.
+contacts:
+  - {cid: plug_pinch_R, side: R, kind: pinch, p: [0.34, 0.3445, 0.84], n: [0, 0, -1], f: [0, 1, 0], free: [-45, -20, 0, 20, 45], touch: [outlet], note: 'thumb and index on the plug body''s sides from above-front, pulled toward the person'}
+  - {cid: plug_pinch_R_side, side: R, kind: pinch, p: [0.34, 0.3445, 0.84], n: [-1, 0, 0], f: [0, 1, 0], free: [-45, -20, 0, 20, 45], touch: [outlet], required: false}
+  - {cid: plug_pinch_L, side: L, kind: pinch, p: [0.34, 0.3445, 0.84], n: [0, 0, -1], f: [0, 1, 0], free: [-45, -20, 0, 20, 45], touch: [outlet], required: false}
+  - {cid: grip_pick_R, side: R, kind: pinch, p: [0.21, 0.14, 0.77], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [dryer], note: 'the grip lying on the table taken from above (fingertips round its top half) before the wrap grasp'}
+  - {cid: barrel_hold_L, side: L, kind: power, p: [0.02, 0.20, 0.92], n: [1, 0, 0], t: [0, 0, 1], r: 0.04, free: [-45, 0, 45], required: false, note: 'the left hand holds the dryer up by the barrel during the wrap'}
+  - {cid: wrap_top_R, side: R, required: false, kind: pinch, p: [0.12, 0.20, 0.97], n: [0, 0, -1], f: [-1, 0, 0], free: [-45, 0, 45], note: 'the cord carried round the grip (held along x at (0.12, 0.20, 0.92)): top of the circle'}
+  - {cid: wrap_front_R, side: R, required: false, kind: pinch, p: [0.12, 0.15, 0.92], n: [0, 1, 0], f: [-1, 0, 0], free: [-45, 0, 45], note: front}
+  - {cid: wrap_bottom_R, side: R, kind: pinch, p: [0.12, 0.20, 0.87], n: [0, 0, 1], f: [-1, 0, 0], free: [-45, 0, 45], required: false, note: 'bottom, fingers pointing left: class D in the first check'}
+  - {cid: wrap_bottom_R_fwd, side: R, kind: pinch, p: [0.12, 0.20, 0.87], n: [0, 0, 1], f: [0, 1, 0], free: [-45, 0, 45], required: false, note: 'bottom, fingers forward'}
+  - {cid: wrap_bottom_R_hi, side: R, kind: pinch, p: [0.12, 0.20, 0.93], n: [0, 0, 1], f: [-1, 0, 0], free: [-45, 0, 45], required: false, note: 'bottom with the dryer held 6 cm higher (centre z 0.98)'}
+  - {cid: wrap_bottom_R_hi_fwd, side: R, kind: pinch, p: [0.12, 0.20, 0.93], n: [0, 0, 1], f: [0, 1, 0], free: [-45, 0, 45], note: 'THE WRAP CIRCLE (required): the dryer held with its grip at z 0.98; bottom, palm up, fingers forward (A); the circle at z 0.92 has its bottom D'}
+  - {cid: wrap_top_R_hi, side: R, kind: pinch, p: [0.12, 0.20, 1.03], n: [0, 0, -1], f: [-1, 0, 0], free: [-45, 0, 45], note: 'circle at z 0.98: top'}
+  - {cid: wrap_front_R_hi, side: R, kind: pinch, p: [0.12, 0.15, 0.98], n: [0, 1, 0], f: [-1, 0, 0], free: [-45, 0, 45], note: front}
+  - {cid: wrap_back_R_hi, side: R, kind: pinch, p: [0.12, 0.25, 0.98], n: [0, -1, 0], f: [-1, 0, 0], free: [-45, 0, 45], note: back}
+  - {cid: wrap_bottom_R_down, side: R, kind: pinch, p: [0.12, 0.20, 0.87], n: [0, 1, 0], f: [0, 0, 1], free: [-45, 0, 45], required: false, note: 'bottom, palm facing forward, fingers up behind the cord'}
+  - {cid: wrap_back_R, side: R, required: false, kind: pinch, p: [0.12, 0.25, 0.92], n: [0, -1, 0], f: [-1, 0, 0], free: [-45, 0, 45], note: back}
+  - {cid: bar_closed_L, side: L, kind: hook, p: [-0.18, 0.173, 0.82], n: [0, 0, -1], t: [1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [drawer], note: 'overhand on the closed drawer''s bar'}
+  - {cid: bar_closed_R, side: R, kind: hook, p: [-0.18, 0.173, 0.82], n: [0, 0, -1], t: [-1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], touch: [drawer], required: false}
+  - {cid: bar_open_L, side: L, kind: hook, p: [-0.18, -0.107, 0.82], n: [0, 0, -1], t: [1, 0, 0], r: 0.005, free: [-45, -20, 0, 20, 45], note: 'drawer out 0.28 m; also the push back (closing)'}
+  - {cid: place_grip_R, side: R, kind: pinch, p: [-0.14, 0.04, 0.80], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], note: 'the dryer lowered into the open drawer (origin (-0.18, 0.17), grip toward the person at x -0.14), held by the grip from above'}
+  - {cid: place_grip_L, side: L, kind: pinch, p: [-0.14, 0.04, 0.80], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], required: false}
+boxes:
+  - {name: drawer_carcass, lo: [-0.39, 0.22, 0.74], hi: [0.03, 0.62, 0.90]}
+  - {name: drawer_front, lo: [-0.386, 0.201, 0.744], hi: [0.026, 0.22, 0.896]}
+  - {name: outlet, lo: [0.305, 0.354, 0.74], hi: [0.375, 0.41, 0.878]}
+  - {name: dryer, lo: [0.05, 0.07, 0.74], hi: [0.29, 0.28, 0.82]}

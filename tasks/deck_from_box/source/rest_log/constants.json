@@ -1,0 +1,247 @@
+{
+ "task": "deck_from_box",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "box": {
+   "kind": "a7_tuck_box",
+   "entity": "box",
+   "flap_entity": "box_flap",
+   "parts": [
+    "box",
+    "box_flap"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "mass": 0.009000000000000001,
+   "material": "paperboard",
+   "joint": {
+    "name": "box_flap_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     3.141592653589793
+    ],
+    "q_closed": 0.0,
+    "axis_local": [
+     -1,
+     0,
+     0
+    ],
+    "pivot_local": [
+     0.0,
+     -0.046,
+     0.02
+    ],
+    "frictionloss": 0.002,
+    "direction": "+q swings the flap's free edge out and up"
+   },
+   "interior": {
+    "lo": [
+     -0.0325,
+     -0.046,
+     0.001
+    ],
+    "hi": [
+     0.0325,
+     0.045,
+     0.019
+    ]
+   },
+   "opening_y_local": -0.046,
+   "notch": {
+    "w": 0.022,
+    "d": 0.012
+   },
+   "aabb": [
+    [
+     -0.0335,
+     -0.046,
+     0.0
+    ],
+    [
+     0.0335,
+     0.046,
+     0.02
+    ]
+   ],
+   "params": {
+    "width": 0.067,
+    "length": 0.092,
+    "height": 0.02,
+    "wall": 0.001,
+    "notch_w": 0.022,
+    "notch_d": 0.012,
+    "mass_box": 0.008,
+    "mass_flap": 0.001,
+    "frictionloss": 0.002,
+    "damping": 0.0002
+   },
+   "refs": [
+    "grasp catalog card_tuck_box / deck_of_cards (playing_cards) [V-cit]",
+    "estimates: a7_tuck_box doc"
+   ]
+  },
+  "deck": {
+   "entity": "deck",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "deck_of_cards",
+   "mass": 0.094,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "deck",
+     "primitive": "box",
+     "size": [
+      0.04445,
+      0.03175,
+      0.0085
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0085
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.04445,
+     -0.03175,
+     0.0
+    ],
+    [
+     0.04445,
+     0.03175,
+     0.017
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.0889,
+     0.0635,
+     0.017
+    ],
+    "largest": 0.0889,
+    "smallest": 0.017,
+    "height": 0.017
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

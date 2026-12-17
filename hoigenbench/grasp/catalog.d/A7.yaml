@@ -1,0 +1,101 @@
+# Catalog extension (rigid rest-of-home ADLs). Same schema as ../catalog.yaml
+# (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension and mass has a ref or
+# is listed under `estimates`. Loaded by api.load_catalog() after catalog.yaml (first definition wins).
+version: 1
+refs:
+  ansi_paper: {cite: 'ANSI/ASME Y14.1 paper sizes; half letter (statement) 5.5 x 8.5 in = 139.7 x 215.9 mm, letter 8.5 x
+      11 in', verified: search, note: 'standard sizes, read 2026-11-14 (A7)'}
+  bond_20lb: {cite: '20 lb bond paper = 75 g/m2 basis weight, caliper ~0.1 mm (paper basis-weight conversion tables)',
+    verified: search, note: 'read 2026-11-14 (A7)'}
+  us_notes: {cite: 'US Bureau of Engraving and Printing: notes are 2.61 x 6.14 in (66.3 x 156.1 mm), 0.0043 in (0.11 mm)
+      thick, about 1 gram each', verified: search, note: 'BEP FAQ figures as quoted in search summaries, read 2026-11-14 (A7)'}
+  airpods_pro2: {cite: 'Apple AirPods Pro (2nd generation) tech specs: each earbud 30.9 x 21.8 x 24.0 mm, 5.3 g; case
+      45.2 x 60.6 x 21.7 mm, 50.8 g', url: 'https://support.apple.com/en-us/111851', verified: search,
+    note: 'figures as in the grasp catalog (apple_airpodspro2) and search summaries, 2026-11-14 (A7)'}
+objects:
+  - name: paper_stack_hl5
+    label: stack of 5 half-letter sheets (rigid stand-in, already squared)
+    kind: free
+    geometry_class: flat_slab
+    triage_names: [paper sheet]
+    tasks:
+      - {id: ADL-030, step: 'pick the stack up by its edge, slide its top-left corner into the stapler, pull it out'}
+    frame: 'origin at the centre of the bottom face, z up, +x = the sheet''s right edge, +y = its top edge (portrait,
+      face up, read from the subject: the top-left corner is at (-x, +y))'
+    parts:
+      - {name: sheets, primitive: box, size: [0.06985, 0.10795, 0.0005], pos: [0.0, 0.0, 0.0005], material: paper,
+         graspable: true, role: body}
+    mass: 0.0113
+    material: paper
+    support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, insert]
+    grasps:
+      - {feix: 16, name: Lateral, at: 'edge pinch, thumb on top, the index side under the overhanging edge',
+         source: [bullock2013]}
+      - {feix: 9, name: Palmar Pinch, at: 'thumb on top, finger pads under the edge', source: [feix2016]}
+    family: precision
+    alt_families: [flat]
+    bench: false
+    dims_refs: [ansi_paper, bond_20lb]
+    mass_refs: [bond_20lb]
+    estimates: ['collision thickness 1.0 mm for a 0.5 mm stack (5 x 0.1 mm): thin plates need ~1 mm in MuJoCo
+        (tasks/adl_triage.csv ADL-030 flags); mass 0.1397 x 0.2159 m2 x 75 g/m2 x 5 = 11.3 g (derived)']
+    notes: 'RIGID STAND-IN for 5 loose sheets: they start squared and stay together (one body). Squaring loose sheets
+      and the staple''s binding are not modelled (tasks/staple_papers/text.md adaptations 1-2).'
+  - name: bills_folded_2
+    label: two banknotes folded once (rigid stand-in)
+    kind: free
+    geometry_class: flat_slab
+    triage_names: [paper sheet]
+    tasks:
+      - {id: ADL-081, step: 'pick the folded bills up by the edge, slide them into the wallet''s bill pocket'}
+    frame: 'origin at the centre of the bottom face, z up, +x along the folded notes'' long side (78 mm), +y along
+      their height (66.3 mm)'
+    parts:
+      - {name: notes, primitive: box, size: [0.039, 0.03315, 0.0005], pos: [0.0, 0.0, 0.0005], material: paper,
+         graspable: true, role: body}
+    mass: 0.002
+    material: paper
+    support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, insert]
+    grasps:
+      - {feix: 16, name: Lateral, at: 'edge pinch, thumb on top', source: [bullock2013]}
+      - {feix: 9, name: Palmar Pinch, at: 'thumb on top, finger pads under the edge', source: [feix2016]}
+    family: precision
+    alt_families: [flat]
+    bench: false
+    dims_refs: [us_notes]
+    mass_refs: [us_notes]
+    estimates: ['folded once: 78 x 66.3 mm, 4 layers x 0.11 mm = 0.44 mm; collision thickness 1.0 mm (thin plates need ~1
+        mm in MuJoCo)']
+    notes: 'RIGID STAND-IN for folded paper notes (tasks/wallet_card_cash/text.md adaptation 1).'
+  # earbuds_in_case v2 (2026-11-26): scene start pose only (case on_table (0, 0.24) yaw 0 ->
+  # (0, 0.21) yaw -45); no catalog value, mass or level changed.
+  - name: earbud_a7
+    label: wireless earbud (AirPods Pro 2 class), head + stem, 30.9 mm long
+    kind: free
+    geometry_class: tiny_part
+    triage_names: [earbud]
+    tasks:
+      - {id: ADL-079, step: 'pick up each earbud, turn it stem-down, set it into its well'}
+    frame: 'origin under the earbud lying on the table on the broad face of its head, +x along the stem (toward its tip),
+      z up (the head''s thickness)'
+    parts:
+      - {name: head, primitive: ellipsoid, size: [0.011, 0.0109, 0.009], pos: [-0.008, 0.0, 0.009], material: abs,
+         graspable: true, role: body}
+      - {name: stem, primitive: capsule, size: [0.0035, 0.0042], pos: [0.0042, 0.0, 0.0035],
+         quat: [0.70711, 0.0, 0.70711, 0.0], material: abs, graspable: true, role: stem}
+    mass: 0.0053
+    material: abs
+    support: {pose: on_side, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, insert, rotate_in_hand]
+    grasps:
+      - {feix: 14, name: Tripod, at: 'tripod on the head', source: [bullock2013]}
+      - {feix: 9, name: Palmar Pinch, at: 'pinch on the head / stem', source: [feix2016]}
+    family: precision
+    bench: false
+    dims_refs: [airpods_pro2]
+    mass_refs: [airpods_pro2]
+    estimates: ['head ellipsoid 22 x 21.8 x 18 mm (the catalog earbud''s head); stem r 3.5 mm ending 30.9 mm from the
+        head''s far end (the catalog entry earbud has a 41.9 mm envelope against the 30.9 mm spec: this entry keeps the
+        spec length)']

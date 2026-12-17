@@ -1,0 +1,10 @@
+# phone_charger reach contacts. Phone (147.6 x 71.6 x 7.8 mm) face up at (-0.02, 0.22), its port mouth at
+# (0.054, 0.22, 0.744) facing +x; the planned plug lying at (0.20, 0.18) (overmold centre 11 mm behind its tip).
+contacts:
+  - {cid: phone_steady_L, side: L, kind: pinch, p: [-0.03, 0.22, 0.744], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "fingers on the phone's edges (a fingertip press on its face was class B; the
+     flat palm 1.8 cm above the table class B-D)"}
+  - {cid: plug_pick, side: R, kind: pinch, p: [0.211, 0.18, 0.744], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "thumb and index on the plug housing's narrow side faces, from above"}
+  - {cid: plug_at_port, side: R, kind: pinch, p: [0.065, 0.22, 0.744], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "the plug seated: housing centre 11 mm outside the mouth"}

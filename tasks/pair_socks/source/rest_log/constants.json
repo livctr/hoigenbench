@@ -1,0 +1,183 @@
+{
+ "task": "pair_socks",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "basket": {
+   "entity": "basket",
+   "kind": "laundry_basket",
+   "origin": [
+    -0.38,
+    0.58,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "regions": {},
+   "parts_local": [
+    {
+     "name": "floor",
+     "type": "box",
+     "size": [
+      0.22,
+      0.16,
+      0.005
+     ],
+     "pos": [
+      0,
+      0,
+      0.005
+     ]
+    },
+    {
+     "name": "wall_l",
+     "type": "box",
+     "size": [
+      0.005,
+      0.16,
+      0.11
+     ],
+     "pos": [
+      -0.215,
+      0,
+      0.12
+     ]
+    },
+    {
+     "name": "wall_r",
+     "type": "box",
+     "size": [
+      0.005,
+      0.16,
+      0.11
+     ],
+     "pos": [
+      0.215,
+      0,
+      0.12
+     ]
+    },
+    {
+     "name": "wall_f",
+     "type": "box",
+     "size": [
+      0.22,
+      0.005,
+      0.11
+     ],
+     "pos": [
+      0,
+      -0.155,
+      0.12
+     ]
+    },
+    {
+     "name": "wall_b",
+     "type": "box",
+     "size": [
+      0.22,
+      0.005,
+      0.11
+     ],
+     "pos": [
+      0,
+      0.155,
+      0.12
+     ]
+    }
+   ],
+   "parts": []
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

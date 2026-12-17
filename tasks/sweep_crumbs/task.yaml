@@ -1,0 +1,41 @@
+# Benchmark scenario ADL-062 (tasks/adl_library.csv row 62: "Sweep crumbs off the table"). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings for every scene number
+# (hoigenbench/sim/objects/a17_sweep.py; sweep_set.py debris_patch and trash_bin).
+# Seated at drink_water's table (tasks/adl_triage.csv ADL-062 seated_variant yes: "trash can beside the chair").
+# Crumbs = the shared frictional debris particles (mu 0.5), the bristles = a rigid block (the triage's "compliant rigid edge").
+id: sweep_crumbs
+adl_id: ADL-062
+title: Sweep crumbs off the table
+status: implemented                 # draft | pending_physics | implemented
+version: 2                    # v2 (2026-11-24): the trash bin's floor has a stiff contact (floor_stiff; same box); v1 let ~7 % of poured crumbs tunnel through the 2 cm floor. Rubric unchanged.
+posture: seated
+tags: [seated, bimanual, tool-use, sweep, particles, adl-062]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}     # the stock SMPL-X neutral, betas 0 (healthy adult)
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 75, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~25 s (estimate, M3)
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # Twenty crumbs (debris_patch: 8 x 8 x 5 mm, 0.25 g, mu 0.5) scattered over a 0.20 x 0.12 m patch in front of the
+    # person, right of the midline (x 0.135-0.335), 18.5-30.5 cm onto the table (layout v2: the brush hand
+    # ends each stroke right of the midline, feasibility.md section 1).
+    - {name: crumbs, type: debris_patch, on_table: [0.235, 0.245], params: {n: 20, size: [0.20, 0.12], seed: 62}}
+    # The hand brush lying bristles down at the right, its handle toward the person.
+    - {name: brush, type: a17_hand_brush, on_table: [0.47, 0.22], yaw_deg: -90}
+    # The dustpan lying flat on the table left of the crumbs, its open lip toward them (+x, at x 0.08, 5.5 cm from the
+    # patch), its handle pointing left (adaptation 2: the pan is held on the table top, not under its edge).
+    - {name: pan, type: a17_dustpan, on_table: [0.0, 0.245], yaw_deg: 90}
+    # The kitchen trash bin (the open 0.30 x 0.30 x 0.45 m trash_bin) on the floor to the left of the chair, with 2 cm walls
+    # and floor (its `wall` param; estimate: a thick-walled bin, because a 0.25 g crumb falling ~0.5 m tunnels a 6 mm
+    # floor at dt 2 ms: feasibility.md section 2).
+    - {name: trash, type: trash_bin, pos: [-0.50, -0.25, 0.0], params: {wall: 0.02, floor_stiff: true}}

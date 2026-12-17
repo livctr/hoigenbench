@@ -1,0 +1,48 @@
+name: rescrew_table
+description: >
+  The UPRIGHT re-screw (2026-11-14). The bottle stands on the table nearer the
+  edge than the plan's work spot (spec placement (0.03, 0.05): the work spot (-0.03, 0.12) is at the right arm's reach
+  limit for a tripod from above), cap OFF the bottle and upright on the table at the plan's lid spot (RIG initial
+  condition: engaged false + free-joint placement). The plan's left reach / wrap / hold keep the bottle on the table;
+  the right hand: Reach + TripodPinch -> lift 6 cm -> carry over the neck (seat_approach_pose, comfortable 10-deg
+  window, longest path) -> ThreadSeat(track, stiff seating hand) -> TwistStrokes(-1, position-homed, no roll, two-tip
+  re-grips accepted; the rig's up_c8 settings: clavicle range-centred in the carry and seat, plain-shape re-grips) ->
+  PinchRelease -> Home. On the pinned rig these settings seated the cap on some seeds (up_c8 seed 14, up_c9 seed 1); this
+  spec (the plan's left hold from the lap) failed at the left wrap. Score offline
+  with adl_b2_harness.rubric_items.
+provenance:
+  ported_from: hoigenbench/validation/adl_b2_harness.py run_rescrew (pinned upright bottle, best_up)
+  published: "internal results (not released)"
+task: drink_water
+water: false
+episode: {duration_s: 115.0, settle_s: 0.5, seed: seed}
+scene:
+  objects:
+    bottle: {params: {engaged: false}}
+  placement:
+    bottle: {base: [0.03, 0.05], dxy: 0.0}
+    cap: {base: [0.20, 0.14], dxy: 0.01, yaw: true, via: free_joint, z: 0.0005}
+  settle_frames: 24
+seeds: {tuned: [0], held_out: [11, 12]}
+params:
+  axis_tilt: 45.0
+  up_m: {default: 0.04, low: 0.03, high: 0.10}           # carry goal above the thread start (m)
+  edge_deg: {default: 6.0, low: 3.0, high: 12.0}         # stroke start inside the window edge (deg)
+  path_margin_deg: {default: 10.0, low: 4.0, high: 14.0} # joint margins of the stroke window / path (deg)
+  regrip_window_s: {default: 1.5, low: 0.6, high: 3.0}   # time a re-grip may take to form the tripod (s)
+  return_T: {default: 0.6, low: 0.4, high: 1.0}          # return between strokes (s)
+  load_T: {default: 0.35, low: 0.2, high: 0.6}           # grip load before each turn (s)
+  regrip_home_ki: {default: 2.0, low: 0.0, high: 8.0}    # lateral homing of the re-grip's seek (1/s)
+  regrip_arrive_mm: {default: 5.0, low: 1.0, high: 5.0}  # re-grip arrival tolerance along the axis (mm)
+  press_gain: {default: 0.004, low: 0.001, high: 0.01}   # ThreadSeat axial press gain (m/N/s)
+  seat_kw: {}
+  screw_kw: {}
+focus: [cap, bottle]
+plan: {python: "hoigenbench.validation.adl_b2_harness:rescrew_table_plan"}
+success:
+  - {steps: [R_seat, R_screw, R_release], status: done}
+  - {audit_ok: true}
+objective:
+  terms:
+    - {success: 100}
+runner: {kin_sync: build, max_seconds: 115.0, keyframes: first, keyframe_cams: [hand_right, cam_hands]}

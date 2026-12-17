@@ -1,0 +1,75 @@
+name: pour_body
+description: >
+  The body pour and set-down. The plan's own left half (bottle_pour L_reach / L_grasp / L_hold /
+  L_lift / L_present, presentation tilted50) lifts the bottle with its 900 water particles and presents it as for the
+  unscrew; the cap starts OFF the bottle, on the table where r2_gate_j left it (RIG initial condition); the right hand
+  reaches the cup and steadies it with the plan's R_reach_dst / R_steady (plan_dev args); the left
+  hand pours (Pour v3: clearance-coupled carry and tilt-back, tilt servoed on the measured outflow, cut + retreat)
+  and sets the bottle down at the plan's work spot (Place, free turn about the axis), then holds it on the table
+  (HoldOnSupport). The cup is moved +-1 cm per seed. Fill and spill are not standard harness metrics: score the kept
+  log with `python -m hoigenbench.validation.adl_left_harness specpour --tag <tag>` (the rubric's fill_at / spill /
+  M5 on the official log).
+provenance:
+  ported_from: hoigenbench/validation/adl_left_harness.py run mode "pour" (cfg cup_hand "plan")
+  published: "internal results (not released)"
+task: drink_water
+water: true
+episode: {duration_s: 50.0, settle_s: 0.5}
+scene:
+  objects:
+    bottle: {params: {engaged: false}}        # the cap is off the bottle (RIG initial condition)
+  placement:
+    cap: {base: [0.1992, 0.1418], via: free_joint, z: 0.0005}
+    cup: {dxy: 0.01}
+  settle_frames: 24
+seeds: {tuned: [0, 1], held_out: [10, 11, 12]}
+params:
+  cup_hand: plan
+  present_s: 3.0
+  # searchable pour numbers (merged into pour_kw by pour_spec_plan; the defaults are the ones in pour_kw below)
+  rate_deg_s: {default: 15.0, low: 8.0, high: 25.0}          # tilt rate up to the first flow (deg/s)
+  flow_rate: {default: 70.0, low: 40.0, high: 110.0}         # outflow the tilt is servoed on (particles/s)
+  pour_above: {default: 0.025, low: 0.012, high: 0.04}       # mouth over the rim during the stream (m)
+  mouth_inward: {default: 0.02, low: 0.0, high: 0.03}        # mouth offset from the far rim edge (m; 0.02 = 4 mm short of the centre)
+  tilt_max_deg: {default: 115.0, low: 100.0, high: 125.0}
+  lead_s: {default: 0.3, low: 0.1, high: 0.6}                # stop lead on the fill rate (fill target margin)
+  back_T: {default: 1.5, low: 0.8, high: 2.5}                # tilt-back duration (s)
+  pour_kw:
+    v3: true
+    trunk: false
+    pour_az_deg: 0
+    heading_deg: auto
+    back_retreat_m: 0.10
+    back_dir: shoulder
+    near_deg: -3
+    flow_rate: 70
+    mouth_offset: [0.02, 0.025]
+    rate_deg_s: 15
+    rate_hold_deg_s: 5
+    tilt_max_deg: 115
+    timeout_s: 40
+    clear_rim_m: 0.010
+    foot_margin_m: 0.008
+    approach_up: 0.08
+    spill_step: 0.004
+    spill_max: 0.008
+    ik_kw: {w_center: 0.0003, center_joints: [forearm_pron, wrist_flex, wrist_dev, shoulder_rot]}
+  place_kw: {free_yaw: true}
+  hold_table: {stiff_arm: 1.3}
+  hold_brace: 0.6
+  plan_dev:
+    steady_guard: true
+    dst_steady_kw: {mode: steady, passenger: {mcp_flex: -0.5}}
+focus: [bottle, cup]
+plan: {python: "hoigenbench.validation.adl_left_harness:pour_spec_plan"}
+success:                          # the author's choice (not a validation); fill / spill are scored offline (see description)
+  - {no_error: true}
+  - {steps: [L_pour, L_place], status: done}
+  - {metric: objects.cup.moved_mm, le: 20.0}
+  - {metric: objects.bottle.end_tilt_deg, lt: 10.0}
+  - {metric: objects.bottle.end_on_support, eq: true}
+  - {audit_ok: true}
+objective:
+  terms:
+    - {success: 100}
+runner: {kin_sync: build, max_seconds: 50.0, keyframes: first, keyframe_cams: [cam_hands, hand_left]}

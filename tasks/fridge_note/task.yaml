@@ -1,0 +1,81 @@
+# Benchmark scenario ADL-080 (tasks/adl_library.csv row 80: "Write a note and stick it on the fridge"). Drafted
+# 2026-11-15. Sources: source/rubric.md,
+# source/feasibility.md.
+# STATUS pending_physics: the note is a 0.45 g paper sheet held to the pad and then to the fridge door by its adhesive
+# strip, and the pen's tip comes out and goes back in by a push-push click. The sheet is a sub-gram part under finger
+# forces (such parts stay pending_physics); a passive geom-adhesion patch needs an audit rule that has not
+# landed; the click toggle is a mechanism law (the M1
+# detent law, not built). What builds today: the table and chair, a vertical board standing in for
+# the fridge door (a4_static), and the pad as a rigid block (catalog.d/A19.yaml sticky_pad_block). The pen and the
+# top sheet are scene.pending_objects (planned builders `a19_click_pen`, `a19_sticky_note`); the rubric reads their
+# logged poses and joint values; fakes.py grafts them onto the real rest log.
+id: fridge_note
+adl_id: ADL-080
+title: Write a note and stick it on the fridge
+status: implemented           # draft | pending_physics | implemented
+version: 5                    # v5: episode 60 -> 70 s, nothing else; v4: chair pulled in 10 cm (table moved toward the body), pad + note keep their place on the table, pen + board keep their place by the body; v3: sim_dt 0.00025 (per-task numerics, below); v2: pen + note built (v1: pending_objects)
+posture: seated
+tags: [seated, bimanual, click-pen, writing, peel, adhesion, adl-080, pending-physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 70             # v5: 60 -> 70 s = ~2.8x a person's ~25 s (estimate: source/rubric.md M3); M3 still
+                             # scores E1 -> E6 (full <= 40 s, 0 at 80 s), so the extra 10 s is for the hands' return under the table edge (v4)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.00025            # per-task numerics (v3, 2026-11-21; evidence in the comment below)
+# v2, per-task numerics (2026-11-21: 'Newton or more iterations' declared with evidence): the 0.45 g
+# note held by its 3.8 N adhesive strip (a19_note.py) flies off the pad under the default CG solver (at rest on yawed
+# pads at sim_dt 0.002 / 0.0005; under a 3 N fingertip press even at 0.00025) and stays (<= 0.06 mm) with Newton at
+# 0.002 (rest at pad yaws -18.5 / 0 / +9.8 deg, 3 N press).
+# v3, per-task numerics: episode.sim_dt 0.00025. The 0.45 g note's 3.8 N strip pulls it at ~8400 m/s^2 whenever
+# a strip contact is inside the 1 mm adhesion gap but not touching; at 2 ms one step moves a free sheet ~34 mm, so the
+# note tunnels through the door board as its strip reaches it (door rig at sim_dt 0.002: blown up at 0.7 s; 0.0005 and
+# 0.00025: stuck flat, no hand, 2.4 s), and under a pinch its rotation about the strip (I ~ 9e-7 kg m^2) turns ~7 deg
+# per 2 ms step at the peel moment, so the pinch loses it (peel rig, same pinch: lost at 0.002 and 0.0005, peeled 45 deg
+# and drawn off at 0.00025). Click and writing rigs unchanged at 0.00025. Rig runs door_t2/t4/t5,
+# peel_c3/c4/c6, click_k1, write_w1; source/feasibility.md 'Rig 2'
+physics: {noslip_iterations: 10, solver: Newton}
+
+scene:
+  furniture:
+    # v4: the table sits 10 cm nearer the chair (near edge y 0 -> -0.10), i.e. the
+    # person sits pulled in to write (belly ~10-13 cm from the edge, the ~one fist ergonomics guidance); the pad and the note
+    # move with the table (still 8 cm from its near edge); the pen and the board keep their world place (now 18 / 34 cm onto
+    # the table). Why: v3's writing arm was nearly straight (R elbow 9-30 deg for 9.4 s) and the steadying wrist flexed
+    # 54-71 deg for 30 s; plan-time IK on the same hand poses: elbow 22-25 -> ~53, wrist 59 -> ~51 (D 0.10)
+    - {name: table, type: table, pos: [0.0, -0.10, 0.0], params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the fridge door stand-in (triage seated variant): a white board 0.50 m wide and 0.45 m tall standing on the table,
+    # its face toward the person at y 0.23 (item frame: origin at the board's bottom centre, the face at local y -0.01)
+    - name: door
+      type: a4_static
+      on_table: [0.0, 0.24]
+      yaw_deg: 0
+      params:
+        kind: fridge_door_panel
+        adhesive_substrate: true     # v2: the note's adhesive strip can stick to the board (contype bit 1024)
+        rgba: [0.95, 0.95, 0.93, 1.0]
+        parts:
+          - {name: board, type: box, size: [0.25, 0.01, 0.225], pos: [0.0, 0.0, 0.225]}
+        regions:
+          face: {box: [[-0.25, -0.0105, 0.0], [0.25, -0.0095, 0.45]]}
+    # the sticky note pad (76 x 76 x 12 mm, 40 g) lying on the table left of centre, the adhesive edge away (+y); v4: y 0.08 -> -0.02 (moves with the table)
+    # v2: adhesive_substrate (opt-in contype bit 1024): the note's adhesive strip can meet the pad and the board only
+    - {name: pad, type: grasp_object, on_table: [-0.10, -0.02], yaw_deg: 0, params: {catalog: sticky_pad_block, adhesive_substrate: true}}
+    # 2026-11-22, task v2: the click pen and the top sheet are built (hoigenbench/sim/objects/a19_note.py;
+    # feasibility 'Rig 1'): a19_click_pen = barrel 140 x 10 mm free body, 10 g, plunger and tip on slides, a
+    # push-push latch (the M1 detent law); a19_sticky_note = the pad's top sheet, 76 x 76 mm, 0.45 g, 1 mm card
+    # collider, the adhesive strip (top 15 mm, sourced peel strength) paired with the pad and the door board only
+    - {name: pen, type: a19_click_pen, on_table: [0.14, 0.08], yaw_deg: 0,
+       params: {length: 0.14, diameter: 0.010, mass: 0.010, click_N: 4.0, tip_out: 0.0015}}
+    - {name: note, type: a19_sticky_note, on_table: [-0.10, -0.02], yaw_deg: 0,
+       params: {mass: 0.00045, adhesive_strip: 0.015, rest_z: 0.012, overhang: 0.003, pad: pad_block, door: door_board}}

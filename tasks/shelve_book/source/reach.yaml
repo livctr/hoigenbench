@@ -1,0 +1,19 @@
+# shelve_book: contacts the text implies; classes from hgb taskcheck.
+# Geometry from task.yaml: book flat at (0.30, 0.20), 0.16 (x) x 0.235 (y) x 0.028; the gap x -0.0745 .. -0.0395 on the
+# bottom board (top 0.758), the shelved book upright: centre (-0.057, 0.24, 0.876), top edge z 0.9935, spine at y 0.16.
+contacts:
+  - {cid: pick_right_edge, side: R, kind: pinch, p: [0.38, 0.20, 0.754], n: [-1, 0, 0], f: [0, 1, 0], free: [-45, 0, 45], note: 'thumb on the cover, fingers under the right long edge'}
+  - {cid: pick_top, side: R, kind: pinch, p: [0.34, 0.20, 0.768], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], required: false, note: 'from above: thumb on the cover, fingers over the right edge'}
+  - {cid: pick_far_end, side: R, kind: pinch, p: [0.30, 0.3175, 0.754], n: [0, -1, 0], f: [0, 0, -1], free: [-45, 0, 45], required: false, note: 'fingers under the far end'}
+  - {cid: insert_top, side: R, kind: pinch, p: [-0.057, 0.20, 0.9935], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [hutch, nb_], note: 'book upright in the gap, held by the top edge, fingers and thumb straddling the covers'}
+  - {cid: insert_side, side: R, kind: pinch, p: [-0.057, 0.18, 0.94], n: [0, 1, 0], f: [0, 0, 1], free: [-45, 0, 45], touch: [hutch, nb_], required: false, note: 'held by the front (spine) half from the front'}
+  - {cid: push_spine, side: R, kind: palm, p: [-0.057, 0.16, 0.90], n: [0, 1, 0], f: [0, 0, 1], free: [-45, 0, 45], touch: [hutch, nb_], note: 'fingers / palm push the spine flush'}
+  - {cid: insert_top_L, side: L, kind: pinch, p: [-0.057, 0.20, 0.9935], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [hutch, nb_], required: false}
+boxes:
+  - {name: hutch_bottom, lo: [-0.35, 0.15, 0.74], hi: [0.15, 0.39, 0.758]}
+  - {name: hutch_top, lo: [-0.35, 0.15, 1.028], hi: [0.15, 0.39, 1.046]}
+  - {name: hutch_side_l, lo: [-0.35, 0.15, 0.74], hi: [-0.332, 0.39, 1.046]}
+  - {name: hutch_side_r, lo: [0.132, 0.15, 0.74], hi: [0.15, 0.39, 1.046]}
+  - {name: hutch_back, lo: [-0.35, 0.39, 0.74], hi: [0.15, 0.396, 1.046]}
+  - {name: nb_left, lo: [-0.172, 0.16, 0.758], hi: [-0.0745, 0.32, 0.9935]}
+  - {name: nb_right, lo: [-0.0395, 0.16, 0.758], hi: [0.058, 0.32, 0.9935]}

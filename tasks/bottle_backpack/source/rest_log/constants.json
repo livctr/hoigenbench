@@ -1,0 +1,552 @@
+{
+ "task": "bottle_backpack",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.24,
+     0.09,
+     0.59
+    ],
+    [
+     0.13999999999999999,
+     0.35,
+     0.74
+    ]
+   ],
+   "depth": 0.15,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.24,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.35
+    ],
+    [
+     -0.24,
+     0.35
+    ]
+   ]
+  }
+ },
+ "sink": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.24,
+     0.09,
+     0.59
+    ],
+    [
+     0.13999999999999999,
+     0.35,
+     0.74
+    ]
+   ],
+   "depth": 0.15,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.24,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.09
+    ],
+    [
+     0.13999999999999999,
+     0.35
+    ],
+    [
+     -0.24,
+     0.35
+    ]
+   ]
+  }
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "water",
+  "N": 0,
+  "radius": 0.0035,
+  "v_p": 2.8e-07,
+  "start_container": "bottle",
+  "mass_each": 0.0,
+  "total_volume": 0.0
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "faucet": {
+   "entity": "faucet",
+   "kind": "fixture",
+   "fixture": "lever",
+   "mass": 0.11249999999999999,
+   "radius": 0.0095,
+   "height": 0.11800000000000001,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "lever",
+    "radius": 0.0095,
+    "length": 0.11800000000000001,
+    "projection": 0.068,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0651
+    ],
+    "out_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_radius": 0.012
+   },
+   "joint": {
+    "name": "faucet_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     0.4363323129985824
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.3,
+    "damping": 0.005,
+    "stiffness": 0.0,
+    "springref": 0.0,
+    "armature": 0.0002,
+    "variant": "faucet",
+    "direction": "free end up",
+    "axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "pivot_world": [
+     -0.13,
+     0.31,
+     0.87
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     -0.13,
+     0.298,
+     0.87
+    ],
+    "quat": [
+     0.5,
+     0.5,
+     -0.5,
+     0.5
+    ]
+   },
+   "mount": {
+    "entity": "faucet_mount",
+    "pos": [
+     -0.13,
+     0.36,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      -0.13,
+      0.38,
+      0.89
+     ],
+     "half": [
+      0.12,
+      0.02,
+      0.15
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "faucet_lever",
+    "mass": 0.15
+   },
+   "parts": [
+    "faucet_lever",
+    "faucet_mount",
+    "faucet_spout",
+    "faucet_reservoir"
+   ],
+   "model": {},
+   "params": {
+    "variant": "faucet",
+    "plate_width": 0.24,
+    "plate_height": 0.3,
+    "plate_thickness": 0.04,
+    "axis_height": 0.95,
+    "point": 1,
+    "length": 0.13,
+    "grip_radius": 0.0095,
+    "projection": 0.068,
+    "rose_radius": 0.026,
+    "mass": 0.15,
+    "range_deg": 40.0,
+    "return_preload_Nm": 0.5,
+    "return_end_Nm": 1.0,
+    "frictionloss": 0.2,
+    "damping": 0.005,
+    "faucet_frictionloss": 0.3,
+    "faucet_range_deg": 25.0,
+    "faucet_rest_deg": 0.0,
+    "faucet_v2": true,
+    "handle_dz": 0.0,
+    "axis_z": 0.13
+   },
+   "refs": [
+    "sedal_en35",
+    "genebre_d35",
+    "ada2010"
+   ],
+   "emitter": {
+    "type": "faucet_emitter",
+    "approved": "declared plumbing mechanism (2026-11-14)",
+    "valve_joint": "faucet_hinge",
+    "flow_curve": "linear between q_dead and q_full",
+    "flow_full_m3s": 0.00011399999999999999,
+    "q_dead": 0.03490658503988659,
+    "q_full": 0.4363323129985824,
+    "outlet": [
+     -0.05,
+     0.15,
+     0.968
+    ],
+    "bore_top": [
+     -0.05,
+     0.15,
+     0.998
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "outlet_radius": 0.007,
+    "nozzle_length": 0.03,
+    "spawn_speed_min": 1.0,
+    "backlog_max": 3,
+    "temp_c": 15.0,
+    "spout": {
+     "entity": "faucet_spout",
+     "column": [
+      [
+       -0.05,
+       0.31,
+       0.74
+      ],
+      [
+       -0.05,
+       0.31,
+       1.01
+      ],
+      0.016
+     ],
+     "arm": [
+      [
+       -0.05,
+       0.31,
+       1.01
+      ],
+      [
+       -0.05,
+       0.15,
+       1.01
+      ],
+      0.012
+     ]
+    },
+    "reservoir": {
+     "entity": null,
+     "body": "faucet_reservoir",
+     "box_world": [
+      [
+       -0.135,
+       1.855,
+       0.0
+      ],
+      [
+       0.293,
+       2.283,
+       0.035
+      ]
+     ],
+     "cells": 1444,
+     "cell": 0.011
+    },
+    "extra_keys": [
+     "faucet_q",
+     "faucet_flow_mlps",
+     "faucet_supplied_ml",
+     "faucet_released",
+     "faucet_dry",
+     "faucet_waits"
+    ],
+    "refs": [
+     "ca_title20_2016 (1.8 gpm kitchen) [U]",
+     "10 CFR 430.32(o) (2.2 gpm) [U]",
+     "WaterSense lavatory 1.5 gpm [U]",
+     "sedal_en35 / genebre_d35 (fixtures.py) [V]",
+     "v_p from an offline calibration rig"
+    ]
+   },
+   "particles": {
+    "entity": "water",
+    "N": 1400,
+    "radius": 0.0035,
+    "v_p": 2.8e-07,
+    "source": "faucet_emitter"
+   }
+  },
+  "bottle": {
+   "entity": "bottle",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "radius": 0.034,
+   "height": 0.15,
+   "shoulder_z": 0.1,
+   "mouth_z": 0.1483,
+   "mouth_radius": 0.0109,
+   "neck_radius": 0.0137,
+   "interior_profile": [
+    [
+     0.004,
+     0.0325
+    ],
+    [
+     0.1,
+     0.0325
+    ],
+    [
+     0.1081,
+     0.029908
+    ],
+    [
+     0.1186,
+     0.02062
+    ],
+    [
+     0.13,
+     0.0109
+    ],
+    [
+     0.1483,
+     0.0109
+    ]
+   ],
+   "V_interior": 0.000380648618,
+   "mass": 0.2,
+   "neck_version": 3,
+   "smooth_walls": true
+  },
+  "cap": {
+   "entity": "cap",
+   "parent": "bottle",
+   "R_cap": 0.0152,
+   "height": 0.016,
+   "h_seat": 0.134,
+   "h_free": 0.137467,
+   "phi_eng": 6.806784,
+   "pitch": 0.0032,
+   "breakaway_torque": 0.12,
+   "running_torque": 0.06,
+   "mass": 0.003
+  },
+  "backpack": {
+   "entity": "backpack",
+   "kind": "backpack",
+   "builder": "a33_backpack",
+   "size": [
+    0.15,
+    0.28,
+    0.4
+   ],
+   "mass": 1.5,
+   "half_extents": [
+    0.075,
+    0.14,
+    0.2
+   ],
+   "pocket": {
+    "centre_local": [
+     0.0,
+     -0.18100000000000002,
+     0.024
+    ],
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "r_in": 0.038,
+    "depth": 0.1,
+    "floor_z_local": 0.024,
+    "rim_z_local": 0.124,
+    "wall": 0.003
+   },
+   "refs": [
+    "daypacks 15-25 L, ~40-45 cm tall, 25-30 cm wide (retail listings) [U]",
+    "side pockets 10-18 cm deep (listings) [E]",
+    "pocket clearance 4 mm [C]"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

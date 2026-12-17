@@ -1,0 +1,106 @@
+{
+  "subject_id": "c007",
+  "who": {
+    "location": "Azerbaijan",
+    "iso3": "AZE",
+    "region": "Central Asia",
+    "super_region": "Central Europe, eastern Europe, and central Asia"
+  },
+  "targets": {
+    "sex": "male",
+    "age": 37.094,
+    "height_cm": 170.565,
+    "weight_kg": 57.981,
+    "bmi": 19.93,
+    "young_height_cm": 170.565,
+    "hand_length_cm": 20.059,
+    "hand_breadth_cm": 8.973,
+    "palm_length_cm": 11.881
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 0.0,
+      "age": 0.7949,
+      "muscle": 0.5,
+      "weight": 0.05113,
+      "height": 0.31176,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.17052,
+      "r-hand-fingers-length-incr": 0.17052,
+      "l-hand-scale-incr": 0.09029,
+      "r-hand-scale-incr": 0.09029
+    }
+  },
+  "achieved": {
+    "stature_cm": 170.565,
+    "shape_mass_kg": 57.981,
+    "model_mass_kg": 57.981,
+    "density_kg_m3": 980.0,
+    "waist_cm": 75.535,
+    "humerus_cm": 26.087,
+    "femur_cm": 40.768,
+    "hand_length_cm": 20.059,
+    "hand_breadth_cm": 8.973
+  },
+  "appearance": {
+    "skin_tone": 4,
+    "hair": "short04",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "ceil_blue"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "scrub_navy"
+      },
+      {
+        "item": "shoes05",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 4,
+    "hair": "short04",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "mindfront_knitted_sweater_01",
+        "colour": "olive"
+      },
+      {
+        "item": "punkduck_male_classic_jeans",
+        "colour": null
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

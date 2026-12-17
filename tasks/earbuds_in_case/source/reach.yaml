@@ -1,0 +1,23 @@
+# earbuds_in_case reach contacts (task v2 pose). Case centre (0, 0.21) on the table
+# (top 0.74), turned -45 deg about z (case x -> (0.707, -0.707), case y -> (0.707, 0.707)): base 62 x 26 x 30 mm, lid to
+# 45 mm, front tab at case y = -0.0145, z 0.783; wells' centres case x = -/+ 0.014; rim z 0.77. Buds lying at
+# (-/+0.11, 0.20). v1: case at (0, 0.24), yaw 0, hold by L on the left end, tab by R.
+# The box is the turned case's axis-aligned bound (larger than the case); contacts on the case name it in `touch`.
+boxes:
+  - {name: case, lo: [-0.0311, 0.1789, 0.74], hi: [0.0311, 0.2411, 0.785]}
+contacts:
+  - {cid: hold_case, side: R, kind: pinch, p: [0.017, 0.193, 0.752], n: [0, 0, -1], f: [-0.7071, 0.7071, 0],
+     free: [-60, -30, 0, 30, 60], touch: [case],
+     note: "thumb on the front wall and index on the back wall of the base's right end (case x +24 mm, 12 mm up), hand from above"}
+  - {cid: flip_lid_tab, side: L, kind: pinch, p: [-0.0127, 0.1973, 0.781], n: [0, 0, -1], f: [0.7071, 0.7071, 0],
+     free: [-60, -30, 0, 30, 60], touch: [case], note: "a finger hooked under the front tab"}
+  - {cid: pinch_bud_L, side: L, kind: pinch, p: [-0.11, 0.208, 0.752], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: bud_L_into_well, side: L, kind: pinch, p: [-0.0099, 0.2199, 0.79], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "the head pinched, stem down over the left well"}
+  - {cid: pinch_bud_R, side: R, kind: pinch, p: [0.11, 0.208, 0.752], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: bud_R_into_well, side: R, kind: pinch, p: [0.0099, 0.2001, 0.79], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: close_lid, side: R, kind: press, p: [0.0212, 0.2312, 0.80], n: [0.7071, 0.7071, -1], f: [0.7071, 0.7071, 0],
+     free: [-60, -30, 0, 30, 60], note: "fingers on the open lid's back face, pushing it shut"}

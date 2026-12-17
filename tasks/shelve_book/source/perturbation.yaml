@@ -1,0 +1,32 @@
+# shelve_book: the perturbation protocol (docs/AUTHORING.md section 10). DRAFT (2026-11-14).
+# Read by hoigenbench/taskkit/perturb.py (single-object form: moves the top-level `object:`).
+#
+# The OFFICIAL score is the fixed start of task.yaml; the PERTURBED score is the mean (and minimum) over the 8 "scoring"
+# starts; the 8 "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: only the book on the table, dx, dy in [-3, +3] cm and yaw in [-20, +20] deg about its frame origin
+# (chosen as tv_remote: a book put down on the table lands within a few cm, turned a little). The bookcase, its row of
+# books (the fixed target), the furniture and the body never move.
+# Fixed numbers drawn once with numpy default_rng(72) (scoring) and default_rng(1072) (held out): per start
+# dx, dy = uniform(-0.03, 0.03, 2), then dyaw = uniform(-20, 20); not seeds.
+official: {book: {on_table: [0.30, 0.20], yaw_deg: 90}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}
+object: book
+scoring:
+  - {id: s1, dx: +0.020, dy: -0.030, dyaw_deg: -10.7}
+  - {id: s2, dx: -0.023, dy: +0.013, dyaw_deg: -7.6}
+  - {id: s3, dx: +0.004, dy: -0.027, dyaw_deg: -8.3}
+  - {id: s4, dx: +0.027, dy: +0.024, dyaw_deg: -6.1}
+  - {id: s5, dx: +0.011, dy: -0.003, dyaw_deg: +0.3}
+  - {id: s6, dx: +0.004, dy: +0.016, dyaw_deg: +0.7}
+  - {id: s7, dx: +0.017, dy: -0.020, dyaw_deg: +18.6}
+  - {id: s8, dx: -0.023, dy: +0.016, dyaw_deg: +2.3}
+held_out:
+  - {id: h1, dx: +0.001, dy: +0.011, dyaw_deg: +15.5}
+  - {id: h2, dx: -0.004, dy: +0.002, dyaw_deg: +0.5}
+  - {id: h3, dx: -0.018, dy: +0.003, dyaw_deg: +11.9}
+  - {id: h4, dx: +0.001, dy: +0.014, dyaw_deg: +12.0}
+  - {id: h5, dx: +0.021, dy: +0.020, dyaw_deg: -4.8}
+  - {id: h6, dx: -0.001, dy: -0.013, dyaw_deg: +13.5}
+  - {id: h7, dx: +0.004, dy: -0.029, dyaw_deg: +14.8}
+  - {id: h8, dx: -0.022, dy: +0.016, dyaw_deg: +14.0}

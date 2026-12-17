@@ -1,0 +1,491 @@
+{
+ "task": "make_toast",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.46499999999999997
+   ],
+   [
+    0.23,
+    -0.46499999999999997
+   ],
+   [
+    0.23,
+    -0.014999999999999986
+   ],
+   [
+    -0.23,
+    -0.014999999999999986
+   ]
+  ],
+  "seat_front_y": -0.014999999999999986,
+  "back_front_y": -0.43499999999999994
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "toaster": {
+   "entity": "toaster",
+   "kind": "toaster",
+   "parts": [
+    "toaster_mount"
+   ],
+   "mass": 0.1,
+   "mount_pos": [
+    0.34,
+    0.095,
+    0.74
+   ],
+   "mount_quat": [
+    6.123233995736766e-17,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.28,
+    0.17,
+    0.19
+   ],
+   "joint": {
+    "name": "toaster_slide",
+    "type": "slide",
+    "axis_world": [
+     -0.0,
+     -0.0,
+     -1.0
+    ],
+    "range": [
+     0.0,
+     0.09
+    ],
+    "units": "m",
+    "q_closed": 0.0,
+    "q_catch": 0.084,
+    "q_hold": 0.082,
+    "travel": 0.09
+   },
+   "slots": [
+    {
+     "box_local": [
+      [
+       -0.0675,
+       -0.053000000000000005,
+       0.01
+      ],
+      [
+       0.0675,
+       -0.017000000000000005,
+       0.26
+      ]
+     ],
+     "box_world": [
+      [
+       0.2725,
+       0.112,
+       0.75
+      ],
+      [
+       0.40750000000000003,
+       0.14800000000000002,
+       1.0
+      ]
+     ],
+     "top_z_local": 0.19
+    },
+    {
+     "box_local": [
+      [
+       -0.0675,
+       0.017000000000000005,
+       0.01
+      ],
+      [
+       0.0675,
+       0.053000000000000005,
+       0.26
+      ]
+     ],
+     "box_world": [
+      [
+       0.2725,
+       0.04199999999999999,
+       0.75
+      ],
+      [
+       0.40750000000000003,
+       0.078,
+       1.0
+      ]
+     ],
+     "top_z_local": 0.19
+    }
+   ],
+   "rack_z_local": 0.14,
+   "knob": {
+    "centre_local": [
+     0.1665,
+     0.0,
+     0.175
+    ],
+    "half": [
+     0.0225,
+     0.015,
+     0.01
+    ]
+   },
+   "model": {
+    "F0": 4.0,
+    "k": 80.0,
+    "Fd": 4.0,
+    "q_catch": 0.084,
+    "w": 0.01,
+    "q_hold": 0.082,
+    "k_catch": 3000.0
+   },
+   "refs": [
+    "lever force 8-15 N, travel 80-110 mm: estimates",
+    "IEC TS 62835:2015 6.4 / 7.5.4 (force, lever clauses; values not seen)"
+   ]
+  },
+  "bread_board": {
+   "entity": "bread_board",
+   "kind": "bread_board",
+   "origin": [
+    -0.11,
+    0.25,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "regions": {
+    "top": {
+     "box_world": [
+      [
+       -0.25,
+       0.15,
+       0.758
+      ],
+      [
+       0.030000000000000013,
+       0.35,
+       0.764
+      ]
+     ],
+     "box_local": [
+      [
+       -0.14,
+       -0.1,
+       0.018
+      ],
+      [
+       0.14,
+       0.1,
+       0.024
+      ]
+     ]
+    }
+   },
+   "parts_local": [
+    {
+     "name": "board",
+     "type": "box",
+     "size": [
+      0.14,
+      0.1,
+      0.009
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.009
+     ]
+    }
+   ],
+   "parts": []
+  },
+  "loaf": {
+   "entity": "loaf",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bread_loaf_rest_rigid",
+   "mass": 0.218,
+   "material": "food",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "make_toast v2: on the bread board"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "loaf",
+     "primitive": "box",
+     "size": [
+      0.0508,
+      0.0605,
+      0.054
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.054
+     ],
+     "material": "food",
+     "graspable": false,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0508,
+     -0.0605,
+     0.0
+    ],
+    [
+     0.0508,
+     0.0605,
+     0.108
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1016,
+     0.121,
+     0.108
+    ],
+    "largest": 0.121,
+    "smallest": 0.1016,
+    "height": 0.108
+   }
+  },
+  "slice2": {
+   "entity": "slice2",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bread_slice_rigid",
+   "mass": 0.0273,
+   "material": "food",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "in ADL-008 two slices lie stacked inside the bread bag"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "slab",
+     "primitive": "box",
+     "size": [
+      0.0605,
+      0.054,
+      0.00635
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00635
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0605,
+     -0.054,
+     0.0
+    ],
+    [
+     0.0605,
+     0.054,
+     0.0127
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.121,
+     0.108,
+     0.0127
+    ],
+    "largest": 0.121,
+    "smallest": 0.0127,
+    "height": 0.0127
+   }
+  },
+  "slice1": {
+   "entity": "slice1",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bread_slice_rigid",
+   "mass": 0.0273,
+   "material": "food",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "in ADL-008 two slices lie stacked inside the bread bag"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "slab",
+     "primitive": "box",
+     "size": [
+      0.0605,
+      0.054,
+      0.00635
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.00635
+     ],
+     "material": "food",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0605,
+     -0.054,
+     0.0
+    ],
+    [
+     0.0605,
+     0.054,
+     0.0127
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.121,
+     0.108,
+     0.0127
+    ],
+    "largest": 0.121,
+    "smallest": 0.0127,
+    "height": 0.0127
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

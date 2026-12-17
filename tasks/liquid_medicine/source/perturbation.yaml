@@ -1,0 +1,30 @@
+# liquid_medicine: the perturbation protocol (2026-11-15). Applied by hoigenbench.taskkit.perturb.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the bottle and the dosing cup on the cabinet's floor (dx in [-2, +2] cm, dy in [-1.5, +1.5] cm, yaw in
+# [-30, +30] deg: the floor is 0.274 m wide x 0.19 m deep; both stay >= 2.5 cm from the side panels and >= 3 cm behind
+# the door; the yaw turns the round bottle's thread start and the shell's lugs). Draws whose bottle-cup surface gap is
+# < 5 mm are rejected (AUTHORING 14 hole 6); the closest kept gap is 15.6 mm. The cabinet, the table,
+# the chair and the body never move. Fixed numbers drawn once with numpy default_rng(59) (scoring) and
+# default_rng(1059) (held out), order: bottle dx, dy, yaw, cup dx, dy, yaw; rejected draws skipped.
+official: {bottle: {pos: [0.34, 0.22, 0.756]}, dosing_cup: {pos: [0.25, 0.21, 0.756]}}
+ranges: {bottle: {dx_m: [-0.02, 0.02], dy_m: [-0.015, 0.015], dyaw_deg: [-30, 30]},
+         dosing_cup: {dx_m: [-0.02, 0.02], dy_m: [-0.015, 0.015], dyaw_deg: [-30, 30]}}
+scoring:
+  - {id: s1, moves: {bottle: {dx: +0.004, dy: +0.010, dyaw_deg: -23}, dosing_cup: {dx: -0.005, dy: -0.009, dyaw_deg: -20}}}
+  - {id: s2, moves: {bottle: {dx: -0.020, dy: +0.014, dyaw_deg: -24}, dosing_cup: {dx: +0.017, dy: -0.002, dyaw_deg: +12}}}
+  - {id: s3, moves: {bottle: {dx: -0.016, dy: +0.000, dyaw_deg: +18}, dosing_cup: {dx: -0.016, dy: -0.008, dyaw_deg: -23}}}
+  - {id: s4, moves: {bottle: {dx: -0.006, dy: -0.004, dyaw_deg: -19}, dosing_cup: {dx: -0.015, dy: +0.012, dyaw_deg: +17}}}
+  - {id: s5, moves: {bottle: {dx: +0.006, dy: -0.008, dyaw_deg: -26}, dosing_cup: {dx: +0.006, dy: +0.013, dyaw_deg: +27}}}
+  - {id: s6, moves: {bottle: {dx: +0.011, dy: +0.015, dyaw_deg: -29}, dosing_cup: {dx: -0.008, dy: +0.014, dyaw_deg: -21}}}
+  - {id: s7, moves: {bottle: {dx: +0.001, dy: +0.012, dyaw_deg: +8}, dosing_cup: {dx: -0.004, dy: -0.009, dyaw_deg: -12}}}
+  - {id: s8, moves: {bottle: {dx: -0.011, dy: -0.015, dyaw_deg: -16}, dosing_cup: {dx: +0.005, dy: +0.007, dyaw_deg: +16}}}
+held_out:
+  - {id: h1, moves: {bottle: {dx: -0.002, dy: -0.005, dyaw_deg: -4}, dosing_cup: {dx: -0.007, dy: +0.003, dyaw_deg: +27}}}
+  - {id: h2, moves: {bottle: {dx: +0.010, dy: -0.013, dyaw_deg: -1}, dosing_cup: {dx: +0.001, dy: +0.011, dyaw_deg: -5}}}
+  - {id: h3, moves: {bottle: {dx: -0.010, dy: +0.013, dyaw_deg: +2}, dosing_cup: {dx: -0.014, dy: +0.002, dyaw_deg: -26}}}
+  - {id: h4, moves: {bottle: {dx: +0.005, dy: -0.008, dyaw_deg: -30}, dosing_cup: {dx: -0.000, dy: +0.013, dyaw_deg: +2}}}
+  - {id: h5, moves: {bottle: {dx: -0.014, dy: -0.013, dyaw_deg: +11}, dosing_cup: {dx: -0.003, dy: +0.001, dyaw_deg: +24}}}
+  - {id: h6, moves: {bottle: {dx: -0.008, dy: +0.004, dyaw_deg: -19}, dosing_cup: {dx: -0.005, dy: +0.011, dyaw_deg: -27}}}
+  - {id: h7, moves: {bottle: {dx: +0.006, dy: +0.007, dyaw_deg: -15}, dosing_cup: {dx: +0.005, dy: +0.011, dyaw_deg: +14}}}
+  - {id: h8, moves: {bottle: {dx: -0.014, dy: +0.014, dyaw_deg: +15}, dosing_cup: {dx: -0.009, dy: -0.012, dyaw_deg: -13}}}

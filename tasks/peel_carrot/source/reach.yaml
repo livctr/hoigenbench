@@ -1,0 +1,7 @@
+# peel_carrot reach declarations (hoigenbench/taskkit/reach.py; taskcheck runs them). From the authoring reach check
+# (A/B).
+contacts:
+  - {cid: R_power_peeler_on_table, side: R, kind: power, p: [0.366, 0.20, 0.751], n: [0, 0, -1], t: [-1, 0, 0], r: 0.011, touch: [table]}
+  - {cid: L_hold_carrot_crown, side: L, kind: pinch, p: [0.0, 0.165, 0.77], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: R_stroke_start, side: R, kind: power, p: [0.075, 0.19, 0.795], n: [0, 0, -1], t: [-1, 0, 0], r: 0.011}
+  - {cid: R_stroke_end, side: R, kind: power, p: [0.075, 0.31, 0.79], n: [0, 0, -1], t: [-1, 0, 0], r: 0.011}

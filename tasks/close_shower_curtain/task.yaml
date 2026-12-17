@@ -1,0 +1,52 @@
+# Benchmark scenario ADL-040 (tasks/adl_library.csv row 40, "Close the shower curtain"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, a cloth-asset research note (shower curtain, 5.5).
+# Was pending_physics; scene built 2026-11-21: `shower_tub` + `e2_shower_curtain`
+# (hoigenbench/sim/objects/e2_shower.py, the a38_curtain panel with a kinked start). Rigs: source/feasibility.md.
+id: close_shower_curtain
+adl_id: ADL-040
+title: Close the shower curtain
+status: implemented           # draft | pending_physics | implemented (scene built; L1 2026-11-21)
+version: 3          # v3 (2026-12-03): rod inside the tub (liner hangs inside), grasp zone at chest height, episode 32 s
+posture: standing
+tags: [standing, bimanual, sequential, cloth, slide, tuck, adl-040]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.08, -0.30]}   # v3: 4 cm right (a reach probe: at x 0.04 the right hand's far pinch x 0.70 is at the
+                                             # arm's reach limit, so the end tug that drags the lead ring to the wall is 5-87 mm short below
+                                             # z 1.14; at 0.08 it reaches z 1.08 at 0.4 mm) and 7 cm nearer the tub with the rod 7 cm further in (body-to-rod distance
+                                             # kept: a plan-time gate, stroke B's far pinch 15.3 mm short at -0.37, 6.1 at -0.33,
+                                             # 1.2 at -0.30; toes ~8 cm from the tub's front face). v2: [0.04, -0.37], facing the tub's long side near its middle (4 cm right, 3 cm closer than the first draft's
+                                             # [0, -0.40] so the right hand's last pinch at x 0.70 is class A)
+body: {preset: v3, stance: standing, balance: v2}   # v2: the tuck's squat / hip hinge (2026-11-14)
+episode: {duration_s: 32, settle_s: 1.5, control_hz: 60, sim_dt: 0.002, init_settle_s: 12.0}   # ~3x a person's ~8-12 s
+# (estimate); init_settle_s 12 (6 left 9/16 perturbed starts creeping, the rig reaches 0.001 m/s only at ~9 s): the
+# curtain is built in analytic pleats with its lower part swung out over the rim
+requires: {mujoco: ">=4.0.1"}
+# standard air (cloth_graded requires it), noslip 10 (contact v3), CG 300 (the light liner's 2 cm zone needs it: rig s1)
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-5}
+# World frame: origin on the floor below the middle of the tub's front (outer) rim; +y into the tub; +x to the right.
+scene:
+  furniture: []
+  objects:
+    # alcove tub 60 x 30 in (1.52 x 0.76 m), rim 15 in (0.38 m) high (estimate, U), front wall 8 cm thick with a rounded
+    # (cylinder) rim, end walls to 2.0 m; the rod 78 in (1.98 m) up (Moen example, V), visual only. v3: the rod 3 cm inside
+    # the front wall's inner face (y 0.11; v2 0.04 = over the wall's middle) so the liner hangs inside the tub, as a liner
+    # is installed (v3; source/rubric.md)
+    - {name: tub, type: shower_tub, pos: [0.0, 0.0, 0.0], params: {length: 1.52, width: 0.76, rim: 0.38, wall: 0.08,
+       end_walls: 2.0, rod_y: 0.11, rod_z: 1.98}}
+    # 72 x 72 in PEVA liner (1.83 m, 102 g/m^2: LiBa listing, derived) on 12 rings (6 in centres) sliding on the rod with
+    # 0.5 N drag each (estimate), bunched to 0.21 m at the left end (fixed edge 1.5 cm off the left wall). v3: hanging
+    # INSIDE the tub from the rod at y 0.11 (v2: outside, kink [0.55, 40]); the bunched pleats reach +-8 cm about the rod,
+    # so the start swings the cloth below 0.55 m INWARD (+y) by 30 deg (kink -30) to clear the front wall; it settles
+    # against the wall's inner face. 5 cm grid refined to 2 cm around the pinch zone 0.70 m under the rod (z 1.28, chest
+    # height as text.md says; v2 0.20 m = z 1.78, above the head), 4 cm in from the leading edge (2 cm, not close_curtains' 1.5 cm:
+    # the light liner's 1.5 cm zone chatters after release, rigs s1-s4). The lead ring stops 1 cm short of the right wall.
+    - name: curtain
+      type: e2_shower_curtain
+      pos: [-0.61, 0.11, 1.98]          # v3: bunched to 0.27 m (v2 0.21; 12 rings at ~2.2 cm), fixed edge still 1.5 cm off the left wall
+      params: {side: left, width: 1.83, length: 1.83, areal_density: 0.102, coarse: 0.05, fine: 0.02, rings: 12,
+               open_width: 0.27, ring_frictionloss: 0.5, hem_drop: 0.02, pinch_drop: 0.70, pinch_inset: 0.04,
+               centre_x: 0.75, rod_end_margin: 0.01, gamma: 1.0, kink: [0.55, -30.0]}

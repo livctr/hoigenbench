@@ -1,0 +1,29 @@
+# kettle_fill reach contacts. Scene numbers from the builders: faucet mount (-0.13, 0.36) on the 0.74 m deck,
+# lever grip from (-0.13, 0.298, 0.87) toward the person (centre 6.5 cm along it), outlet (-0.05, 0.15, 0.968) (reach 0.16); kettle
+# on its base at (0.30, 0.17), body r 53 mm, 0.12 m tall, handle axis at +0.095 m (r 13 mm, z 0.03-0.11 above the
+# kettle's bottom), switch tip at (+0.134, 0, 0.024), lid tab at (-0.044, 0, 0.12) in the kettle frame. "Under the
+# spout": the kettle's opening 6 cm under the outlet (kettle bottom at z 0.788). Roles: the right hand holds the kettle
+# (the handle faces it), the left works lid and lever (either assignment is allowed by the text; this one is checked).
+boxes:
+  - {name: faucet_plate, lo: [-0.25, 0.36, 0.74], hi: [-0.01, 0.40, 1.04]}
+  - {name: faucet_post, lo: [-0.152, 0.288, 0.74], hi: [-0.108, 0.332, 0.852]}
+  - {name: spout_column, lo: [-0.066, 0.294, 0.74], hi: [-0.034, 0.326, 1.022]}
+  - {name: spout_arm, lo: [-0.062, 0.138, 0.998], hi: [-0.038, 0.322, 1.022]}
+  - {name: kettle_start, lo: [0.247, 0.117, 0.755], hi: [0.353, 0.223, 0.877]}
+  - {name: kettle_base, lo: [0.225, 0.095, 0.74], hi: [0.375, 0.245, 0.755]}
+contacts:
+  - {cid: handle_start, side: R, kind: power, p: [0.395, 0.17, 0.825], n: [-1, 0, 0], t: [0, 0, 1], r: 0.013,
+     free: [-90, -45, 0, 45, 90], touch: [kettle_start]}
+  - {cid: handle_under_spout, side: R, kind: power, p: [0.045, 0.15, 0.858], n: [-1, 0, 0], t: [0, 0, 1], r: 0.013,
+     free: [-90, -45, 0, 45, 90]}
+  - {cid: lid_tab_lift, side: L, kind: press, p: [-0.094, 0.15, 0.91], n: [0, 0, 1], f: [0, 1, 0],
+     note: "the left index lifts the lid's front tab from below (kettle held under the spout); with the finger pointing
+     sideways (+x) instead it is C* (wrist deviation at its margin)"}
+  - {cid: lever_lift, side: L, kind: power, p: [-0.13, 0.20, 0.87], n: [0, 0, 1], t: [0, -1, 0], r: 0.0095,
+     free: [-90, -45, 0, 45, 90], note: "the lever lifted by its free end from below (at its middle, y 0.233: class C)"}
+  - {cid: lever_push_down, side: L, kind: palm, p: [-0.13, 0.233, 0.885], n: [0, 0, -1], f: [0, 1, 0],
+     note: "turning off: the palm or fingers press the lever down from above"}
+  - {cid: lid_shut, side: L, kind: palm, p: [-0.05, 0.15, 0.92], n: [0, 0, -1], f: [0, 1, 0],
+     note: "the lid pressed down (kettle under the spout or already back on its base)"}
+  - {cid: switch_press, side: R, kind: press, p: [0.434, 0.17, 0.779], n: [0, 0, -1], f: [0, 1, 0],
+     touch: [kettle_base], note: "the index presses the switch tip down, kettle on its base"}

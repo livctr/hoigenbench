@@ -1,0 +1,33 @@
+# wallet_card_cash perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start. Next to it a run reports the PERTURBED score: mean and minimum over the
+# 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves: the wallet, the card
+# and the notes, independently and uniformly:
+#   wallet  dx, dy in [-1.5, +1.5] cm, dyaw in [-10, +10] deg (chosen: a wallet put down "in the middle");
+#   card / notes dx in [-1.5, +1.5] cm, dy in [-0.5, +0.5] cm (keeps the near-edge overhang at 10-20 mm, text.md
+#   adaptation 3), dyaw in [-8, +8] deg (chosen).
+# The ranges keep >= 5 cm between the card / notes and the open wallet (wallet |x| <= 0.13 m incl. yaw; card x >= 0.16,
+# notes x <= -0.16 at any draw). Fixed numbers drawn once with numpy default_rng(81) (scoring) and default_rng(1081)
+# (held out): per start wallet dx, dy, dyaw, then card dx, dy, dyaw, then notes dx, dy, dyaw.
+official: {wallet: {on_table: [0.28, 0.040], yaw_deg: 0}, card: {on_table: [0.10, 0.005], yaw_deg: 0},   # v4
+           bills: {on_table: [-0.01, 0.011], yaw_deg: 0}}   # v5
+ranges: {wallet: {dx_m: [-0.015, 0.015], dy_m: [-0.015, 0.015], dyaw_deg: [-10, 10]},
+         card: {dx_m: [-0.015, 0.015], dy_m: [-0.005, 0.005], dyaw_deg: [-8, 8]},
+         bills: {dx_m: [-0.015, 0.015], dy_m: [-0.005, 0.005], dyaw_deg: [-8, 8]}}
+scoring:
+  - {id: s1, moves: {wallet: {dx: -0.002, dy: -0.009, dyaw_deg: +8.2}, card: {dx: +0.003, dy: -0.001, dyaw_deg: +0.0}, bills: {dx: -0.001, dy: -0.004, dyaw_deg: -3.5}}}
+  - {id: s2, moves: {wallet: {dx: -0.014, dy: +0.012, dyaw_deg: +4.3}, card: {dx: -0.003, dy: +0.005, dyaw_deg: -2.7}, bills: {dx: +0.006, dy: +0.003, dyaw_deg: -4.7}}}
+  - {id: s3, moves: {wallet: {dx: -0.001, dy: -0.009, dyaw_deg: -2.0}, card: {dx: -0.002, dy: -0.003, dyaw_deg: +6.1}, bills: {dx: +0.012, dy: -0.005, dyaw_deg: +7.7}}}
+  - {id: s4, moves: {wallet: {dx: -0.014, dy: +0.013, dyaw_deg: -5.7}, card: {dx: +0.008, dy: -0.004, dyaw_deg: +6.8}, bills: {dx: -0.007, dy: -0.002, dyaw_deg: -2.8}}}
+  - {id: s5, moves: {wallet: {dx: +0.014, dy: -0.004, dyaw_deg: -7.6}, card: {dx: -0.006, dy: -0.004, dyaw_deg: +4.2}, bills: {dx: +0.013, dy: +0.003, dyaw_deg: +7.0}}}
+  - {id: s6, moves: {wallet: {dx: -0.011, dy: -0.006, dyaw_deg: -4.9}, card: {dx: +0.008, dy: -0.002, dyaw_deg: -5.7}, bills: {dx: -0.014, dy: -0.004, dyaw_deg: +3.9}}}
+  - {id: s7, moves: {wallet: {dx: +0.007, dy: -0.010, dyaw_deg: +9.8}, card: {dx: +0.012, dy: +0.002, dyaw_deg: -2.2}, bills: {dx: +0.001, dy: -0.002, dyaw_deg: +7.0}}}
+  - {id: s8, moves: {wallet: {dx: -0.006, dy: +0.003, dyaw_deg: -3.3}, card: {dx: -0.007, dy: -0.004, dyaw_deg: -4.7}, bills: {dx: -0.004, dy: +0.002, dyaw_deg: -7.7}}}
+held_out:
+  - {id: h1, moves: {wallet: {dx: -0.002, dy: +0.013, dyaw_deg: -3.3}, card: {dx: -0.008, dy: +0.004, dyaw_deg: -4.6}, bills: {dx: +0.005, dy: -0.003, dyaw_deg: +7.2}}}
+  - {id: h2, moves: {wallet: {dx: +0.013, dy: +0.003, dyaw_deg: +4.2}, card: {dx: +0.012, dy: -0.000, dyaw_deg: +0.1}, bills: {dx: +0.000, dy: -0.001, dyaw_deg: +1.5}}}
+  - {id: h3, moves: {wallet: {dx: +0.006, dy: -0.005, dyaw_deg: -6.5}, card: {dx: +0.013, dy: +0.004, dyaw_deg: -0.2}, bills: {dx: -0.004, dy: -0.001, dyaw_deg: +3.9}}}
+  - {id: h4, moves: {wallet: {dx: -0.010, dy: +0.003, dyaw_deg: -9.0}, card: {dx: +0.015, dy: -0.000, dyaw_deg: +7.9}, bills: {dx: -0.007, dy: +0.004, dyaw_deg: -4.5}}}
+  - {id: h5, moves: {wallet: {dx: -0.012, dy: +0.009, dyaw_deg: -0.3}, card: {dx: +0.012, dy: +0.001, dyaw_deg: -7.2}, bills: {dx: +0.003, dy: -0.005, dyaw_deg: -2.1}}}
+  - {id: h6, moves: {wallet: {dx: -0.015, dy: -0.007, dyaw_deg: +9.3}, card: {dx: +0.010, dy: -0.001, dyaw_deg: -4.6}, bills: {dx: -0.014, dy: +0.001, dyaw_deg: +1.4}}}
+  - {id: h7, moves: {wallet: {dx: +0.001, dy: +0.009, dyaw_deg: +2.0}, card: {dx: -0.009, dy: +0.003, dyaw_deg: -2.2}, bills: {dx: +0.010, dy: +0.004, dyaw_deg: -0.6}}}
+  - {id: h8, moves: {wallet: {dx: +0.015, dy: +0.004, dyaw_deg: +1.7}, card: {dx: -0.014, dy: -0.002, dyaw_deg: -2.0}, bills: {dx: -0.014, dy: +0.001, dyaw_deg: -0.4}}}

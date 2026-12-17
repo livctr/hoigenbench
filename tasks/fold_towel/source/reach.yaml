@@ -1,0 +1,17 @@
+# Contacts the text implies (world frame, m). Pinches through the cloth on the table top (0.74 m + towel 4 mm):
+# palm down (n = 0 0 -1), fingers forward. The towel lies flat centred at (0, 0.17): 46 x 28 cm.
+contacts:
+  - {cid: heap_gather_R, side: R, kind: pinch, p: [0.02, 0.20, 0.77], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: heap_gather_L, side: L, kind: pinch, p: [-0.12, 0.20, 0.77], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: far_corner_R, side: R, kind: pinch, p: [0.23, 0.31, 0.745], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: far_corner_L, side: L, kind: pinch, p: [-0.23, 0.31, 0.745], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: near_corner_R, side: R, kind: pinch, p: [0.23, 0.03, 0.75], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: near_corner_L, side: L, kind: pinch, p: [-0.23, 0.03, 0.75], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: third_end_R, side: R, kind: pinch, p: [0.23, 0.10, 0.75], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: third_end_L, side: L, kind: pinch, p: [-0.23, 0.10, 0.755], n: [0, 0, -1], f: [0, 1, 0]}
+  # not required (the adaptation's evidence): far corners of a hand towel (76 x 41 cm) and a bath towel (132 x 69 cm)
+  # laid flat with the near edge 2 cm from the table edge
+  - {cid: handtowel_far_corner_R, side: R, kind: pinch, p: [0.38, 0.43, 0.745], n: [0, 0, -1], f: [0, 1, 0], required: false,
+     decided: "not required: adaptation 1 evidence"}
+  - {cid: bathtowel_far_corner_R, side: R, kind: pinch, p: [0.66, 0.71, 0.745], n: [0, 0, -1], f: [0, 1, 0], required: false,
+     decided: "not required: adaptation 1 evidence"}

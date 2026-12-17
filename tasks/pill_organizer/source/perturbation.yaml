@@ -1,0 +1,30 @@
+# pill_organizer: the perturbation protocol (2026-11-15). Applied by hoigenbench.taskkit.perturb.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the organizer (dx in [-2, +2] cm, dy in [-1.5, +1.5] cm, yaw in [-15, +15] deg) and the bottle (dx, dy the
+# same, yaw in [-30, +30] deg: the round bottle's yaw turns its thread start and the shell's lugs; the tablets and the cap
+# move with it). Draws whose organizer-bottle gap (180 x 40 mm rectangle vs the 24 mm bottle circle) is < 5 mm are
+# rejected (AUTHORING 14 hole 6); the closest kept gaps are 57.2 mm (scoring) and 34.1 mm (held out). The table, the
+# chair and the body never move. Fixed numbers drawn once by draw_starts.py with
+# numpy default_rng(14) (scoring) and default_rng(1014) (held out), order: organizer dx, dy, yaw, bottle dx, dy, yaw.
+official: {organizer: {pos: [-0.04, 0.20, 0.74]}, bottle: {pos: [0.14, 0.20, 0.74]}}
+ranges: {organizer: {dx_m: [-0.02, 0.02], dy_m: [-0.015, 0.015], dyaw_deg: [-15, 15]},
+         bottle: {dx_m: [-0.02, 0.02], dy_m: [-0.015, 0.015], dyaw_deg: [-30, 30]}}
+scoring:
+  - {id: s1, moves: {organizer: {dx: +0.013, dy: -0.004, dyaw_deg: +6}, bottle: {dx: +0.014, dy: +0.004, dyaw_deg: +3}}}
+  - {id: s2, moves: {organizer: {dx: +0.010, dy: +0.006, dyaw_deg: -1}, bottle: {dx: +0.003, dy: +0.007, dyaw_deg: -26}}}
+  - {id: s3, moves: {organizer: {dx: +0.006, dy: +0.007, dyaw_deg: -3}, bottle: {dx: +0.000, dy: -0.008, dyaw_deg: +9}}}
+  - {id: s4, moves: {organizer: {dx: +0.019, dy: -0.006, dyaw_deg: -1}, bottle: {dx: +0.016, dy: +0.002, dyaw_deg: -5}}}
+  - {id: s5, moves: {organizer: {dx: +0.007, dy: -0.014, dyaw_deg: -10}, bottle: {dx: +0.015, dy: -0.010, dyaw_deg: -28}}}
+  - {id: s6, moves: {organizer: {dx: +0.017, dy: +0.008, dyaw_deg: +14}, bottle: {dx: +0.010, dy: +0.013, dyaw_deg: -9}}}
+  - {id: s7, moves: {organizer: {dx: +0.010, dy: -0.010, dyaw_deg: +10}, bottle: {dx: +0.009, dy: -0.009, dyaw_deg: -19}}}
+  - {id: s8, moves: {organizer: {dx: -0.013, dy: +0.010, dyaw_deg: +5}, bottle: {dx: -0.009, dy: +0.005, dyaw_deg: +11}}}
+held_out:
+  - {id: h1, moves: {organizer: {dx: -0.003, dy: +0.003, dyaw_deg: +12}, bottle: {dx: +0.020, dy: +0.000, dyaw_deg: -16}}}
+  - {id: h2, moves: {organizer: {dx: +0.014, dy: +0.004, dyaw_deg: +3}, bottle: {dx: +0.003, dy: +0.008, dyaw_deg: -2}}}
+  - {id: h3, moves: {organizer: {dx: -0.006, dy: +0.001, dyaw_deg: +3}, bottle: {dx: -0.013, dy: +0.001, dyaw_deg: +27}}}
+  - {id: h4, moves: {organizer: {dx: +0.001, dy: -0.002, dyaw_deg: +15}, bottle: {dx: -0.008, dy: +0.006, dyaw_deg: -11}}}
+  - {id: h5, moves: {organizer: {dx: +0.019, dy: +0.004, dyaw_deg: -15}, bottle: {dx: -0.012, dy: -0.009, dyaw_deg: -14}}}
+  - {id: h6, moves: {organizer: {dx: -0.002, dy: +0.003, dyaw_deg: -2}, bottle: {dx: -0.016, dy: +0.006, dyaw_deg: -12}}}
+  - {id: h7, moves: {organizer: {dx: +0.019, dy: +0.011, dyaw_deg: +5}, bottle: {dx: -0.001, dy: -0.001, dyaw_deg: +28}}}
+  - {id: h8, moves: {organizer: {dx: +0.002, dy: -0.009, dyaw_deg: +6}, bottle: {dx: +0.015, dy: -0.011, dyaw_deg: +0}}}

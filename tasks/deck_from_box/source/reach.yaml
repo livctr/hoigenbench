@@ -1,0 +1,16 @@
+# deck_from_box reach contacts. Box centre (0, 0.22) on the table (top 0.74): 67 x 92 x 20 mm, open end at
+# y = 0.174, flap hinge at (0, 0.174, 0.76); the thumb notch over the deck's near end at (0, 0.18, 0.76). The deck
+# (64 x 89 x 17 mm) fully out lies centred near (0, 0.13).
+boxes:
+  - {name: box, lo: [-0.0335, 0.174, 0.74], hi: [0.0335, 0.266, 0.76]}
+contacts:
+  - {cid: hold_box, side: L, kind: palm, p: [-0.02, 0.24, 0.762], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], touch: [box], note: "the left palm / fingers on the box's top"}
+  - {cid: flip_flap, side: R, kind: press, p: [0.0, 0.171, 0.748], n: [0, 1, 0], f: [0, 0, -1],
+     free: [-60, -30, 0, 30, 60], note: "a fingertip (nail) from above at the closed flap's free edge"}
+  - {cid: thumb_in_notch, side: R, kind: press, p: [0.0, 0.182, 0.762], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: "the thumb on the deck's top through the notch"}
+  - {cid: pinch_deck_end, side: R, kind: pinch, p: [0.0, 0.135, 0.750], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: "thumb on top, fingers under the deck's end once it sticks out"}
+  - {cid: set_deck_beside, side: R, kind: pinch, p: [0.12, 0.15, 0.750], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-60, -30, 0, 30, 60], note: "laying the deck down right of the box"}

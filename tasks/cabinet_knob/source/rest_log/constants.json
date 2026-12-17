@@ -1,0 +1,737 @@
+{
+ "task": "cabinet_knob",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.71,
+    0.0
+   ],
+   [
+    0.71,
+    0.0
+   ],
+   [
+    0.71,
+    0.8
+   ],
+   [
+    -0.71,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "drawer": {
+   "entity": "drawer",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.0175,
+   "height": 0.035,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "knob",
+    "radius": 0.0175,
+    "length": 0.035,
+    "projection": 0.035,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.028000000000000004
+    ],
+    "out_local": [
+     0,
+     0,
+     1
+    ]
+   },
+   "joint": {
+    "name": "drawer_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     -1.0,
+     -2.220446049250313e-16,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.481,
+     0.07,
+     0.8112
+    ],
+    "quat": [
+     0.7071067811865476,
+     7.850462293418875e-17,
+     -0.7071067811865475,
+     7.850462293418875e-17
+    ]
+   },
+   "mount": {
+    "entity": "drawer_mount",
+    "pos": [
+     0.5,
+     0.07,
+     0.74
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.0,
+     -0.7071067811865475
+    ],
+    "front_normal_world": [
+     -1.0,
+     -2.220446049250313e-16,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.6,
+      0.07000000000000003,
+      0.84
+     ],
+     "half": [
+      0.155,
+      0.1,
+      0.1
+     ],
+     "quat": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      -0.7071067811865475
+     ]
+    }
+   },
+   "moving": {
+    "entity": "drawer_drawer",
+    "mass": 1.8110040800000007
+   },
+   "parts": [
+    "drawer_drawer",
+    "drawer_mount"
+   ],
+   "model": {},
+   "params": {
+    "width": 0.31,
+    "depth": 0.2,
+    "height": 0.2,
+    "panel": 0.015,
+    "front_thickness": 0.019,
+    "front_gap": 0.004,
+    "slide_clear": 0.0127,
+    "travel": 0.3,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "contents_kg": 0.0,
+    "soft_close": false,
+    "soft_close_N": 15.0,
+    "soft_close_engage": 0.05,
+    "soft_close_c": 300.0,
+    "pull": "knob",
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "knob_radius": 0.0175,
+    "knob_length": 0.035,
+    "pull_height": 0.35,
+    "handle_dz": 0.0,
+    "insert": [
+     {
+      "name": "post0",
+      "size": [
+       0.003,
+       0.02,
+       0.0425
+      ],
+      "pos": [
+       0.0628,
+       0.126,
+       -0.0302
+      ]
+     },
+     {
+      "name": "post1",
+      "size": [
+       0.003,
+       0.02,
+       0.05075
+      ],
+      "pos": [
+       -0.0683,
+       0.034,
+       -0.02325
+      ]
+     },
+     {
+      "name": "lip1a",
+      "size": [
+       0.005,
+       0.003,
+       0.006
+      ],
+      "pos": [
+       -0.0683,
+       0.014,
+       0.0335
+      ]
+     },
+     {
+      "name": "lip1b",
+      "size": [
+       0.005,
+       0.003,
+       0.006
+      ],
+      "pos": [
+       -0.0683,
+       0.054,
+       0.0335
+      ]
+     }
+    ]
+   },
+   "refs": [
+    "jain2010",
+    "bhma_a1569",
+    "gs_l52145",
+    "ikea_bagganas",
+    "hafele_bar",
+    "richelieu_128",
+    "mdf_density"
+   ]
+  },
+  "driver": {
+   "entity": "driver",
+   "kind": "screwdriver",
+   "radius": 0.019,
+   "aabb": [
+    [
+     -0.019,
+     -0.019,
+     -0.21400000000000002
+    ],
+    [
+     0.019,
+     0.019,
+     0.0
+    ]
+   ],
+   "tip": {
+    "width": 0.0045,
+    "thickness": 0.001,
+    "length": 0.006,
+    "axis_local": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "tip_kind": "cross",
+   "shaft_axis_local": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "handle": {
+    "radius": 0.019,
+    "z_local": [
+     -0.21400000000000002,
+     -0.11
+    ],
+    "out_local": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "length": 0.21400000000000002,
+   "mass": 0.1
+  },
+  "tray": {
+   "entity": "tray",
+   "kind": "cutlery_tray",
+   "parts": [
+    "tray"
+   ],
+   "size": [
+    0.19,
+    0.29,
+    0.04
+   ],
+   "wall": 0.004,
+   "floor": 0.003,
+   "slots": {
+    "tools": {
+     "x_lo": -0.091,
+     "x_hi": 0.091,
+     "y_lo": -0.141,
+     "y_hi": 0.141
+    }
+   },
+   "slot_order": [
+    "tools"
+   ],
+   "mass": 0.25,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "params": {
+    "width": 0.19,
+    "depth": 0.29,
+    "height": 0.04,
+    "wall": 0.004,
+    "divider": 0.003,
+    "floor": 0.003,
+    "slots": [
+     "tools"
+    ],
+    "mass": 0.25,
+    "liner": true
+   },
+   "refs": [
+    "cutlery organizer ~0.30-0.38 m x ~5 cm (retail listings; estimate)",
+    "walls / mass (estimates)"
+   ]
+  },
+  "cab": {
+   "kind": "knob_cabinet",
+   "builder": "a18_knob_cabinet",
+   "entity": "cab",
+   "door": "cab_door",
+   "knob": "cab_knob",
+   "screw": "cab_knob_screw",
+   "width": 0.28400000000000003,
+   "height": 0.304,
+   "depth": 0.26,
+   "door_width": 0.28,
+   "door_height": 0.3,
+   "door_thickness": 0.018,
+   "hinge": {
+    "joint": "cab_hinge",
+    "axis_world": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pivot_world": [
+     0.14002920336463298,
+     0.19679940785935804,
+     0.742
+    ],
+    "range_deg": [
+     0.0,
+     110.0
+    ],
+    "frictionloss": 0.6,
+    "damping": 0.3,
+    "q_closed": 0.0
+   },
+   "knob_local_door": [
+    0.24000000000000002,
+    -0.018,
+    0.186
+   ],
+   "inner_face_y_door": 0.0,
+   "hole_world0": [
+    0.3741807730799321,
+    0.2502226462473614,
+    0.9279999999999999
+   ],
+   "thread": {
+    "mechanism": "cab_knob",
+    "base": "cab_knob",
+    "base_entity": "cab_knob",
+    "parts": [
+     "cab_knob_screw"
+    ],
+    "seat_pos": [
+     0.0,
+     0.0,
+     0.017941666666666665
+    ],
+    "seat_quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pitch": 0.0007,
+    "turns": 8.0,
+    "phi_eng": 50.26548245743669,
+    "h_start": 0.0056,
+    "seat_torque": 1.0,
+    "seat_deg": 30.0,
+    "running": 0.02,
+    "radius": 0.002,
+    "hand": "right",
+    "engaged_at_start": "cab_knob_screw",
+    "preset": "M4",
+    "catch": {
+     "offset": 0.002,
+     "tilt_deg": 8.0,
+     "dh_down": 0.002,
+     "dh_up": 0.001,
+     "angle_deg": 8.0,
+     "press_N": 0.1
+    },
+    "sources": "ISO 261 / 262 coarse pitches 0.5 / 0.7 / 0.8 / 1.0 mm [standard]; turns 8 DESIGN (engagement ~ 1.5-2 diameters); seat_torque ESTIMATE (hand-screwdriver tight into a zinc / brass part, below the steel class-8.8 tightening torques); running ESTIMATE",
+    "part_inertia_min": 1e-05,
+    "part_inertia_note": "each part declares principal inertia >= part_inertia_min in its own MJCF: a numerical necessity (MuJoCo's weld carries torque in proportion to the part's inertia; a 3 g screw spun in its weld; threaded_bottle's cap declares the same 1e-5 kg m^2)",
+    "loose_turns": 0.45,
+    "phi0": 2.827433388230814,
+    "clamp_deg": 30.0,
+    "play0_m": 0.000257,
+    "play_law": "axial play = pitch / (2 pi) x (phi - clamp_deg), 0 for phi <= clamp_deg",
+    "screw_inertia_floor": {
+     "floored": true,
+     "mass": 0.003499999999999999,
+     "inertia_before": [
+      2.631690560499448e-07,
+      2.631690560499448e-07,
+      1.633299337748344e-08
+     ],
+     "inertia": [
+      1e-05,
+      1e-05,
+      1e-05
+     ]
+    }
+   }
+  },
+  "cab_door": {
+   "entity": "cab",
+   "parent": "cab",
+   "kind": "door"
+  },
+  "cab_knob": {
+   "entity": "cab_knob",
+   "kind": "knob",
+   "parts": [
+    "cab_knob_screw"
+   ],
+   "radius": 0.015,
+   "aabb": [
+    [
+     -0.015,
+     -0.015,
+     -0.025
+    ],
+    [
+     0.015,
+     0.015,
+     0.0
+    ]
+   ],
+   "rose_radius": 0.009,
+   "projection": 0.025,
+   "mass": 0.035,
+   "thread": {
+    "mechanism": "cab_knob",
+    "base": "cab_knob",
+    "base_entity": "cab_knob",
+    "parts": [
+     "cab_knob_screw"
+    ],
+    "seat_pos": [
+     0.0,
+     0.0,
+     0.017941666666666665
+    ],
+    "seat_quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pitch": 0.0007,
+    "turns": 8.0,
+    "phi_eng": 50.26548245743669,
+    "h_start": 0.0056,
+    "seat_torque": 1.0,
+    "seat_deg": 30.0,
+    "running": 0.02,
+    "radius": 0.002,
+    "hand": "right",
+    "engaged_at_start": "cab_knob_screw",
+    "preset": "M4",
+    "catch": {
+     "offset": 0.002,
+     "tilt_deg": 8.0,
+     "dh_down": 0.002,
+     "dh_up": 0.001,
+     "angle_deg": 8.0,
+     "press_N": 0.1
+    },
+    "sources": "ISO 261 / 262 coarse pitches 0.5 / 0.7 / 0.8 / 1.0 mm [standard]; turns 8 DESIGN (engagement ~ 1.5-2 diameters); seat_torque ESTIMATE (hand-screwdriver tight into a zinc / brass part, below the steel class-8.8 tightening torques); running ESTIMATE",
+    "part_inertia_min": 1e-05,
+    "part_inertia_note": "each part declares principal inertia >= part_inertia_min in its own MJCF: a numerical necessity (MuJoCo's weld carries torque in proportion to the part's inertia; a 3 g screw spun in its weld; threaded_bottle's cap declares the same 1e-5 kg m^2)",
+    "loose_turns": 0.45,
+    "phi0": 2.827433388230814,
+    "clamp_deg": 30.0,
+    "play0_m": 0.000257,
+    "play_law": "axial play = pitch / (2 pi) x (phi - clamp_deg), 0 for phi <= clamp_deg",
+    "screw_inertia_floor": {
+     "floored": true,
+     "mass": 0.003499999999999999,
+     "inertia_before": [
+      2.631690560499448e-07,
+      2.631690560499448e-07,
+      1.633299337748344e-08
+     ],
+     "inertia": [
+      1e-05,
+      1e-05,
+      1e-05
+     ]
+    }
+   }
+  },
+  "cab_knob_screw": {
+   "entity": "cab_knob_screw",
+   "kind": "screw",
+   "head_radius": 0.004,
+   "head_height": 0.0031,
+   "slot": {
+    "axis_local": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "width": 0.0016,
+    "depth": 0.0017,
+    "symmetry_deg": 90.0,
+    "top_local": [
+     0.0,
+     0.0,
+     0.0031
+    ]
+   },
+   "mass": 0.0035,
+   "length": 0.025,
+   "head": "combo"
+  },
+  "side": {
+   "entity": "side",
+   "kind": "desk_return",
+   "origin": [
+    0.575,
+    -0.27,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "regions": {},
+   "parts_local": [
+    {
+     "name": "top",
+     "type": "box",
+     "size": [
+      0.135,
+      0.18,
+      0.015
+     ],
+     "pos": [
+      0,
+      0,
+      0.725
+     ]
+    },
+    {
+     "name": "panel",
+     "type": "box",
+     "size": [
+      0.01,
+      0.17,
+      0.355
+     ],
+     "pos": [
+      0.125,
+      0,
+      0.355
+     ]
+    },
+    {
+     "name": "rim0",
+     "type": "box",
+     "size": [
+      0.002,
+      0.145,
+      0.02
+     ],
+     "pos": [
+      -0.123,
+      -0.035,
+      0.76
+     ]
+    },
+    {
+     "name": "rim1",
+     "type": "box",
+     "size": [
+      0.002,
+      0.145,
+      0.02
+     ],
+     "pos": [
+      0.063,
+      -0.035,
+      0.76
+     ]
+    },
+    {
+     "name": "rim2",
+     "type": "box",
+     "size": [
+      0.095,
+      0.002,
+      0.02
+     ],
+     "pos": [
+      -0.03,
+      -0.178,
+      0.76
+     ]
+    },
+    {
+     "name": "rim3",
+     "type": "box",
+     "size": [
+      0.095,
+      0.002,
+      0.02
+     ],
+     "pos": [
+      -0.03,
+      0.108,
+      0.76
+     ]
+    },
+    {
+     "name": "liner",
+     "type": "box",
+     "size": [
+      0.091,
+      0.141,
+      0.0005
+     ],
+     "pos": [
+      -0.03,
+      -0.035,
+      0.7405
+     ],
+     "contact": "condim=\"6\" friction=\"1.0 0.01 0.001\" contype=\"1\" conaffinity=\"1\""
+    }
+   ],
+   "parts": []
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

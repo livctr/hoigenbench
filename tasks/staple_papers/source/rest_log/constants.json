@@ -1,0 +1,292 @@
+{
+ "task": "staple_papers",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "papers": {
+   "entity": "papers",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "paper_stack_hl5",
+   "mass": 0.0113,
+   "material": "paper",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "sheets",
+     "primitive": "box",
+     "size": [
+      0.06985,
+      0.10795,
+      0.0005
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0005
+     ],
+     "material": "paper",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.06985,
+     -0.10795,
+     0.0
+    ],
+    [
+     0.06985,
+     0.10795,
+     0.001
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1397,
+     0.2159,
+     0.001
+    ],
+    "largest": 0.2159,
+    "smallest": 0.001,
+    "height": 0.001
+   }
+  },
+  "stapler": {
+   "kind": "a7_stapler",
+   "entity": "stapler",
+   "top_entity": "stapler_top",
+   "parts": [
+    "stapler",
+    "stapler_top"
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "mass": 0.52,
+   "material": "stainless_steel",
+   "joint": {
+    "name": "stapler_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     0.0846457442938786
+    ],
+    "q_open": 0.0,
+    "q_close": 0.07259945373049463,
+    "axis_local": [
+     0,
+     1,
+     0
+    ],
+    "pivot_local": [
+     -0.08549999999999999,
+     0.0,
+     0.05099999999999999
+    ],
+    "stiffness": 4.0,
+    "springref": -0.075,
+    "damping": 0.005,
+    "direction": "+q lowers the head onto the anvil"
+   },
+   "anvil_z_local": 0.018,
+   "driver_local": [
+    0.06649999999999999,
+    0.0,
+    0.018
+   ],
+   "head": {
+    "x_local": [
+     0.05349999999999999,
+     0.07949999999999999
+    ],
+    "half_width": 0.012,
+    "lower_z_rest": 0.03
+   },
+   "arm": {
+    "x_local": [
+     -0.0915,
+     0.08449999999999999
+    ],
+    "half_width": 0.018,
+    "top_z_rest": 0.06199999999999999
+   },
+   "base": {
+    "half": [
+     0.0935,
+     0.0215,
+     0.009
+    ]
+   },
+   "aabb": [
+    [
+     -0.0935,
+     -0.0215,
+     0.0
+    ],
+    [
+     0.0935,
+     0.0215,
+     0.06199999999999999
+    ]
+   ],
+   "driver_world0": [
+    -0.09999999999999999,
+    0.2635,
+    0.758
+   ],
+   "stapling_force_N": [
+    67.0,
+    133.0
+   ],
+   "reduced_effort_factor": 0.5,
+   "params": {
+    "length": 0.187,
+    "base_width": 0.043,
+    "base_height": 0.018,
+    "arm_length": 0.176,
+    "arm_width": 0.036,
+    "arm_height": 0.022,
+    "throat": 0.022,
+    "head_len": 0.026,
+    "head_width": 0.024,
+    "head_gap": 0.012,
+    "head_front_inset": 0.005,
+    "hinge_back": 0.008,
+    "post_len": 0.022,
+    "overtravel": 0.002,
+    "mass_base": 0.32,
+    "mass_arm": 0.2,
+    "spring_open_Nm": 0.3,
+    "spring_k": 4.0,
+    "damping": 0.005,
+    "stapling_force_N": [
+     67.0,
+     133.0
+    ],
+    "reduced_effort_factor": 0.5
+   },
+   "refs": [
+    "grasp catalog stapler_desktop (Swingline 747 dims / gross mass) [V-cit]",
+    "US 7,503,472 / US 7,748,589 background: conventional staplers 15-30 lbf peak by sheet count [V-cit, search summary]",
+    "Swingline Optima 25 Reduced Effort listing: 'half the force of traditional staplers' [V-cit, search summary]"
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

@@ -1,0 +1,514 @@
+{
+ "task": "peel_banana",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "banana": {
+   "entity": "banana",
+   "kind": "banana_peel",
+   "mass": 0.066,
+   "axis_local": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "parts": [
+    "banana_aL",
+    "banana_aU",
+    "banana_bL",
+    "banana_bU",
+    "banana_cL",
+    "banana_cU"
+   ],
+   "flaps": {
+    "a": {
+     "lower": "banana_aL",
+     "upper": "banana_aU",
+     "centre_deg": 60.0,
+     "laws": {
+      "L": {
+       "joint": "banana_aL",
+       "key": "aL",
+       "curve": [
+        [
+         0.0,
+         0.6006454861230541
+        ],
+        [
+         0.15,
+         0.03440292307431983
+        ],
+        [
+         1.75,
+         0.03440292307431983
+        ],
+        [
+         1.785,
+         0.0
+        ],
+        [
+         2.75,
+         0.0
+        ]
+       ],
+       "k_e": 30.032274306152704,
+       "break_x": 1.75,
+       "q0": 0.0,
+       "sign": 1.0,
+       "two_sided": false,
+       "peak": 0.6006454861230541,
+       "refs": [
+        "steady peel 25 N/m: estimate (no published banana strip-peel force; search in feasibility.md s.3)",
+        "stem snap 5 N: estimate (same search)",
+        "peel_torque: energy-equivalent 2 P w l / pi (derived)"
+       ]
+      },
+      "U": {
+       "joint": "banana_aU",
+       "key": "aU",
+       "curve": [
+        [
+         0.0,
+         0.34867606743222285
+        ],
+        [
+         0.15,
+         0.03440292307431983
+        ],
+        [
+         1.75,
+         0.03440292307431983
+        ],
+        [
+         1.785,
+         0.0
+        ],
+        [
+         2.75,
+         0.0
+        ]
+       ],
+       "k_e": 17.43380337161114,
+       "break_x": 1.75,
+       "q0": 0.0,
+       "sign": 1.0,
+       "two_sided": false,
+       "peak": 0.34867606743222285,
+       "refs": [
+        "steady peel 25 N/m: estimate (no published banana strip-peel force; search in feasibility.md s.3)",
+        "stem snap 5 N: estimate (same search)",
+        "peel_torque: energy-equivalent 2 P w l / pi (derived)"
+       ]
+      }
+     },
+     "grip": "stem"
+    },
+    "b": {
+     "lower": "banana_bL",
+     "upper": "banana_bU",
+     "centre_deg": 180.0,
+     "laws": {
+      "L": {
+       "joint": "banana_bL",
+       "key": "bL",
+       "curve": [
+        [
+         0.0,
+         0.10320876922295949
+        ],
+        [
+         0.15,
+         0.03440292307431983
+        ],
+        [
+         1.75,
+         0.03440292307431983
+        ],
+        [
+         1.785,
+         0.0
+        ],
+        [
+         2.75,
+         0.0
+        ]
+       ],
+       "k_e": 5.160438461147974,
+       "break_x": 1.75,
+       "q0": 0.0,
+       "sign": 1.0,
+       "two_sided": false,
+       "peak": 0.10320876922295949,
+       "refs": [
+        "steady peel 25 N/m: estimate (no published banana strip-peel force; search in feasibility.md s.3)",
+        "stem snap 5 N: estimate (same search)",
+        "peel_torque: energy-equivalent 2 P w l / pi (derived)"
+       ]
+      },
+      "U": {
+       "joint": "banana_bU",
+       "key": "bU",
+       "curve": [
+        [
+         0.0,
+         0.10320876922295949
+        ],
+        [
+         0.15,
+         0.03440292307431983
+        ],
+        [
+         1.75,
+         0.03440292307431983
+        ],
+        [
+         1.785,
+         0.0
+        ],
+        [
+         2.75,
+         0.0
+        ]
+       ],
+       "k_e": 5.160438461147974,
+       "break_x": 1.75,
+       "q0": 0.0,
+       "sign": 1.0,
+       "two_sided": false,
+       "peak": 0.10320876922295949,
+       "refs": [
+        "steady peel 25 N/m: estimate (no published banana strip-peel force; search in feasibility.md s.3)",
+        "stem snap 5 N: estimate (same search)",
+        "peel_torque: energy-equivalent 2 P w l / pi (derived)"
+       ]
+      }
+     },
+     "grip": "tab"
+    },
+    "c": {
+     "lower": "banana_cL",
+     "upper": "banana_cU",
+     "centre_deg": -60.0,
+     "laws": {
+      "L": {
+       "joint": "banana_cL",
+       "key": "cL",
+       "curve": [
+        [
+         0.0,
+         0.10320876922295949
+        ],
+        [
+         0.15,
+         0.03440292307431983
+        ],
+        [
+         1.75,
+         0.03440292307431983
+        ],
+        [
+         1.785,
+         0.0
+        ],
+        [
+         2.75,
+         0.0
+        ]
+       ],
+       "k_e": 5.160438461147974,
+       "break_x": 1.75,
+       "q0": 0.0,
+       "sign": 1.0,
+       "two_sided": false,
+       "peak": 0.10320876922295949,
+       "refs": [
+        "steady peel 25 N/m: estimate (no published banana strip-peel force; search in feasibility.md s.3)",
+        "stem snap 5 N: estimate (same search)",
+        "peel_torque: energy-equivalent 2 P w l / pi (derived)"
+       ]
+      },
+      "U": {
+       "joint": "banana_cU",
+       "key": "cU",
+       "curve": [
+        [
+         0.0,
+         0.10320876922295949
+        ],
+        [
+         0.15,
+         0.03440292307431983
+        ],
+        [
+         1.75,
+         0.03440292307431983
+        ],
+        [
+         1.785,
+         0.0
+        ],
+        [
+         2.75,
+         0.0
+        ]
+       ],
+       "k_e": 5.160438461147974,
+       "break_x": 1.75,
+       "q0": 0.0,
+       "sign": 1.0,
+       "two_sided": false,
+       "peak": 0.10320876922295949,
+       "refs": [
+        "steady peel 25 N/m: estimate (no published banana strip-peel force; search in feasibility.md s.3)",
+        "stem snap 5 N: estimate (same search)",
+        "peel_torque: energy-equivalent 2 P w l / pi (derived)"
+       ]
+      }
+     },
+     "grip": "tab"
+    }
+   },
+   "flesh": "banana_flesh",
+   "axis_z_local": 0.0195,
+   "x_cup_top": -0.03,
+   "x_mid": 0.022,
+   "x_top": 0.074,
+   "x_bottom": -0.095,
+   "x_floor": -0.087,
+   "stem_local": [
+    0.088,
+    0.0,
+    0.0195
+   ],
+   "outer_apothem": 0.0195,
+   "seg_len": 0.052,
+   "peel_N_per_m": 25.0,
+   "F_snap_N": 5.0,
+   "a_post_split_mult": 3.0,
+   "range_U": 1.8,
+   "refs": [
+    "USDA FDC SR Legacy 09040 banana raw: 1 medium (7-7 7/8 in) = 118 g edible; refuse 36 % skin",
+    "peel 3 mm, frictions, peel / snap forces: estimates (feasibility.md s.3)"
+   ]
+  },
+  "banana_flesh": {
+   "entity": "banana_flesh",
+   "kind": "banana_flesh",
+   "mass": 0.118,
+   "radius": 0.0155,
+   "shape": "hexagonal prism",
+   "length": 0.16,
+   "axis_local": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "peel": "banana",
+   "parts": [],
+   "refs": [
+    "USDA FDC SR Legacy 09040: 118 g edible portion of a medium banana"
+   ]
+  },
+  "plate": {
+   "entity": "plate",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_plate",
+   "mass": 0.279,
+   "material": "enamel_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "foot",
+     "primitive": "cylinder",
+     "size": [
+      0.06,
+      0.003
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.003
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "well",
+     "primitive": "cylinder",
+     "size": [
+      0.105,
+      0.006
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.012
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "rim",
+     "primitive": "cylinder",
+     "size": [
+      0.129,
+      0.003
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.021
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "rim"
+    }
+   ],
+   "aabb": [
+    [
+     -0.129,
+     -0.129,
+     0.0
+    ],
+    [
+     0.129,
+     0.129,
+     0.024
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.258,
+     0.258,
+     0.024
+    ],
+    "largest": 0.258,
+    "smallest": 0.024,
+    "height": 0.024
+   },
+   "radius": 0.129,
+   "height": 0.024,
+   "round_part": "rim"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

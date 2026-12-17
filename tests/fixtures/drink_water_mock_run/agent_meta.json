@@ -1,0 +1,40 @@
+{
+ "run_id": "claude-fable-5-1-20261106-180000",
+ "task": "drink_water",
+ "model": "claude-fable-5-1",
+ "started_at": "2026-11-06T18:00:00",
+ "budget_min": 90,
+ "wall_time_s": 4710.3,
+ "cost_usd": 38.42,
+ "num_turns": 214,
+ "stop_reason": "end_turn",
+ "tokens": {
+  "input_tokens": 412300,
+  "output_tokens": 288950,
+  "cache_read_input_tokens": 9871200,
+  "cache_creation_input_tokens": 734100
+ },
+ "max_subagents": 2,
+ "show_rubric": false,
+ "subagents": [
+  {
+   "subagent_type": "opus-helper",
+   "model": "opus",
+   "allowed": true,
+   "description": "Fit an IK solver for the right-hand tripod pinch on the cap"
+  },
+  {
+   "subagent_type": "fable-helper",
+   "model": "fable",
+   "allowed": true,
+   "description": "Tune pour tilt profile from simulate.py particle counts"
+  },
+  {
+   "subagent_type": "general-purpose",
+   "model": null,
+   "allowed": false,
+   "reason": "subagent cap reached (2/2)",
+   "description": "Debug cap re-threading"
+  }
+ ]
+}

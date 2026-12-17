@@ -1,0 +1,60 @@
+# Benchmark scenario ADL-003 (tasks/adl_library.csv row 3: "Put toothpaste on a toothbrush"). Drafted 2026-11-15.
+# Sources: source/rubric.md,
+# source/feasibility.md; mechanism: an object-internal lumped squeeze (sprung plates
+# -> passive internal coupling -> piston; extrusion = piston displacement; sourced squeeze force; paste is contact
+# physics after the nozzle), pending_physics until a rig + clean audit.
+# STATUS implemented (task v2, 2026-11-21): the lumped squeeze is built (e6_paste_tube:
+# two yielding wall plates coupled to a piston with a relief, a valve at the nozzle, 12 paste particles in a single-file
+# channel) and rigged by contact with a clean audit (source/feasibility.md "Squeeze rig"). Was pending_physics (planned
+# builder a19_paste_tube, 30 grafted particles). The rubric reads the lid angle, the brush pose, contacts and the paste.
+id: toothpaste_brush
+adl_id: ADL-003
+title: Put toothpaste on a toothbrush
+status: implemented           # draft | pending_physics | implemented
+version: 5    # v5 (2026-12-03, a hardening of v4): E4's hand / table contact must touch the lid while it is still open (fake lid_ghost_close); scene unchanged; v4 (2026-12-03): layout (brush yaw -90 in an 8 cm cup 3 cm nearer, tube standing on its flip cap); v3 (2026-11-26, scene mod): episode 40 -> 60 s, rubric unchanged; v2 (2026-11-21): built paste tube + fakes / text to the built 12 particles
+posture: seated
+tags: [seated, bimanual, flip-lid, squeeze, paste, particles, hygiene, adl-003]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 60             # v3 (2026-11-26): 40 -> 60 s (~5x the ~12 s estimate; M3 still 0 past 40 s)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10, iterations: 300}    # particle tasks need 300 iterations (AUTHORING 13)
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # toothbrush holder cup (static, as a cup on the vanity: radius 35 mm, 8 cm tall: a short glass tumbler used as the
+    # holder; v4: 10 -> 8 cm tall and 3 cm nearer (y 0.24 -> 0.21) so one pinch reaches the brush above
+    # the rim; retail holders are ~10-11 cm, short tumblers ~7-8 cm: estimates)
+    - {name: cup, type: holder_cup, on_table: [-0.20, 0.21], params: {radius: 0.035, height: 0.08, floor: 0.008}}
+    # the catalog toothbrush (19 cm, 18 g) standing head-up in the cup, its handle end on the cup floor near the near
+    # wall, leaning ~28 deg away on the far rim, bristles facing the person and up (pos = its lowest point; the pose
+    # settled on 4.0.1, copied back from the rest log)
+    # v4: the same settled lean rotated -90 deg about the cup axis (leans toward the midline, +x,
+    # bristles facing up-left), in the 8 cm cup 3 cm nearer; settled pose copied back from
+    # the v4 null run (it tipped 8.6 deg in the first 2 s from the first v4 pose)
+    - {name: brush, type: grasp_object, pos: [-0.1694, 0.2165, 0.7495], quat: [0.75465, 0.49754, -0.34207, 0.25681], params: {catalog: toothbrush, water_contact: true}}   # water_contact: the paste (contype 2) meets the brush (opt-in)
+    # a toothpaste tube (75 ml class: ~17 cm with the cap, ~27 mm across, 0.117 kg full: estimates, source/feasibility.md
+    # s.2) lying flat, cap end to the right. Built by e6_paste_tube (task v2): the lumped squeeze (two wall
+    # plates = the flat faces, on slides with a plastic yield (frictionloss) and the paste's flow resistance (damping),
+    # one joint equality between them, a second to a piston in a single-file channel: extrusion = piston travel, one
+    # 4 mm particle per 4 mm), a preloaded valve flap at the nozzle (paste does not run out under its own weight), and
+    # the flip lid on a hinge at the top of the cap's end face (0 = closed, + = flips up, 0-150 deg; dry friction holds
+    # it anywhere: adaptation 2) with a thumb tab 5 mm proud on its near-low edge. Item frame: x along the tube (+x =
+    # the cap), z up. Numbers and sources: hoigenbench/sim/objects/e6_paste.py; rig: feasibility.md 'Squeeze rig'.
+    # v4: a stand-up tube standing on its flip cap (item +x down, the lid hinge on the near edge so the
+    # lid opens toward the person); was lying flat at (0.12, 0.20), cap end right. Stand-up tubes on a flat flip cap are
+    # a common retail format (e.g. 75-100 ml 'stand-up' toothpaste tubes)
+    - {name: tube, type: e6_paste_tube, pos: [0.14, 0.156, 0.8295], quat: [-0.5, -0.5, -0.5, 0.5], params: {count: 12}}

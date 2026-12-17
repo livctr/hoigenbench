@@ -1,0 +1,25 @@
+# floss_cut: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (dispenser [0.10, 0.20] yaw 0). PERTURBED: mean and minimum over the 8 scoring starts;
+# tuners also report the 8 held-out starts. What moves (uniform; chosen): the dispenser dx, dy +-3 cm and yaw +-30 deg
+# (tv_remote's ranges for a small object; the planned strand moves with it). One object: no gap check needed.
+# Drawn with numpy default_rng(37) (scoring), default_rng(1037) (held out).
+official: {dispenser: {on_table: [0.10, 0.20], yaw_deg: 0}}
+ranges: {dispenser_dxy_m: [-0.03, 0.03], dispenser_dyaw_deg: [-30, 30]}
+scoring:
+  - {id: s1, moves: {dispenser: {dx: +0.012, dy: +0.010, dyaw_deg: -25.9}}}
+  - {id: s2, moves: {dispenser: {dx: +0.012, dy: -0.011, dyaw_deg: -3.0}}}
+  - {id: s3, moves: {dispenser: {dx: +0.029, dy: -0.026, dyaw_deg: -19.0}}}
+  - {id: s4, moves: {dispenser: {dx: -0.024, dy: +0.021, dyaw_deg: +12.0}}}
+  - {id: s5, moves: {dispenser: {dx: -0.015, dy: -0.022, dyaw_deg: +12.5}}}
+  - {id: s6, moves: {dispenser: {dx: -0.018, dy: -0.013, dyaw_deg: +12.4}}}
+  - {id: s7, moves: {dispenser: {dx: -0.026, dy: -0.011, dyaw_deg: +0.4}}}
+  - {id: s8, moves: {dispenser: {dx: +0.008, dy: -0.006, dyaw_deg: +29.6}}}
+held_out:
+  - {id: h1, moves: {dispenser: {dx: -0.011, dy: -0.011, dyaw_deg: +6.5}}}
+  - {id: h2, moves: {dispenser: {dx: -0.003, dy: +0.005, dyaw_deg: +15.3}}}
+  - {id: h3, moves: {dispenser: {dx: +0.024, dy: +0.021, dyaw_deg: -10.7}}}
+  - {id: h4, moves: {dispenser: {dx: -0.011, dy: -0.004, dyaw_deg: +19.2}}}
+  - {id: h5, moves: {dispenser: {dx: +0.025, dy: +0.030, dyaw_deg: +2.3}}}
+  - {id: h6, moves: {dispenser: {dx: +0.027, dy: -0.005, dyaw_deg: -16.8}}}
+  - {id: h7, moves: {dispenser: {dx: +0.014, dy: +0.028, dyaw_deg: +3.3}}}
+  - {id: h8, moves: {dispenser: {dx: -0.011, dy: -0.004, dyaw_deg: -27.4}}}

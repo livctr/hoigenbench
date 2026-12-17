@@ -1,0 +1,39 @@
+# open_envelope reach declarations (hoigenbench/taskkit/reach.py). Envelope [-0.06, 0.24] (241 x 105 mm,
+# top edge at y 0.292, x -0.181..0.061, top z 0.742); opener [0.24, 0.12] yaw 180 (lying across the body, tip to the
+# left toward the envelope; handle centre at ~[0.305, 0.12], blade tip at ~[0.125, 0.12]). Contacts: take the opener by
+# the handle (right, palm down, the blade out of the thumb side), the slitting grip (right, the same grip, the blade
+# along -x under the flap at the top edge), steady the envelope (left fingertips pinning its left half), pull the letter
+# out (right pinch, palm down, at the slit edge), unfold it flat (right and left pinches on the sheet's sides, the sheet
+# laid at [0.04, 0.30]).
+# Variants tried (2026-11-15): the opener along y (tip away), palm down = D
+# (wrist deviation, as found for a knife); the letter pinch palm-forward fingers-down = D; unfold pinches with the
+# fingers pointing right at y 0.30 = C*, at y 0.40 = C; the left pinch at (-0.02, 0.36) = C.
+contacts:
+  - {cid: take_opener, side: R, kind: power, p: [0.305, 0.12, 0.747], n: [0, 0, -1], t: [-1, 0, 0], r: 0.007}
+  - {cid: slit_grip, side: R, kind: power, p: [0.11, 0.29, 0.75], n: [0, 0, -1], t: [-1, 0, 0], r: 0.007}
+  - {cid: steady_envelope, side: L, kind: pinch, p: [-0.12, 0.23, 0.742], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: pull_letter, side: R, kind: pinch, p: [-0.06, 0.28, 0.75], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: unfold_R, side: R, kind: pinch, p: [0.12, 0.33, 0.742], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: unfold_L, side: L, kind: pinch, p: [-0.04, 0.30, 0.742], n: [0, 0, -1], f: [0, 1, 0]}
+  # 2026-11-22 (fracture envelope, open corner at +x): the slit's two ends (tip-left opener, tip first along -x,
+  # pitched ~3 deg: the handle ~0.18 m behind the tip, ~1 cm above the envelope) and the fingertip that rolls the cut
+  # fold open (on the fold's outer face, from beyond the top edge).
+  - {cid: slit_start, side: R, kind: power, p: [0.235, 0.286, 0.758], n: [0, 0, -1], t: [-1, 0, 0], r: 0.007}
+  - {cid: slit_end, side: R, kind: power, p: [0.0, 0.286, 0.758], n: [0, 0, -1], t: [-1, 0, 0], r: 0.007}
+  - {cid: flick_fold, side: R, kind: pinch, p: [-0.06, 0.296, 0.745], n: [0, 0, -1], f: [0, 1, 0]}
+  # 2026-11-22 (full-chain rig with the envelope FREE, run c8):
+  # the rig's actual pad poses (world; fingertip contact = pad centre - radius), palm-down fingertip. The left hand
+  # steadies the envelope on the back plate's left margin (outside the 216 mm letter) through the slit and the pull;
+  # the right fingertip rolls the cut fold open, pulls the letter out (+y), slides it right of the envelope and toward
+  # the body, and flips P0 / P2 open there (letter flat at x 0.066..0.291, y 0.105..0.391) while the left steadies P0.
+  - {cid: hold_env_margin, side: L, kind: press, p: [-0.175, 0.255, 0.746], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: roll_fold_arc, side: R, kind: press, p: [-0.054, 0.253, 0.767], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: roll_fold_approach, side: R, kind: press, p: [-0.054, 0.322, 0.786], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: letter_out_end, side: R, kind: press, p: [-0.036, 0.385, 0.741], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: letter_slide_end, side: R, kind: press, p: [0.196, 0.385, 0.741], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: letter_back_end, side: R, kind: press, p: [0.196, 0.285, 0.741], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: flip_p0_top, side: R, kind: press, p: [0.193, 0.269, 0.826], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: flip_p0_end, side: R, kind: press, p: [0.175, 0.364, 0.740], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: flip_p2_top, side: R, kind: press, p: [0.180, 0.206, 0.832], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: flip_p2_end, side: R, kind: press, p: [0.182, 0.131, 0.740], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: steady_p0, side: L, kind: press, p: [0.176, 0.341, 0.740], n: [0, 0, -1], f: [0, 1, 0]}

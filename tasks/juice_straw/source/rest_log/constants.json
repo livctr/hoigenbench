@@ -1,0 +1,358 @@
+{
+ "task": "juice_straw",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "box": {
+   "entity": "box",
+   "kind": "juice_box",
+   "mass": 0.21,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "parts": [
+    "box_foil",
+    "box_petal0",
+    "box_petal1",
+    "box_petal2",
+    "box_petal3"
+   ],
+   "size": [
+    0.064,
+    0.04,
+    0.103
+   ],
+   "top_z": 0.103,
+   "wall": 0.0015,
+   "hole": {
+    "centre_local": [
+     0.018,
+     0.0,
+     0.103
+    ],
+    "half": 0.0035,
+    "F_puncture_N": 8.83
+   },
+   "foil": {
+    "entity": "box_foil",
+    "petals": [
+     "box_petal0",
+     "box_petal1",
+     "box_petal2",
+     "box_petal3"
+    ],
+    "laws": [
+     {
+      "joint": "box_petal0",
+      "key": "p0",
+      "curve": [
+       [
+        0.0,
+        0.0056
+       ],
+       [
+        0.3,
+        0.0005600000000000001
+       ],
+       [
+        1.3,
+        0.0005600000000000001
+       ]
+      ],
+      "k_e": 0.06999999999999999,
+      "break_x": 0.15,
+      "q0": 0.0,
+      "sign": 1.0,
+      "two_sided": false,
+      "peak": 0.0056,
+      "refs": [
+       "US 8,464,888 B2 (Google Patents text; V-cit): straw puncture of an Al-foil laminate straw cap 8.83 N (4 mm straw, 100 mm/min)",
+       "tau_peak calibrated on an offline rig"
+      ]
+     },
+     {
+      "joint": "box_petal1",
+      "key": "p1",
+      "curve": [
+       [
+        0.0,
+        0.0056
+       ],
+       [
+        0.3,
+        0.0005600000000000001
+       ],
+       [
+        1.3,
+        0.0005600000000000001
+       ]
+      ],
+      "k_e": 0.06999999999999999,
+      "break_x": 0.15,
+      "q0": 0.0,
+      "sign": 1.0,
+      "two_sided": false,
+      "peak": 0.0056,
+      "refs": [
+       "US 8,464,888 B2 (Google Patents text; V-cit): straw puncture of an Al-foil laminate straw cap 8.83 N (4 mm straw, 100 mm/min)",
+       "tau_peak calibrated on an offline rig"
+      ]
+     },
+     {
+      "joint": "box_petal2",
+      "key": "p2",
+      "curve": [
+       [
+        0.0,
+        0.0056
+       ],
+       [
+        0.3,
+        0.0005600000000000001
+       ],
+       [
+        1.3,
+        0.0005600000000000001
+       ]
+      ],
+      "k_e": 0.06999999999999999,
+      "break_x": 0.15,
+      "q0": 0.0,
+      "sign": 1.0,
+      "two_sided": false,
+      "peak": 0.0056,
+      "refs": [
+       "US 8,464,888 B2 (Google Patents text; V-cit): straw puncture of an Al-foil laminate straw cap 8.83 N (4 mm straw, 100 mm/min)",
+       "tau_peak calibrated on an offline rig"
+      ]
+     },
+     {
+      "joint": "box_petal3",
+      "key": "p3",
+      "curve": [
+       [
+        0.0,
+        0.0056
+       ],
+       [
+        0.3,
+        0.0005600000000000001
+       ],
+       [
+        1.3,
+        0.0005600000000000001
+       ]
+      ],
+      "k_e": 0.06999999999999999,
+      "break_x": 0.15,
+      "q0": 0.0,
+      "sign": 1.0,
+      "two_sided": false,
+      "peak": 0.0056,
+      "refs": [
+       "US 8,464,888 B2 (Google Patents text; V-cit): straw puncture of an Al-foil laminate straw cap 8.83 N (4 mm straw, 100 mm/min)",
+       "tau_peak calibrated on an offline rig"
+      ]
+     }
+    ],
+    "armature": 7.777369444444444e-07,
+    "thickness": 0.0005
+   },
+   "sleeve": {
+    "centre_local": [
+     -0.015,
+     -0.0231,
+     0.049
+    ],
+    "top_local": [
+     -0.015,
+     -0.0231,
+     0.093
+    ],
+    "bottom_local": [
+     -0.015,
+     -0.0231,
+     0.005
+    ],
+    "inner_half": 0.0031,
+    "axis_local": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "refs": [
+    "catalog juice_box_200ml: 64 x 40 x 103 mm (estimate), 0.21 kg (derived)",
+    "straw hole 7 mm: estimate between SIG's 6 / 8 mm straw holes (sig.biz XSlimBloc; V-cit)",
+    "puncture 8.83 N: US 8,464,888 B2 (V-cit)",
+    "walls / petal thickness: stand-ins (contact resolution)",
+    "friction 0.5: estimate"
+   ],
+   "straw": "box_straw"
+  },
+  "box_straw": {
+   "entity": "box_straw",
+   "kind": "telescoping_straw",
+   "mass": 0.0005,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "parts": [
+    "box_straw_inner"
+   ],
+   "axis_local": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tip_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis_point_local": [
+    0.0025,
+    0.0,
+    0.0
+   ],
+   "r_out": 0.0025,
+   "r_in": 0.0021,
+   "outer_len": 0.06,
+   "inner": {
+    "entity": "box_straw_inner",
+    "joint": "box_straw_slide",
+    "z0_local": 0.04,
+    "len": 0.06
+   },
+   "length_collapsed": 0.1,
+   "ext_max": 0.045,
+   "detent": {
+    "table": [
+     [
+      -1.0,
+      0.0
+     ],
+     [
+      0.037,
+      0.0
+     ],
+     [
+      0.039,
+      -0.0
+     ],
+     [
+      0.040999999999999995,
+      0.0
+     ],
+     [
+      0.043,
+      0.0
+     ],
+     [
+      1.045,
+      0.0
+     ]
+    ],
+    "fric_fit_N": 0.3,
+    "armature": 0.001
+   },
+   "refs": [
+    "catalog drinking_straw_telescoping: 5 x 100 mm collapsed, 0.5 g (estimates)",
+    "friction fit 0.3 N, click 1.0 N: estimates (no measured data)",
+    "armature: armature_for(click slope), numerical (chosen)"
+   ],
+   "box": "box"
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.00025,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

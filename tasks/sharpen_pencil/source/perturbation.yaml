@@ -1,0 +1,36 @@
+# sharpen_pencil: the perturbation protocol (tv_remote pattern). Applied by tasks/sharpen_pencil/perturb.py:
+# overrides(start_id) -> task overrides. 2026-11-14, DRAFT.
+#
+# The OFFICIAL score is the fixed start of task.yaml (pen cup at [0.20, 0.12] since v2, was [0.20, 0.24], pencil leaning towards the person,
+# sharpener at [-0.12, 0.20], yaw 0). Next to it a run reports the PERTURBED score: the mean and the minimum over the 8
+# "scoring" starts below, each a separate episode with the same policy. Whoever tunes on the scoring starts also
+# reports the 8 "held_out" starts.
+#
+# What moves (independently, uniform):
+#   - the pen cup with its pencil: dx, dy in [-3, +3] cm;
+#   - the pencil's lean direction about the cup: [-30, +30] deg from "towards the person";
+#   - the sharpener: dx, dy in [-3, +3] cm and its yaw in [-20, +20] deg.
+# These ranges are chosen, as tv_remote's: objects "on the desk in front of you" land within a few cm and a few tens of
+# degrees. The 6 x 6 cm squares stay inside the class-A reach of the official start
+# (reach check, source/feasibility.md). The furniture and the body never move. The lists are fixed
+# numbers (drawn once with numpy default_rng(97) and default_rng(1097)), not seeds.
+official: {cup_on_table: [0.20, 0.12], lean_deg_dir: -90.0, sharpener_on_table: [-0.03, 0.14], sharpener_yaw_deg: 90}   # v4; v3 sharpener [-0.12, 0.20], yaw 0
+ranges: {cup_dxy_m: [-0.03, 0.03], lean_ddeg: [-30, 30], sh_dxy_m: [-0.03, 0.03], sh_dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, cup_dx: +0.010, cup_dy: -0.004, lean_ddeg: +1.2, sh_dx: +0.029, sh_dy: -0.019, sh_dyaw_deg: +9.9}
+  - {id: s2, cup_dx: -0.028, cup_dy: -0.027, lean_ddeg: -9.0, sh_dx: +0.011, sh_dy: +0.027, sh_dyaw_deg: -13.2}
+  - {id: s3, cup_dx: -0.005, cup_dy: +0.020, lean_ddeg: -26.6, sh_dx: +0.027, sh_dy: -0.030, sh_dyaw_deg: -9.2}
+  - {id: s4, cup_dx: +0.009, cup_dy: -0.007, lean_ddeg: -25.8, sh_dx: +0.003, sh_dy: -0.024, sh_dyaw_deg: -18.2}
+  - {id: s5, cup_dx: -0.024, cup_dy: +0.012, lean_ddeg: +24.9, sh_dx: -0.006, sh_dy: -0.008, sh_dyaw_deg: -10.4}
+  - {id: s6, cup_dx: +0.024, cup_dy: -0.008, lean_ddeg: -1.8, sh_dx: +0.014, sh_dy: +0.029, sh_dyaw_deg: +2.1}
+  - {id: s7, cup_dx: +0.009, cup_dy: -0.009, lean_ddeg: +21.2, sh_dx: +0.007, sh_dy: +0.017, sh_dyaw_deg: -17.2}
+  - {id: s8, cup_dx: +0.007, cup_dy: +0.007, lean_ddeg: +15.0, sh_dx: -0.010, sh_dy: -0.011, sh_dyaw_deg: +14.0}
+held_out:
+  - {id: h1, cup_dx: -0.002, cup_dy: +0.001, lean_ddeg: -15.3, sh_dx: -0.025, sh_dy: +0.030, sh_dyaw_deg: +5.0}
+  - {id: h2, cup_dx: -0.004, cup_dy: +0.009, lean_ddeg: +6.1, sh_dx: +0.011, sh_dy: -0.013, sh_dyaw_deg: -19.8}
+  - {id: h3, cup_dx: -0.002, cup_dy: -0.027, lean_ddeg: -5.0, sh_dx: +0.003, sh_dy: +0.018, sh_dyaw_deg: -1.9}
+  - {id: h4, cup_dx: -0.003, cup_dy: +0.007, lean_ddeg: -15.2, sh_dx: +0.015, sh_dy: -0.001, sh_dyaw_deg: -7.4}
+  - {id: h5, cup_dx: +0.023, cup_dy: -0.010, lean_ddeg: -28.7, sh_dx: +0.005, sh_dy: -0.018, sh_dyaw_deg: +14.4}
+  - {id: h6, cup_dx: -0.024, cup_dy: -0.007, lean_ddeg: +2.1, sh_dx: +0.014, sh_dy: -0.004, sh_dyaw_deg: +11.4}
+  - {id: h7, cup_dx: +0.026, cup_dy: -0.001, lean_ddeg: -19.1, sh_dx: +0.028, sh_dy: +0.027, sh_dyaw_deg: -14.0}
+  - {id: h8, cup_dx: +0.021, cup_dy: -0.027, lean_ddeg: -14.0, sh_dx: -0.030, sh_dy: +0.030, sh_dyaw_deg: +1.0}

@@ -1,0 +1,59 @@
+# Benchmark scenario ADL-093 "Pack a child's lunch bag" (tasks/adl_library.csv row 93). Scene, text, rubric, fakes,
+# tests and starts 2026-11-15. Sources:
+# source/rubric.md, source/feasibility.md, the builders' docstrings for every scene number.
+# Seated at drink_water's table. The lunch bag is hoigenbench/sim/objects/a33_latch_bag.py: a rigid box bag whose
+# zipper is a slide latch (ordinary physics, passive hinge + passive slider with frictionloss, tooth over a lid
+# tab by contact; a read-only QHook logs the two joints). Items from the catalog: food_container_snaplid (0.17 x 0.12 x
+# 0.06 m, 0.25 kg; v4: 0.09 m wide, an inline entry, see the scene), juice_box_200ml (0.064 x 0.04 x 0.103 m, 0.21 kg), apple_oblate (76 mm across x 66 mm high, 0.182 kg;
+# v2, 2026-11-21: the spherical catalog apple rolled ~16 cm after a hand set it down, source/rubric.md s.9). The bag sits 5 cm
+# nearer than the first layout (y 0.28): every required reach contact is then class A / B (source/reach.yaml).
+id: pack_lunch_bag
+adl_id: ADL-093
+title: Pack a child's lunch bag
+status: implemented
+version: 5     # v5 (2026-11-25): scene (apple condim 6 + rolling 0.0003 m, rule (a)); v4 (2026-11-24): scene (container width 0.12 -> 0.09 m, rule (a)); v3 (2026-11-24): E2's lid touch level 0.5 -> 0.1 N; source/rubric.md s.9
+posture: seated
+tags: [seated, bimanual, latch, slide, pick-and-place, stack, adl-093]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 90, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # ~3x a person's ~25-30 s (estimate)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the bag in the middle, lid closed, slider at its closed (+x, right) end; its pull tab on the front face
+    - {name: bag, type: a33_latch_bag, on_table: [0.0, 0.287], yaw_deg: 0, params: {inner: [0.22, 0.164, 0.17]}}
+    # beside it: the sandwich container to the right, the juice box and the apple to the left
+    # v4 (2026-11-24, rule (a)): the catalog's food_container_snaplid with its width 0.12 -> 0.09 m
+    # (an inline entry: the catalog itself is unchanged). This hand's widest opposed pad-to-pad span is 113 mm (measured:
+    # PinchShape w_real, plan time), under the 120 mm side. 0.09 m is inside the sourced width band of small
+    # rectangular snap-lid food containers (Sistema Klip It Plus 400 ml 127 x 88 x 79 mm; Lock & Lock HPL806 350 ml
+    # 137 x 104 x 53 mm; retailer listings [U]); length, height and mass are the catalog's [E]. source/rubric.md s.9.
+    - name: container
+      type: grasp_object
+      on_table: [0.25, 0.17]
+      yaw_deg: 0
+      params:
+        entry:
+          name: food_container_snaplid_slim
+          label: snap-lid food container with a halved sandwich (0.17 x 0.09 x 0.06 m)
+          kind: free
+          geometry_class: box_rigid
+          family: power
+          frame: origin at the centre of the base, z up
+          parts:
+            - {name: box, primitive: box, size: [0.085, 0.045, 0.03], pos: [0.0, 0.0, 0.03], material: pp, graspable: true, role: body}
+          mass: 0.25
+          material: pp
+          support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    - {name: juice, type: grasp_object, on_table: [-0.21, 0.15], yaw_deg: 0, params: {catalog: juice_box_200ml}}
+    # v5 (2026-11-25, rule (a)): condim 6 with rolling 0.0003 m (0.8 % of the radius; chosen,
+    # no source) on the apple's geom only. A rigid ellipsoid at condim 4 rocks without loss after any let-go (15-40 deg/s
+    # for 5 s in a body-free rig); with this it settles in 0.4-1.1 s. Slide and torsion values are the props' standard.
+    - {name: apple, type: grasp_object, on_table: [-0.24, 0.25], params: {catalog: apple_oblate, condim: 6, friction: [1, 0.01, 0.0003]}}

@@ -1,0 +1,65 @@
+# Benchmark scenario ADL-013 (tasks/adl_library.csv row 13: "Load a plate into the dishwasher"). Drafted
+# 2026-11-14. Sources: source/rubric.md, source/feasibility.md, the builders' docstrings
+# (hoigenbench/sim/objects/dishwasher.py; grasp catalog dinner_plate).
+id: load_plate_dishwasher
+adl_id: ADL-013
+title: Load a plate into the dishwasher
+status: implemented           # draft | pending_physics | implemented
+pending: "a standing squat / deep stoop to the lower rack (its tines 0.16-0.26 m above the floor, pulled out over the open
+  door 0.3-0.8 m in front of the person) with the balance kept: no skill does it and stance.FALL_DROP_M (0.15 m COM
+  drop) declares a fall below ~0.55 m hand height; a kneel would need a kneel-to-stand transition the body
+  does not have. Scene, text and rubric are written at the real heights; nothing is raised. v5: the
+  dishwasher is a double drawer unit and the plate goes in its TOP drawer (rack floor 0.50 m), so this squat is no longer
+  needed; the note is kept for the v4 hinge-door scene."
+version: 8                    # v8 (2026-12-04): scene + rubric (the top drawer starts pulled out 0.36 m: the pull, a non-goal sub-step, is dropped; events renumbered E1-E5; success items unchanged). v7 (2026-12-04): scene (plate start nearer the right shoulder, its near rim ~8 cm over the counter edge: a natural thumb-on-top rim pinch). v6 (2026-12-03): scene (dishwasher raised 6 in in its own tall unit, NKBA; counter ends at it; stance 0.25 m further back; plate nearer the counter edge and left; drawer reach). v5 (2026-12-03): scene (double drawer dishwasher, F&P DishDrawer; the plate goes in the top drawer; rubric door terms read the drawer). v4 (2026-11-25): scene (door bar finger gap 21 -> 27 mm, sourced; source/rubric.md). 2026-11-21: balance v2; v3 (2026-11-21): thin-walled plate dinner_plate_shell
+posture: standing
+tags: [standing, unimanual, slide, flat-grasp, insert, place, whole-body, adl-013, pending_physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+body: {preset: v3, stance: standing, balance: v2}   # every standing task declares v2
+initial_pose: standing
+initial_pose_args: {feet_xy: [-0.20, -0.55]}   # v8: 8 cm left (was -0.12), so the hanging right hand clears the pulled-out drawer's front (index finger 30 mm into it at -0.12; ~40 mm clear at -0.20). v6: 0.25 m further back (was -0.30), so the drawer's 0.34 m pull ends beside the person, not behind them. 2026-11-14: 0.18 m right of the first draft's (-0.30, -0.30)
+
+episode:
+  duration_s: 90             # ~3x a person's time (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the middle of the counter's front edge, +y into the counter, +x to the
+# person's right. The dishwasher is under the counter to the person's right.
+scene:
+  furniture:
+    # v6: the counter ends at the dishwasher's left side (x -0.80..0.10; was 1.6 m wide centred on 0): the
+    # raised dishwasher stands in its own tall unit beside it, with no counter over it
+    - {name: table, type: table, params: {width: 0.9, depth: 0.6, height: 0.91, top_thickness: 0.04, pos: [-0.35, 0.0, 0.0]}}
+  objects:
+    # v4 (2026-11-25, rule (c)): door_bar_offset 0.036 = a 27 mm finger gap behind the door bar (was the
+    # builder's unsourced 0.03 -> 21 mm). 27 mm = the "hand clearance" 1 1/16 in of a 12 in appliance pull's spec sheet [V-cit].
+    # v5 (2026-12-03): `drawer: lower` = a double drawer dishwasher (Fisher & Paykel DishDrawer
+    # DD24DAX9, QRG SKU 82328 [V]: 34 5/8 in high max, 23 9/16 wide, 22 9/16 deep, round plates up to 11 in in each drawer):
+    # the top drawer (front 0.48-0.86 m, bar handle at 0.80 m with the same 27 mm gap) carries the plate-tine rack (floor
+    # 0.50 m); no hinge door. Same envelope and position as v4's unit.
+    # v6: the unit raised 6 in (0.152 m) on a plinth in a tall unit (NKBA Kitchen Planning Guidelines with
+    # Access Standards: raise the dishwasher 6-12 in [V-cit]): top drawer front 0.63-1.01 m, bar at 0.95 m, rack
+    # floor 0.65 m. Builder untouched (pos z only).
+    # v8 (2026-12-04): `drawer_q0: 0.36` = the top drawer starts pulled out 0.36 m (of 0.45), its rack
+    # out beside the person (the drawer was opened before the episode); the person loads the plate and pushes it shut.
+    - {name: dw, type: dishwasher, pos: [0.40, 0.0, 0.152], params: {door_bar_offset: 0.036, drawer: lower, drawer_q0: 0.36}}
+    # the dirty dinner plate lies flat on the counter to the person's front-left (beside the sink: the sink is not
+    # modelled)
+    # 2026-11-14: moved 0.18 m right with the stance (was on_table [-0.25, 0.20]), so it stays in front of the person
+    # v3 (2026-11-21): the thin-walled stand-in of the same YCB enamel plate (catalog.d/HM5i.yaml
+    # dinner_plate_shell: same 258 x 24 mm envelope, 279 g, 2.5 mm shell whose underside follows the top)
+    # v6: (-0.07, 0.20) -> (-0.20, 0.10): nearer the counter's front edge (its near rim 3 cm over the edge)
+    # for the stance 0.25 m further back, and 13 cm further left, clear of the raised unit's side wall at x 0.10
+    # v7 (2026-12-04): (-0.20, 0.10) -> (-0.08, 0.05): the near rim ~8 cm over the counter's edge (a
+    # plate slid to the edge to be picked up), in front of the right shoulder, 5 cm clear of the unit: a thumb-on-top rim
+    # pinch at the front-right rim with the forearm near neutral (plan time 0.9-1.4 mm, no posture flag; the v6 near-rim
+    # palm-up grasp needed supination 85)
+    # v8: moved 8 cm left with the stance (was [-0.08, 0.05]), so the v7 pick keeps its pose relative to the body
+    - {name: plate, type: grasp_object, on_table: [-0.16, 0.05], yaw_deg: 0, params: {catalog: dinner_plate_shell}}

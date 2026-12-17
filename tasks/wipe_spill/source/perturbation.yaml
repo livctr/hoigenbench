@@ -1,0 +1,39 @@
+# wipe_spill: the perturbation protocol (tv_remote pattern). Applied by tasks/wipe_spill/perturb.py.
+# 2026-11-14, DRAFT.
+#
+# The OFFICIAL score is the fixed start of task.yaml:
+#   - spill at [0.0, 0.20];
+#   - bottle at [0.17, 0.30], yaw 90;
+#   - dispenser with its towel at [0.35, 0.18];
+#   - can at [0.45, -0.18] on the floor.
+# The PERTURBED score is the mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for whoever
+# tunes on them.
+#
+# What moves (independently, uniform):
+#   - the spill: dx, dy in [-2, +2] cm;
+#   - the bottle: dx, dy in [-3, +3] cm, yaw [-20, +20] deg;
+#   - the dispenser (with its towel): dx, dy in [-3, +3] cm;
+#   - the can: dx, dy in [-3, +3] cm.
+# The ranges are chosen. The spill moves less, because its far and left edges are already class B for a flat palm
+# (feasibility.md). Furniture and the body never move. The numbers are fixed (drawn once with numpy default_rng(15)
+# and default_rng(1015)).
+official: {spill: [0.0, 0.20], bottle: [0.17, 0.30], bottle_yaw_deg: 90, dispenser: [0.35, 0.18], can: [0.45, -0.18]}
+ranges: {spill_dxy_m: [-0.02, 0.02], bottle_dxy_m: [-0.03, 0.03], bottle_dyaw_deg: [-20, 20], dispenser_dxy_m: [-0.03, 0.03], can_dxy_m: [-0.03, 0.03]}
+scoring:
+  - {id: s1, spill: [+0.008, +0.013], bottle: [-0.009, -0.027], bottle_dyaw_deg: +2.9, dispenser: [-0.021, +0.013], can: [-0.009, -0.003]}
+  - {id: s2, spill: [+0.019, +0.011], bottle: [+0.021, +0.003], bottle_dyaw_deg: +17.7, dispenser: [-0.029, +0.023], can: [-0.007, -0.016]}
+  - {id: s3, spill: [+0.001, +0.018], bottle: [-0.010, +0.025], bottle_dyaw_deg: -1.3, dispenser: [+0.028, +0.016], can: [+0.017, -0.008]}
+  - {id: s4, spill: [+0.004, -0.010], bottle: [+0.018, -0.014], bottle_dyaw_deg: +6.9, dispenser: [-0.025, -0.015], can: [-0.009, -0.020]}
+  - {id: s5, spill: [-0.010, -0.012], bottle: [-0.028, -0.009], bottle_dyaw_deg: -1.3, dispenser: [-0.005, +0.024], can: [-0.025, +0.007]}
+  - {id: s6, spill: [-0.006, -0.019], bottle: [+0.016, -0.005], bottle_dyaw_deg: +19.0, dispenser: [+0.016, +0.022], can: [+0.004, -0.010]}
+  - {id: s7, spill: [+0.014, -0.003], bottle: [+0.022, +0.025], bottle_dyaw_deg: -5.8, dispenser: [+0.014, +0.019], can: [+0.030, -0.003]}
+  - {id: s8, spill: [-0.012, -0.010], bottle: [-0.007, -0.026], bottle_dyaw_deg: +7.7, dispenser: [-0.027, -0.002], can: [+0.030, -0.006]}
+held_out:
+  - {id: h1, spill: [-0.006, +0.004], bottle: [+0.008, -0.024], bottle_dyaw_deg: -18.8, dispenser: [-0.021, -0.009], can: [+0.012, -0.011]}
+  - {id: h2, spill: [-0.007, -0.010], bottle: [-0.022, +0.027], bottle_dyaw_deg: +8.8, dispenser: [+0.012, +0.011], can: [+0.006, -0.021]}
+  - {id: h3, spill: [+0.013, +0.014], bottle: [+0.007, -0.017], bottle_dyaw_deg: +6.1, dispenser: [+0.024, +0.028], can: [-0.014, +0.009]}
+  - {id: h4, spill: [-0.008, +0.012], bottle: [+0.008, +0.023], bottle_dyaw_deg: +19.6, dispenser: [+0.029, -0.013], can: [-0.015, +0.017]}
+  - {id: h5, spill: [+0.012, +0.011], bottle: [+0.010, -0.028], bottle_dyaw_deg: +6.3, dispenser: [-0.016, -0.019], can: [-0.021, +0.012]}
+  - {id: h6, spill: [+0.016, -0.002], bottle: [+0.003, +0.025], bottle_dyaw_deg: +12.5, dispenser: [+0.013, -0.025], can: [+0.030, +0.011]}
+  - {id: h7, spill: [-0.014, +0.000], bottle: [+0.000, -0.023], bottle_dyaw_deg: +18.0, dispenser: [+0.011, +0.027], can: [+0.004, -0.011]}
+  - {id: h8, spill: [-0.004, +0.016], bottle: [-0.022, +0.029], bottle_dyaw_deg: +7.5, dispenser: [-0.026, -0.007], can: [+0.006, -0.028]}

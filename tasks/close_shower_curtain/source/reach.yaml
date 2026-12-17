@@ -1,0 +1,26 @@
+# Contacts the text implies (world frame, m), seated_reach.Contact fields, for the STANDING reach check (taskcheck
+# classifies seated tasks only and skips this file for a standing task). 2026-11-21, from the reach
+# runs (reach_e2, reach_tuck) and a v4 re-check
+# (shower_reach.py; runs reach_pull_v4, reach_tuck_v4; the classes
+# and errors are in source/feasibility.md "Rest-bug fix and tuck rig").
+# Body: standing, heels' midpoint (0.04, -0.37) (task.yaml initial_pose_args), balance v2, body v4 (code default).
+# Scene: rod y 0.04, z 1.98; curtain leading-edge pinch zone 20 cm under the rod, 4 cm in from the edge (z 1.78); tub
+# front wall y 0..0.08, rim top z 0.38; far wall inner face x 0.76. Points follow the contact rig
+# (shower_rig.py, run f1): hand over hand, then a third stroke lower on the
+# edge, then the palm tuck.
+contacts:
+  # 1) left hand pinches the leading edge at its start and draws it to the middle
+  - {cid: pinch_lead_start_L, side: L, kind: pinch, p: [-0.535, 0.04, 1.78], n: [0, 1, 0], f: [0, 0, 1]}
+  - {cid: pinch_lead_mid_L, side: L, kind: pinch, p: [0.0, 0.04, 1.78], n: [0, 1, 0], f: [0, 0, 1]}
+  # 2) right hand takes over 5 cm lower and draws it to the far wall
+  - {cid: pinch_lead_mid_R, side: R, kind: pinch, p: [0.0, 0.04, 1.73], n: [0, 1, 0], f: [0, 0, 1]}
+  - {cid: pinch_lead_far_R, side: R, kind: pinch, p: [0.72, 0.04, 1.73], n: [0, 1, 0], f: [0, 0, 1]}
+  # 3) right hand re-pinches the edge lower (10 cm in from the edge, where the lower edge lags) and draws it to the wall
+  - {cid: pinch_lower_edge_R, side: R, kind: pinch, p: [0.58, -0.03, 1.23], n: [0, 1, 0], f: [0, 0, 1]}
+  - {cid: pinch_lower_far_R, side: R, kind: pinch, p: [0.72, -0.09, 1.18], n: [0, 1, 0], f: [0, 0, 1]}
+  # 4) tuck: each palm pushes the lower curtain over the rim into the tub and sweeps outward along it (the left hand is
+  #    the mirror image); palm centre points (balance_rigs.low_trial targets)
+  - {cid: tuck_palm_start_R, side: R, kind: palm, p: [0.05, 0.30, 0.42], n: [0, 1, 0]}
+  - {cid: tuck_palm_end_R, side: R, kind: palm, p: [0.65, 0.30, 0.42], n: [0, 1, 0]}
+  - {cid: tuck_palm_start_L, side: L, kind: palm, p: [-0.05, 0.30, 0.42], n: [0, 1, 0], pair: tuck_palm_start_R}
+  - {cid: tuck_palm_end_L, side: L, kind: palm, p: [-0.65, 0.30, 0.42], n: [0, 1, 0], pair: tuck_palm_end_R}

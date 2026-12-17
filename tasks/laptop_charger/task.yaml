@@ -1,0 +1,54 @@
+# Benchmark scenario ADL-098 "Open a laptop and plug in its charger" (tasks/adl_library.csv row 98), seated variant
+# (relocate-approved in tasks/adl_triage.csv: the cable end on the desk, not the floor). Drafted 2026-11-14.
+# STATUS pending_physics (header as drafted; 2026-11-21:
+# the cable is now BUILT, scene.objects `plug`, builder usb_c_cable on MuJoCo 4.0.1, with opt-in port params on the
+# laptop: see the scene block and source/feasibility.md "Rig, 2026-11-21"). Drafted: the cable and its plug were
+# scene.pending_objects, the rubric written against the planned plug (a2b_devices.PLUG; the built plug keeps its frame
+# and constants) and tested on fake logs that grafted it (the fakes' switch to the built plug: source/rubric.md section 9).
+# Sources: source/rubric.md, source/feasibility.md, a2b_devices.py (every number).
+id: laptop_charger
+adl_id: ADL-098
+title: Open a laptop and plug in its charger
+status: implemented           # draft | pending_physics | implemented (L1 2026-11-21)
+version: 3                    # v3: E3 plug-body reading. v2 (2026-11-21): plug + cord built, port params, fakes read the built plug
+posture: seated
+tags: [seated, bimanual, hinge, insert, cord, pinch, adl-098]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}  # the cable (pending); the laptop and furniture build on 3.14
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 40             # ~3x a person's ~10-12 s (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A 13-inch laptop, closed, in front of the person a little right of centre, its front edge 4 cm in from the table
+    # edge (where a seated person keeps a laptop they are about to use), its USB-C port on the left side.
+    # Port params (2026-11-21; as phone_charger: feasibility.md "Rig, 2026-11-21"): retention leaves, a real 1 mm
+    # chamfer (lead_cut), cavity 6.5 mm deep so the shell's tip stops the plug.
+    - {name: laptop, type: laptop_hinged, on_table: [0.08, 0.15],
+       params: {retention: {preload: 6.0}, lead_cut: true, port_depth: 0.0065}}
+    # The cable's plug: built now (usb_c_cable; was scene.pending_objects with length 1.0 incl. the run over the back
+    # edge, far end [-0.35, 0.80]); 0.85 m modelled on the table, the far end pinned in its charger brick (a free
+    # 60 g adapter [E] at the table's back edge; a world pin fails the audit).
+    # The charger cable's plug lying on the table left of the laptop, its tip toward the port; the cable (1.0 m,
+    # 3.5 mm) runs back over the table's back edge to a wall outlet behind the table.
+    - name: plug
+      type: usb_c_cable
+      pos: [-0.17, 0.12, 0.74325]
+      yaw_deg: 0                     # the tip toward +x (the port)
+      params: {length: 0.85, diameter: 0.0035, far_end: [-0.35, 0.752], anchor: brick}   # 0.85: start h6 needs > 0.75

@@ -1,0 +1,45 @@
+# Benchmark scenario ADL-002 (tasks/adl_library.csv row 2: "Peel a banana"). Drafted 2026-11-14 (part of the
+# cut / tear / peel batch). Sources: source/rubric.md, source/feasibility.md, the builder's docstring
+# (hoigenbench/sim/objects/a10_banana.py).
+# Mechanism kinds M2 + M3 (2026-11-14): the peel is three flaps of two rigid strips on peel-law hinges (the shared law
+# hoigenbench/sim/objects/_a5_breakaway.py); the stem's strip starts with the stem-snap onset; the flesh is a separate
+# free body held in the closed peel by geometry only.
+id: peel_banana
+adl_id: ADL-002
+title: Peel a banana
+status: implemented          # draft | pending_physics | implemented
+version: 6    # v6 (2026-12-05, scene mod): the peel strip as a band: after the stem split, flap a's other hinge peels like b / c (onset 3 x steady, was the 5 N snap onset = 11.5 N at the mid hinge); upper hinges stop at 103 deg (range_U 3.05 -> 1.80: a peeled band does not fold flat at mid-strip); a peeled hinge keeps its set (band_k 0.05 N m/rad = EI/l of the 3 mm V-section strip, E ~2 MPa estimate; was free to fall shut). v5 (2026-12-05, scene mod): banana start [-0.18, 0.22] -> [-0.16, 0.12] (nearer the body: the take no longer needs a straight arm); held base 50 -> 65 mm, links 59.5 -> 52 mm. v4 (2026-12-04, scene mod): the peel's held base (cup) 25 -> 50 mm, strips 72 -> 59.5 mm per link (total length unchanged). v3 (2026-12-02, rubric mod): strip opening window from the last <= 25 deg frame (was 10); scene unchanged. v2 (2026-11-26): episode 60 -> 90 s
+posture: seated
+tags: [seated, bimanual, pinch, peel, place, adl-002]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, chair and table (the counter becomes the dining table: seated variant, triage yes).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 90             # v2 (2026-11-26): 60 -> 90 s (~4.5x the ~20 s estimate; M3 still 0 past 60 s)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}
+
+# World frame: z up, origin on the floor under the midpoint of the table's near edge, +y away from the subject,
+# +x to the subject's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The banana lies on the table left of centre, stem to the right (the fruit bowl is dropped: adaptation 2). The
+    # builder also makes the flesh `banana_flesh`, inside the closed peel.
+    # v4: the unpeeled base the hand holds is 50 mm (was 25 mm); the strips are shorter by the same length.
+    # v5: 12 cm from the near edge (was 22 cm) and 2 cm nearer the centre, within easy forearm reach.
+    # v6: a_post_split_mult 3.0 (builder opt-in) + range_U 1.80: the strip comes down as one band from its base.
+    # v5: held base 50 -> 65 mm, links 59.5 -> 52 mm (total length unchanged): the whole fist fits below the hinges.
+    - {name: banana, type: peelable_banana, on_table: [-0.16, 0.12], yaw_deg: 0, params: {cup_len: 0.065, seg_len: 0.052, a_post_split_mult: 3.0, range_U: 1.80, band_k: 0.05}}
+    # The empty plate right of centre (catalog dinner_plate, 258 mm, YCB).
+    - {name: plate, type: grasp_object, on_table: [0.12, 0.30], yaw_deg: 0, params: {catalog: dinner_plate}}

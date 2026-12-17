@@ -1,0 +1,11 @@
+# juice_straw reach declarations (hoigenbench/taskkit/reach.py; hgb taskcheck runs them for seated tasks).
+# Box at [0.02, 0.22] (top z 0.843, the foil hole's centre at (0.038, 0.22)); the straw's top end above the sleeve at
+# (0.005, 0.197, ~0.84). Every contact the text implies: the pinch on the straw's top end (from the front, fingers
+# down), the pinch that extends it above the table, the regrasp by the lower tube held over the hole (pinch, fingers
+# pointing forward and down), the left hand on the box's narrow sides (a light power-like hold), the push.
+contacts:
+  - {cid: pinch_straw_top, side: R, kind: pinch, p: [0.005, 0.197, 0.840], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: extend_mid_air, side: R, kind: pinch, p: [0.0, 0.12, 0.98], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: hold_lower_tube, side: L, kind: pinch, p: [0.0, 0.12, 0.93], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: straw_over_hole, side: R, kind: pinch, p: [0.0405, 0.22, 0.88], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: hold_box_sides, side: L, kind: power, p: [-0.012, 0.22, 0.80], n: [1, 0, 0], t: [0, 0, 1], r: 0.02}

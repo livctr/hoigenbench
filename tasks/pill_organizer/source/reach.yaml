@@ -1,0 +1,20 @@
+# pill_organizer reach contacts. Organizer (180 x 40 x 22 mm) centred at (-0.04, 0.20) on the 0.74 m table;
+# Wednesday's compartment (3) at its middle, x -0.04; its lid hinged at the back top edge (y 0.22, z 0.762), the tab at
+# the front edge (y 0.178). Bottle (r 24 mm) at (0.14, 0.20); the push shell's top at z 0.852. The shake pose: the bottle
+# tilted 110 deg about -y, mouth 3 cm over the compartment's rim (fakes.success_log), its body centre near (0.007, 0.195,
+# 0.809).
+contacts:
+  - {cid: bottle_hold_L, side: L, kind: power, p: [0.14, 0.20, 0.79], n: [0.707, 0.707, 0], t: [0, 0, 1], r: 0.024,
+     free: [-60, -30, 0, 30, 60], note: "the left hand steadies the bottle while the right pushes and turns the cap"}
+  - {cid: cap_push_turn, side: R, kind: pinch, p: [0.14, 0.20, 0.845], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], note: "fingertips around the push shell, palm / thumb pressing its top"}
+  - {cid: bottle_take, side: R, kind: power, p: [0.14, 0.20, 0.79], n: [0, 1, 0], t: [0, 0, 1], r: 0.024,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: bottle_shake, side: R, kind: power, p: [0.007, 0.195, 0.809], n: [0, 1, 0], t: [-0.940, 0, -0.342], r: 0.024,
+     free: [-60, -30, 0, 30, 60], note: "the bottle tilted 110 deg, its mouth over Wednesday's compartment"}
+  - {cid: lid3_tab_open, side: L, kind: pinch, p: [-0.04, 0.178, 0.763], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], note: "a fingertip lifts the lid by its front tab"}
+  - {cid: lid3_close, side: L, kind: pinch, p: [-0.04, 0.226, 0.80], n: [0, 1, 0], f: [0, 0, -1],
+     free: [-90, -45, 0, 45, 90], note: "the lid standing open at ~100 deg, pushed forward and down by a fingertip"}
+  - {cid: cap_recap, side: R, kind: pinch, p: [0.14, 0.20, 0.845], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90]}

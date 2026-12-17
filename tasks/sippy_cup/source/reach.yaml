@@ -1,0 +1,21 @@
+# sippy_cup reach contacts. drink_water's bottle (-0.17, 0.20) and cup place (0.13, 0.22) on the 0.74 m table;
+# the cap top at z ~0.93 (rest log), the sippy cup's rim at z 0.815 (outer r 35 mm), the lid upright at (0.0, 0.32)
+# (rim r 38 mm, ~0.03 m tall). Roles checked: the left hand steadies the bottle / the cup, the right turns the cap,
+# pours and presses the lid (the text allows either assignment).
+boxes:
+  - {name: jug, lo: [-0.204, 0.166, 0.74], hi: [-0.136, 0.234, 0.92]}
+  - {name: cup, lo: [0.095, 0.185, 0.74], hi: [0.165, 0.255, 0.815]}
+  - {name: lid, lo: [-0.038, 0.282, 0.74], hi: [0.038, 0.358, 0.775]}
+contacts:
+  - {cid: steady_bottle, side: L, kind: power, p: [-0.20, 0.17, 0.82], n: [0.707, 0.707, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], touch: [jug]}
+  - {cid: cap_turn, side: R, kind: pinch, p: [-0.17, 0.20, 0.935], n: [0, 0, -1], f: [0, 1, 0], touch: [jug],
+     note: "fingertips on the cap from above"}
+  - {cid: bottle_pickup, side: R, kind: power, p: [-0.135, 0.18, 0.82], n: [-0.707, 0.707, 0], t: [0, 0, 1], r: 0.034,
+     free: [-90, -45, 0, 45, 90], touch: [jug]}
+  - {cid: pour_over_cup, side: R, kind: power, p: [0.02, 0.20, 0.92], n: [0, 0.707, -0.707], t: [1, 0, 0], r: 0.034,
+     free: [-90, -45, 0, 45, 90], note: "the bottle tipped 120 deg over the cup, held by its body"}
+  - {cid: lid_pickup, side: R, kind: pinch, p: [0.0, 0.32, 0.78], n: [0, 0, -1], f: [0, 1, 0], touch: [lid]}
+  - {cid: steady_cup, side: L, kind: power, p: [0.095, 0.21, 0.78], n: [1, 0, 0], t: [0, 0, 1], r: 0.035,
+     free: [-90, -45, 0, 45, 90], touch: [cup]}
+  - {cid: lid_press, side: R, kind: palm, p: [0.13, 0.22, 0.835], n: [0, 0, -1], f: [0, 1, 0], touch: [cup]}

@@ -1,0 +1,26 @@
+# zip_jacket: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (the planned jacket's middle at on_table [0.0, 0.22], yaw 0). PERTURBED: mean and
+# minimum over the 8 scoring starts; tuners also report the 8 held-out starts. What moves (uniform; chosen): the jacket
+# dx, dy +-3 cm and yaw +-15 deg (a pending object: taskkit.perturb moves it by on_table; a jacket laid down by hand
+# lands within a few cm and degrees). Nothing else on the table: no gap check needed.
+# Drawn once with numpy default_rng(44) (scoring) and default_rng(1044) (held out): dx, dy, yaw per start.
+official: {jacket: {on_table: [0.0, 0.22], yaw_deg: 0}}
+ranges: {jacket_dxy_m: [-0.03, 0.03], jacket_dyaw_deg: [-15, 15]}
+scoring:
+  - {id: s1, moves: {jacket: {dx: -0.023, dy: -0.015, dyaw_deg: -2.8}}}
+  - {id: s2, moves: {jacket: {dx: +0.028, dy: -0.020, dyaw_deg: +10.7}}}
+  - {id: s3, moves: {jacket: {dx: -0.020, dy: -0.010, dyaw_deg: +5.3}}}
+  - {id: s4, moves: {jacket: {dx: +0.007, dy: +0.027, dyaw_deg: -2.7}}}
+  - {id: s5, moves: {jacket: {dx: +0.026, dy: +0.026, dyaw_deg: +6.5}}}
+  - {id: s6, moves: {jacket: {dx: -0.029, dy: +0.018, dyaw_deg: +12.0}}}
+  - {id: s7, moves: {jacket: {dx: +0.001, dy: -0.018, dyaw_deg: -9.6}}}
+  - {id: s8, moves: {jacket: {dx: +0.021, dy: -0.025, dyaw_deg: +1.4}}}
+held_out:
+  - {id: h1, moves: {jacket: {dx: -0.029, dy: +0.022, dyaw_deg: -14.0}}}
+  - {id: h2, moves: {jacket: {dx: +0.025, dy: +0.017, dyaw_deg: +8.8}}}
+  - {id: h3, moves: {jacket: {dx: +0.009, dy: +0.009, dyaw_deg: +4.7}}}
+  - {id: h4, moves: {jacket: {dx: -0.010, dy: -0.003, dyaw_deg: -0.7}}}
+  - {id: h5, moves: {jacket: {dx: +0.004, dy: +0.008, dyaw_deg: +3.9}}}
+  - {id: h6, moves: {jacket: {dx: +0.018, dy: -0.030, dyaw_deg: +4.5}}}
+  - {id: h7, moves: {jacket: {dx: +0.016, dy: -0.015, dyaw_deg: +5.5}}}
+  - {id: h8, moves: {jacket: {dx: -0.013, dy: -0.024, dyaw_deg: -11.3}}}

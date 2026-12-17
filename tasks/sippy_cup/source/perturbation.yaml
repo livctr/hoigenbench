@@ -1,0 +1,27 @@
+# sippy_cup perturbation protocol (docs/AUTHORING.md section 10; the kit's single-object form). The OFFICIAL score is the
+# fixed start of task.yaml. Next to it a run reports the PERTURBED score: mean and minimum over the 8 "scoring" starts;
+# the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves: the sippy cup alone (its lid's place is
+# absolute, lid_at, so it stays), dx, dy in [-2, +2] cm, yaw in [-30, +30] deg (chosen as tv_remote's; the cup's rim
+# (r 35 mm) stays >= 9 cm from the lid and >= 22 cm from the bottle). Drawn once with numpy default_rng(92) (scoring) and
+# default_rng(192) (held out): dx = uniform(-0.02, 0.02), dy = uniform(-0.02, 0.02), dyaw = uniform(-30, 30).
+official: {cup: {on_table: [0.13, 0.22], yaw_deg: 0}}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-30, 30]}
+object: cup
+scoring:
+  - {id: s1, dx: +0.004, dy: -0.017, dyaw_deg: -9.0}
+  - {id: s2, dx: -0.007, dy: -0.018, dyaw_deg: +21.4}
+  - {id: s3, dx: -0.019, dy: -0.020, dyaw_deg: +8.2}
+  - {id: s4, dx: -0.018, dy: -0.014, dyaw_deg: -17.9}
+  - {id: s5, dx: -0.000, dy: -0.003, dyaw_deg: -2.4}
+  - {id: s6, dx: +0.007, dy: -0.007, dyaw_deg: -28.3}
+  - {id: s7, dx: +0.000, dy: -0.004, dyaw_deg: +18.1}
+  - {id: s8, dx: +0.020, dy: +0.011, dyaw_deg: +3.0}
+held_out:
+  - {id: h1, dx: +0.006, dy: +0.004, dyaw_deg: -29.4}
+  - {id: h2, dx: -0.016, dy: +0.019, dyaw_deg: +9.0}
+  - {id: h3, dx: -0.009, dy: +0.006, dyaw_deg: -22.4}
+  - {id: h4, dx: -0.009, dy: +0.011, dyaw_deg: -16.3}
+  - {id: h5, dx: +0.002, dy: -0.016, dyaw_deg: -9.1}
+  - {id: h6, dx: -0.018, dy: +0.007, dyaw_deg: +3.0}
+  - {id: h7, dx: -0.016, dy: +0.019, dyaw_deg: -11.2}
+  - {id: h8, dx: -0.004, dy: +0.013, dyaw_deg: +3.2}

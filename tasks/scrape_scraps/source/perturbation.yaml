@@ -1,0 +1,32 @@
+# scrape_scraps: the perturbation protocol (2026-11-15). Applied by hoigenbench.taskkit.perturb.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the plate WITH its six scraps (the same dx in [-1.5, +1.5] cm, dy in [-2, +2] cm: the scraps keep their
+# places on the plate; the round plate's yaw is irrelevant) and the fork (dx in [-1, +1] cm, dy in [-2, +2] cm, yaw in
+# [-8, +8] deg). Gaps from the ranges (AUTHORING 14 hole 6, analytic): the plate's right edge x <= 0.015 + 0.129 =
+# 0.144; the fork's left edge x >= 0.175 - (0.099 sin 8 deg + 0.0125) = 0.149 (>= 5 mm); the fork's right edge
+# x <= 0.221, the bin's wall at 0.24 (19 mm). No draw rejected. The bin, the mat, the table, the chair and the body
+# never move. Fixed numbers drawn once with numpy default_rng(55) (scoring) and default_rng(1055) (held out); order per
+# start: plate dx, dy, fork dx, dy, yaw (the scraps copy the plate's dx, dy).
+official: {plate: {on_table: [0.0, 0.22]}, scraps: {pos: [0.0, 0.22, 0.764]}, fork: {on_table: [0.185, 0.12], yaw_deg: 90}}
+ranges: {plate: {dx_m: [-0.015, 0.015], dy_m: [-0.02, 0.02], dyaw_deg: [0, 0]},
+         scraps: {dx_m: [-0.015, 0.015], dy_m: [-0.02, 0.02], dyaw_deg: [0, 0], note: "= the plate's"},
+         fork: {dx_m: [-0.01, 0.01], dy_m: [-0.02, 0.02], dyaw_deg: [-8, 8]}}
+scoring:
+  - {id: s1, moves: {plate: {dx: +0.010, dy: +0.015, dyaw_deg: 0}, scraps: {dx: +0.010, dy: +0.015, dyaw_deg: 0}, fork: {dx: -0.006, dy: -0.011, dyaw_deg: -0}}}
+  - {id: s2, moves: {plate: {dx: +0.008, dy: +0.008, dyaw_deg: 0}, scraps: {dx: +0.008, dy: +0.008, dyaw_deg: 0}, fork: {dx: +0.009, dy: -0.017, dyaw_deg: -0}}}
+  - {id: s3, moves: {plate: {dx: -0.005, dy: +0.004, dyaw_deg: 0}, scraps: {dx: -0.005, dy: +0.004, dyaw_deg: 0}, fork: {dx: -0.009, dy: -0.006, dyaw_deg: -7}}}
+  - {id: s4, moves: {plate: {dx: +0.014, dy: +0.004, dyaw_deg: 0}, scraps: {dx: +0.014, dy: +0.004, dyaw_deg: 0}, fork: {dx: +0.000, dy: +0.019, dyaw_deg: -2}}}
+  - {id: s5, moves: {plate: {dx: -0.002, dy: +0.001, dyaw_deg: 0}, scraps: {dx: -0.002, dy: +0.001, dyaw_deg: 0}, fork: {dx: -0.009, dy: -0.019, dyaw_deg: -3}}}
+  - {id: s6, moves: {plate: {dx: +0.003, dy: +0.003, dyaw_deg: 0}, scraps: {dx: +0.003, dy: +0.003, dyaw_deg: 0}, fork: {dx: -0.006, dy: -0.008, dyaw_deg: +4}}}
+  - {id: s7, moves: {plate: {dx: -0.005, dy: -0.001, dyaw_deg: 0}, scraps: {dx: -0.005, dy: -0.001, dyaw_deg: 0}, fork: {dx: -0.004, dy: +0.014, dyaw_deg: -3}}}
+  - {id: s8, moves: {plate: {dx: +0.003, dy: -0.009, dyaw_deg: 0}, scraps: {dx: +0.003, dy: -0.009, dyaw_deg: 0}, fork: {dx: +0.005, dy: +0.004, dyaw_deg: -7}}}
+held_out:
+  - {id: h1, moves: {plate: {dx: +0.009, dy: -0.016, dyaw_deg: 0}, scraps: {dx: +0.009, dy: -0.016, dyaw_deg: 0}, fork: {dx: +0.002, dy: -0.004, dyaw_deg: -8}}}
+  - {id: h2, moves: {plate: {dx: -0.004, dy: -0.010, dyaw_deg: 0}, scraps: {dx: -0.004, dy: -0.010, dyaw_deg: 0}, fork: {dx: -0.001, dy: -0.003, dyaw_deg: -7}}}
+  - {id: h3, moves: {plate: {dx: -0.001, dy: -0.016, dyaw_deg: 0}, scraps: {dx: -0.001, dy: -0.016, dyaw_deg: 0}, fork: {dx: +0.005, dy: +0.014, dyaw_deg: +0}}}
+  - {id: h4, moves: {plate: {dx: +0.012, dy: +0.006, dyaw_deg: 0}, scraps: {dx: +0.012, dy: +0.006, dyaw_deg: 0}, fork: {dx: +0.001, dy: -0.018, dyaw_deg: -0}}}
+  - {id: h5, moves: {plate: {dx: -0.014, dy: -0.019, dyaw_deg: 0}, scraps: {dx: -0.014, dy: -0.019, dyaw_deg: 0}, fork: {dx: -0.008, dy: +0.009, dyaw_deg: +8}}}
+  - {id: h6, moves: {plate: {dx: +0.009, dy: +0.016, dyaw_deg: 0}, scraps: {dx: +0.009, dy: +0.016, dyaw_deg: 0}, fork: {dx: -0.003, dy: -0.000, dyaw_deg: -4}}}
+  - {id: h7, moves: {plate: {dx: -0.006, dy: +0.001, dyaw_deg: 0}, scraps: {dx: -0.006, dy: +0.001, dyaw_deg: 0}, fork: {dx: +0.006, dy: +0.015, dyaw_deg: -4}}}
+  - {id: h8, moves: {plate: {dx: -0.014, dy: -0.009, dyaw_deg: 0}, scraps: {dx: -0.014, dy: -0.009, dyaw_deg: 0}, fork: {dx: -0.002, dy: -0.013, dyaw_deg: +3}}}

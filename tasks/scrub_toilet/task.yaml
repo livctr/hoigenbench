@@ -1,0 +1,46 @@
+# Benchmark scenario ADL-067 (tasks/adl_library.csv row 67). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/objects/a24_toilet.py,
+# a9_toilet.py) for every scene number.
+id: scrub_toilet
+adl_id: ADL-067
+title: Scrub the toilet bowl
+status: implemented                 # draft | pending_physics | implemented
+version: 3                    # v3 (2026-11-26): sourced lid (flush front, bumper gap, 11 mm nose, lift tab); v2's 14 mm lip rested on a misread drawing
+posture: standing
+tags: [standing, unimanual, hinge, tool-use, wipe, insert, low-reach, adl-067]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+# standing body with balance v2 (every standing task declares it)
+body: {preset: v3, stance: standing, balance: v2}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.10, -0.12]}   # in front of the bowl, a little right of its axis (feasibility.md)
+episode: {duration_s: 90, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # 1.5x the 60 s time band's full credit (M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture: []
+  objects:
+    # The a9_toilet two-piece toilet with a hollow bowl (a24_toilet), comfort height (rim 0.43 m: text.md adaptation 2): seat
+    # hinge 0.62 m ahead of the origin, bowl front 0.19 m ahead, bowl centre 0.405 m ahead; seat and lid DOWN
+    # v3 (drawing lengths are SCALED against a printed dimension):
+    #   lid front flush with the ring's front (John Lewis 80970107 1:1 template: 0 mm; Kohler K-20111 / Gerber GC550126 /
+    #   HD Supply 345537 drawings: lid 3-7 mm short); lid underside 4.5 mm above the ring on two 3.5 mm bumpers
+    #   (K-20111 side view: gap 3.5 mm mid-length, 5.6 mm at the front; the hinge stop carries the last 1 mm, as before);
+    #   lid 11 mm thick at the front, 20 mm at the hinge end (K-20111; Gerber 11.5 mm front face);
+    #   a lift tab on the front edge, right of centre: 9.5 mm proud, 45 mm long (Kohler Drift Tab K-29030 spec sheet:
+    #   "Integrated lift tabs on both seat and lid edges"; size and place scaled from its plan view, not printed;
+    #   thickness not readable there: the nose's 11 mm). Lid mass, hinge, damper and stops unchanged.
+    - name: toilet
+      type: a24_toilet
+      pos: [0.0, 0.62, 0.0]
+      yaw_deg: 0
+      params:
+        rim_z: 0.43
+        lid_front_overhang: 0.0
+        lid_gap: 0.0045
+        lid_bumper: {h: 0.0035, len: 0.026, w: 0.010, back: 0.073, x: 0.15}
+        lid_nose_t: 0.011
+        lid_tab: {x: 0.112, proud: 0.0095, len: 0.045}
+    # a long-handle brush seated in its floor holder, beside the bowl's front right (adaptation 3)
+    - {name: brush, type: a24_brush_set, pos: [0.32, 0.23, 0.0], yaw_deg: 0, params: {}}

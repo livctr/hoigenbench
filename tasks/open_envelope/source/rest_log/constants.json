@@ -1,0 +1,338 @@
+{
+ "task": "open_envelope",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "envelope": {
+   "entity": "envelope",
+   "kind": "slit_envelope",
+   "builder": "f9_slit_envelope",
+   "mass": 0.005,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "dims": {
+    "size": [
+     0.2413,
+     0.1048,
+     0.006
+    ],
+    "length": 0.2413,
+    "width": 0.1048,
+    "height": 0.006
+   },
+   "parts": [
+    "envelope_s1"
+   ],
+   "plate_thickness": 0.0007,
+   "seam": {
+    "depth": 0.026,
+    "crease_depth": 0.004,
+    "hinge_y": 0.026400000000000003,
+    "fold_y": 0.0504,
+    "x_range": [
+     -0.12065,
+     0.10865
+    ],
+    "seg_len": 0.2293,
+    "n": 1,
+    "corner_side": 1
+   },
+   "fracture": {
+    "model": "bonded strip lattice at the top fold, blade-pressure criterion (hoigenbench/sim/objects/_f7_fracture.py, f9_envelope.py)",
+    "cell_bodies": [
+     "envelope",
+     "envelope_s1"
+    ],
+    "interfaces": [
+     "envelope_s1"
+    ],
+    "n_ligaments": [
+     55
+    ],
+    "lig_pitch": 0.000105,
+    "lig_spacing_x": 0.004169090909090909,
+    "sigma_paper_Pa": 68571428.57142857,
+    "kappa_N_m3": 200000000000.0,
+    "cut_force_per_ligament_N": 1.44,
+    "blades": [
+     {
+      "body": "opener",
+      "geoms": [
+       "opener_blade"
+      ],
+      "edge_width": 0.0002
+     }
+    ],
+    "log_keys": [
+     "envelope_cut_intact",
+     "envelope_cut_sep",
+     "envelope_cut_p",
+     "envelope_cut_F",
+     "envelope_cut_if0"
+    ],
+    "labels": {
+     "sigma_paper": "sourced: T / caliper with T = 7.2 kN/m, MD tensile strength of 80 g/m2 kraft paper (Mondi Advantage Kraft White Print TDS, ISO 1924-3; a high stand-in for envelope wove); caliper 0.105 mm chosen, cancels in the force threshold T x w_e",
+     "lig_pitch": "chosen: the paper caliper (the edge length one ply presents)",
+     "kappa": "chosen (numerical; not in the criterion)",
+     "edge_width": "chosen"
+    }
+   },
+   "refs": [
+    "No. 10 envelope 104.8 x 241.3 mm (USPS / ANSI, U); 5 g (estimate)",
+    "slit: stress-driven fracture (rule 3f) at the top fold; strips stay hinged to the back panel by permanent object-internal connects (f9_envelope.py)"
+   ],
+   "strip_spring": {
+    "k": 1.7092280415158858e-05,
+    "th0": 1.5707963267948966,
+    "c": 5.263986490565165e-07,
+    "rest_deg": 25.0,
+    "zero_deg": 90.0,
+    "I": 4.503259999999998e-08,
+    "label": "chosen: crease springback of the cut strip after separation, rest angle as e4's letter creases (phi_rest 25 deg), k from the strip's own weight; passive spring through the ball joint's reference; logged extra/<o>_strip0_deg"
+   },
+   "letter": "letter",
+   "contact_solref": 0.001
+  },
+  "letter": {
+   "entity": "letter",
+   "kind": "letter_trifold",
+   "mass": 0.0045,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "dims": {
+    "size": [
+     0.2159,
+     0.2794,
+     0.0006
+    ],
+    "width": 0.2159,
+    "length": 0.2794,
+    "panel": 0.09313333333333333
+   },
+   "parts": [
+    "letter_p0",
+    "letter_p2"
+   ],
+   "folds": {
+    "A": "letter_foldA",
+    "B": "letter_foldB"
+   },
+   "fold_spring_Nm_per_rad": 0.00022956309089044007,
+   "phi_rest_deg": 25.0,
+   "panel_thickness": 0.0006,
+   "verts_key": "letter_verts",
+   "refs": [
+    "ANSI/ASME Y14.1 letter 215.9 x 279.4 mm; 75 g/m2 -> 4.5 g",
+    "rigid panels 0.6 mm and the crease springback (25 deg free) are chosen (e4_envelope.py)"
+   ]
+  },
+  "opener": {
+   "entity": "opener",
+   "kind": "grasp_object",
+   "builder": "f9_opener",
+   "catalog": "letter_opener",
+   "mass": 0.04,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "starts upright in a pen cup (holder)"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "capsule",
+     "size": [
+      0.007,
+      0.043
+     ],
+     "pos": [
+      -0.065,
+      0.0,
+      0.007
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.70711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "blade",
+     "primitive": "box",
+     "size": [
+      0.065,
+      0.009,
+      0.001
+     ],
+     "pos": [
+      0.05,
+      0.0,
+      0.001
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "blade"
+    }
+   ],
+   "aabb": [
+    [
+     -0.11500000000000002,
+     -0.009,
+     -1.1275702593849246e-17
+    ],
+    [
+     0.115,
+     0.009,
+     0.014000000000000012
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.23000000000000004,
+     0.018,
+     0.014000000000000023
+    ],
+    "largest": 0.23000000000000004,
+    "smallest": 0.014000000000000023,
+    "height": 0.014000000000000023
+   },
+   "blade": {
+    "geoms": [
+     "opener_blade"
+    ],
+    "p0": [
+     0.115,
+     -0.009,
+     0.001
+    ],
+    "p1": [
+     0.115,
+     0.009,
+     0.001
+    ],
+    "cut_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "edge_width": 0.0002,
+    "note": "the tip (point first along the fold); edge width chosen (f9_envelope)"
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.0005,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

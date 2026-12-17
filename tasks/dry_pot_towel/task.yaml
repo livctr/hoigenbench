@@ -1,0 +1,180 @@
+# Benchmark scenario ADL-057 (tasks/adl_library.csv row 57): "Dry a pot with a dish towel". Drafted 2026-11-14.
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md, the builders'
+# docstrings (hoigenbench/sim/objects/a4_props.py a4_static, grasp_object + catalog entry saucepan_2qt,
+# hoigenbench/sim/objects/a4_flex.py a4_cloth).
+# STATUS draft (2026-11-15, MuJoCo 4.0.1): the dish towel is a real 2D flex in scene.objects (a32_cloth over
+# a4_cloth: inextensible, no bending; vertex damping gamma = 1/s). The towel bar is a
+# CYLINDER (a flex meets a capsule only at its vertices and the old r 12.5 mm capsule bar dropped the towel;
+# a hang-back rig on a 12.5 mm cylinder: ends 0.300 / 0.302 m, still from 5.0 s). Was pending_physics.
+id: dry_pot_towel
+adl_id: ADL-057
+title: Dry a pot with a dish towel
+status: implemented           # draft | pending_physics | implemented
+version: 6                    # v6 (2026-12-12): E6 needs the pot left alone 1.0 s; the pressing contact must lie on the patch's side of the pot wall (surface-based, inside and outside); v5 (2026-12-04): coverage full credit at 60 % (was 80 %); v4 (2026-12-04): pot grasp opposer = thumb, or the palm on the handle; v3 (2026-12-04): pot yaw -150 (handle to the front-left), 4 cm forward; v2: 1.5 qt pan upright on the drainer, drainer +8 cm back, episode 150 s
+posture: seated               # seated relocation (triage seated_variant "relocate"; text.md adaptation 1)
+tags: [seated, bimanual, cloth, wipe, hang, handle, adl-057]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}         # the flex towel (2D flex contacts work from 3.16; the repo runs 4.0.1)
+# drink_water's subject, body, chair and table (the counter stand-in, as tv_remote / open_book): the stock SMPL-X v1.1
+# neutral at betas 0 (a healthy adult), body v3, seat 0.40 m, table 0.74 m.
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+# init_settle_s 8: the towel is built in an analytic fold over the bar and needs ~5-7 s (gamma 1/s) to come to rest:
+# max vertex speed < 2 cm/s from 5.2 s, 5 mm/s at 7.2-8.2 s (a settle probe).
+# The settle runs once per scene before the episode (cached).
+episode: {duration_s: 150, settle_s: 1.5, control_hz: 60, sim_dt: 0.002, init_settle_s: 8.0}   # ~3x the ~15-25 s estimate (rubric.md M3)
+# Standard air at 20 C (every cloth scene declares it, 2026-11-14) and CG 300 (the cloth
+# screen solver; drink_water's particle scenes use 300 too).
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-5}
+# World frame (CONTRACT section 3): z up, origin on the floor under the middle of the table's near edge, +y away from
+# the person, +x to the person's right.
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A wire dish drainer on the table, left of the middle: footprint 448 x 351 mm (Rubbermaid large wire drainer
+    # 17.62 x 13.81 in, U). Modelled as a static tray with plates for its wire walls: back and side
+    # walls 100 mm (estimate, inside its 151 mm overall height, which includes the plate tines; tines omitted), a 20 mm
+    # front lip (estimate: the drainer's low front), and two raised wires (6 mm, estimate) 120 mm apart, 50 mm above the
+    # tray, on which the pot rests upside down. Origin: the table top under the drainer's centre (x -0.15, y 0.3255): it
+    # spans x -0.374..0.074, y 0.15..0.501. Static: a loaded drainer does not move under a pot (estimate).
+    - name: dish_rack
+      type: a4_static
+      pos: [-0.15, 0.4055, 0.74]
+      yaw_deg: 0
+      params:
+        kind: dish_rack
+        rgba: [0.80, 0.82, 0.85, 1.0]
+        parts:
+          - {name: tray, type: box, size: [0.224, 0.1755, 0.002], pos: [0.0, 0.0, 0.002]}
+          - {name: wall_back, type: box, size: [0.224, 0.0015, 0.05], pos: [0.0, 0.174, 0.054]}
+          - {name: wall_left, type: box, size: [0.0015, 0.1725, 0.05], pos: [-0.2225, 0.0, 0.054]}
+          - {name: wall_right, type: box, size: [0.0015, 0.1725, 0.05], pos: [0.2225, 0.0, 0.054]}
+          - {name: lip_front, type: box, size: [0.224, 0.0015, 0.01], pos: [0.0, -0.174, 0.014]}
+          - {name: wire_l, type: capsule, size: [0.003, 0.12, 0.0], pos: [-0.06, -0.0455, 0.05], quat: [0.70710678, 0.70710678, 0.0, 0.0]}
+          - {name: wire_r, type: capsule, size: [0.003, 0.12, 0.0], pos: [0.06, -0.0455, 0.05], quat: [0.70710678, 0.70710678, 0.0, 0.0]}
+          - {name: post_lf, type: box, size: [0.003, 0.003, 0.023], pos: [-0.06, -0.1555, 0.027]}
+          - {name: post_lb, type: box, size: [0.003, 0.003, 0.023], pos: [-0.06, 0.0645, 0.027]}
+          - {name: post_rf, type: box, size: [0.003, 0.003, 0.023], pos: [0.06, -0.1555, 0.027]}
+          - {name: post_rb, type: box, size: [0.003, 0.003, 0.023], pos: [0.06, 0.0645, 0.027]}
+        regions:
+          footprint: {box: [[-0.224, -0.1755, 0.0], [0.224, 0.1755, 0.104]]}
+    # A 2 qt stainless saucepan with a long stick handle (catalog saucepan_2qt: Hestan 2 qt, top 196 mm, base 159 mm,
+    # depth 76 mm, 0.857 kg, V-cit), upside down on the drainer's wires (rotated 180 deg about x, then yawed -90 deg so
+    # the handle points at the person, -y, over the front lip; it sinks 15 deg below the rim line and clears the table by
+    # ~1.5 cm). Its rim rests on the wires at z 0.793; its origin (the base centre) is 76.7 mm above that. Built 2 mm
+    # above the wires (z 0.8720): placed 0.3 mm above them (z 0.8700) under standard air, the rim jammed onto the
+    # 6 mm wires during the initial settle (3 mm penetration, 44.7 kN of opposed wall-wire forces at rest: a
+    # pot probe); dropped from 1-4 mm it rests on them at 8.4 N (= m g).
+    # 2026-11-16: ROLLED RIM. The catalog entry is inlined unchanged (every number of saucepan_2qt) plus 20 rim
+    # cylinders, one along the top edge of each 3 mm wall box, radius 1.5 mm = half the wall (flush with both faces: a
+    # rolled rim, no added width; the rim line rises 1.5 mm). Why: MuJoCo 4.0.1 collides a 2D flex with a BOX only at
+    # the flex's vertices but with a CYLINDER by its elements (a thin-wall test: the towel falls
+    # through a 3 mm box blade placed between two vertex rows, a 1.5 mm cylinder catches it). With the 2.9 x 3.0 cm
+    # towel grid, the bare box rim slid between vertices and the towel's edges sank through the wall: 42-56 towel edges
+    # crossed the wall below the rim and the wiping hand jammed (wipe rig: inside coverage 56 %,
+    # outside 40 %); with the rim, inside 100 % / outside 95 % (source/feasibility.md, wipe and bar rigs).
+    # The same rule as the cylinder towel bar (surfaces cloth hangs or folds over are cylinders). Role 'rim' parts are
+    # ignored by the rubric's pot_geometry (walls = role 'body'). The build height is unchanged: grasp_object puts the
+    # object's LOWEST point (here the handle's end, 15 deg below the rim line) at the item's z, so pos z is not the
+    # origin's z as read above (the rim is built ~11.6 cm above the wires and the pot lands on them during
+    # init_settle_s; the rim cylinders do not change the lowest point).
+    # v2 (2026-12-04; the v1 text above describes the old pot): a 1.5 qt-class
+    # saucepan = the Hestan 2 qt geometry scaled 0.85 (top 167 mm, base 135 mm, depth 65 mm, handle 117 mm; wall 3 mm,
+    # rim 1.5 mm and the handle's 24 x 14 mm section kept), 0.68 kg (Fissler Viseo Pro 1.5 qt: 1.5 lb without lid; 1.5 qt
+    # tops 6.25-6.87 in: BergHOFF Belly 6.25 in, Hestan NanoBond 6.87 in). UPRIGHT on the drainer wires, handle toward the
+    # person (pot +x = world -y), rising 15 deg, ~13 cm over the table: room for a wrap under it. The drainer moved 8 cm back
+    # (y 0.23..0.58) so the pot can be set down in front of it. Built 2 mm above the wires (lowest point = the floor).
+    # v3 (2026-12-04): the pot 4 cm forward on the same wires (y 0.32) and turned to yaw -150 deg: the
+    # handle points toward the person's front-left (over the drainer's front-left corner), where the LEFT hand reaches it
+    # overhand with a natural posture (plan-time armplan, posture adl: err 0, no ADL flag, ~14 deg lean; at yaw -90 the
+    # handle grip was 37-50 mm out of reach with a straight elbow).
+    - name: pot
+      type: grasp_object
+      pos: [-0.15, 0.32, 0.7950]
+      quat: [0.25881905, 0.0, 0.0, -0.96592583]
+      params:
+        entry:
+          name: saucepan_1p5qt
+          kind: free
+          frame: "origin at the centre of the base, z up; the handle on +x"
+          mass: 0.68
+          com: [0.017, 0.0, 0.0255]
+          material: stainless_steel
+          support: {pose: upright, "on": table, yaw_deg: 0.0}
+          parts:
+            - {name: floor, primitive: cylinder, size: [0.067575, 0.002], pos: [0.0, 0.0, 0.002], material: stainless_steel, graspable: false, role: base}
+            - {name: wall_0, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.074196, 0.0, 0.032598], quat: [0.99288, 0.0, 0.11911, 0.0], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_1, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.070567, 0.022925, 0.032598], quat: [0.98066, -0.01863, 0.11764, 0.15532], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_2, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.060027, 0.043613, 0.032598], quat: [0.94429, -0.03681, 0.11328, 0.30682], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_3, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.043613, 0.060027, 0.032598], quat: [0.88466, -0.05407, 0.10612, 0.45076], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_4, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.022925, 0.070567, 0.032598], quat: [0.80326, -0.07001, 0.09636, 0.5836], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_5, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.0, 0.074196, 0.032598], quat: [0.70207, -0.08422, 0.08422, 0.70207], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_6, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.022925, 0.070567, 0.032598], quat: [0.5836, -0.09636, 0.07001, 0.80326], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_7, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.043613, 0.060027, 0.032598], quat: [0.45076, -0.10612, 0.05407, 0.88466], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_8, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.060027, 0.043613, 0.032598], quat: [0.30682, -0.11328, 0.03681, 0.94429], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_9, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.070567, 0.022925, 0.032598], quat: [0.15532, -0.11764, 0.01863, 0.98066], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_10, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.074196, 0.0, 0.032598], quat: [0.0, -0.11911, 0.0, 0.99288], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_11, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.070567, -0.022925, 0.032598], quat: [-0.15532, -0.11764, -0.01863, 0.98066], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_12, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.060027, -0.043613, 0.032598], quat: [-0.30682, -0.11328, -0.03681, 0.94429], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_13, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.043613, -0.060027, 0.032598], quat: [-0.45076, -0.10612, -0.05407, 0.88466], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_14, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [-0.022925, -0.070567, 0.032598], quat: [-0.5836, -0.09636, -0.07001, 0.80326], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_15, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.0, -0.074196, 0.032598], quat: [-0.70207, -0.08422, -0.08422, 0.70207], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_16, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.022925, -0.070567, 0.032598], quat: [-0.80326, -0.07001, -0.09636, 0.5836], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_17, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.043613, -0.060027, 0.032598], quat: [-0.88466, -0.05407, -0.10612, 0.45076], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_18, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.060027, -0.043613, 0.032598], quat: [-0.94429, -0.03681, -0.11328, 0.30682], material: stainless_steel, graspable: false, role: body}
+            - {name: wall_19, primitive: box, size: [0.0015, 0.013855, 0.033243], pos: [0.070567, -0.022925, 0.032598], quat: [-0.98066, -0.01863, -0.11764, 0.15532], material: stainless_steel, graspable: false, role: body}
+            - {name: handle, primitive: box, size: [0.06868, 0.012, 0.007], pos: [0.147934, 0.0, 0.073873], quat: [0.99144, 0.0, -0.13053, 0.0], material: stainless_steel, graspable: true, role: handle}
+            - {name: rim_0, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.082059, 0.0, 0.064897], quat: [0.707107, -0.707107, 0.0, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_1, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.078044, 0.025354, 0.064897], quat: [0.707108, -0.672498, -0.218505, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_2, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.066388, 0.048235, 0.064897], quat: [0.707105, -0.572061, -0.41563, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_3, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.048235, 0.066388, 0.064897], quat: [0.707108, -0.415623, -0.572063, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_4, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.025354, 0.078045, 0.064897], quat: [0.707106, -0.218511, -0.672498, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_5, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.0, 0.082059, 0.064897], quat: [0.707107, 0.0, -0.707107, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_6, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.025354, 0.078045, 0.064897], quat: [0.707107, 0.218511, -0.672497, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_7, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.048235, 0.066388, 0.064897], quat: [0.707106, 0.415624, -0.572064, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_8, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.066388, 0.048235, 0.064897], quat: [0.707109, 0.572058, -0.415628, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_9, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.078044, 0.025354, 0.064897], quat: [0.707105, 0.672501, -0.218506, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_10, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.082059, 0.0, 0.064897], quat: [0.707107, 0.707107, 0.0, -0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_11, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.078044, -0.025354, 0.064897], quat: [0.707108, 0.672498, 0.218505, -0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_12, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.066388, -0.048235, 0.064897], quat: [0.707105, 0.572061, 0.41563, -0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_13, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.048235, -0.066388, 0.064897], quat: [0.707108, 0.415623, 0.572063, -0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_14, primitive: cylinder, size: [0.0015, 0.013855], pos: [-0.025354, -0.078045, 0.064897], quat: [0.707106, 0.218511, 0.672498, -0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_15, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.0, -0.082059, 0.064897], quat: [0.707107, 0.0, 0.707107, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_16, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.025354, -0.078045, 0.064897], quat: [0.707107, -0.218511, 0.672497, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_17, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.048235, -0.066388, 0.064897], quat: [0.707106, -0.415624, 0.572064, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_18, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.066388, -0.048235, 0.064897], quat: [0.707109, -0.572058, 0.415628, 0.0], material: stainless_steel, graspable: false, role: rim}
+            - {name: rim_19, primitive: cylinder, size: [0.0015, 0.013855], pos: [0.078044, -0.025354, 0.064897], quat: [0.707105, -0.672501, 0.218506, 0.0], material: stainless_steel, graspable: false, role: rim}
+    # A towel bar standing for the oven-door handle: a 25 mm round bar (oven handles ~1 in, U), 0.45 m long, its axis
+    # 4 cm in front of the table's near edge and 5 cm below the table top (an oven handle sits a few cm below the
+    # counter line: estimate), right of the person's knees (x 0.16..0.61), on two brackets fixed to the table edge.
+    # A CYLINDER spanning exactly x 0.16..0.61 (was a capsule, which a flex towel falls through).
+    - name: towel_bar
+      type: a4_static
+      pos: [0.385, -0.04, 0.69]
+      yaw_deg: 0
+      params:
+        kind: towel_bar
+        rgba: [0.70, 0.70, 0.72, 1.0]
+        parts:
+          - {name: bar, type: cylinder, size: [0.0125, 0.225], pos: [0.0, 0.0, 0.0], quat: [0.70710678, 0.0, 0.70710678, 0.0]}
+          - {name: bracket_l, type: box, size: [0.002, 0.02, 0.006], pos: [-0.219, 0.02, 0.0]}
+          - {name: bracket_r, type: box, size: [0.002, 0.02, 0.006], pos: [0.219, 0.02, 0.0]}
+        constants: {bar: {a: [0.16, -0.04, 0.69], b: [0.61, -0.04, 0.69], radius: 0.0125}}
+    # A cotton kitchen dish towel 16 x 26 in (0.406 x 0.660 m: the common size of retail kitchen towels, U: Walmart /
+    # retailer listings 16 x 26 in, 340-425 g/m2), 0.10 kg (0.268 m2 x ~380 g/m2: estimate, derived), hung over the bar
+    # folded across its length (half each side). Planned builder: a4_cloth, 15 x 23 vertices (2.9 x 3.0 cm spacing,
+    # 345 vertices: source/feasibility.md cost), edge equality, no bending, friction 0.3 against furniture (the builder's
+    # default, unverified). Built through a32_cloth (base a4_cloth, gamma 1/s). Cloth-cloth contact is OFF (the rubric
+    # reads coverage and the hang, not layers; the option is used only where folds or layers are scored), so
+    # selfcollide "auto" is inert: the towel can pass through itself where it bunches in the hand.
+    - name: towel
+      type: a32_cloth
+      pos: [0.385, -0.04, 0.69]
+      yaw_deg: 0
+      params: {base: a4_cloth, gamma: 1.0, kind: dish_towel, size: [0.406, 0.660], count: [15, 23], mass: 0.10, shape: hang_over,
+               bar: {axis: x, radius: 0.0125, at: 0.5}, selfcollide: auto, rgba: [0.92, 0.90, 0.80, 1.0]}

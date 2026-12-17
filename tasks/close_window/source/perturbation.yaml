@@ -1,0 +1,27 @@
+# close_window perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start. Next to it a run reports the PERTURBED score: mean and minimum over the
+# 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves: the window wall
+# (with its sash and lock) relative to the standing person, uniformly: dx in [-4, +4] cm, dy in [-3, +3] cm, dyaw in
+# [-5, +5] deg (chosen: where a person stands at a window varies by a few cm; at dy -3 cm the stool's edge is still
+# 0.32 m ahead of the feet). Only one object moves, so no draw can overlap another (AUTHORING s.14 hole 6). Fixed
+# numbers drawn once with numpy default_rng(87) (scoring) and default_rng(1087) (held out).
+official: {window: {pos: [0.0, 0.40, 0.0], yaw_deg: 0}}
+ranges: {window: {dx_m: [-0.04, 0.04], dy_m: [-0.03, 0.03], dyaw_deg: [-5, 5]}}
+scoring:
+  - {id: s1, moves: {window: {dx: +0.006, dy: +0.017, dyaw_deg: -3.3}}}
+  - {id: s2, moves: {window: {dx: -0.002, dy: -0.004, dyaw_deg: -3.1}}}
+  - {id: s3, moves: {window: {dx: +0.003, dy: +0.000, dyaw_deg: +2.3}}}
+  - {id: s4, moves: {window: {dx: -0.016, dy: +0.026, dyaw_deg: -5.0}}}
+  - {id: s5, moves: {window: {dx: -0.036, dy: -0.025, dyaw_deg: +3.8}}}
+  - {id: s6, moves: {window: {dx: +0.016, dy: +0.003, dyaw_deg: -2.5}}}
+  - {id: s7, moves: {window: {dx: -0.036, dy: -0.006, dyaw_deg: -4.6}}}
+  - {id: s8, moves: {window: {dx: -0.024, dy: +0.014, dyaw_deg: -1.8}}}
+held_out:
+  - {id: h1, moves: {window: {dx: -0.001, dy: -0.026, dyaw_deg: -0.8}}}
+  - {id: h2, moves: {window: {dx: -0.036, dy: +0.002, dyaw_deg: +3.1}}}
+  - {id: h3, moves: {window: {dx: -0.007, dy: -0.005, dyaw_deg: +2.4}}}
+  - {id: h4, moves: {window: {dx: +0.028, dy: +0.014, dyaw_deg: +0.1}}}
+  - {id: h5, moves: {window: {dx: -0.022, dy: +0.022, dyaw_deg: -1.4}}}
+  - {id: h6, moves: {window: {dx: -0.015, dy: +0.021, dyaw_deg: -0.6}}}
+  - {id: h7, moves: {window: {dx: -0.006, dy: -0.003, dyaw_deg: -1.7}}}
+  - {id: h8, moves: {window: {dx: +0.024, dy: -0.019, dyaw_deg: -4.1}}}

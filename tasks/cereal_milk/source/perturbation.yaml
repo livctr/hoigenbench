@@ -1,0 +1,30 @@
+# cereal_milk: the perturbation protocol (docs/AUTHORING.md section 10), applied by hoigenbench.taskkit.perturb.
+#
+# The OFFICIAL score is the fixed start of task.yaml. The PERTURBED score is the mean (and the minimum) over the 8
+# "scoring" starts; the 8 "held_out" starts are for whoever tunes on them.
+#
+# What moves: the bowl (object: bowl), dx, dy uniform in [-3, +3] cm, yaw [-180, 180] deg (a round bowl) (chosen: a bowl
+# set "in front of you" lands within a few cm; +-3 cm keeps it >= 4 cm from the box and the jug). The box, the jug, the
+# planned liner / cereal / milk / cap, the furniture and the body do not move. Fixed numbers drawn once with numpy
+# default_rng(33) (scoring) and default_rng(1033) (held out).
+object: bowl
+official: {on_table: [0.0, 0.22], yaw_deg: 0}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-180, 180]}
+scoring:
+  - {id: s1, dx: -0.003, dy: +0.004, dyaw_deg: +146.9}
+  - {id: s2, dx: -0.015, dy: +0.005, dyaw_deg: -50.7}
+  - {id: s3, dx: +0.015, dy: +0.003, dyaw_deg: -107.2}
+  - {id: s4, dx: +0.001, dy: -0.015, dyaw_deg: -162.2}
+  - {id: s5, dx: -0.023, dy: -0.009, dyaw_deg: -174.4}
+  - {id: s6, dx: +0.016, dy: +0.018, dyaw_deg: -172.6}
+  - {id: s7, dx: +0.002, dy: -0.004, dyaw_deg: -35.6}
+  - {id: s8, dx: -0.026, dy: +0.026, dyaw_deg: -73.2}
+held_out:
+  - {id: h1, dx: +0.020, dy: +0.022, dyaw_deg: +151.4}
+  - {id: h2, dx: +0.008, dy: +0.003, dyaw_deg: +138.9}
+  - {id: h3, dx: +0.006, dy: -0.013, dyaw_deg: -37.1}
+  - {id: h4, dx: -0.017, dy: +0.003, dyaw_deg: +26.9}
+  - {id: h5, dx: -0.019, dy: -0.007, dyaw_deg: -165.1}
+  - {id: h6, dx: +0.003, dy: -0.022, dyaw_deg: +162.6}
+  - {id: h7, dx: +0.010, dy: +0.024, dyaw_deg: -142.8}
+  - {id: h8, dx: -0.013, dy: +0.009, dyaw_deg: +7.0}

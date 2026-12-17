@@ -1,0 +1,22 @@
+# Contacts the text implies (world frame, m), seated_reach.Contact fields, for a STANDING reach check (taskcheck
+# classifies seated tasks only; it skips this file for a standing task: see source/feasibility.md section 1).
+# Body: standing, heels' midpoint (0, -0.30); shoulders (+-0.158, -0.208, 1.385); wrists at rest (+-0.232, -0.165, 0.874).
+contacts:
+  # 1) the two corners of a short edge where they lie on top of the heap on the cushion (z ~0.42)
+  - {cid: pinch_corner_on_heap_R, side: R, kind: pinch, p: [0.287, 0.355, 0.43], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: pinch_corner_on_heap_L, side: L, kind: pinch, p: [0.414, 0.355, 0.43], n: [0, 0, -1], f: [1, 0, 0], pair: pinch_corner_on_heap_R}
+  # 2) held spread by the two corners, 1.1 m apart (the 1.27 m edge sagging a little), at 1.48 m in front (the shake-out)
+  - {cid: spread_R, side: R, kind: pinch, p: [0.55, 0.25, 1.48], n: [0, 1, 0], f: [0, 0, 1]}
+  - {cid: spread_L, side: L, kind: pinch, p: [-0.55, 0.25, 1.48], n: [0, 1, 0], f: [0, 0, 1], pair: spread_R}
+  # 3) halving: both corners brought together in front of the chest; the free left hand takes the fold's top end,
+  #    which hangs ~0.6 m along the folded edge, then brings it to the right hand (halved again)
+  - {cid: halve_together_R, side: R, kind: pinch, p: [0.03, 0.25, 1.40], n: [0, 1, 0], f: [0, 0, 1]}
+  - {cid: halve_together_L, side: L, kind: pinch, p: [-0.03, 0.25, 1.40], n: [0, 1, 0], f: [0, 0, 1], pair: halve_together_R}
+  - {cid: fold_edge_L, side: L, kind: pinch, p: [-0.35, 0.25, 1.05], n: [0, 1, 0], f: [0, 0, 1], pair: halve_together_R}
+  # 4) the folded strip taken at its middle (z ~0.85) and laid over the near arm (top 0.61, y -0.25..-0.05, x 0.28..1.18)
+  - {cid: strip_middle_R, side: R, kind: pinch, p: [0.51, 0.25, 0.85], n: [0, 1, 0], f: [0, 0, 1]}
+  - {cid: lay_on_arm_R, side: R, kind: palm, p: [0.43, -0.15, 0.63], n: [0, 0, -1], f: [1, 0, 0]}
+boxes:
+  - {name: couch_arm_near, lo: [0.28, -0.25, 0.0], hi: [1.18, -0.05, 0.61]}
+  - {name: couch_seat, lo: [0.28, -0.05, 0.0], hi: [1.18, 0.95, 0.41]}
+  - {name: couch_back, lo: [1.00, -0.05, 0.41], hi: [1.18, 0.95, 0.80]}

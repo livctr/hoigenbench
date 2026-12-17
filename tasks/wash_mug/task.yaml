@@ -1,0 +1,148 @@
+# Benchmark scenario ADL-012 (tasks/adl_library.csv row 12): "Hand-wash a mug". Drafted 2026-11-14.
+# STATUS pending_physics: the running water (a faucet particle emitter: a new plant mechanism) and
+# the dish soap (a squeeze emitter) are planned, not built. Everything else builds on MuJoCo 3.14 (the roll-under sink,
+# the faucet lever, the mug, the soft sponge (3D flex), the soap bottle with its flip cap, the dish rack).
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md, the builders' docstrings.
+id: wash_mug
+adl_id: ADL-012
+title: Hand-wash a mug
+status: implemented    
+version: 14    # v14 (2026-12-04): scene: the slanted caddy cup gets a flared mouth (four 30-deg panels, 80 mm opening over the 50 mm cup; the set-back head stopped on the 1.5 mm-clearance rim and the released wand fell into the basin); rubric (tightening): new end-state item X8 = the wand stands back in its caddy (2 pts from X2); v13 (2026-12-04, scene mod): the slanted caddy + wand 7 cm nearer the person (y 0.20 -> 0.13; soap unchanged): every caddy reach (pick, set-back, re-pick) was at full arm length (shoulder-wrist 0.52 m, elbow < 10 deg for 6.7-10.6 s); rubric unchanged; v12 (2026-12-04, rubric, tightening): X5 gated on E6 (the success line's "Mug rinsed"), E6 counts after E4 + the inside scrub (was after E5); scene unchanged; v11 (2026-12-04, scene mod): the mug starts on the counter strip in front of the basin at (-0.07, 0.046) yaw 30 (was (-0.31, 0.075)); perturbation dy range +-3 mm (the strip is 9 cm deep); rubric unchanged; v10 (2026-12-04, rubric): C2 counts a palm fist on the wand handle as a grasp (opposer thumb or palm), C3 lets the hands touch the foam head, C1 reads "holds or steadies" (code unchanged); scene unchanged; v9 (2026-12-04, scene mod): the mug starts upright on the counter at (-0.31, 0.075) yaw 30 (was the basin floor (-0.06, 0.24) yaw 0), the rack 6 cm back (y 0.20 -> 0.26); rubric unchanged; v8 (2026-12-04, scene mod): soap bottle (0.29, 0.27) -> (0.44, 0.20) yaw -15, wand + caddy (0.36, 0.16) -> (0.32, 0.20), the caddy a SLANTED wand holder (the wand leans 27 deg toward the back-left; Klaywell brush holder's 63 deg inner lean); rubric unchanged; v7 (2026-11-26, scene mod): the sponge block -> a sponge dish wand (rigid handle, foam head) standing head down in a cup caddy; rubric references re-pointed to the head (items / thresholds unchanged); v6 (2026-11-26): episode 90 -> 150 s (task constant; rubric M3 unchanged: full <= 40 s, 0 at 80 s); v5 (2026-11-26, scene mod): sponge caddy slot 20 -> 34 mm, walls 22 -> 32 mm; v4 (2026-11-25): caddy + sponge turned 90 deg; C6 reads the cap at its own touch force; v3 (2026-11-21): sponge stands in a caddy; v2: faucet emitter + drain + the water must touch the sponge / the mug
+posture: seated               # seated relocation at a roll-under sink: triage seated_variant (tasks/adl_triage.csv)
+tags: [seated, bimanual, deformable, sponge, scrub, faucet, flip-cap, place, adl-012, pending_physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 150, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # v6: the authoring rig's own full-chain time (151 s, source/feasibility.md); was 90. M3 still charges time (0 at 80 s)
+physics: {noslip_iterations: 10, iterations: 300}                          # 300: the planned water particles (AUTHORING 13)
+scene:
+  furniture:
+    # the kit's roll-under sink (hoigenbench.taskkit.scenes.sink("roll_under")): counter 0.74 m, basin x -0.25..0.25,
+    # y 0.08..0.48, 0.12 m deep (floor 0.62 m), open below for the knees; work surface entity "table"
+    - name: table
+      type: sink_counter
+      pos: [0.0, 0.0, 0.0]
+      params: {width: 1.2, depth: 0.61, height: 0.74, basin: [-0.25, 0.25, 0.08, 0.48], basin_depth: 0.12, cabinet: false,
+               support_friction: true}    # sourced object-on-support friction (default for new tasks)
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the faucet with running water (v2): the faucet particle emitter (faucet_emitter.py: the single-lever
+    # faucet, variant faucet + faucet_v2, lifted 0-25 deg, 0.30 N m cartridge friction; water released at Q(q), kitchen
+    # 1.8 gpm = 114 mL/s at full lift, linear past a 2 deg dead band) plus the basin's drain (e6_faucet_drain.py: water
+    # lying on the basin floor 0.25 s runs off and returns to the sealed reservoir, so N = 300 bounds the water in the
+    # scene at once, not the water a long rinse may use). Mount on the deck behind the basin; spout column at
+    # (0.08, 0.485), outlet over the basin at (0.08, 0.285), ~0.23 m above the counter (emitter defaults, kitchen
+    # spout clearance 6-10 in [U]); lever pivot 0.13 m above the deck, pointing at the person.
+    - {name: faucet, type: e6_faucet_drain, on_table: [0.0, 0.535], params: {N: 300, drain_geoms: [table_basin_bottom]}}
+    # an 11 oz ceramic mug (catalog mug_ceramic_11oz: 80 mm across, 96 mm tall, C handle on +x), standing on the basin
+    # floor left of the middle, handle to the person's right
+    # v9: the mug stands on the COUNTER left of the basin, in front of the rack, handle toward the
+    # back-right (yaw 30), where the left hand wraps it directly; on the basin floor the left rim pinch reached 28 mm
+    # high and never lifted it (53.5 s; the chain then stalled). Was pos [-0.06, 0.24, 0.62] yaw 0 (v1-v8).
+    # v11: the mug stands on the counter strip IN FRONT OF the basin, left of the middle
+    # (-0.07, 0.046) yaw 30 (was (-0.31, 0.075), v9-v10): there the right hand's wand reaches into it (plan-time IK 2-4 mm vs
+    # 49 mm at (-0.31, 0.075)) while the left hand steadies it on the counter.
+    - {name: mug, type: grasp_object, pos: [-0.07, 0.046, 0.74], yaw_deg: 30, params: {catalog: mug_ceramic_11oz, water_contact: true}}
+    # the sponge (a 3D flex: YCB sponge 114 x 72 x 14 mm, here dry: 6.2 g + its water would come with the stream),
+    # v3: standing on its long edge in a counter sponge caddy (scene choice, source/feasibility.md "Rig: sponge caddy"):
+    # length along y, thickness along x, width up (quat = 120 deg about (1,1,1): local x->y, y->z, z->x); centre
+    # (0.36, 0.16, 0.781) = pos + 8 mm (the builder's half-thickness + radius offset), bottom edge on the caddy floor.
+    # The trilinear flex cannot dent under a fingertip, so a flat sponge offers no thumb-finger pinch across its 14 mm
+    # thickness and a pinch across its 72 mm width collapses the pinched end (water rig); standing on edge, its faces
+    # are pinched from above, as a person takes a sponge out of a sink caddy.
+    # v4: caddy and sponge turned 90 deg about z at the same spot: length along x, thickness along
+    # y (faces look toward / away from the person), width up (quat = 90 deg about x: local x->x, y->z, z->-y). The lines
+    # above describe the v3 heading (thickness along x), which the healthy body could not pinch (146 plan-time rows).
+    # v7 (scene mod): the scrub tool is a SPONGE DISH WAND (m9_dish_wand: a 45 x 70 mm foam head on
+    # a rigid 195 mm handle, 0.28 m overall, 47 g; sources in the builder's docstring), standing head down in a cup-style
+    # sink caddy, the handle straight up (z 0.83-1.02 m). Entity `sponge` = the handle (the hand's grasp), `sponge_head`
+    # = the foam head; extra/sponge_verts = 42 points on the head. The a4_sponge block (lines above, kept as history)
+    # could not be held by fingertips (measured: it shears and tumbles in a 4.3-5 N pinch; coverage 0-8 %).
+    # v8: the wand stands in a SLANTED holder at (0.32, 0.20), leaning 27 deg from vertical toward
+    # the back-left (azimuth 135 deg; quat = 27 deg about (-0.707, -0.707, 0)): the handle end is at (0.230, 0.290, 0.994),
+    # over the basin's right edge, and leaves the head's vertical axis, along which E4's nozzle window (5 cm xy, 0-6 cm up)
+    # looks. Upright, the turned-over bottle cleared the handle by <= 14 mm at best (37 layouts); slanted it clears
+    # it by 25 mm (plan time). Was pos [0.36, 0.16, 0.7445] upright (v7).
+    # v13: wand + caddy 7 cm nearer (y 0.20 -> 0.13), still on the counter right of the basin (edge x 0.25), soap bottle unchanged at y 0.20: the set-back / re-pick no longer need a locked straight arm (measured).
+    - {name: sponge, type: m9_dish_wand, pos: [0.32, 0.13, 0.7575], quat: [0.97237, -0.16507, -0.16507, 0.0], params: {water_contact: true}}
+    # the caddy (a4_static, furniture contact), v7: a square cup, inner 50 x 50 mm, walls 45 mm above a 4 mm base, 3 mm
+    # thick (estimate from sink caddies with a brush compartment ~5 cm across and 4-6 cm deep [E]); the head's upper
+    # 25 mm and the whole handle stand free. Region "slot" = where the standing wand's head sits.
+    # v8: the same cup turned to lean 27 deg (a slanted brush / wand holder: Klaywell ceramic kitchen
+    # brush holder KAYW1006, "63 degree inner lean angle" = 27 deg from vertical, Wayfair listing [V]) on a 38 mm foot
+    # (part `foot`, its low side set into the counter top: static geoms do not collide with the counter), the cup floor
+    # >= 5 mm above the counter (lower, the counter entered the cup and lifted the wand). Origin = the wand tip
+    # - 4.5 mm along the leaning axis. Was pos [0.36, 0.16, 0.74], upright (v7).
+    - name: caddy
+      type: a4_static
+      pos: [0.32144, 0.12856, 0.7535]   # v13: y 0.19856 -> 0.12856 with the wand
+      quat: [0.89835, -0.21567, -0.08934, 0.37211]   # = the 27 deg lean x a 45 deg turn about the cup's own axis, so a flat wall (end_b) faces the lean: in a square cup leaning along its diagonal the wand slid into the corner and settled at 40 deg (measured)
+      params:
+        kind: sponge_caddy
+        rgba: [0.55, 0.62, 0.70, 1.0]
+        parts:
+          - {name: base, type: box, size: [0.028, 0.028, 0.002], pos: [0.0, 0.0, 0.002]}
+          - {name: foot, type: box, size: [0.028, 0.028, 0.020], pos: [0.0, 0.0, -0.018]}
+          - {name: wall_l, type: box, size: [0.0015, 0.028, 0.0225], pos: [-0.0265, 0.0, 0.0265]}
+          - {name: wall_r, type: box, size: [0.0015, 0.028, 0.0225], pos: [0.0265, 0.0, 0.0265]}
+          - {name: end_f, type: box, size: [0.025, 0.0015, 0.0225], pos: [0.0, -0.0265, 0.0265]}
+          - {name: end_b, type: box, size: [0.025, 0.0015, 0.0225], pos: [0.0, 0.0265, 0.0265]}
+          # v14: a flared mouth: four panels 30 mm long tilted 30 deg outward from the wall tops (inner edge
+          # flush with the wall's inner top edge), opening 50 -> 80 mm at 75 mm up; the 45 mm head no longer has to be aimed into a
+          # 50 mm bore to 2.5 mm (measured: it stopped on the rim 3.6-6 mm off and fell out into the basin). The seated wand still rests
+          # on the low wall's top edge as before (start pose unchanged). Funnel / flared rims are common on utensil and brush holders [E].
+          - {name: flare_l, type: box, size: [0.0015, 0.036, 0.015], pos: [-0.033799, 0.0, 0.06124], quat: [0.965926, 0.0, -0.258819, 0.0]}
+          - {name: flare_r, type: box, size: [0.0015, 0.036, 0.015], pos: [0.033799, 0.0, 0.06124], quat: [0.965926, 0.0, 0.258819, 0.0]}
+          - {name: flare_f, type: box, size: [0.036, 0.0015, 0.015], pos: [0.0, -0.033799, 0.06124], quat: [0.965926, 0.258819, 0.0, 0.0]}
+          - {name: flare_b, type: box, size: [0.036, 0.0015, 0.015], pos: [0.0, 0.033799, 0.06124], quat: [0.965926, -0.258819, 0.0, 0.0]}
+        regions:
+          slot: {box: [[-0.025, -0.025, 0.004], [0.025, 0.025, 0.080]]}
+    # dish soap: a squeeze bottle with a flip cap (a4_hinged free base: body 60 mm x 180 mm, 0.45 kg full (estimate:
+    # ~400 mL of dish soap at ~1.03 g/mL + 40 g bottle); cap hinged at the back of the top, 0 = closed, opens to 160 deg,
+    # held by 0.004 N m friction (estimate: a flip cap stays where it is put))
+    # v8: moved (0.29, 0.27) -> (0.44, 0.20) (beside the basin, 0.16 m from the counter's right end) and
+    # turned yaw -15 (the tab faces the right hand's index coming from the front-left), clear of the wand holder: at v7 the
+    # cap-open hand overlapped the standing wand by -18 mm and the bottle wrap approach by -29 mm; here 149 / 65 mm.
+    - name: soap
+      type: a4_hinged
+      pos: [0.44, 0.20, 0.74]
+      yaw_deg: -15
+      params:
+        kind: soap_bottle
+        base: {free: true, mass: 0.43, rgba: [0.35, 0.6, 0.35, 0.9],
+               parts: [{name: body, type: cylinder, size: [0.03, 0.085], pos: [0.0, 0.0, 0.085]},
+                       {name: neck, type: cylinder, size: [0.012, 0.013], pos: [0.0, 0.0, 0.183]}]}
+        # v2: axis -x so + lifts the cap's front (with +x the front swung down through the bottle: parent and child
+        # do not collide); neck 26 mm (was 12) and an 8 mm thumb tab on the cap's front edge, so a fingertip fits under
+        # the tab (26 mm gap above the shoulder) as on a real flip-top closure (tab ~5-8 mm [E]); bottle 0.208 m tall
+        hinge: {axis: [-1, 0, 0], pos: [0.0, 0.012, 0.196], range_deg: [0, 160], frictionloss: 0.004, damping: 0.0005,
+                armature: 0.00002}
+        part: {mass: 0.008, rgba: [0.9, 0.9, 0.9, 1.0],
+               parts: [{name: cap, type: cylinder, size: [0.014, 0.006], pos: [0.0, -0.012, 0.006]},
+                       {name: tab, type: box, size: [0.006, 0.004, 0.0015], pos: [0.0, -0.030, 0.0015]}]}
+        constants: {nozzle_local: [0.0, 0.0, 0.202], axis_local: [0.0, 0.0, 1.0], squeeze_entity: soap,
+                    aabb: [[-0.03, -0.03, 0.0], [0.03, 0.03, 0.208]], radius: 0.03, height: 0.208}
+    # a dish rack on the counter left of the basin (a wire drainer stand-in: a raised tray with low rails; estimate
+    # 0.18 x 0.24 m, tray 3 cm up; placed close to the basin: at x -0.42 the upside-down set-down was class D, here a
+    # pinch on the mug's base from above is class A). Region "tray" = where an upside-down mug stands.
+    - name: rack
+      type: a4_static
+      pos: [-0.345, 0.26, 0.74]   # v9: 6 cm further back (was y 0.20), the counter in front of it holds the mug
+      params:
+        kind: dish_rack
+        rgba: [0.85, 0.86, 0.88, 1.0]
+        parts:
+          - {name: tray, type: box, size: [0.09, 0.12, 0.004], pos: [0.0, 0.0, 0.03]}
+          - {name: foot_l, type: box, size: [0.004, 0.12, 0.013], pos: [-0.086, 0.0, 0.013]}
+          - {name: foot_r, type: box, size: [0.004, 0.12, 0.013], pos: [0.086, 0.0, 0.013]}
+          - {name: rail_b, type: box, size: [0.09, 0.003, 0.03], pos: [0.0, 0.117, 0.064]}
+          - {name: rail_l, type: box, size: [0.003, 0.12, 0.02], pos: [-0.087, 0.0, 0.054]}
+        regions:
+          tray: {box: [[-0.085, -0.115, 0.034], [0.085, 0.115, 0.20]]}
+  # planned (not built: scene.py ignores this key). The water is built (faucet above); the soap stays a rubric proxy.
+  pending_objects:
+    - {name: soap_liquid, planned_type: squeeze_emitter, attach: soap.nozzle, params: {dose_ml: 2.0, threshold_N: 10.0,
+       note: "a few particles leave the nozzle when the cap is open and the body is squeezed past the threshold"}}

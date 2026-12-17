@@ -1,0 +1,641 @@
+{
+ "task": "yogurt_spoon",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "cup": {
+   "kind": "yogurt_cup",
+   "builder": "k8_yogurt_cup",
+   "entity": "cup",
+   "radius": 0.0375,
+   "height": 0.065,
+   "dims": {
+    "height": 0.065,
+    "top_diameter": 0.075,
+    "base_diameter": 0.057999999999999996,
+    "flange_out": 0.0395
+   },
+   "aabb": [
+    [
+     -0.1185,
+     -0.0395,
+     0.0
+    ],
+    [
+     0.0545,
+     0.1185,
+     0.08077211629518312
+    ]
+   ],
+   "mouth_radius": 0.0355,
+   "rim_z": 0.065,
+   "mass": 0.6256,
+   "yogurt": {
+    "law": "k8_paste.SpoonfulHook",
+    "tool": "spoon (e6_concave_spoon dish, catalog dinner_spoon)",
+    "tau_y_Pa": 34.2,
+    "density": 1040.0,
+    "mass_g": 150.0,
+    "a_m": 0.003352,
+    "volume_ml": 144.231,
+    "surface_z_local": 0.05142,
+    "dish_cavity_ml": 9.751,
+    "dish": {
+     "cx": 0.0665,
+     "floor_ax": [
+      0.01922,
+      0.0124
+     ],
+     "rim_ax": [
+      0.0298,
+      0.0188
+     ],
+     "z_floor": 0.001,
+     "z_rim": 0.009,
+     "floor_geom_size": [
+      0.01922,
+      0.0124,
+      0.0005
+     ],
+     "floor_geom_pos": [
+      0.0665,
+      0.0,
+      0.0005
+     ]
+    },
+    "pitch": 0.001,
+    "n_rim": 64,
+    "nz_min": 0.05,
+    "n_samples": 1765,
+    "extras": [
+     "cup_yog_load_ml",
+     "cup_yog_load_g",
+     "cup_yog_spill_ml",
+     "cup_yog_cup_ml",
+     "cup_yog_picked_ml",
+     "cup_yog_returned_ml",
+     "cup_yog_level_m",
+     "cup_yog_immersed",
+     "cup_yog_balance_ml"
+    ],
+    "refs": [
+     "tau_y 34.2 Pa: Yoon W.B. 2009, Food Eng. Prog. 13(1):70-73 (stirred yogurt, vane, 12 C) [V, abstract]",
+     "density 1.04 g/mL: yogurt 1.03-1.05 g/mL (e6_yogurt.py) [S]",
+     "heap profile / spill envelope h = sqrt(2 tau_y d / (rho g)): Nye 1951; Coussot, Proust & Ancey 1996, J. Non-Newt. Fluid Mech. 66:55-70 [S]",
+     "dish: e6_concave_spoon on the catalog dinner_spoon bowl (inner depth 8 mm [E: dinner-spoon bowls 6-10 mm]) [D]"
+    ]
+   },
+   "adhesion": [
+    {
+     "actuator": "lid_seal5",
+     "strength": 12.3917,
+     "margin": 0.0,
+     "gap": 0.001,
+     "patch_geoms": [
+      "lid_p5_a",
+      "lid_p5_b"
+     ],
+     "patch": {
+      "pos": [
+       -0.033749431,
+       0.0,
+       0.0656
+      ],
+      "size": [
+       0.0006,
+       0.014748269,
+       0.0006
+      ]
+     },
+     "peel_force_90deg_N": 5.4121,
+     "flange_area_m2": 0.000237531,
+     "lever_m": 0.005751,
+     "refs": [
+      "US 10,894,648 B2 worked example: heat-seal peel strength 7 N / 15 mm (V-cit)",
+      "flange area per strip and bond-centroid lever: derived from the builder geometry (e6_yogurt.py)"
+     ]
+    },
+    {
+     "actuator": "lid_seal4",
+     "strength": 6.01644,
+     "margin": 0.0,
+     "gap": 0.001,
+     "patch_geoms": [
+      "lid_p4_a",
+      "lid_p4_b"
+     ],
+     "patch": {
+      "pos": [
+       -0.020047699,
+       0.0,
+       0.0656
+      ],
+      "size": [
+       0.0006,
+       0.031934975,
+       0.0006
+      ]
+     },
+     "peel_force_90deg_N": 2.8722,
+     "flange_area_m2": 0.000126057,
+     "lever_m": 0.006286,
+     "refs": [
+      "US 10,894,648 B2 worked example: heat-seal peel strength 7 N / 15 mm (V-cit)",
+      "flange area per strip and bond-centroid lever: derived from the builder geometry (e6_yogurt.py)"
+     ]
+    },
+    {
+     "actuator": "lid_seal3",
+     "strength": 4.95894,
+     "margin": 0.0,
+     "gap": 0.001,
+     "patch_geoms": [
+      "lid_p3_a",
+      "lid_p3_b"
+     ],
+     "patch": {
+      "pos": [
+       -0.006655105,
+       0.0,
+       0.0656
+      ],
+      "size": [
+       0.0006,
+       0.037298174,
+       0.0006
+      ]
+     },
+     "peel_force_90deg_N": 2.4524,
+     "flange_area_m2": 0.000107635,
+     "lever_m": 0.006512,
+     "refs": [
+      "US 10,894,648 B2 worked example: heat-seal peel strength 7 N / 15 mm (V-cit)",
+      "flange area per strip and bond-centroid lever: derived from the builder geometry (e6_yogurt.py)"
+     ]
+    },
+    {
+     "actuator": "lid_seal2",
+     "strength": 4.85198,
+     "margin": 0.0,
+     "gap": 0.001,
+     "patch_geoms": [
+      "lid_p2_a",
+      "lid_p2_b"
+     ],
+     "patch": {
+      "pos": [
+       0.006655105,
+       0.0,
+       0.0656
+      ],
+      "size": [
+       0.0006,
+       0.037298174,
+       0.0006
+      ]
+     },
+     "peel_force_90deg_N": 2.4524,
+     "flange_area_m2": 0.000107635,
+     "lever_m": 0.006655,
+     "refs": [
+      "US 10,894,648 B2 worked example: heat-seal peel strength 7 N / 15 mm (V-cit)",
+      "flange area per strip and bond-centroid lever: derived from the builder geometry (e6_yogurt.py)"
+     ]
+    },
+    {
+     "actuator": "lid_seal1",
+     "strength": 5.49586,
+     "margin": 0.0,
+     "gap": 0.001,
+     "patch_geoms": [
+      "lid_p1_a",
+      "lid_p1_b"
+     ],
+     "patch": {
+      "pos": [
+       0.020047699,
+       0.0,
+       0.0656
+      ],
+      "size": [
+       0.0006,
+       0.031934975,
+       0.0006
+      ]
+     },
+     "peel_force_90deg_N": 2.8722,
+     "flange_area_m2": 0.000126057,
+     "lever_m": 0.006881,
+     "refs": [
+      "US 10,894,648 B2 worked example: heat-seal peel strength 7 N / 15 mm (V-cit)",
+      "flange area per strip and bond-centroid lever: derived from the builder geometry (e6_yogurt.py)"
+     ]
+    },
+    {
+     "actuator": "lid_seal0",
+     "strength": 9.60875,
+     "margin": 0.0,
+     "gap": 0.001,
+     "patch_geoms": [
+      "lid_p0_a",
+      "lid_p0_b"
+     ],
+     "patch": {
+      "pos": [
+       0.033749431,
+       0.0,
+       0.0656
+      ],
+      "size": [
+       0.0006,
+       0.014748269,
+       0.0006
+      ]
+     },
+     "peel_force_90deg_N": 5.4121,
+     "flange_area_m2": 0.000237531,
+     "lever_m": 0.007416,
+     "refs": [
+      "US 10,894,648 B2 worked example: heat-seal peel strength 7 N / 15 mm (V-cit)",
+      "flange area per strip and bond-centroid lever: derived from the builder geometry (e6_yogurt.py)"
+     ]
+    }
+   ],
+   "lid": "lid",
+   "up_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "pack": {
+    "n": 4,
+    "offsets_local": [
+     [
+      -0.079,
+      -0.0
+     ],
+     [
+      0.0,
+      0.079
+     ],
+     [
+      -0.079,
+      0.079
+     ]
+    ],
+    "mass_each": 0.1564,
+    "note": "opt-in: sealed neighbour cups joined at the flanges, in the cup body"
+   }
+  },
+  "lid": {
+   "kind": "foil_lid",
+   "entity": "lid",
+   "n_strips": 6,
+   "strip_w": 0.013166666666666667,
+   "radius": 0.0395,
+   "tab": {
+    "len": 0.015,
+    "w": 0.018
+   },
+   "mass": 0.0004,
+   "frame": "the tab strip's crease line (far edge) centre, x toward the tab, z normal to the foil",
+   "strips": [
+    {
+     "k": 0,
+     "x0": 0.026333,
+     "x1": 0.0395,
+     "w": 0.013167,
+     "chord": 0.043669,
+     "xi": 0.026333,
+     "A": 0.000238,
+     "c": 0.007416,
+     "s": 9.608752,
+     "F90": 5.41211,
+     "y_lo": 0.0,
+     "y_hi": 0.029442,
+     "cx": 0.033749,
+     "cy": 0.014148,
+     "mass": 6.4e-05,
+     "frictionloss": 0.00212
+    },
+    {
+     "k": 1,
+     "x0": 0.013167,
+     "x1": 0.026333,
+     "w": 0.013167,
+     "chord": 0.068416,
+     "xi": 0.013167,
+     "A": 0.000126,
+     "c": 0.006881,
+     "s": 5.495857,
+     "F90": 2.87219,
+     "y_lo": 0.023808,
+     "y_hi": 0.037241,
+     "cx": 0.020048,
+     "cy": 0.031335,
+     "mass": 6.8e-05,
+     "frictionloss": 0.002681
+    },
+    {
+     "k": 2,
+     "x0": 0.0,
+     "x1": 0.013167,
+     "w": 0.013167,
+     "chord": 0.079,
+     "xi": 0.0,
+     "A": 0.000108,
+     "c": 0.006655,
+     "s": 4.85198,
+     "F90": 2.452438,
+     "y_lo": 0.032968,
+     "y_hi": 0.0395,
+     "cx": 0.006655,
+     "cy": 0.036698,
+     "mass": 7.8e-05,
+     "frictionloss": 0.002844
+    },
+    {
+     "k": 3,
+     "x0": -0.013167,
+     "x1": 0.0,
+     "w": 0.013167,
+     "chord": 0.079,
+     "xi": 0.0,
+     "A": 0.000108,
+     "c": 0.006512,
+     "s": 4.958939,
+     "F90": 2.452438,
+     "y_lo": 0.032968,
+     "y_hi": 0.0395,
+     "cx": -0.006655,
+     "cy": 0.036698,
+     "mass": 7.8e-05,
+     "frictionloss": 0.002681
+    },
+    {
+     "k": 4,
+     "x0": -0.026333,
+     "x1": -0.013167,
+     "w": 0.013167,
+     "chord": 0.068416,
+     "xi": 0.013167,
+     "A": 0.000126,
+     "c": 0.006286,
+     "s": 6.016444,
+     "F90": 2.87219,
+     "y_lo": 0.023808,
+     "y_hi": 0.037241,
+     "cx": -0.020048,
+     "cy": 0.031335,
+     "mass": 6.8e-05,
+     "frictionloss": 0.00212
+    },
+    {
+     "k": 5,
+     "x0": -0.0395,
+     "x1": -0.026333,
+     "w": 0.013167,
+     "chord": 0.043669,
+     "xi": 0.026333,
+     "A": 0.000238,
+     "c": 0.005751,
+     "s": 12.391722,
+     "F90": 5.41211,
+     "y_lo": 0.0,
+     "y_hi": 0.029442,
+     "cx": -0.033749,
+     "cy": 0.014148,
+     "mass": 4.3e-05,
+     "frictionloss": 0.00018
+    }
+   ],
+   "root_hinge": "lid_s5_crease",
+   "aabb": [
+    [
+     0.0,
+     -0.0395,
+     -0.0005
+    ],
+    [
+     0.028166666666666666,
+     0.0395,
+     0.0005
+    ]
+   ]
+  },
+  "spoon": {
+   "entity": "spoon",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "dinner_spoon",
+   "mass": 0.03,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 90.0,
+    "note": "pointing away from the subject, handle near (a place setting); tasks start them in a drawer, a utensil cup (upright) or on a napkin"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "handle",
+     "primitive": "box",
+     "size": [
+      0.0525,
+      0.0065,
+      0.0015
+     ],
+     "pos": [
+      -0.045,
+      0.0,
+      0.0065
+     ],
+     "quat": [
+      0.99889,
+      0.0,
+      0.04711,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "neck",
+     "primitive": "box",
+     "size": [
+      0.018,
+      0.005,
+      0.0015
+     ],
+     "pos": [
+      0.0175,
+      0.0,
+      0.0015
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "neck"
+    },
+    {
+     "name": "bowl",
+     "primitive": "ellipsoid",
+     "size": [
+      0.031,
+      0.02,
+      0.006
+     ],
+     "pos": [
+      0.0665,
+      0.0,
+      0.006
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "head"
+    }
+   ],
+   "aabb": [
+    [
+     -0.0974081412068639,
+     -0.02,
+     0.0
+    ],
+    [
+     0.0975,
+     0.02,
+     0.01293439839052446
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.1949081412068639,
+     0.04,
+     0.01293439839052446
+    ],
+    "largest": 0.1949081412068639,
+    "smallest": 0.01293439839052446,
+    "height": 0.01293439839052446
+   },
+   "concave_bowl": {
+    "builder": "e6_concave_spoon",
+    "floor_t": 0.001,
+    "floor_scale": 0.62,
+    "rim_z": 0.009,
+    "wall_t": 0.0012,
+    "n_wall": 16,
+    "friction": "0.5 0.005 0.004",
+    "inner_depth": 0.008,
+    "note": "dish inside the catalog bowl's footprint; catalog_parts' bowl kept for the rubric"
+   },
+   "particle_contact": {
+    "conaffinity_bit2": true,
+    "friction": "0.5 0.005 0.004",
+    "builder": "e6_concave_spoon"
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

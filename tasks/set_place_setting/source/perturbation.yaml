@@ -1,0 +1,35 @@
+# set_place_setting: the perturbation protocol (docs/AUTHORING.md section 10). DRAFT (2026-11-14).
+# Applied by tasks/set_place_setting/perturb.py: overrides(start_id) -> task overrides (env overrides["scene"]).
+#
+# The OFFICIAL score is the fixed start of task.yaml. Next to it a run reports the PERTURBED score: the mean (and the
+# minimum) of the rubric totals over the 8 "scoring" starts, each a separate episode with the same policy. The 8
+# "held_out" starts are for whoever tunes on the scoring starts.
+#
+# What moves: the STACK as one rigid group (the plate with the napkin, fork and knife lying on it), translated by
+# (dx, dy) on the table and turned by dyaw about the vertical through the plate's centre. Ranges (chosen): dx in
+# [-0.5, +3.0] cm (asymmetric: the plate's rim is only 1.25 cm right of the placemat at the official start, so it may
+# not move further left without touching the mat), dy in [-3, +3] cm, dyaw in [-20, +20] deg (a stack set down by
+# someone lands anywhere within a few cm and a few tens of degrees). The placemat, the furniture and the body never
+# move. Fixed numbers drawn once with numpy default_rng(11) (scoring) and default_rng(1011) (held out), not seeds.
+official: {stack_centre: [0.37, 0.17], yaw_deg: 0}
+group: {stack: [plate, napkin, fork, knife]}
+pivot: plate
+ranges: {dx_m: [-0.005, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {stack: {dx: -0.001, dy: -0.000, dyaw_deg: +4.1}}}
+  - {id: s2, moves: {stack: {dx: -0.004, dy: -0.021, dyaw_deg: +17.1}}}
+  - {id: s3, moves: {stack: {dx: -0.003, dy: -0.022, dyaw_deg: +17.9}}}
+  - {id: s4, moves: {stack: {dx: +0.017, dy: -0.008, dyaw_deg: +0.5}}}
+  - {id: s5, moves: {stack: {dx: +0.018, dy: -0.013, dyaw_deg: -14.5}}}
+  - {id: s6, moves: {stack: {dx: +0.023, dy: +0.010, dyaw_deg: +0.5}}}
+  - {id: s7, moves: {stack: {dx: +0.024, dy: +0.003, dyaw_deg: +19.2}}}
+  - {id: s8, moves: {stack: {dx: +0.002, dy: +0.003, dyaw_deg: -0.7}}}
+held_out:
+  - {id: h1, moves: {stack: {dx: +0.005, dy: +0.004, dyaw_deg: -11.5}}}
+  - {id: h2, moves: {stack: {dx: -0.002, dy: -0.024, dyaw_deg: -4.1}}}
+  - {id: h3, moves: {stack: {dx: +0.010, dy: +0.029, dyaw_deg: +19.5}}}
+  - {id: h4, moves: {stack: {dx: +0.013, dy: -0.028, dyaw_deg: -5.3}}}
+  - {id: h5, moves: {stack: {dx: +0.012, dy: +0.010, dyaw_deg: -19.9}}}
+  - {id: h6, moves: {stack: {dx: +0.025, dy: -0.015, dyaw_deg: -13.9}}}
+  - {id: h7, moves: {stack: {dx: +0.013, dy: +0.006, dyaw_deg: -19.5}}}
+  - {id: h8, moves: {stack: {dx: +0.021, dy: -0.022, dyaw_deg: +4.5}}}

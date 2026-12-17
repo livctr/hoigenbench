@@ -1,0 +1,144 @@
+# Benchmark scenario ADL-091 (tasks/adl_library.csv row 91): "Scoop the litter box". Drafted 2026-11-14.
+# STATUS pending_physics: the litter (frictional granular particles at a scaled grain size) and the waste bag
+# (a MuJoCo 4.0.1 film, a4_bag envelope; its knot only as a gathered-neck proxy) are planned. The 3.14 scene has the
+# table, a small hooded litter box with its hinged entry flap, three rigid clumps on its floor, a slotted scoop on its
+# mat. Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md, the builders' docstrings.
+# Task v2: the litter (e6_litter_bed) and the bag (k9 lip bag on a bag-holder rack, v2 changes 1 / 4) are BUILT; "tie" =
+# the lipped bag clip on the gathered neck (v2 changes 2 / 6). The lines above describe the 2026-11-14 draft.
+id: scoop_litter
+adl_id: ADL-091
+title: Scoop the litter box
+status: implemented
+version: 2                    # v2 (2026-11-22): rubric changes 2-6 + fakes on the built scene (source/rubric.md section 9)
+posture: seated               # the seated relocation (tasks/adl_triage.csv; text.md adaptation 1)
+tags: [seated, bimanual, hinge, tool-use, scoop, sift, granular, film, tie, adl-091, pending_physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 120, settle_s: 1.0, control_hz: 60, sim_dt: 0.001}   # ~2x the 60 s estimate (rubric.md M3); sim_dt 0.001: the film grip (box pads; feasibility.md rigs 7, 11)
+physics: {noslip_iterations: 10, iterations: 300}                           # 300: the planned litter particles
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # a small hooded litter box (estimate: 0.40 x 0.30 m tray, 10 cm walls, hood to 0.30 m; a Petmate large hooded box is
+    # 478 x 386 x 356 mm, U: scaled down so the inside is within seated reach) with an entry 0.18 m wide, 0.10-0.25 m up
+    # in its front wall, closed by a flap hinged at the entry's top that swings both ways and falls shut by its weight
+    - name: litter_box
+      type: a4_hinged
+      on_table: [0.0, 0.30]
+      params:
+        kind: hooded_litter_box
+        base: {free: false, rgba: [0.55, 0.62, 0.70, 1.0],
+               parts: [{name: floor, type: box, size: [0.20, 0.15, 0.004], pos: [0.0, 0.0, 0.004]},
+                       {name: back, type: box, size: [0.20, 0.004, 0.15], pos: [0.0, 0.146, 0.15]},
+                       {name: left, type: box, size: [0.004, 0.15, 0.15], pos: [-0.196, 0.0, 0.15]},
+                       {name: right, type: box, size: [0.004, 0.15, 0.15], pos: [0.196, 0.0, 0.15]},
+                       {name: roof, type: box, size: [0.20, 0.15, 0.004], pos: [0.0, 0.0, 0.296]},
+                       {name: front_low, type: box, size: [0.20, 0.004, 0.05], pos: [0.0, -0.146, 0.05]},
+                       {name: front_l, type: box, size: [0.055, 0.004, 0.075], pos: [-0.145, -0.146, 0.175]},
+                       {name: front_r, type: box, size: [0.055, 0.004, 0.075], pos: [0.145, -0.146, 0.175]},
+                       {name: front_top, type: box, size: [0.20, 0.004, 0.025], pos: [0.0, -0.146, 0.275]}]}
+        hinge: {axis: [1, 0, 0], pos: [0.0, -0.152, 0.25], range_deg: [-80, 100], damping: 0.002, armature: 0.00005}
+        part: {mass: 0.06, rgba: [0.75, 0.8, 0.85, 0.8],
+               parts: [{name: flap, type: box, size: [0.088, 0.002, 0.074], pos: [0.0, 0.0, -0.075]}]}
+        regions:
+          tray: {box: [[-0.19, -0.14, 0.008], [0.19, 0.14, 0.10]]}
+          entry: {box: [[-0.09, -0.16, 0.10], [0.09, -0.13, 0.25]]}
+    # the litter (hoigenbench/sim/objects/e6_litter.py): a rigid packed bed (the lower 9 mm) + one loose layer
+    # of 6 mm frictional grains (1100, ~40 % of a monolayer), kept 22 mm clear of the clumps (perturb.py moves the clear
+    # points with the clumps). Scene choice for cost: a full 1.5 cm particle layer is ~8500 grains (feasibility.md).
+    - {name: litter, type: e6_litter_bed, on_table: [0.0, 0.30], params: {clear: [[-0.08, 0.30], [0.05, 0.36], [0.10, 0.25]]}}
+    # three clumps on the litter bed (rigid; estimate: 30 g; a flattened lump 40 x 34 x 24 mm (ellipsoid) instead of a
+    # 36 mm sphere: a real clump is an irregular flat lump that does not roll; a sphere rolls off any tilted scoop.
+    # Clump size not found)
+    # the clump's surface friction 0.3 (grasp_object opt-in friction + priority 1, so it governs the clump's contacts;
+    # the props' default 1.0 is unsourced). Estimate [E] bracketed by sources: hydrated bentonite peak friction angle 10.2 deg
+    # (tan 0.18; Fox et al. 1998, hydrated unreinforced GCL, via Geosynthetics Magazine 2013-02) and bentonite on a smooth
+    # geomembrane 3-4 deg (hrcak.srce.hr/file/458921); 0.3 (16.7 deg) allows for the dry granules stuck on a used clump.
+    # Rig evidence (feasibility.md 'Rig 3'): with mu >= 0.4 the scoop's lip cannot wedge under a clump (self-locking).
+    - {name: clump1, type: grasp_object, pos: [-0.08, 0.30, 0.7631], params: {water_contact: true, friction: [0.3, 0.01, 0.001], priority: 1, entry: {name: clump, kind: free, mass: 0.03, material: clay, parts: [{name: c, primitive: ellipsoid, size: [0.020, 0.017, 0.012], pos: [0, 0, 0.012], material: clay, graspable: true, role: body}], support: {pose: flat, 'on': table, yaw_deg: 0}}}}
+    - {name: clump2, type: grasp_object, pos: [0.05, 0.36, 0.7631], params: {water_contact: true, friction: [0.3, 0.01, 0.001], priority: 1, entry: {name: clump, kind: free, mass: 0.03, material: clay, parts: [{name: c, primitive: ellipsoid, size: [0.020, 0.017, 0.012], pos: [0, 0, 0.012], material: clay, graspable: true, role: body}], support: {pose: flat, 'on': table, yaw_deg: 0}}}}
+    - {name: clump3, type: grasp_object, pos: [0.10, 0.25, 0.7631], params: {water_contact: true, friction: [0.3, 0.01, 0.001], priority: 1, entry: {name: clump, kind: free, mass: 0.03, material: clay, parts: [{name: c, primitive: ellipsoid, size: [0.020, 0.017, 0.012], pos: [0, 0, 0.012], material: clay, graspable: true, role: body}], support: {pose: flat, 'on': table, yaw_deg: 0}}}}
+    # the slotted scoop (catalog scoop_utility's 235 x 100 x 45 mm, 70 g, estimate) with a real slotted floor: 6 bars
+    # 6 mm wide with 10 mm slots (Imperial Cat 3/8 in grid 9.5 mm, U), side and back walls 22 mm, handle on +x
+    - name: scoop
+      type: grasp_object
+      on_table: [0.26, 0.10]
+      yaw_deg: 0
+      params:
+        water_contact: true       # conaffinity 17 -> 19 so the scoop meets the litter grains (grasp_object opt-in)
+        entry:
+          name: slotted_scoop
+          kind: free
+          mass: 0.07
+          material: pp
+          support: {pose: flat, 'on': table, yaw_deg: 0}
+          parts:
+            - {name: bar0, primitive: box, size: [0.050, 0.003, 0.002], pos: [0.0, -0.040, 0.002], material: pp, graspable: false, role: body}
+            - {name: bar1, primitive: box, size: [0.050, 0.003, 0.002], pos: [0.0, -0.024, 0.002], material: pp, graspable: false, role: body}
+            - {name: bar2, primitive: box, size: [0.050, 0.003, 0.002], pos: [0.0, -0.008, 0.002], material: pp, graspable: false, role: body}
+            - {name: bar3, primitive: box, size: [0.050, 0.003, 0.002], pos: [0.0, 0.008, 0.002], material: pp, graspable: false, role: body}
+            - {name: bar4, primitive: box, size: [0.050, 0.003, 0.002], pos: [0.0, 0.024, 0.002], material: pp, graspable: false, role: body}
+            - {name: bar5, primitive: box, size: [0.050, 0.003, 0.002], pos: [0.0, 0.040, 0.002], material: pp, graspable: false, role: body}
+            - {name: back, primitive: box, size: [0.002, 0.047, 0.011], pos: [0.052, 0.0, 0.011], material: pp, graspable: true, role: body}
+            - {name: side_l, primitive: box, size: [0.050, 0.002, 0.011], pos: [0.0, -0.047, 0.011], material: pp, graspable: true, role: body}
+            - {name: side_r, primitive: box, size: [0.050, 0.002, 0.011], pos: [0.0, 0.047, 0.011], material: pp, graspable: true, role: body}
+            - {name: handle, primitive: box, size: [0.065, 0.011, 0.005], pos: [0.117, 0.0, 0.016], material: pp, graspable: true, role: handle}
+    # the scoop's place: a mat on the table right of the box's front corner (the ADL's wall hook: text.md adaptation 3);
+    # a palm-down wrap of the handle lying on the table is class D, a pinch from above class A (feasibility.md)
+    - name: scoop_mat
+      type: a4_static
+      pos: [0.26, 0.10, 0.74]
+      params:
+        kind: scoop_mat
+        rgba: [0.3, 0.3, 0.35, 1.0]
+        parts: [{name: mat, type: box, size: [0.125, 0.05, 0.0005], pos: [0.065, 0.0, -0.0004]}]
+        regions:
+          place: {box: [[-0.07, -0.06, -0.01], [0.19, 0.06, 0.06]]}
+    # scene switch (2026-11-22; v2 changes 1 and 4): the waste bag is a 229 x 330 mm,
+    # 4 g lip bag (k8_lip_bag mesh, dog-waste bag 9 x 13 in, 15 um; PetSmart, V) that starts LINING a hands-free bag-holder rack
+    # (rim folded over the rack's two arms; start shape = data file made by a settle script (make_start.py), flat rest
+    # lengths, no pin / weld). Builders: hoigenbench/sim/objects/k9_rack_bag.py. Rig evidence: feasibility.md "Rig 9",
+    # "Rig 10", "Rig 11", "Rig 12".
+    - {name: bag_rack, type: k9_bag_rack, pos: [-0.33, 0.22, 0.74], params: {kind: bag_rack}}
+    - {name: waste_bag, type: k9_rack_bag, pos: [-0.33, 0.365, 0.742], quat: [0.0, -1.0, 0.0, 0.0], params: {size: [0.229, 0.33],
+       count: [15, 23], mass: 0.004, radius: 0.001, friction: 0.3, selfcollide: auto, kind: waste_bag, lip: 0.03,
+       start: k9_rack_bag_77a0070f8dd5.npz}}
+    # the bag clip (v2 change 2: "tie it closed" = clip the gathered neck): the chip_bag_clip task's
+    # spring clip, UNCHANGED (95 x 80 x 8 mm, 12 g, spring 0.25 N m/rad preloaded, jaw stop 0.393 deg: see that task.yaml's
+    # comments and sources). Rig: feasibility.md "Rig 11", "Rig 12" (the unchanged stop is the one that clamps this film).
+    # 2026-11-22 (the flat-jaw clamp held too little): the clip's jaws carry GRIPPING LIPS, a 2 mm high, 3 mm deep
+    # rib across the tip of each jaw (lip_lo on the plate, lip_up under the jaw), and close until the lips are 0.45 mm apart
+    # (jaw stop 3.925 deg; the film-thickness gap of the chip_bag_clip clip, now between the lips), leaving a 2.7-4.4 mm hollow
+    # behind the lips for the gathered film. Real spring bag clips grip with ribs / teeth at the jaw end, not with flat plates:
+    # US 6,925,689 (bag clip: jaw end enlarged, ribs round its periphery "enhance gripping"), US 5,473,796 (gripper teeth as
+    # crosswise ridges hold the bag in the jaws' mouth), US 2003/0233740 (spaced ridges or teeth) (from search excerpts, V-).
+    # Evidence: feasibility.md "Rig 13" (flat jaws at the same stop hold 0 vertices; lipped jaws hold 8-18).
+    - name: clip
+      type: a4_hinged
+      on_table: [-0.14, 0.04]
+      yaw_deg: 90
+      params:
+        kind: bag_clip
+        base: {free: true, mass: 0.007,
+               parts: [{name: plate, type: box, size: [0.0475, 0.04, 0.002], pos: [0.0175, 0.0, 0.002]},
+                       {name: lip_lo, type: box, size: [0.0015, 0.04, 0.001], pos: [0.0635, 0.0, 0.005]}]}
+        hinge: {axis: [0, -1, 0], pos: [0.0, 0.0, 0.006], range_deg: [3.925, 25.0], stiffness: 0.25,
+                springref_deg: -85.94, damping: 0.0005, armature: 0.0004,
+                solreflimit: [0.004, 1], solimplimit: [0.95, 0.99, 0.001]}
+        part: {mass: 0.005,
+               parts: [{name: jaw, type: box, size: [0.0325, 0.04, 0.002], pos: [0.0325, 0.0, 0.0]},
+                       {name: lever, type: box, size: [0.015, 0.04, 0.002], pos: [-0.0136, 0.0, 0.0063],
+                        quat: [0.976296, 0.0, 0.21644, 0.0]},
+                       {name: lip_up, type: box, size: [0.0015, 0.04, 0.001], pos: [0.0635, 0.0, -0.003]}]}
+        rgba: [0.2, 0.45, 0.85, 1.0]
+        constants:
+          jaw: {x: [0.005, 0.065], half_width: 0.04, z_lower_top: 0.004, hinge: [0.0, 0.0, 0.006], roll_x: 0.035}
+          lip: {height: 0.002, x: [0.062, 0.065], closed_gap: 0.00045}
+          lever: {x: [-0.030, -0.004], press_x: -0.025}
+          spring: {k_Nm_per_rad: 0.25, q_ref_rad: -1.5, note: "estimate (chip_bag_clip sources.md 6: 5-20 N clamp, 10-25 N to open)"}

@@ -1,0 +1,32 @@
+# burner_stir: the perturbation protocol. DRAFT (2026-11-14). Applied by tasks/burner_stir/perturb.py.
+# The OFFICIAL score is task.yaml's start. The PERTURBED score is the mean (and minimum) over the 8 scoring starts; the
+# 8 held-out starts are for whoever tunes on them. What moves, as two rigid groups (each turned about its first member's
+# start position, then shifted): the pot with its six vegetable pieces (dx, dy in [-1.5, +1.5] cm, yaw in [-15, +15] deg:
+# a pot set on a burner within a centimetre or two, its handle turned a little), and the spoon rest with the spoon in it
+# (dx in [-1.2, +1.2] cm, dy in [-1.5, +1.5] cm, yaw in [-6, +6] deg). The ranges are chosen; the rest's are smaller
+# because it sits 3.2 cm from the pot's rim and its spoon handle 6 cm from the knob pad. The cooktop and the knob stay
+# (the knob starts at 150 deg). Draws with a surface gap < 5 mm (rest vs pot rim, rest vs pot handle, spoon handle vs
+# knob pad) were rejected (AUTHORING 14 hole 6; the gaps: >= 15 mm).
+# Fixed numbers drawn once with numpy default_rng(54) (scoring) and default_rng(1054) (held out).
+official: {pot: {pos: [0.02, 0.20, 0.78], yaw_deg: 90}, rest: {pos: [0.20, 0.30, 0.78], yaw_deg: 90}}
+ranges: {pot: {dx_m: [-0.015, 0.015], dy_m: [-0.015, 0.015], dyaw_deg: [-15, 15]},
+         rest: {dx_m: [-0.012, 0.012], dy_m: [-0.015, 0.015], dyaw_deg: [-6, 6]}}
+group: {pot: [pot, ball_1, ball_2, ball_3, ball_4, ball_5, ball_6], rest: [rest, spoon]}
+scoring:
+  - {id: s1, moves: {pot: {dx: -0.008, dy: +0.001, dyaw_deg: -12.6}, rest: {dx: +0.002, dy: -0.012, dyaw_deg: -0.5}}}
+  - {id: s2, moves: {pot: {dx: +0.005, dy: -0.011, dyaw_deg: +12.8}, rest: {dx: +0.010, dy: -0.001, dyaw_deg: +2.5}}}
+  - {id: s3, moves: {pot: {dx: -0.011, dy: -0.010, dyaw_deg: +8.1}, rest: {dx: -0.003, dy: +0.010, dyaw_deg: +5.3}}}
+  - {id: s4, moves: {pot: {dx: -0.009, dy: +0.005, dyaw_deg: +5.5}, rest: {dx: +0.008, dy: -0.012, dyaw_deg: -5.7}}}
+  - {id: s5, moves: {pot: {dx: -0.006, dy: +0.004, dyaw_deg: +13.5}, rest: {dx: +0.011, dy: -0.007, dyaw_deg: -5.5}}}
+  - {id: s6, moves: {pot: {dx: -0.014, dy: -0.002, dyaw_deg: +3.9}, rest: {dx: -0.008, dy: -0.013, dyaw_deg: -4.7}}}
+  - {id: s7, moves: {pot: {dx: -0.012, dy: +0.001, dyaw_deg: +14.6}, rest: {dx: -0.007, dy: -0.005, dyaw_deg: +4.0}}}
+  - {id: s8, moves: {pot: {dx: +0.006, dy: -0.005, dyaw_deg: +7.3}, rest: {dx: +0.006, dy: -0.010, dyaw_deg: -4.3}}}
+held_out:
+  - {id: h1, moves: {pot: {dx: -0.014, dy: +0.009, dyaw_deg: -0.6}, rest: {dx: +0.006, dy: -0.003, dyaw_deg: -4.1}}}
+  - {id: h2, moves: {pot: {dx: +0.010, dy: +0.014, dyaw_deg: -5.1}, rest: {dx: -0.005, dy: -0.005, dyaw_deg: -1.4}}}
+  - {id: h3, moves: {pot: {dx: +0.015, dy: -0.002, dyaw_deg: +10.5}, rest: {dx: +0.007, dy: +0.005, dyaw_deg: +0.4}}}
+  - {id: h4, moves: {pot: {dx: -0.007, dy: +0.012, dyaw_deg: -1.6}, rest: {dx: -0.002, dy: +0.001, dyaw_deg: -5.0}}}
+  - {id: h5, moves: {pot: {dx: -0.002, dy: -0.008, dyaw_deg: +5.6}, rest: {dx: +0.000, dy: +0.008, dyaw_deg: -3.7}}}
+  - {id: h6, moves: {pot: {dx: -0.015, dy: +0.009, dyaw_deg: -0.5}, rest: {dx: -0.001, dy: +0.013, dyaw_deg: -2.6}}}
+  - {id: h7, moves: {pot: {dx: -0.013, dy: +0.001, dyaw_deg: +9.5}, rest: {dx: -0.008, dy: +0.006, dyaw_deg: +0.9}}}
+  - {id: h8, moves: {pot: {dx: -0.005, dy: +0.010, dyaw_deg: -5.9}, rest: {dx: -0.002, dy: -0.013, dyaw_deg: +4.6}}}

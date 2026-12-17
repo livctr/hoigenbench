@@ -1,0 +1,21 @@
+# zip_jacket reach declarations (hoigenbench/taskkit/reach.py; hgb taskcheck runs them for seated tasks).
+# 2026-11-15. World frame at the official start: the planned jacket lies face-up with its zipper running ACROSS the
+# table at y ~0.22 (hem and box on the person's left at x -0.21, the top stop on the right at x +0.20; fakes.py at_zip
+# geometry). Layout history (feasibility.md section 1): with the zipper running AWAY from the person (hem at y
+# 0.13, collar at y 0.54) the slider at the collar was class C (31-46 deg trunk lean), and engaging the two ends ON the
+# table (6 mm up, 13 cm from its edge) was D for either hand; lifted ~5 cm off the table the same pinches are A. So
+# the zipper runs across, and the text says to lift the bottom ends a little to engage them.
+contacts:
+  - {cid: pin_pick_L, side: L, kind: pinch, p: [-0.2025, 0.285, 0.746], n: [0, 1, 0], f: [0, 0, -1], free: [-90, -45, 0, 45, 90],
+     note: "thumb and index on the pin's sides where it lies on the table"}
+  - {cid: box_lift_R, side: R, kind: pinch, p: [-0.195, 0.225, 0.80], n: [0, 1, 0], f: [0, 0, -1], free: [-90, -45, 0, 45, 90],
+     note: "the box end (slider on it) held ~5 cm off the table"}
+  - {cid: pin_seat_lift_L, side: L, kind: pinch, p: [-0.19, 0.235, 0.80], n: [0, 1, 0], f: [0, 0, -1], free: [-90, -45, 0, 45, 90],
+     note: "the pin pushed down through the slider into the box, both ends lifted"}
+  - {cid: hold_bottom_L, side: L, kind: pinch, p: [-0.195, 0.225, 0.79], n: [0, 1, 0], f: [0, 0, -1], free: [-90, -45, 0, 45, 90],
+     note: "the bottom (box + pin) held steady during the pull"}
+  - {cid: slider_start_R, side: R, kind: pinch, p: [-0.17, 0.217, 0.78], n: [0, 0, -1], f: [0, 1, 0], free: [-90, -45, 0, 45, 90],
+     note: "thumb on top of the pull tab near the lifted hem"}
+  - {cid: slider_mid_R, side: R, kind: pinch, p: [0.0, 0.217, 0.752], n: [0, 0, -1], f: [0, 1, 0], free: [-90, -45, 0, 45, 90]}
+  - {cid: slider_top_R, side: R, kind: pinch, p: [0.204, 0.217, 0.752], n: [0, 0, -1], f: [0, 1, 0], free: [-90, -45, 0, 45, 90],
+     note: "the slider at the top stop (the collar)"}

@@ -1,0 +1,104 @@
+# Benchmark scenario ADL-009 (tasks/adl_library.csv row 9: "Cut open a bag of pasta and pour it into a pot"). Drafted
+# 2026-11-15. Sources: source/rubric.md, source/feasibility.md.
+# PHYSICS (2026-11-22): the bag and the pasta are built. Builder b9_pasta_bag
+# (hoigenbench/sim/objects/b9_pasta_bag.py, a cuttable pasta bag): the bag body is the pour
+# rig's film tube (cradle pour rig k3: 0.14 x 0.06 x 0.22 m, MuJoCo 4.0.1 inextensible 2D flex, 20 g / 3 mm numerical film) whose
+# top ring hangs on the sealed top (one rigid cell, 5.8 cm) by the shared stress-driven fracture law
+# (_f7_fracture.FractureHook, unmodified; audit rule 3f): a ring vertex comes free only where the scissor blades'
+# contact pressure exceeds the film's sourced strength (cast PP film 48 MPa, ASTM D882; 0.48 N per ligament at the
+# scissors' 0.2 mm edge). The scissors are f8_scissors (the a4_hinged pair whose blade geoms also meet fibers). No weld,
+# no pre-cut piece, no timer. Pasta = rigid spheres inside the bag (the builder's `pasta` option): 300 x 12 mm in v2
+# (the runs cited below), 227 x 18 mm from v3 on.
+# Per-task numerics (allowed when declared here with evidence):
+#   episode.sim_dt 0.001 : the mouth hold (box pads on the film) keeps the mouth open only at 0.001; at 0.002 the pads
+#     gather the mouth shut (cradle pour rig k1 vs k2).
+#   (solver stays CG: with the bond stiffness kappa 2.5e9 CG diverged after the second ring vertex came free (cut rig s1 / s2;
+#     Newton s3 held); the builder's kappa 2.5e8 runs on CG without a warning (cut rig c1).)
+#   (2026-11-22: CG after the cut needs the builder's constraint-weight refresh (mj_setConst on a scratch MjData
+#     when ring vertices come free) + top_inertia 1e-3 / lip_inertia 1e-6 (builder defaults now); without them CG
+#     diverged on the cut bag (cut rig c4, cut-and-pour rig p1-s5); with them the pour from the cut bag runs on CG with the 300 pieces
+#     (cut-and-pour rig s6, ch3). Newton also holds but costs ~150 ms/step with 300 pieces.)
+id: pasta_bag
+adl_id: ADL-009
+title: Cut open a bag of pasta and pour it into a pot
+status: implemented           # draft | pending_physics | implemented
+version: 3                    # v3 (2026-11-24): fuller bag (227 x 18 mm x 2.0 g); v2 (2026-11-22): built bag + pasta (b9_pasta_bag), f8_scissors, sim_dt 0.001
+posture: seated
+tags: [seated, bimanual, tool-use, cutting, film, pour, granular, adl-009]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+requires: {mujoco: ">=4.0.1"}  # the film bag (2D flex)
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 60             # ~2.5x a person's ~25 s (estimate: source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.001              # per-task numerics (header)
+physics: {noslip_iterations: 10, iterations: 300}    # particles need iterations 300 (drink_water's header)
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # A 3 qt pot, handle-less stand-in (the cup builder at pot size: inner diameter 180-190 mm, 110 mm deep, 3 mm wall,
+    # 1.0 kg: estimates for a 3 qt stainless pot; the handle is not used in this ADL), on the table for the stovetop.
+    - name: pot
+      type: cup
+      on_table: [0.08, 0.30]
+      params: {inner_radius_bottom: 0.090, inner_radius_top: 0.095, inner_height: 0.110, wall: 0.003, floor: 0.006,
+               mass: 1.0, rgba: [0.78, 0.79, 0.82, 1.0]}
+    # Kitchen scissors (YCB scissors class: ~200 mm, 82 g; blades 90 mm), lying closed right of the pot, tips to the
+    # right. Two rigid halves on a real pivot (a4_hinged, free base): 0 = closed, + = open, 0-60 deg.
+    - name: scissors
+      type: f8_scissors          # a4_hinged whose two blade geoms also meet the bag's fibers (trim_leaves' builder)
+      on_table: [0.33, 0.10]
+      yaw_deg: 0
+      params:
+        kind: scissors
+        base:
+          free: true
+          mass: 0.041
+          rgba: [0.75, 0.76, 0.80, 1.0]
+          parts:
+            - {name: blade, type: box, size: [0.045, 0.006, 0.0015], pos: [0.049, 0.0, 0.0015]}
+            - {name: shank, type: box, size: [0.018, 0.004, 0.0015], pos: [-0.018, 0.004, 0.0015]}
+            - {name: loop0, type: capsule, size: [0.003, 0.012], pos: [-0.036, 0.022, 0.003], quat: [0.70711, -0.70711, 0, 0], rgba: [0.1, 0.1, 0.1, 1]}
+            - {name: loop1, type: capsule, size: [0.003, 0.012], pos: [-0.076, 0.022, 0.003], quat: [0.70711, -0.70711, 0, 0], rgba: [0.1, 0.1, 0.1, 1]}
+            - {name: loop2, type: capsule, size: [0.003, 0.020], pos: [-0.056, 0.010, 0.003], quat: [0.70711, 0, 0.70711, 0], rgba: [0.1, 0.1, 0.1, 1]}
+            - {name: loop3, type: capsule, size: [0.003, 0.020], pos: [-0.056, 0.034, 0.003], quat: [0.70711, 0, 0.70711, 0], rgba: [0.1, 0.1, 0.1, 1]}
+        hinge: {axis: [0, 0, 1], pos: [0, 0, 0], range_deg: [0, 60], stiffness: 0.0, damping: 0.001, frictionloss: 0.006, armature: 0.00002}
+        part:
+          mass: 0.041
+          rgba: [0.75, 0.76, 0.80, 1.0]
+          parts:
+            - {name: blade, type: box, size: [0.045, 0.006, 0.0015], pos: [0.049, 0.0, 0.0045]}
+            - {name: shank, type: box, size: [0.018, 0.004, 0.0015], pos: [-0.018, -0.004, 0.0045]}
+            - {name: loop0, type: capsule, size: [0.003, 0.012], pos: [-0.036, -0.022, 0.003], quat: [0.70711, -0.70711, 0, 0], rgba: [0.1, 0.1, 0.1, 1]}
+            - {name: loop1, type: capsule, size: [0.003, 0.012], pos: [-0.076, -0.022, 0.003], quat: [0.70711, -0.70711, 0, 0], rgba: [0.1, 0.1, 0.1, 1]}
+            - {name: loop2, type: capsule, size: [0.003, 0.020], pos: [-0.056, -0.010, 0.003], quat: [0.70711, 0, 0.70711, 0], rgba: [0.1, 0.1, 0.1, 1]}
+            - {name: loop3, type: capsule, size: [0.003, 0.020], pos: [-0.056, -0.034, 0.003], quat: [0.70711, 0, 0.70711, 0], rgba: [0.1, 0.1, 0.1, 1]}
+        constants:
+          aabb: [[-0.08, -0.037, 0.0], [0.094, 0.037, 0.006]]
+          blade: {r_min: 0.008, r_max: 0.092, z_mid: 0.003, thickness: 0.006}
+    # The bag (b9_pasta_bag): a 1 lb pasta pack lying flat on its wide face, its top end toward the middle (+x). Frame
+    # origin = the bag's bottom centre (a vertex body); lying + yaw 90: the bag axis (bottom -> top) along world +x.
+    # Film tube 0.14 x 0.06 x 0.22 m (perimeter 0.40 m = a 20 cm pillow pack's two panels) + the sealed top 5.8 cm
+    # (27.8 cm in all, ~28 cm: estimate). blades: the scissors' two blades (edge 0.2 mm, f8_strand), as trim_leaves.
+    - name: bag
+      type: b9_pasta_bag
+      on_table: [-0.42, 0.20]
+      yaw_deg: 90
+      params:
+        lying: true
+        blades:
+          - {scissors: scissors, blade: {r_min: 0.008, r_max: 0.092, edge_y: 0.006}}
+        # v3 (2026-11-24): a 1 lb pack's FILL. 227 x 2.0 g = 454 g; an 18 mm sphere = one penne
+        # piece's envelope (~3.1 cm3, ~2 g). 227 x 3.05 cm3 at ~0.6 packing = ~1.15 L = ~13.7 cm of the 84 cm2 tube (dry
+        # short pasta ~0.40 g/mL; v2's 300 x 12 mm stood 5.4 cm). lattice hex: the start lattice that fits the tube.
+        pasta: {count: 227, radius: 0.009, mass_each: 0.002, friction: 0.4, lattice: hex}

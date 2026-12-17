@@ -1,0 +1,23 @@
+# wash_basin reach contacts. Scene numbers from the builders: faucet mount (0, 0.33) on the 0.74 m deck
+# (a23_mixing_faucet: deck plate 0.18 x 0.06 m, posts at x -/+0.051, lever axis z 0.797, lever 65 mm toward the person
+# when closed, swinging outward to open), spout column at (0, 0.33) to z 0.89 and arm to y 0.21; the wash basin in the
+# sink bowl at (0, 0.185, 0.62), outer radius 108 mm, rim z 0.725. Grip point: 52 mm along the lever (80 % toward its
+# free end). Roles: the left hand on the hot (left) lever, the right on the cold (right) one, as the text describes
+# (crossed hands are allowed by the rubric and not checked here). Probe of other grips / mounts
+# (feasibility.md section 1): (a fist around the closed lever and a palm push on its side are
+# D at this mount; the fingertip pinch is A).
+boxes:
+  - {name: faucet_plate, lo: [-0.09, 0.30, 0.74], hi: [0.09, 0.36, 0.752]}
+  - {name: faucet_posts, lo: [-0.062, 0.319, 0.752], hi: [0.062, 0.341, 0.787]}
+  - {name: spout_column, lo: [-0.014, 0.316, 0.74], hi: [0.014, 0.344, 0.89]}
+  - {name: spout_arm, lo: [-0.011, 0.21, 0.868], hi: [0.011, 0.33, 0.89]}
+  - {name: wash_basin, lo: [-0.108, 0.077, 0.62], hi: [0.108, 0.293, 0.725]}
+contacts:
+  - {cid: hot_pinch_closed, side: L, kind: pinch, p: [-0.051, 0.278, 0.797], n: [0, 0, -1], f: [0, 1, 0],
+     pair: cold_pinch_closed, note: "take hold of the closed hot lever near its end (thumb and fingers from above)"}
+  - {cid: cold_pinch_closed, side: R, kind: pinch, p: [0.051, 0.278, 0.797], n: [0, 0, -1], f: [0, 1, 0],
+     pair: hot_pinch_closed, note: "the cold lever, at the same time as the hot one"}
+  - {cid: hot_pinch_open, side: L, kind: pinch, p: [-0.103, 0.33, 0.797], n: [0, 0, -1], f: [1, 0, 0],
+     note: "the hot lever turned fully open (pointing left): taken again to close it"}
+  - {cid: cold_pinch_open, side: R, kind: pinch, p: [0.103, 0.33, 0.797], n: [0, 0, -1], f: [-1, 0, 0],
+     note: "the cold lever turned fully open (pointing right): taken again to close it"}

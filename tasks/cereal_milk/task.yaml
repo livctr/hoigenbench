@@ -1,0 +1,71 @@
+# Benchmark scenario ADL-033 (tasks/adl_library.csv row 33): "Pour a bowl of cereal with milk". Drafted 2026-11-14.
+# STATUS pending_physics: the cereal's inner bag (a film liner: MuJoCo 4.0.1 2D flex, a4_bag), the
+# cereal (frictional granular particles), the milk (water particles) and the jug's screw cap (drink_water's thread
+# mechanism at jug size) are planned. The 3.14 scene has the table, the bowl, an empty paperboard cereal box with its
+# hinged top flap, and the milk jug (rigid, cap fused). Format: docs/AUTHORING.md. Sources: source/rubric.md,
+# source/feasibility.md, the builders' docstrings and catalog entries.
+id: cereal_milk
+adl_id: ADL-033
+title: Pour a bowl of cereal with milk
+status: implemented    
+version: 10   # v10 (2026-12-04): rubric only, TIGHTENING: E8 / X6 'recapped' = screwed on: the thread engaged at an unscrew angle <= 20 deg (bottle.py breakaway / seat window) with the cap's pose within 1.5 mm of its seat, not only within 5 mm (a cap resting unscrewed on the thread start is 3.47 mm up and passed); v9 (2026-12-04): the cereal box start (0.24, 0.30) -> (0.20, 0.12): 30 cm from the table edge it needed a 28 + 18 deg trunk lean for the right hand's pour grip, propped by the left hand on the thigh (97 N); at 12 cm from the edge it is reached with a 10 deg lean and the pour grip is taken once, from the start (a dev run: E1-E5, no hand-thigh pair above 30 N); v8 (2026-12-04): the jug body 84 -> 68 mm wide (body_radius 0.034, a UK 1-pint 568 mL HDPE milk jug class; drink_water's validated bottle body width): the left hand's wrap on the 84 mm body turned 11-16 deg in the hand once presented (a drop and pinch misses in dev runs), at 68 mm the presented jug holds (dev runs: present within 2 mm, pinch first try, unscrew 12 s); v7 (2026-12-03): episode 130 -> 170 s (the measured serial chain: box phase ~51 s + jug phase ~100 s); v6 (2026-12-03): the tuck flap hinge stops at 125 deg (was 200), like the bag top's 0-125: a creased flap stands open, it does not fall flat behind the box; v5 (2026-12-03): jug (-0.27, 0.12) -> (-0.32, 0.18), off the box phase's left-hand path; v4 (2026-12-03): episode 130 s, jug nearer (-0.27, 0.12), handle opening 37 mm, 3-lead cap 180 deg; v3 (2026-11-25): light lids read at a per-part hand-touch force; v2 (2026-11-21): physics scene (particles, jug thread, bag-top closure) + the rubric reads extra/liner_q
+posture: seated               # triage seated_variant "yes"
+tags: [seated, bimanual, flap, film, pour, granular, liquid, unscrew, adl-033, pending_physics]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 170, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # v7: 130 -> 170 s (box phase ~51 s + jug phase ~100 s measured); v4: 90 -> 130 s (the body's serial right-hand path ~95-100 s); M3 still ramps 45 -> 90 s
+physics: {noslip_iterations: 10, iterations: 300}                          # 300: the planned particles
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the bowl (catalog bowl: YCB enamel bowl, 159 mm across, 55 mm deep) in front of the person; e6_bowl = the catalog
+    # parts with particle-meeting bits (v2)
+    - {name: bowl, type: e6_bowl, on_table: [0.0, 0.22], yaw_deg: 0}
+    # the cereal box (YCB cereal box 195 x 80 x 295 mm, catalog cereal_box) to the right, upright, wide face toward the
+    # person: an open-top paperboard shell (5 panels, 2 mm for robust contact; real board ~0.5 mm, estimate), 0.05 kg
+    # (estimate), with ONE hinged top flap (the tuck flap, 195 x 80 mm) closing the top: a crease held by 0.002 N m
+    # friction (estimate), 0 = closed, opens to 200 deg (v6: to a 125 deg stop, see the hinge line). v2 (e6_cereal_box: a4_hinged called unchanged with
+    # these params): + the bag's top (`liner`, a rigid fold-over stand-in for the rolled liner top, hinged on the front
+    # wall's top edge, 0-180 deg, text.md adaptation 1; moved, see below) + 360 frictional cereal pieces settled in the box; the flap's
+    # hinge raised 3.5 mm (0.296 -> 0.2995) to clear the bag top. Grippable edges: the
+    # flap runs 20 mm past the front wall (its tuck edge, [E]: a cereal box's tuck flap ~20-25 mm, estimate; 0.005 kg
+    # pro rata), liftable from below beyond the bag top's lip; the bag top hinges on the back wall and folds over the
+    # front wall with an 8 mm down-turned lip 10 mm proud of it (e6_cereal.py BOX_DEFAULTS['liner'], range 0-135 deg).
+    - name: cereal_box
+      type: e6_cereal_box
+      on_table: [0.20, 0.12]   # v9 (was [0.24, 0.30]): within the seated forward reach (front face 8 cm from the table edge), clear of the bowl by 4 cm
+      yaw_deg: 0
+      params:
+        count: 360
+        box:
+          kind: cereal_box
+          base: {free: true, mass: 0.05, rgba: [0.85, 0.65, 0.2, 1.0],
+                 parts: [{name: bottom, type: box, size: [0.0975, 0.04, 0.001], pos: [0.0, 0.0, 0.001]},
+                         {name: front, type: box, size: [0.0975, 0.001, 0.1475], pos: [0.0, -0.039, 0.1475]},
+                         {name: back, type: box, size: [0.0975, 0.001, 0.1475], pos: [0.0, 0.039, 0.1475]},
+                         {name: left, type: box, size: [0.001, 0.038, 0.1475], pos: [-0.0965, 0.0, 0.1475]},
+                         {name: right, type: box, size: [0.001, 0.038, 0.1475], pos: [0.0965, 0.0, 0.1475]}]}
+          hinge: {axis: [-1, 0, 0], pos: [0.0, 0.040, 0.2995], range_deg: [0, 125], frictionloss: 0.002, damping: 0.0002,
+                  armature: 0.00002}
+          part: {mass: 0.005, rgba: [0.9, 0.7, 0.25, 1.0],
+                 parts: [{name: flap, type: box, size: [0.0975, 0.050, 0.001], pos: [0.0, -0.050, 0.001]}]}
+          constants: {aabb: [[-0.0975, -0.06, 0.0], [0.0975, 0.04, 0.3015]], opening_local: [0.0, 0.0, 0.295],
+                      interior_local: [[-0.0955, -0.038, 0.002], [0.0955, 0.038, 0.295]]}
+    # the milk jug, handle toward the left hand (yaw 180: handle on -x). v2 (e6_milk_jug): drink_water's
+    # threaded_bottle (neck v3 thread, cap `jug_cap`, 650 milk particles = 182 mL) called unchanged at jug size (body r
+    # 42 mm, 170 mm) + a moulded handle on its +x; the 28 mm v3 neck stands in for a jug's 38 mm neck (text.md adaptation 1)
+    # v4: the jug nearer (-0.25, 0.30 -> -0.27, 0.12: the L hook in natural reach; -0.15 sat on the L hand path), the
+    # handle's finger opening 19 -> 37 mm (out 0.030 -> 0.048; US Access Board / Humanscale min. grasp-space finger clearance
+    # 36 mm), the cap a 3-lead dairy finish: 180 deg to free (phi_eng 390 -> 180) with the same 3.47 mm travel (pitch 6.933 mm/turn)
+    # v5: the jug 5 cm left / 6 cm back (-0.27, 0.12 -> -0.32, 0.18): at -0.27, 0.12 the left hand's first via of the box
+    # phase knocked it at 1.4 s (a dev run); here the box phase's hand links clear it by 44 mm and the left body wrap still reaches it
+    # v8: body_radius 0.042 -> 0.034 (84 -> 68 mm wide; a UK 1-pint 568 mL HDPE milk jug is ~70-75 mm wide [E]); same height,
+    # neck, cap, thread, handle opening and milk (650 particles, 182 mL); the handle bar follows the body (axis 0.090 -> 0.082 m)
+    - {name: jug, type: e6_milk_jug, on_table: [-0.32, 0.18], yaw_deg: 180,
+       params: {cereal_count: 360, body_radius: 0.034, phi_eng_deg: 180.0, pitch_mm: 6.9333, handle: {r: 0.011, out: 0.048, z0: 0.060, z1: 0.165}}}

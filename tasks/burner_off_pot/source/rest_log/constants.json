@@ -1,0 +1,859 @@
+{
+ "task": "burner_off_pot",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "cooktop": {
+   "entity": "cooktop",
+   "kind": "cooktop",
+   "top_z": 0.78,
+   "polygon": [
+    [
+     -0.03,
+     0.09999999999999998
+    ],
+    [
+     0.43000000000000005,
+     0.09999999999999998
+    ],
+    [
+     0.43000000000000005,
+     0.5
+    ],
+    [
+     -0.03,
+     0.5
+    ]
+   ],
+   "front_y": 0.1,
+   "burners": {
+    "front_left": [
+     0.08,
+     0.2,
+     0.085
+    ],
+    "front_right": [
+     0.32,
+     0.2,
+     0.07
+    ],
+    "back_left": [
+     0.08,
+     0.4,
+     0.07
+    ],
+    "back_right": [
+     0.32,
+     0.4,
+     0.085
+    ]
+   },
+   "width": 0.46,
+   "depth": 0.4
+  },
+  "knob": {
+   "entity": "knob",
+   "kind": "fixture",
+   "fixture": "knob",
+   "mass": 0.02,
+   "radius": 0.0254,
+   "height": 0.037000000000000005,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "knob",
+    "radius": 0.0254,
+    "length": 0.037000000000000005,
+    "projection": 0.037000000000000005,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.018500000000000003
+    ],
+    "out_local": [
+     0,
+     0,
+     1
+    ],
+    "fin": {
+     "length": 0.04,
+     "width": 0.008,
+     "height": 0.012,
+     "dir_local": [
+      0,
+      1,
+      0
+     ]
+    }
+   },
+   "joint": {
+    "name": "knob_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     4.71238898038469
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.15,
+    "damping": 0.002,
+    "armature": 0.0001,
+    "direction": "counter-clockwise seen from the user",
+    "panel": "horizontal",
+    "axis_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_world": [
+     0.36,
+     0.13,
+     0.795
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.36,
+     0.13,
+     0.795
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "knob_mount",
+    "pos": [
+     0.36,
+     0.1,
+     0.78
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.36,
+      0.13,
+      0.7875
+     ],
+     "half": [
+      0.06,
+      0.03,
+      0.0075
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "knob",
+    "mass": 0.02
+   },
+   "parts": [
+    "knob_mount"
+   ],
+   "model": {
+    "detent": {
+     "tau": 0.15,
+     "width": 0.3490658503988659
+    }
+   },
+   "params": {
+    "panel": "horizontal",
+    "panel_width": 0.12,
+    "panel_height": 0.12,
+    "panel_thickness": 0.015,
+    "axis_z": 0.07,
+    "radius": 0.0254,
+    "skirt_height": 0.025,
+    "fin_length": 0.04,
+    "fin_width": 0.008,
+    "fin_height": 0.012,
+    "mass": 0.02,
+    "range_deg": 270.0,
+    "frictionloss": 0.15,
+    "damping": 0.002,
+    "detent_Nm": 0.15,
+    "detent_width_deg": 20.0,
+    "detent_pitch_deg": null,
+    "armature": 0.0001,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "ge_knobs",
+    "sabaf46",
+    "robertshaw",
+    "sedal_en35"
+   ],
+   "burner": {
+    "q0": 2.6179938779914944,
+    "off_deg": 5.0,
+    "detent_deg": 20.0,
+    "note": "q0 = the starting (on) angle; off = q <= off_deg (inside the fixture's OFF detent)"
+   }
+  },
+  "pot": {
+   "entity": "pot",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "saucepan_2qt",
+   "mass": 0.857,
+   "material": "stainless_steel",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0,
+    "note": "on a burner (ADL-086, with food: +0.5-1.5 kg) or upside down in a dish rack (ADL-057)"
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "floor",
+     "primitive": "cylinder",
+     "size": [
+      0.0795,
+      0.002
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.002
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "wall_0",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.08729,
+      0.0,
+      0.03835
+     ],
+     "quat": [
+      0.99288,
+      0.0,
+      0.11911,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_1",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.08302,
+      0.02697,
+      0.03835
+     ],
+     "quat": [
+      0.98066,
+      -0.01863,
+      0.11764,
+      0.15532
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_2",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.07062,
+      0.05131,
+      0.03835
+     ],
+     "quat": [
+      0.94429,
+      -0.03681,
+      0.11328,
+      0.30682
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_3",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.05131,
+      0.07062,
+      0.03835
+     ],
+     "quat": [
+      0.88466,
+      -0.05407,
+      0.10612,
+      0.45076
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_4",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.02697,
+      0.08302,
+      0.03835
+     ],
+     "quat": [
+      0.80326,
+      -0.07001,
+      0.09636,
+      0.5836
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_5",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.0,
+      0.08729,
+      0.03835
+     ],
+     "quat": [
+      0.70207,
+      -0.08422,
+      0.08422,
+      0.70207
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_6",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.02697,
+      0.08302,
+      0.03835
+     ],
+     "quat": [
+      0.5836,
+      -0.09636,
+      0.07001,
+      0.80326
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_7",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.05131,
+      0.07062,
+      0.03835
+     ],
+     "quat": [
+      0.45076,
+      -0.10612,
+      0.05407,
+      0.88466
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_8",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.07062,
+      0.05131,
+      0.03835
+     ],
+     "quat": [
+      0.30682,
+      -0.11328,
+      0.03681,
+      0.94429
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_9",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.08302,
+      0.02697,
+      0.03835
+     ],
+     "quat": [
+      0.15532,
+      -0.11764,
+      0.01863,
+      0.98066
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_10",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.08729,
+      0.0,
+      0.03835
+     ],
+     "quat": [
+      0.0,
+      -0.11911,
+      0.0,
+      0.99288
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_11",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.08302,
+      -0.02697,
+      0.03835
+     ],
+     "quat": [
+      -0.15532,
+      -0.11764,
+      -0.01863,
+      0.98066
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_12",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.07062,
+      -0.05131,
+      0.03835
+     ],
+     "quat": [
+      -0.30682,
+      -0.11328,
+      -0.03681,
+      0.94429
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_13",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.05131,
+      -0.07062,
+      0.03835
+     ],
+     "quat": [
+      -0.45076,
+      -0.10612,
+      -0.05407,
+      0.88466
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_14",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      -0.02697,
+      -0.08302,
+      0.03835
+     ],
+     "quat": [
+      -0.5836,
+      -0.09636,
+      -0.07001,
+      0.80326
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_15",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.0,
+      -0.08729,
+      0.03835
+     ],
+     "quat": [
+      -0.70207,
+      -0.08422,
+      -0.08422,
+      0.70207
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_16",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.02697,
+      -0.08302,
+      0.03835
+     ],
+     "quat": [
+      -0.80326,
+      -0.07001,
+      -0.09636,
+      0.5836
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_17",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.05131,
+      -0.07062,
+      0.03835
+     ],
+     "quat": [
+      -0.88466,
+      -0.05407,
+      -0.10612,
+      0.45076
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_18",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.07062,
+      -0.05131,
+      0.03835
+     ],
+     "quat": [
+      -0.94429,
+      -0.03681,
+      -0.11328,
+      0.30682
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "wall_19",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0163,
+      0.03911
+     ],
+     "pos": [
+      0.08302,
+      -0.02697,
+      0.03835
+     ],
+     "quat": [
+      -0.98066,
+      -0.01863,
+      -0.11764,
+      0.15532
+     ],
+     "material": "stainless_steel",
+     "graspable": false,
+     "role": "body"
+    },
+    {
+     "name": "handle",
+     "primitive": "box",
+     "size": [
+      0.0808,
+      0.012,
+      0.007
+     ],
+     "pos": [
+      0.17404,
+      0.0,
+      0.08691
+     ],
+     "quat": [
+      0.99144,
+      0.0,
+      -0.13053,
+      0.0
+     ],
+     "material": "stainless_steel",
+     "graspable": true,
+     "role": "handle"
+    }
+   ],
+   "aabb": [
+    [
+     -0.09824049882298914,
+     -0.09824068004779453,
+     -5.2359491637885e-06
+    ],
+    [
+     0.25389841527088924,
+     0.09824068004779453,
+     0.11458473198391536
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.3521389140938784,
+     0.19648136009558906,
+     0.11458996793307916
+    ],
+    "largest": 0.3521389140938784,
+    "smallest": 0.11458996793307916,
+    "height": 0.11458996793307916
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

@@ -1,0 +1,106 @@
+{
+  "subject_id": "c005",
+  "who": {
+    "location": "India",
+    "iso3": "IND",
+    "region": "South Asia",
+    "super_region": "South Asia"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 29.95,
+    "height_cm": 146.079,
+    "weight_kg": 47.086,
+    "bmi": 22.066,
+    "young_height_cm": 146.079,
+    "hand_length_cm": 15.261,
+    "hand_breadth_cm": 7.231,
+    "palm_length_cm": 9.15
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.78559,
+      "muscle": 0.45948,
+      "weight": 1.0,
+      "height": 0.217,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.01528,
+      "r-hand-fingers-length-incr": 0.01528,
+      "l-hand-scale-incr": -0.38265,
+      "r-hand-scale-incr": -0.38265
+    }
+  },
+  "achieved": {
+    "stature_cm": 146.079,
+    "shape_mass_kg": 47.086,
+    "model_mass_kg": 47.086,
+    "density_kg_m3": 980.0,
+    "waist_cm": 72.947,
+    "humerus_cm": 21.742,
+    "femur_cm": 33.977,
+    "hand_length_cm": 15.261,
+    "hand_breadth_cm": 7.231
+  },
+  "appearance": {
+    "skin_tone": 7,
+    "hair": "braid01",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "wine"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "wine"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 7,
+    "hair": "braid01",
+    "hair_colour": "black",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "joepal_crude_t-shirt_female",
+        "colour": "dusty_pink"
+      },
+      {
+        "item": "punkduck_female_tight_jeans",
+        "colour": null
+      },
+      {
+        "item": "dressupdoc_sandals1",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

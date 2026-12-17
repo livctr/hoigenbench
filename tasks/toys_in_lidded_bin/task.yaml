@@ -1,0 +1,32 @@
+# Benchmark scenario ADL-073 "Put toys into a lidded toy bin" (tasks/adl_library.csv row 73). Drafted 2026-11-14.
+# Seated variant (tasks/adl_triage.csv,
+# ADL-073). Format: docs/AUTHORING.md. Sources: source/rubric.md,
+# source/feasibility.md, source/perturbation.yaml, hoigenbench/sim/objects/lidded_box.py (box and lid numbers), the
+# catalog (toy_block: YCB wood block; catalog.d/A1.yaml toy_plush_rigid).
+id: toys_in_lidded_bin
+adl_id: ADL-073
+title: Put toys into a lidded toy bin
+status: implemented                 # draft | pending_physics | implemented
+version: 1
+posture: seated
+tags: [seated, seated-variant, hinge, lid, pick-and-place, rigid, adl-073]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 60, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # lid open + 3 toys + lid closed (~20 s for a person: rubric.md M3), x3
+physics: {noslip_iterations: 10}       # contact v3 needs the noslip pass (as drink_water)
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the lidded box (0.40 x 0.25 x 0.20 m) on the table, its front face 6 cm from the table edge, x -0.05..0.35
+    # (seated draft: so that the open lid can be pulled shut with a moderate lean); lid closed, hinged at the back.
+    - {name: toy_box, type: lidded_box, on_table: [0.15, 0.06], yaw_deg: 0, params: {width: 0.40, depth: 0.25, height: 0.20}}
+    # toys on the table around it: a small plush toy on the left, two wooden blocks (YCB 26 mm, 10.8 g)
+    - {name: plush, type: grasp_object, on_table: [-0.25, 0.18], yaw_deg: 30, params: {catalog: toy_plush_rigid}}
+    - {name: block_a, type: grasp_object, on_table: [-0.12, 0.16], yaw_deg: 10, params: {catalog: toy_block}}
+    - {name: block_b, type: grasp_object, on_table: [0.42, 0.20], yaw_deg: 25, params: {catalog: toy_block}}

@@ -1,0 +1,29 @@
+# fridge_note: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (pad [-0.10, 0.08] yaw 0; the planned pen [0.14, 0.08] yaw 0; the door board fixed).
+# PERTURBED: mean and minimum over the 8 scoring starts; tuners also report the 8 held-out starts. What moves (uniform;
+# chosen): the pad and the pen dx, dy +-3 cm and yaw +-20 deg (the pen is a pending object: moved by on_table); draws
+# rejected when the footprint circles (pad r 0.054, pen r 0.07) come closer than 5 mm (hole 6). The note moves with
+# the pad (planned).
+# 2026-11-22 (task v2: the note is built): every start moves the note by the pad's own dx, dy, dyaw (its
+# builder applies the 3 mm overhang along its own -y), so it stays on the pad's top face as in the official start.
+# Drawn with numpy default_rng(80) (scoring), default_rng(1080) (held out).
+official: {pad: {on_table: [-0.10, 0.08], yaw_deg: 0}, note: {on_table: [-0.10, 0.08], yaw_deg: 0}, pen: {on_table: [0.14, 0.08], yaw_deg: 0}}
+ranges: {pad_dxy_m: [-0.03, 0.03], pad_dyaw_deg: [-20, 20], pen_dxy_m: [-0.03, 0.03], pen_dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {pad: {dx: +0.014, dy: -0.029, dyaw_deg: -18.5}, note: {dx: +0.014, dy: -0.029, dyaw_deg: -18.5}, pen: {dx: +0.006, dy: +0.005, dyaw_deg: -11.0}}}   # gaps 110 mm
+  - {id: s2, moves: {pad: {dx: +0.008, dy: +0.017, dyaw_deg: +9.8}, note: {dx: +0.008, dy: +0.017, dyaw_deg: +9.8}, pen: {dx: -0.021, dy: +0.021, dyaw_deg: -7.9}}}   # gaps 87 mm
+  - {id: s3, moves: {pad: {dx: +0.007, dy: -0.012, dyaw_deg: +5.0}, note: {dx: +0.007, dy: -0.012, dyaw_deg: +5.0}, pen: {dx: -0.012, dy: +0.002, dyaw_deg: +3.3}}}   # gaps 98 mm
+  - {id: s4, moves: {pad: {dx: +0.009, dy: +0.015, dyaw_deg: -14.8}, note: {dx: +0.009, dy: +0.015, dyaw_deg: -14.8}, pen: {dx: -0.009, dy: -0.013, dyaw_deg: -16.8}}}   # gaps 99 mm
+  - {id: s5, moves: {pad: {dx: -0.020, dy: -0.001, dyaw_deg: +9.7}, note: {dx: -0.020, dy: -0.001, dyaw_deg: +9.7}, pen: {dx: +0.002, dy: +0.004, dyaw_deg: -13.3}}}   # gaps 138 mm
+  - {id: s6, moves: {pad: {dx: +0.019, dy: -0.000, dyaw_deg: -2.0}, note: {dx: +0.019, dy: -0.000, dyaw_deg: -2.0}, pen: {dx: +0.009, dy: -0.008, dyaw_deg: -8.8}}}   # gaps 106 mm
+  - {id: s7, moves: {pad: {dx: +0.026, dy: -0.020, dyaw_deg: +10.6}, note: {dx: +0.026, dy: -0.020, dyaw_deg: +10.6}, pen: {dx: +0.009, dy: -0.014, dyaw_deg: -6.7}}}   # gaps 99 mm
+  - {id: s8, moves: {pad: {dx: +0.029, dy: +0.020, dyaw_deg: +5.0}, note: {dx: +0.029, dy: +0.020, dyaw_deg: +5.0}, pen: {dx: +0.025, dy: +0.023, dyaw_deg: -7.3}}}   # gaps 113 mm
+held_out:
+  - {id: h1, moves: {pad: {dx: +0.024, dy: +0.021, dyaw_deg: +2.3}, note: {dx: +0.024, dy: +0.021, dyaw_deg: +2.3}, pen: {dx: -0.002, dy: +0.030, dyaw_deg: -5.7}}}   # gaps 90 mm
+  - {id: h2, moves: {pad: {dx: +0.028, dy: -0.010, dyaw_deg: -12.1}, note: {dx: +0.028, dy: -0.010, dyaw_deg: -12.1}, pen: {dx: +0.020, dy: +0.027, dyaw_deg: -19.3}}}   # gaps 110 mm
+  - {id: h3, moves: {pad: {dx: +0.025, dy: -0.028, dyaw_deg: -0.2}, note: {dx: +0.025, dy: -0.028, dyaw_deg: -0.2}, pen: {dx: +0.009, dy: -0.028, dyaw_deg: -9.1}}}   # gaps 100 mm
+  - {id: h4, moves: {pad: {dx: +0.001, dy: +0.003, dyaw_deg: -8.5}, note: {dx: +0.001, dy: +0.003, dyaw_deg: -8.5}, pen: {dx: +0.011, dy: +0.007, dyaw_deg: -17.4}}}   # gaps 126 mm
+  - {id: h5, moves: {pad: {dx: +0.026, dy: -0.001, dyaw_deg: -13.9}, note: {dx: +0.026, dy: -0.001, dyaw_deg: -13.9}, pen: {dx: -0.012, dy: +0.027, dyaw_deg: -15.7}}}   # gaps 80 mm
+  - {id: h6, moves: {pad: {dx: -0.024, dy: +0.016, dyaw_deg: +15.2}, note: {dx: -0.024, dy: +0.016, dyaw_deg: +15.2}, pen: {dx: -0.018, dy: -0.000, dyaw_deg: -2.4}}}   # gaps 123 mm
+  - {id: h7, moves: {pad: {dx: +0.007, dy: -0.000, dyaw_deg: -18.6}, note: {dx: +0.007, dy: -0.000, dyaw_deg: -18.6}, pen: {dx: +0.011, dy: -0.024, dyaw_deg: +10.0}}}   # gaps 121 mm
+  - {id: h8, moves: {pad: {dx: -0.004, dy: -0.012, dyaw_deg: +4.9}, note: {dx: -0.004, dy: -0.012, dyaw_deg: +4.9}, pen: {dx: -0.020, dy: -0.011, dyaw_deg: +14.0}}}   # gaps 101 mm

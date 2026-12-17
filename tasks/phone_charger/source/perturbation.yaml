@@ -1,0 +1,26 @@
+# phone_charger: the perturbation protocol. DRAFT (2026-11-14). Applied by hoigenbench.taskkit.perturb (the
+# planned plug in scene.pending_objects moves too). The OFFICIAL score is task.yaml's start; the PERTURBED score is the
+# mean (and minimum) over the 8 scoring starts; the 8 held-out starts are for whoever tunes on the scoring ones.
+# What moves: the phone (dx, dy in [-3, +3] cm, yaw in [-20, +20] deg: as tv_remote) and the plug lying on the table
+# (the same ranges). Furniture and the body never move. Fixed numbers drawn once with numpy default_rng(21) (scoring)
+# and default_rng(1021) (held out), order: phone dx, dy, yaw, plug dx, dy, yaw.
+official: {phone: {on_table: [-0.02, 0.22], yaw_deg: 90}, plug: {pos: [0.20, 0.18, 0.74325], yaw_deg: 180}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {phone: {dx: +0.017, dy: +0.006, dyaw_deg: +8}, plug: {dx: -0.025, dy: +0.008, dyaw_deg: +19}}}
+  - {id: s2, moves: {phone: {dx: -0.005, dy: -0.023, dyaw_deg: +18}, plug: {dx: +0.011, dy: -0.018, dyaw_deg: +7}}}
+  - {id: s3, moves: {phone: {dx: +0.030, dy: -0.017, dyaw_deg: +14}, plug: {dx: +0.012, dy: -0.017, dyaw_deg: -13}}}
+  - {id: s4, moves: {phone: {dx: +0.027, dy: -0.010, dyaw_deg: -2}, plug: {dx: +0.009, dy: -0.004, dyaw_deg: -20}}}
+  - {id: s5, moves: {phone: {dx: -0.014, dy: -0.002, dyaw_deg: +10}, plug: {dx: +0.006, dy: -0.004, dyaw_deg: -12}}}
+  - {id: s6, moves: {phone: {dx: +0.017, dy: -0.019, dyaw_deg: +9}, plug: {dx: -0.000, dy: +0.003, dyaw_deg: -5}}}
+  - {id: s7, moves: {phone: {dx: -0.018, dy: -0.020, dyaw_deg: +6}, plug: {dx: -0.013, dy: -0.029, dyaw_deg: -12}}}
+  - {id: s8, moves: {phone: {dx: +0.025, dy: +0.013, dyaw_deg: +3}, plug: {dx: -0.006, dy: +0.019, dyaw_deg: -9}}}
+held_out:
+  - {id: h1, moves: {phone: {dx: -0.008, dy: -0.025, dyaw_deg: +20}, plug: {dx: -0.023, dy: -0.020, dyaw_deg: +18}}}
+  - {id: h2, moves: {phone: {dx: +0.012, dy: +0.005, dyaw_deg: -3}, plug: {dx: +0.014, dy: +0.017, dyaw_deg: -18}}}
+  - {id: h3, moves: {phone: {dx: -0.004, dy: +0.027, dyaw_deg: +1}, plug: {dx: -0.013, dy: +0.011, dyaw_deg: +9}}}
+  - {id: h4, moves: {phone: {dx: +0.007, dy: -0.025, dyaw_deg: -1}, plug: {dx: -0.023, dy: +0.014, dyaw_deg: -11}}}
+  - {id: h5, moves: {phone: {dx: +0.017, dy: -0.006, dyaw_deg: -5}, plug: {dx: -0.003, dy: -0.007, dyaw_deg: -10}}}
+  - {id: h6, moves: {phone: {dx: -0.020, dy: -0.022, dyaw_deg: +19}, plug: {dx: +0.000, dy: -0.008, dyaw_deg: -18}}}
+  - {id: h7, moves: {phone: {dx: -0.007, dy: +0.028, dyaw_deg: +7}, plug: {dx: -0.011, dy: +0.022, dyaw_deg: -17}}}
+  - {id: h8, moves: {phone: {dx: +0.007, dy: +0.006, dyaw_deg: +10}, plug: {dx: +0.018, dy: +0.025, dyaw_deg: +16}}}

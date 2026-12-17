@@ -1,0 +1,32 @@
+# floss_cut reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Dispenser [0.10, 0.20] lying on
+# its back (44 x 50 x 15 mm), lid end away (+y). Contacts: hold the dispenser (left slab grip from above), flip the lid
+# (right index on the lid lip at y ~0.207), pinch the free end at the exit (right pinch), the end of the pull (right
+# pinch 45 cm out along (0.55, -0.35, 0.76) from the exit), the drag across the cutter (right pinch beside / below the
+# dispenser top, ~25 cm away to the right, the strand's slack hanging), close the lid (left thumb on the raised lid).
+contacts:
+  - {cid: hold_dispenser, side: L, kind: pinch, p: [0.10, 0.19, 0.76], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: flip_lid, side: R, kind: press, p: [0.10, 0.207, 0.755], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: pinch_end, side: R, kind: pinch, p: [0.10, 0.225, 0.755], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: pull_end, side: R, kind: pinch, p: [0.30, 0.08, 1.04], n: [-1, 0, 0], f: [0, 1, 0]}
+  - {cid: drag_cut, side: R, kind: pinch, p: [0.34, 0.12, 0.80], n: [0, 0, -1], f: [0.7, 0.7, 0]}
+  - {cid: close_lid, side: L, kind: press, p: [0.10, 0.215, 0.785], n: [0, -0.7, -0.7], f: [0.7, 0, -0.7]}
+# 2026-11-22: the lifted-roll plan of the rig 4 runs (s1 / r1 / r11; feasibility rig 4): after the cap is
+# opened and the end pinched on the table, the left hand lifts the dispenser to E = (0.0, -0.06, 1.00) (the exit, in front
+# of the table's near edge) and rolls it -40 deg about its long axis; the right hand pulls ~0.27 m and sweeps about the
+# exit (r 0.40). Classified on the v4 body: all class A.
+  - {cid: hold_lifted, side: L, kind: pinch, p: [-0.01, -0.07, 0.99], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: hold_rolled, side: L, kind: pinch, p: [-0.01, -0.07, 0.99], n: [-0.643, 0, -0.766], f: [0, 1, 0]}
+  - {cid: pull_end_l, side: R, kind: pinch, p: [0.327, -0.06, 1.094], n: [-1, 0, 0], f: [0, 1, 0]}
+  - {cid: cut_l, side: R, kind: pinch, p: [0.284, -0.06, 0.778], n: [-1, 0, 0], f: [0, 1, 0]}
+  - {cid: sweep_end_l, side: R, kind: pinch, p: [0.137, -0.06, 0.624], n: [-1, 0, 0], f: [0, 1, 0]}
+# 2026-11-22: the holding thumb pins the floss on the builder's anvil (deck top between exit and cutter, item
+# (0.006, 0.0075, 0.0112)) in the lifted-roll pose; declared as the holding hand's pinch of the dispenser at the pin point
+# (thumb on the deck / floss, fingers under the base). Class A on the current body (shoulder 0.363 m,
+# pos err 0.1 mm).
+  - {cid: thumb_pin_l, side: L, kind: pinch, p: [0.0007, -0.0565, 0.9916], n: [-0.643, 0, -0.766], f: [0, 1, 0]}
+# 2026-11-23: the cap close by the holding hand's thumb in the lifted-roll pose (after the cut; rig f1, feasibility
+# rig 8): the press on the closed cap's top (item (0, 0.017, 0.015)) and the first touch on the far (outer) face
+# of the cap open at 110 deg (item (0, 0.0418, 0.0174), approach toward the person). Both class A on the current body
+# (pos err 0.4 / 0.6 mm, shoulder 0.37 / 0.39 m).
+  - {cid: close_lid_l, side: L, kind: press, p: [0.0026, -0.0505, 1.0031], n: [-0.643, 0, -0.766], f: [0, 1, 0]}
+  - {cid: close_lid_far_l, side: L, kind: press, p: [0.0041, -0.0257, 1.0049], n: [0, -1, 0], f: [0.766, 0, -0.643]}

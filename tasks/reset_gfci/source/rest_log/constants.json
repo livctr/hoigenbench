@@ -1,0 +1,157 @@
+{
+ "task": "reset_gfci",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "wall": {
+   "entity": "wall",
+   "kind": "wall",
+   "face_x": 0.45,
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "y_range": [
+    -0.9,
+    0.9
+   ],
+   "height": 2.2,
+   "thickness": 0.12
+  },
+  "outlet": {
+   "entity": "outlet",
+   "kind": "gfci_outlet",
+   "parts": [
+    "outlet_reset",
+    "outlet_test"
+   ],
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "centre": [
+    0.45,
+    0.05,
+    0.85
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "plate": {
+    "width": 0.07,
+    "height": 0.115,
+    "proud": 0.009000000000000001
+   },
+   "reset": {
+    "entity": "outlet_reset",
+    "joint": "outlet_reset_slide",
+    "centre_world": [
+     0.4375,
+     0.05,
+     0.8435
+    ],
+    "travel": 0.0035,
+    "q_latch": 0.0029,
+    "q_held": 0.0027,
+    "F0": 3.0,
+    "F_latch": 15.0,
+    "proud_tripped": 0.0035,
+    "proud_latched": 0.0008,
+    "width": 0.022,
+    "height": 0.009
+   },
+   "test": {
+    "entity": "outlet_test",
+    "joint": "outlet_test_slide",
+    "centre_world": [
+     0.4395,
+     0.05,
+     0.8565
+    ],
+    "travel": 0.0015,
+    "q_trip": 0.0012,
+    "F0": 2.0,
+    "F_trip": 8.0,
+    "width": 0.022,
+    "height": 0.009
+   },
+   "start_tripped": true,
+   "aabb_local": [
+    [
+     -0.035,
+     -0.0575,
+     0.0
+    ],
+    [
+     0.035,
+     0.0575,
+     0.013000000000000001
+    ]
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

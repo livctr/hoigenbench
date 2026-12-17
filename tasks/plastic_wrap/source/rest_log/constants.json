@@ -1,0 +1,768 @@
+{
+ "task": "plastic_wrap",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04,
+  "support_friction": true
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "drawer": {
+   "entity": "drawer",
+   "kind": "fixture",
+   "fixture": "drawer",
+   "mass": 0.05,
+   "radius": 0.005,
+   "height": 0.141,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "bar",
+    "radius": 0.005,
+    "length": 0.141,
+    "projection": 0.033,
+    "clearance": 0.023,
+    "centres": 0.128,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0705
+    ],
+    "out_local": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "joint": {
+    "name": "drawer_slide",
+    "type": "slide",
+    "units": "m",
+    "range": [
+     0.0,
+     0.3
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "stiffness": 0.0,
+    "direction": "out (toward the user)",
+    "axis_world": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.22949999999999998,
+     0.15300000000000002,
+     0.82
+    ],
+    "quat": [
+     0.7071067811865476,
+     0.0,
+     0.7071067811865475,
+     0.0
+    ]
+   },
+   "mount": {
+    "entity": "drawer_mount",
+    "pos": [
+     0.3,
+     0.2,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.3,
+      0.4,
+      0.82
+     ],
+     "half": [
+      0.21,
+      0.2,
+      0.08
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "drawer_drawer",
+    "mass": 2.53368584
+   },
+   "parts": [
+    "drawer_drawer",
+    "drawer_mount"
+   ],
+   "model": {},
+   "params": {
+    "width": 0.42,
+    "depth": 0.4,
+    "height": 0.16,
+    "panel": 0.015,
+    "front_thickness": 0.019,
+    "front_gap": 0.004,
+    "slide_clear": 0.0127,
+    "travel": 0.3,
+    "frictionloss": 6.0,
+    "damping": 5.0,
+    "contents_kg": 0.0,
+    "soft_close": false,
+    "soft_close_N": 15.0,
+    "soft_close_engage": 0.05,
+    "soft_close_c": 300.0,
+    "pull": "bar",
+    "bar_length": 0.141,
+    "bar_radius": 0.005,
+    "bar_centres": 0.128,
+    "bar_off": 0.028,
+    "post_radius": 0.005,
+    "pull_mass": 0.05,
+    "knob_radius": 0.0175,
+    "knob_length": 0.035,
+    "pull_height": 0.5,
+    "handle_dz": 0.0
+   },
+   "refs": [
+    "jain2010",
+    "bhma_a1569",
+    "gs_l52145",
+    "ikea_bagganas",
+    "hafele_bar",
+    "richelieu_128",
+    "mdf_density"
+   ]
+  },
+  "wrapbox": {
+   "entity": "wrapbox",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "plastic_wrap_box",
+   "mass": 0.4,
+   "material": "paperboard",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "box",
+     "primitive": "box",
+     "size": [
+      0.155,
+      0.025,
+      0.025
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.025
+     ],
+     "material": "paperboard",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.155,
+     -0.025,
+     0.0
+    ],
+    [
+     0.155,
+     0.025,
+     0.05
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.31,
+     0.05,
+     0.05
+    ],
+    "largest": 0.31,
+    "smallest": 0.05,
+    "height": 0.05
+   }
+  },
+  "bowl": {
+   "entity": "bowl",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "bowl",
+   "mass": 0.147,
+   "material": "enamel_steel",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "foot",
+     "primitive": "cylinder",
+     "size": [
+      0.04,
+      0.003
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.003
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "floor",
+     "primitive": "cylinder",
+     "size": [
+      0.046,
+      0.0025
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.0065
+     ],
+     "material": "enamel_steel",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "wall_0",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.06153,
+      0.0,
+      0.03037
+     ],
+     "quat": [
+      0.95245,
+      0.0,
+      0.3047,
+      0.0
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_1",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.05684,
+      0.02355,
+      0.03037
+     ],
+     "quat": [
+      0.93415,
+      -0.05944,
+      0.29884,
+      0.18581
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_2",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.04351,
+      0.04351,
+      0.03037
+     ],
+     "quat": [
+      0.87995,
+      -0.1166,
+      0.2815,
+      0.36449
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_3",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.02355,
+      0.05684,
+      0.03037
+     ],
+     "quat": [
+      0.79193,
+      -0.16928,
+      0.25335,
+      0.52915
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_4",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.0,
+      0.06153,
+      0.03037
+     ],
+     "quat": [
+      0.67348,
+      -0.21545,
+      0.21545,
+      0.67348
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_5",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      -0.02355,
+      0.05684,
+      0.03037
+     ],
+     "quat": [
+      0.52915,
+      -0.25335,
+      0.16928,
+      0.79193
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_6",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      -0.04351,
+      0.04351,
+      0.03037
+     ],
+     "quat": [
+      0.36449,
+      -0.2815,
+      0.1166,
+      0.87995
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_7",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      -0.05684,
+      0.02355,
+      0.03037
+     ],
+     "quat": [
+      0.18581,
+      -0.29884,
+      0.05944,
+      0.93415
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_8",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      -0.06153,
+      0.0,
+      0.03037
+     ],
+     "quat": [
+      0.0,
+      -0.3047,
+      0.0,
+      0.95245
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_9",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      -0.05684,
+      -0.02355,
+      0.03037
+     ],
+     "quat": [
+      -0.18581,
+      -0.29884,
+      -0.05944,
+      0.93415
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_10",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      -0.04351,
+      -0.04351,
+      0.03037
+     ],
+     "quat": [
+      -0.36449,
+      -0.2815,
+      -0.1166,
+      0.87995
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_11",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      -0.02355,
+      -0.05684,
+      0.03037
+     ],
+     "quat": [
+      -0.52915,
+      -0.25335,
+      -0.16928,
+      0.79193
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_12",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.0,
+      -0.06153,
+      0.03037
+     ],
+     "quat": [
+      -0.67348,
+      -0.21545,
+      -0.21545,
+      0.67348
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_13",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.02355,
+      -0.05684,
+      0.03037
+     ],
+     "quat": [
+      -0.79193,
+      -0.16928,
+      -0.25335,
+      0.52915
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_14",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.04351,
+      -0.04351,
+      0.03037
+     ],
+     "quat": [
+      -0.87995,
+      -0.1166,
+      -0.2815,
+      0.36449
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_15",
+     "primitive": "box",
+     "size": [
+      0.0015,
+      0.0166,
+      0.02886
+     ],
+     "pos": [
+      0.05684,
+      -0.02355,
+      0.03037
+     ],
+     "quat": [
+      -0.93415,
+      -0.05944,
+      -0.29884,
+      0.18581
+     ],
+     "material": "enamel_steel",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.07979661477407196,
+     -0.07979693509764665,
+     0.0
+    ],
+    [
+     0.07979661477407196,
+     0.07979693509764665,
+     0.05474208902498197
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.15959322954814392,
+     0.1595938701952933,
+     0.05474208902498197
+    ],
+    "largest": 0.1595938701952933,
+    "smallest": 0.05474208902498197,
+    "height": 0.05474208902498197
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

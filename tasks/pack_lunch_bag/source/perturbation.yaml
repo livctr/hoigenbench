@@ -1,0 +1,32 @@
+# pack_lunch_bag perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is the fixed start of task.yaml (bag at [0.0, 0.287], yaw 0 (v4: was 0.28; front face unmoved); container [0.25, 0.17]; juice box
+# [-0.21, 0.15]; apple [-0.24, 0.25]). Next to it a run reports the PERTURBED score: mean and minimum over the 8
+# "scoring" starts; the 8 "held_out" starts are for whoever tunes on the scoring ones. What moves: every object dx, dy in
+# [-2, +2] cm (chosen: drink_water's +-2 cm); the bag's yaw in [-8, +8] deg, the container's and the juice box's in
+# [-15, +15] deg (chosen; the apple is round). Furniture and the body never move.
+# Fixed numbers drawn once with numpy default_rng(93) (per start:
+# bag dx, dy, dyaw; container dx, dy, dyaw; juice dx, dy, dyaw; apple dx, dy); a draw with a footprint gap < 5 mm would
+# be redrawn (hole 6; none was). Gaps over the 16 starts (computed before the runs): bag (with 15 mm for the pull tab) to
+# container >= 16.8 mm, bag to juice >= 47 mm, bag to apple >= 52.8 mm, juice to apple >= 24.7 mm (official: 47 / 61 /
+# 84 / 42 mm).
+official: {bag: {on_table: [0.0, 0.287], yaw_deg: 0}, container: {on_table: [0.25, 0.17], yaw_deg: 0},
+           juice: {on_table: [-0.21, 0.15], yaw_deg: 0}, apple: {on_table: [-0.24, 0.25]}}
+ranges: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: {bag: [-8, 8], container: [-15, 15], juice: [-15, 15]}}
+scoring:
+  - {id: s1, moves: {bag: {dx: +0.019, dy: +0.002, dyaw_deg: -0.7}, container: {dx: -0.003, dy: +0.007, dyaw_deg: -13.3}, juice: {dx: +0.019, dy: -0.002, dyaw_deg: +7.9}, apple: {dx: -0.019, dy: +0.019}}}
+  - {id: s2, moves: {bag: {dx: +0.020, dy: -0.014, dyaw_deg: +3.1}, container: {dx: +0.014, dy: +0.017, dyaw_deg: -7.9}, juice: {dx: -0.012, dy: +0.017, dyaw_deg: -13.6}, apple: {dx: -0.012, dy: +0.012}}}
+  - {id: s3, moves: {bag: {dx: -0.009, dy: +0.019, dyaw_deg: +7.8}, container: {dx: +0.003, dy: -0.007, dyaw_deg: -10.4}, juice: {dx: -0.004, dy: -0.013, dyaw_deg: +5.9}, apple: {dx: +0.012, dy: +0.004}}}
+  - {id: s4, moves: {bag: {dx: -0.005, dy: +0.012, dyaw_deg: -3.4}, container: {dx: +0.010, dy: +0.001, dyaw_deg: +7.8}, juice: {dx: +0.008, dy: +0.011, dyaw_deg: -14.9}, apple: {dx: -0.018, dy: -0.002}}}
+  - {id: s5, moves: {bag: {dx: -0.016, dy: +0.012, dyaw_deg: +4.9}, container: {dx: +0.004, dy: -0.016, dyaw_deg: -7.1}, juice: {dx: -0.019, dy: +0.008, dyaw_deg: -7.4}, apple: {dx: +0.008, dy: +0.014}}}
+  - {id: s6, moves: {bag: {dx: -0.010, dy: +0.016, dyaw_deg: -5.2}, container: {dx: -0.020, dy: -0.003, dyaw_deg: +5.7}, juice: {dx: +0.006, dy: -0.012, dyaw_deg: +8.0}, apple: {dx: +0.014, dy: -0.016}}}
+  - {id: s7, moves: {bag: {dx: -0.003, dy: +0.002, dyaw_deg: -1.5}, container: {dx: -0.016, dy: -0.013, dyaw_deg: -7.1}, juice: {dx: -0.008, dy: -0.017, dyaw_deg: -13.1}, apple: {dx: -0.003, dy: +0.018}}}
+  - {id: s8, moves: {bag: {dx: +0.008, dy: +0.004, dyaw_deg: -1.3}, container: {dx: -0.013, dy: -0.004, dyaw_deg: +11.9}, juice: {dx: -0.014, dy: -0.005, dyaw_deg: +0.7}, apple: {dx: -0.017, dy: +0.011}}}
+held_out:
+  - {id: h1, moves: {bag: {dx: +0.003, dy: -0.000, dyaw_deg: -6.6}, container: {dx: +0.004, dy: -0.004, dyaw_deg: +11.5}, juice: {dx: -0.020, dy: -0.003, dyaw_deg: +11.3}, apple: {dx: +0.012, dy: -0.013}}}
+  - {id: h2, moves: {bag: {dx: +0.002, dy: +0.009, dyaw_deg: +5.4}, container: {dx: -0.002, dy: +0.013, dyaw_deg: +4.6}, juice: {dx: +0.002, dy: +0.016, dyaw_deg: -10.8}, apple: {dx: +0.012, dy: +0.004}}}
+  - {id: h3, moves: {bag: {dx: -0.013, dy: +0.003, dyaw_deg: -5.0}, container: {dx: +0.011, dy: +0.008, dyaw_deg: +9.0}, juice: {dx: +0.015, dy: -0.014, dyaw_deg: -3.9}, apple: {dx: -0.018, dy: +0.019}}}
+  - {id: h4, moves: {bag: {dx: +0.011, dy: +0.018, dyaw_deg: -6.2}, container: {dx: +0.000, dy: -0.007, dyaw_deg: -13.0}, juice: {dx: +0.006, dy: +0.004, dyaw_deg: -5.2}, apple: {dx: -0.011, dy: +0.009}}}
+  - {id: h5, moves: {bag: {dx: -0.002, dy: +0.002, dyaw_deg: +5.2}, container: {dx: +0.010, dy: +0.011, dyaw_deg: -14.9}, juice: {dx: -0.015, dy: +0.006, dyaw_deg: -14.5}, apple: {dx: -0.007, dy: +0.016}}}
+  - {id: h6, moves: {bag: {dx: +0.009, dy: -0.017, dyaw_deg: +5.4}, container: {dx: -0.009, dy: +0.012, dyaw_deg: -4.4}, juice: {dx: +0.017, dy: +0.007, dyaw_deg: -10.9}, apple: {dx: -0.017, dy: -0.013}}}
+  - {id: h7, moves: {bag: {dx: -0.019, dy: +0.009, dyaw_deg: +4.0}, container: {dx: +0.001, dy: -0.018, dyaw_deg: +9.7}, juice: {dx: -0.002, dy: +0.014, dyaw_deg: +13.8}, apple: {dx: -0.018, dy: -0.007}}}
+  - {id: h8, moves: {bag: {dx: +0.006, dy: +0.017, dyaw_deg: +4.9}, container: {dx: -0.010, dy: -0.003, dyaw_deg: -11.1}, juice: {dx: -0.008, dy: -0.006, dyaw_deg: -6.9}, apple: {dx: +0.005, dy: -0.000}}}

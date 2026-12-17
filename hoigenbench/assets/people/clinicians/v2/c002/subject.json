@@ -1,0 +1,118 @@
+{
+  "subject_id": "c002",
+  "who": {
+    "location": "Denmark",
+    "iso3": "DNK",
+    "region": "Western Europe",
+    "super_region": "High income"
+  },
+  "targets": {
+    "sex": "female",
+    "age": 48.51,
+    "height_cm": 154.639,
+    "weight_kg": 60.672,
+    "bmi": 25.372,
+    "young_height_cm": 155.66,
+    "hand_length_cm": 17.147,
+    "hand_breadth_cm": 7.206,
+    "palm_length_cm": 10.698
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 1.0,
+      "age": 0.8098,
+      "muscle": 0.28925,
+      "weight": 0.94793,
+      "height": 0.29167,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.62759,
+      "r-hand-fingers-length-incr": 0.62759,
+      "l-hand-scale-incr": -0.69417,
+      "r-hand-scale-incr": -0.69417
+    }
+  },
+  "achieved": {
+    "stature_cm": 154.639,
+    "shape_mass_kg": 60.672,
+    "model_mass_kg": 60.672,
+    "density_kg_m3": 980.0,
+    "waist_cm": 84.522,
+    "humerus_cm": 23.446,
+    "femur_cm": 36.957,
+    "hand_length_cm": 17.147,
+    "hand_breadth_cm": 7.206
+  },
+  "appearance": {
+    "skin_tone": 2,
+    "hair": "toigo_blunt_bob",
+    "hair_colour": "blond",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "scrubs_shirt",
+        "colour": "white"
+      },
+      {
+        "item": "scrub_pants",
+        "colour": "white"
+      },
+      {
+        "item": "shoes05",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 2,
+    "hair": "toigo_blunt_bob",
+    "hair_colour": "blond",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "mindfront_knitted_sweater_01",
+        "colour": "navy"
+      },
+      {
+        "item": "punkduck_female_tight_jeans",
+        "colour": null
+      },
+      {
+        "item": "mindfront_cardigan_long_open_front",
+        "colour": "grey"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

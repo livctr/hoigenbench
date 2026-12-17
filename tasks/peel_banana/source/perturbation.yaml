@@ -1,0 +1,31 @@
+# peel_banana: the perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads the
+# `moves` form). 2026-11-14.
+#
+# The OFFICIAL score is the fixed start of task.yaml (the banana lying at [-0.16, 0.12] yaw 0 (v5; was [-0.18, 0.22]), the plate at [0.12, 0.30]).
+# Next to it a run reports the PERTURBED score: the mean and the minimum over the 8 "scoring" starts below; whoever
+# tunes on them also reports the 8 "held_out" starts.
+# What moves: the banana dx, dy in [-2, +2] cm and yaw in [-15, +15] deg; the plate dx, dy in [-2, +2] cm (uniform;
+# chosen, narrower than tv_remote's +-3 cm because two objects move). The flesh is built by the banana's scene item and
+# moves with it (it stays in the peel). Every draw was checked for the gap between the banana's footprint and the
+# plate's rim BEFORE it was accepted (>= 5 mm, recurring hole 6; the gaps are 42-101 mm). Fixed numbers drawn once with
+# numpy default_rng(2) (scoring) and default_rng(1002) (held out), per start banana dx, dy, dyaw, plate dx, dy.
+official: {banana: {on_table: [-0.16, 0.12], yaw_deg: 0}, plate: {on_table: [0.12, 0.30], yaw_deg: 0}}
+ranges: {banana_dxy_m: [-0.02, 0.02], banana_dyaw_deg: [-15, 15], plate_dxy_m: [-0.02, 0.02]}
+scoring:
+  - {id: s1, moves: {banana: {dx: -0.010, dy: -0.008, dyaw_deg: +9.4}, plate: {dx: -0.016, dy: +0.004}}}
+  - {id: s2, moves: {banana: {dx: +0.009, dy: -0.012, dyaw_deg: -13.3}, plate: {dx: -0.009, dy: +0.006}}}
+  - {id: s3, moves: {banana: {dx: +0.002, dy: -0.014, dyaw_deg: -2.0}, plate: {dx: +0.007, dy: -0.003}}}
+  - {id: s4, moves: {banana: {dx: +0.005, dy: +0.019, dyaw_deg: +5.5}, plate: {dx: -0.004, dy: -0.013}}}
+  - {id: s5, moves: {banana: {dx: -0.006, dy: +0.000, dyaw_deg: +11.7}, plate: {dx: +0.011, dy: -0.007}}}
+  - {id: s6, moves: {banana: {dx: +0.017, dy: -0.001, dyaw_deg: +5.8}, plate: {dx: -0.016, dy: -0.016}}}
+  - {id: s7, moves: {banana: {dx: -0.012, dy: +0.015, dyaw_deg: +5.4}, plate: {dx: +0.014, dy: +0.006}}}
+  - {id: s8, moves: {banana: {dx: -0.004, dy: +0.001, dyaw_deg: +2.8}, plate: {dx: +0.014, dy: -0.002}}}
+held_out:
+  - {id: h1, moves: {banana: {dx: -0.005, dy: -0.006, dyaw_deg: +7.4}, plate: {dx: -0.004, dy: -0.007}}}
+  - {id: h2, moves: {banana: {dx: +0.002, dy: -0.013, dyaw_deg: -11.4}, plate: {dx: +0.014, dy: -0.004}}}
+  - {id: h3, moves: {banana: {dx: +0.017, dy: -0.006, dyaw_deg: -4.0}, plate: {dx: +0.020, dy: -0.009}}}
+  - {id: h4, moves: {banana: {dx: -0.019, dy: -0.020, dyaw_deg: +9.5}, plate: {dx: -0.014, dy: -0.014}}}
+  - {id: h5, moves: {banana: {dx: -0.010, dy: +0.010, dyaw_deg: -5.0}, plate: {dx: -0.019, dy: -0.017}}}
+  - {id: h6, moves: {banana: {dx: +0.004, dy: -0.019, dyaw_deg: -7.9}, plate: {dx: -0.015, dy: -0.012}}}
+  - {id: h7, moves: {banana: {dx: +0.009, dy: +0.017, dyaw_deg: -7.6}, plate: {dx: -0.004, dy: +0.004}}}
+  - {id: h8, moves: {banana: {dx: -0.015, dy: -0.008, dyaw_deg: +7.4}, plate: {dx: -0.003, dy: -0.006}}}

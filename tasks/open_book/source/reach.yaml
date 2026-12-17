@@ -1,0 +1,12 @@
+# Contacts the text implies (world frame, m), for hoigenbench.taskkit.reach (seated_reach.Contact fields).
+# Book: on_table [0.03, 0.24], spine at x -0.046, fore-edge x 0.106; bookmark end x 0.106..0.141 at y 0.27, z 0.751.
+contacts:
+  - {cid: pinch_bookmark_end, side: R, kind: pinch, p: [0.125, 0.27, 0.755], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lift_pages_at_fore_edge, side: R, kind: pinch, p: [0.10, 0.24, 0.79], n: [-0.7, 0, -0.7], f: [0, 1, 0]}
+  - {cid: turn_pages_vertical, side: R, kind: palm, p: [-0.04, 0.24, 0.86], n: [-1, 0, 0], f: [0, 0, 1]}
+  # the right hand lets the turned half go at ~135 deg (it falls flat by its weight); pressing it flat at the far left
+  # (x -0.14) with the RIGHT palm is class C (taskcheck), so the text leaves the flat-holding to the left hand
+  - {cid: release_turn_135, side: R, kind: palm, p: [-0.10, 0.24, 0.81], n: [-0.7, 0, -0.7], f: [-0.7, 0, 0.7]}
+  - {cid: hold_left_half, side: L, kind: palm, p: [-0.14, 0.22, 0.765], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: pinch_bookmark_on_page, side: R, kind: pinch, p: [0.07, 0.27, 0.760], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: place_bookmark_right, side: R, kind: pinch, p: [0.21, 0.25, 0.748], n: [0, 0, -1], f: [0, 1, 0]}

@@ -1,0 +1,14 @@
+# Contacts the text implies (world frame, m). v2 (faucet_emitter scene): lever pivot (0, 0.485, 0.87), grip toward the
+# person (centre y 0.419); outlet (0.08, 0.285, 0.968); soap cap thumb tab (0.435, 0.183, 0.9375) (v8; v7 (0.29, 0.252)), bottle 0.208 m tall; sponge centre (0.36, 0.16, 0.781) standing on edge in a caddy (v3); soap bottle (0.29, 0.27), 0.18 m tall; mug on the basin
+# counter (-0.07, 0.046, 0.74) (v11; v9-v10 (-0.31, 0.075); v1-v8 basin floor (-0.06, 0.24, 0.62)), r 0.04, 0.096 tall; rack tray x -0.43..-0.26, y 0.145..0.375 (v9; was 0.085..0.315), top 0.774.
+contacts:
+  - {cid: lever_lift, side: R, kind: pinch, p: [0.0, 0.40, 0.86], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: sponge_pick, side: R, kind: power, p: [0.2735, 0.2465, 0.874], n: [0.108, 0.945, -0.301], t: [-0.321, 0.321, 0.891], r: 0.010}   # v8: fist on the handle of the wand leaning 27 deg back-left in its slanted holder at (0.32, 0.20), 60 mm above the neck; v7: p [0.36, 0.16, 0.89], t [0, 0, 1]. v7: fist on the wand's upright handle (handle z 0.829-1.024), 60 mm above the neck; v3-v6 was a pinch on the sponge block at z 0.785
+  - {cid: sponge_under_stream, side: R, kind: power, p: [0.215, 0.27, 0.86], n: [0, 1, 0], t: [1, 0, 0], r: 0.010}   # v7: the wand level, head centre under the outlet at (0.08, 0.285, 0.86), the fist 135 mm along the handle
+  - {cid: cap_tab_lift, side: R, kind: pinch, p: [0.435, 0.18, 0.93], n: [0, 0, -1], f: [0.259, 0.966, 0]}   # v8: bottle (0.44, 0.20) yaw -15; v7 p [0.29, 0.25, 0.93]
+  - {cid: soap_grasp, side: R, kind: power, p: [0.44, 0.20, 0.83], n: [0, 1, 0], t: [0, 0, 1], r: 0.03}   # v8; v7 p [0.29, 0.27, 0.83]
+  - {cid: mug_wrap_pick, side: L, kind: power, p: [-0.11, 0.046, 0.79], n: [1, 0, 0], t: [0, 0, 1], r: 0.04}   # v11: mug in front of the basin (-0.07, 0.046); v9-v10 p [-0.35, 0.075, 0.79]: counter mug, palm on its left side; v1-v8: {cid: mug_rim_pick, side: L, kind: pinch, p: [-0.10, 0.24, 0.716], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: mug_hold_over_basin, side: L, kind: power, p: [-0.05, 0.25, 0.84], n: [1, 0, 0], t: [0, 0, 1], r: 0.04}
+  - {cid: scrub_inside, side: R, kind: power, p: [-0.05, 0.25, 0.985], n: [0, 1, 0], t: [0, 0, 1], r: 0.010}   # v7: the wand upright, head down in the mug held at (-0.05, 0.25, 0.84); v3-v6: {cid: scrub_inside, side: R, kind: pinch, p: [-0.03, 0.25, 0.87], n: [0, 1, 0], f: [0, 0, -1]}
+  - {cid: lever_down, side: R, kind: pinch, p: [0.0, 0.405, 0.92], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: mug_into_rack, side: L, kind: pinch, p: [-0.33, 0.24, 0.87], n: [0, 0, -1], f: [0, 1, 0]}   # v9: rack 6 cm back (was y 0.18)

@@ -1,0 +1,736 @@
+{
+ "task": "drink_water",
+ "title": "Unscrew a water bottle, pour three-quarters of a cup, re-screw the cap",
+ "total": 61.269,
+ "max": 100,
+ "by_category": {
+  "motion": {
+   "points": 14.475,
+   "max": 25
+  },
+  "contact": {
+   "points": 15.438,
+   "max": 30
+  },
+  "manipulation": {
+   "points": 31.356,
+   "max": 45
+  }
+ },
+ "progress": 0.8125,
+ "events": [
+  {
+   "id": "E1",
+   "name": "L hand up",
+   "frame": 114,
+   "t": 1.9
+  },
+  {
+   "id": "E2",
+   "name": "R hand up",
+   "frame": 144,
+   "t": 2.4
+  },
+  {
+   "id": "E3",
+   "name": "L grasps bottle",
+   "frame": 246,
+   "t": 4.1
+  },
+  {
+   "id": "E4",
+   "name": "Bottle lift-off",
+   "frame": 318,
+   "t": 5.3
+  },
+  {
+   "id": "E5",
+   "name": "R pinches cap",
+   "frame": 468,
+   "t": 7.8
+  },
+  {
+   "id": "E6",
+   "name": "Cap off",
+   "frame": 1176,
+   "t": 19.6
+  },
+  {
+   "id": "E7",
+   "name": "Cap on table",
+   "frame": 1380,
+   "t": 23.0
+  },
+  {
+   "id": "E8",
+   "name": "R grasps cup",
+   "frame": 1584,
+   "t": 26.4
+  },
+  {
+   "id": "E9",
+   "name": "Pour start",
+   "frame": 1872,
+   "t": 31.2
+  },
+  {
+   "id": "E10",
+   "name": "Pour end",
+   "frame": 2388,
+   "t": 39.8
+  },
+  {
+   "id": "E11",
+   "name": "Bottle set down",
+   "frame": 2694,
+   "t": 44.9
+  },
+  {
+   "id": "E12",
+   "name": "R releases cup",
+   "frame": 2760,
+   "t": 46.0
+  },
+  {
+   "id": "E13",
+   "name": "R re-pinches cap",
+   "frame": 3018,
+   "t": 50.3
+  },
+  {
+   "id": "E14",
+   "name": "Cap seated",
+   "frame": null,
+   "t": null
+  },
+  {
+   "id": "E15",
+   "name": "Hands released",
+   "frame": null,
+   "t": null
+  },
+  {
+   "id": "E16",
+   "name": "Hands home",
+   "frame": null,
+   "t": null
+  }
+ ],
+ "items": [
+  {
+   "id": "M1",
+   "category": "motion",
+   "part": "Body",
+   "requirement": "Phases happen in the stated order",
+   "pts": 7,
+   "score": 0.7857,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 5.5,
+   "note": "11/14 precedence constraints hold; E13<E14, E14<E15, E15<E16 fail (E14 undetected)",
+   "evidence": {
+    "constraints": [
+     {
+      "c": "E1<E3",
+      "holds": true
+     },
+     {
+      "c": "E3<E4",
+      "holds": true
+     },
+     {
+      "c": "E1<=E2",
+      "holds": true
+     },
+     {
+      "c": "E4<first unscrew stroke",
+      "holds": true
+     },
+     {
+      "c": "E5<E6",
+      "holds": true
+     },
+     {
+      "c": "E6<E7",
+      "holds": true
+     },
+     {
+      "c": "E7<E8",
+      "holds": true
+     },
+     {
+      "c": "E8<E9",
+      "holds": true
+     },
+     {
+      "c": "E10<E11",
+      "holds": true
+     },
+     {
+      "c": "E11<E13",
+      "holds": true
+     },
+     {
+      "c": "E12<E13",
+      "holds": true
+     },
+     {
+      "c": "E13<E14",
+      "holds": false
+     },
+     {
+      "c": "E14<E15",
+      "holds": false
+     },
+     {
+      "c": "E15<E16",
+      "holds": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "M2",
+   "category": "motion",
+   "part": "Pelvis",
+   "requirement": "The person stays seated",
+   "pts": 2,
+   "score": 1.0,
+   "multiplier": 0.8125,
+   "gated": false,
+   "gate": null,
+   "points": 1.625,
+   "note": "pelvis on the seat 100% of frames; max pelvis displacement 1.8 cm",
+   "evidence": {
+    "seat_contact_frac": 1.0,
+    "pelvis_max_disp_m": 0.018
+   }
+  },
+  {
+   "id": "M3",
+   "category": "motion",
+   "part": "R forearm",
+   "requirement": "Right forearm rotates back and forth (unscrewing)",
+   "pts": 3,
+   "score": 0.6667,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 2.0,
+   "note": "2 of 3 productive strokes are forearm-driven with a return stroke",
+   "evidence": {
+    "n_un": 3,
+    "strokes": [
+     {
+      "k": 1,
+      "dphi_deg": 131.2,
+      "dpsi_deg": 104.5,
+      "return_deg": -88.0,
+      "pass": true
+     },
+     {
+      "k": 2,
+      "dphi_deg": 128.7,
+      "dpsi_deg": 97.1,
+      "return_deg": -31.0,
+      "pass": false
+     },
+     {
+      "k": 3,
+      "dphi_deg": 137.9,
+      "dpsi_deg": 112.3,
+      "return_deg": null,
+      "pass": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "M4",
+   "category": "motion",
+   "part": "R forearm",
+   "requirement": "Same back-and-forth forearm rotation when re-screwing",
+   "pts": 3,
+   "score": 0.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 0.0,
+   "note": "1 screw-phase stroke found (needs 3); it was finger-driven (|dpsi| = 0.21 |dphi|)",
+   "evidence": {
+    "n_sc": 1,
+    "strokes": [
+     {
+      "k": 1,
+      "dphi_deg": -112.0,
+      "dpsi_deg": -23.5,
+      "pass": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "M5",
+   "category": "motion",
+   "part": "L hand",
+   "requirement": "Left hand raises the water bottle to pour",
+   "pts": 2,
+   "score": 1.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 2.0,
+   "note": "at E9 the bottle mouth is 6.4 cm above the cup rim",
+   "evidence": {
+    "mouth_above_rim_m": 0.064
+   }
+  },
+  {
+   "id": "M6",
+   "category": "motion",
+   "part": "Both hands",
+   "requirement": "The hand reaches towards the bottle, cap, cup and cap again",
+   "pts": 1,
+   "score": 0.75,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 0.75,
+   "note": "path ratios 1.21, 1.34, 1.18, 2.31 (the last reach detours around the bottle)",
+   "evidence": {
+    "reaches": [
+     {
+      "name": "L->bottle",
+      "rho": 1.21
+     },
+     {
+      "name": "R->cap",
+      "rho": 1.34
+     },
+     {
+      "name": "R->cup",
+      "rho": 1.18
+     },
+     {
+      "name": "R->cap (again)",
+      "rho": 2.31
+     }
+    ]
+   }
+  },
+  {
+   "id": "M7",
+   "category": "motion",
+   "part": "Body",
+   "requirement": "Physically plausible human motion",
+   "pts": 4,
+   "score": 0.8,
+   "multiplier": 0.8125,
+   "gated": false,
+   "gate": null,
+   "points": 2.6,
+   "note": "4/5 checks pass; R-wrist LDLJ on reach 4 is below the mocap 5th percentile",
+   "evidence": {
+    "joint_limit_excess_deg": 0.6,
+    "penetration_mm": 3.1,
+    "self_penetration_mm": 1.2,
+    "max_wrist_speed_mps": 1.12,
+    "max_pelvis_speed_mps": 0.04,
+    "ldlj": {
+     "L->bottle": -7.1,
+     "R->cap": -7.6,
+     "R->cup": -6.9,
+     "R->cap (again)": -11.8
+    },
+    "ldlj_p5": -10.4
+   }
+  },
+  {
+   "id": "M8",
+   "category": "motion",
+   "part": "Both hands",
+   "requirement": "Both hands return to their original position",
+   "pts": 3,
+   "score": 0.0,
+   "multiplier": 1.0,
+   "gated": true,
+   "gate": "E15",
+   "points": 0.0,
+   "note": "E15 (hands released) not detected",
+   "evidence": {}
+  },
+  {
+   "id": "C1",
+   "category": "contact",
+   "part": "L hand",
+   "requirement": "Left hand holds the bottle in a cylindrical grasp, through re-screwing",
+   "pts": 4,
+   "score": 0.7639,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 3.056,
+   "note": "cyl(L, bottle) holds at E3; fails on 22% of frames in [E4, E14]",
+   "evidence": {
+    "cyl_at_E3": true,
+    "miss_frac": 0.22,
+    "failed_conditions": {
+     "thumb": 0.09,
+     "azimuth_gap": 0.17
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "category": "contact",
+   "part": "R hand",
+   "requirement": "Right hand uses a tripod pinch with thumb, index and middle tips around the cap edge",
+   "pts": 5,
+   "score": 0.475,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 2.375,
+   "note": "tripod holds on 69% of grip-episode frames in [E5, E6]",
+   "evidence": {
+    "q": 0.69,
+    "grip_frames": 412,
+    "violations": {
+     "palm_contact": 0.04,
+     "on_top_face": 0.27
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "category": "contact",
+   "part": "R hand",
+   "requirement": "Rotating 3x with intermittent contacts (unscrewing)",
+   "pts": 4,
+   "score": 0.8125,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 3.25,
+   "note": "n_un = 3 strokes; 1 of 2 gaps is a valid release (the other counter-rotates 14 deg)",
+   "evidence": {
+    "n_un": 3,
+    "gaps": [
+     {
+      "no_contact_ms": 83,
+      "counter_rot_deg": 3.1,
+      "valid": true
+     },
+     {
+      "no_contact_ms": 67,
+      "counter_rot_deg": 14.2,
+      "valid": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "category": "contact",
+   "part": "R hand",
+   "requirement": "Three fingertips move the cap to the table",
+   "pts": 2,
+   "score": 0.5,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 1.0,
+   "note": "only-fingertip contact on 88% of frames (needs 95%); no drop",
+   "evidence": {
+    "fingertip_only_frac": 0.88,
+    "dropped": false
+   }
+  },
+  {
+   "id": "C5",
+   "category": "contact",
+   "part": "R hand",
+   "requirement": "Right hand holds the cup in a cylindrical grasp",
+   "pts": 4,
+   "score": 0.9286,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 3.714,
+   "note": "cyl(R, cup) holds at E8; fails on 6% of pour frames",
+   "evidence": {
+    "cyl_at_E8": true,
+    "miss_frac": 0.06
+   }
+  },
+  {
+   "id": "C6",
+   "category": "contact",
+   "part": "R hand",
+   "requirement": "Right hand uses a tripod pinch (re-screwing)",
+   "pts": 3,
+   "score": 0.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 0.0,
+   "note": "tripod holds on 20% of grip frames in [E13, end]",
+   "evidence": {
+    "q": 0.2,
+    "grip_frames": 211
+   }
+  },
+  {
+   "id": "C7",
+   "category": "contact",
+   "part": "R hand",
+   "requirement": "Rotating 3x to screw",
+   "pts": 2,
+   "score": 0.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 0.0,
+   "note": "n_sc = 1 stroke (needs 3); no gaps",
+   "evidence": {
+    "n_sc": 1
+   }
+  },
+  {
+   "id": "C8",
+   "category": "contact",
+   "part": "Body",
+   "requirement": "Each hand touches only its own objects, and nothing else is touched",
+   "pts": 4,
+   "score": 0.6286,
+   "multiplier": 0.8125,
+   "gated": false,
+   "gate": null,
+   "points": 2.043,
+   "note": "violation time 0.62 s (L forearm on the table edge 0.41 s, R hand on bottle 0.21 s)",
+   "evidence": {
+    "T_v_s": 0.62,
+    "violations": [
+     {
+      "pair": [
+       "LeftForeArm",
+       "table(edge)"
+      ],
+      "s": 0.41
+     },
+     {
+      "pair": [
+       "RightHand",
+       "bottle"
+      ],
+      "s": 0.21
+     }
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "category": "contact",
+   "part": "Both hands",
+   "requirement": "Both hands release their grasp once the cap is screwed",
+   "pts": 2,
+   "score": 0.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 0.0,
+   "note": "E15 not detected",
+   "evidence": {
+    "E15": null
+   }
+  },
+  {
+   "id": "X1",
+   "category": "manipulation",
+   "part": "Bottle",
+   "requirement": "Left hand lifts the bottle",
+   "pts": 2,
+   "score": 1.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 2.0,
+   "note": "E4 at 5.30 s; only L-hand links touch the bottle",
+   "evidence": {
+    "E4_t": 5.3,
+    "other_contacts": []
+   }
+  },
+  {
+   "id": "X2",
+   "category": "manipulation",
+   "part": "Bottle",
+   "requirement": "Bottle stays up from lift until set-down",
+   "pts": 2,
+   "score": 0.5,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": "X1",
+   "points": 1.0,
+   "note": "no table contact in (E4, E11); bottle drifts 2.3 cm / 11 deg in the palm frame (limit 1.5 cm)",
+   "evidence": {
+    "table_contact_frac": 0.0,
+    "drift_m": 0.023,
+    "drift_deg": 11.0
+   }
+  },
+  {
+   "id": "X3",
+   "category": "manipulation",
+   "part": "Cap",
+   "requirement": "Cap is unscrewed counter-clockwise",
+   "pts": 6,
+   "score": 1.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 6.0,
+   "note": "cap off at 19.60 s after 397 deg of thread rotation; 8 deg CW inside grips",
+   "evidence": {
+    "phi_at_E6_deg": 397.4,
+    "phi_eng_deg": 390.0,
+    "cw_in_grips_deg": 8.1
+   }
+  },
+  {
+   "id": "X4",
+   "category": "manipulation",
+   "part": "Cap",
+   "requirement": "Cap is placed at a location on the table",
+   "pts": 3,
+   "score": 1.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": "X3",
+   "points": 3.0,
+   "note": "cap on the table top 21 cm from the edge; moves 0.4 cm before E13",
+   "evidence": {
+    "edge_dist_m": 0.21,
+    "moved_m": 0.004
+   }
+  },
+  {
+   "id": "X5",
+   "category": "manipulation",
+   "part": "Cup",
+   "requirement": "Cup is stabilized on the table",
+   "pts": 4,
+   "score": 0.75,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": "E8",
+   "points": 3.0,
+   "note": "3/4: on table 100%, drift 0.6 cm, lift 0 mm; tilt reaches 6.2 deg (limit 5)",
+   "evidence": {
+    "table_frac": 1.0,
+    "max_tilt_deg": 6.2,
+    "drift_m": 0.006,
+    "lift_m": 0.0
+   }
+  },
+  {
+   "id": "X6",
+   "category": "manipulation",
+   "part": "Water",
+   "requirement": "Cup is filled three-quarters (by height)",
+   "pts": 8,
+   "score": 0.65,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": null,
+   "points": 5.2,
+   "note": "fill f = 0.58 of the cup height (target 0.65-0.85)",
+   "evidence": {
+    "f": 0.58,
+    "particles_in_cup": 382,
+    "V_m3": 0.000172
+   }
+  },
+  {
+   "id": "X7",
+   "category": "manipulation",
+   "part": "Water",
+   "requirement": "Pouring happens without spilling",
+   "pts": 8,
+   "score": 0.6444,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": "f >= 0.25",
+   "points": 5.156,
+   "note": "2.1% of particles spilled (13 on the table, 0 on the hands)",
+   "evidence": {
+    "spilled_frac": 0.021,
+    "where": {
+     "table": 13,
+     "hands": 0,
+     "floor": 0
+    }
+   }
+  },
+  {
+   "id": "X8",
+   "category": "manipulation",
+   "part": "Bottle",
+   "requirement": "Bottle is set down on the table",
+   "pts": 3,
+   "score": 1.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": "X1",
+   "points": 3.0,
+   "note": "E11 at 44.90 s; resting inside the polygon, L hand only",
+   "evidence": {
+    "E11_t": 44.9
+   }
+  },
+  {
+   "id": "X9",
+   "category": "manipulation",
+   "part": "Cap",
+   "requirement": "Cap is screwed back on",
+   "pts": 6,
+   "score": 0.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": "X3",
+   "points": 0.0,
+   "note": "cap not seated; net rotation -121 deg (needs <= -195 deg for partial credit)",
+   "evidence": {
+    "E14": null,
+    "net_dphi_deg": -121.0,
+    "h_mm_above_seat": 2.9
+   }
+  },
+  {
+   "id": "X10",
+   "category": "manipulation",
+   "part": "Scene",
+   "requirement": "End state is intact",
+   "pts": 3,
+   "score": 1.0,
+   "multiplier": 1.0,
+   "gated": false,
+   "gate": "X3, f >= 0.25",
+   "points": 3.0,
+   "note": "bottle and cup upright on the table; fill unchanged; nothing on the floor",
+   "evidence": {
+    "bottle_tilt_deg": 2.1,
+    "cup_tilt_deg": 0.8,
+    "df": 0.004,
+    "off_table": []
+   }
+  }
+ ],
+ "log": {
+  "n_frames": 4380,
+  "duration_s": 73.0,
+  "policy_end_frame": 4320,
+  "error": null
+ }
+}

@@ -1,0 +1,60 @@
+# Benchmark scenario ADL-100 (tasks/adl_library.csv row 100, "Close the bedroom curtains"). Drafted 2026-11-14;
+# converted pending_physics -> draft 2026-11-16 (MuJoCo 4.0.1). Sources: source/rubric.md,
+# source/feasibility.md ("Conversion to a draft"), a cloth-asset research note (its curtain entry).
+# Physics: two flex panels (a38_curtain_panel over a32_cloth / cloth_graded, gamma 1/s) on rings that slide on PASSIVE
+# slide joints along the rod (0.5 N ring drag each, estimate), each ring holding its top-hem vertex by an object-internal
+# connect (the ring's clip). Rig: curtain_rig.py runs c5-c7 (pinch 1.88-1.92 m, i.e. ~25 cm under
+# the rod: lead edge ends -3.7..+2.9 cm from the centre line, still, pull <= 8.2 N). Reach: the standing ReachChecker IK
+# (hoigenbench/validation/standing_tasks.py): with the heels at y 0.15 the pinch at z 1.90 is reachable at every x of the
+# pull; with the heels at y 0.0 (the first stance) only up to z 1.80 at the start x 0.45.
+id: close_curtains
+adl_id: ADL-100
+title: Close the bedroom curtains
+status: implemented                 # draft | pending_physics | implemented
+version: 2
+posture: standing
+tags: [standing, bimanual, symmetric, cloth, slide, adl-100]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: standing
+# heels 0.30 m in front of the curtain plane (y = 0.45; was 0.45 m in the first draft): the person steps up to the curtain, toes
+# ~5 cm in front of the bunched pleats (the IK reach of the top-of-lead-edge pull, feasibility.md "Conversion to a draft")
+initial_pose_args: {feet_xy: [0.0, 0.15]}
+body: {preset: v3, stance: standing}
+# ~3x a person's ~5-8 s (estimate). init_settle_s 8: the panels are built in analytic accordion pleats and settle once
+# before the episode (gamma 1/s; cached), as hang_coat / dry_pot_towel.
+episode: {duration_s: 30, settle_s: 1.5, control_hz: 60, sim_dt: 0.002, init_settle_s: 8.0}
+requires: {mujoco: ">=4.0.1"}
+# standard air (cloth_graded requires it), noslip 10 (contact v3), CG 300 (as the cloth tasks)
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-5}
+# World frame: origin on the floor under the window's centre line projected to the person's side; +y towards the wall.
+scene:
+  furniture: []
+  objects:
+    # wall face at y 0.55 with a window 0.90 m wide, sill 0.90 m, head 2.03 m (typical residential: estimate, U; the
+    # window is a visual pane and the constant polygon, the wall a rigid slab); the rod 2.15 m high (12 cm above the
+    # window head: rods go 4-6 in above the frame, linenchest.com guide, V), 0.10 m in front of the wall, 1.60 m long
+    # with a centre bracket (a 63-in-plus rod has one; the panels' lead rings stop there). The rod is visual only (the
+    # cloth hangs from its rings).
+    - name: rod
+      type: a38_window_rod
+      pos: [0.0, 0.0, 0.0]
+      params: {wall_y: 0.55, wall_x: [-1.5, 1.5], wall_h: 2.6, wall_t: 0.10, window: [-0.45, 0.45, 0.90, 2.03],
+               rod_x: [-0.80, 0.80], rod_y: 0.45, rod_z: 2.15, rod_r: 0.01, centre_x: 0.0}
+    # two 63-in (1.60 m) drapery panels, 0.75 m wide, 8 rings each, pushed open to the sides (bunched to 0.30 m); pos =
+    # (bunched panel centre x, rod y, rod z). Fabric 200 g/m^2 (estimate), 5 cm grid refined to
+    # 1.5 cm around the pinch zone 25 cm under the rod, 4 cm in from the leading edge.
+    - name: curtain_l
+      type: a38_curtain_panel
+      pos: [-0.60, 0.45, 2.15]
+      params: {side: left, width: 0.75, length: 1.60, areal_density: 0.20, coarse: 0.05, fine: 0.015, rings: 8,
+               open_width: 0.30, ring_frictionloss: 0.5, hem_drop: 0.02, pinch_drop: 0.25, pinch_inset: 0.04,
+               centre_x: 0.0, gamma: 1.0}
+    - name: curtain_r
+      type: a38_curtain_panel
+      pos: [0.60, 0.45, 2.15]
+      params: {side: right, width: 0.75, length: 1.60, areal_density: 0.20, coarse: 0.05, fine: 0.015, rings: 8,
+               open_width: 0.30, ring_frictionloss: 0.5, hem_drop: 0.02, pinch_drop: 0.25, pinch_inset: 0.04,
+               centre_x: 0.0, gamma: 1.0}

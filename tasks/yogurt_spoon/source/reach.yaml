@@ -1,0 +1,13 @@
+# yogurt_spoon reach declarations (hoigenbench/taskkit/reach.py). v3 2026-11-26. Cup
+# [-0.03, 0.16] yaw 180 (rim z 0.806, the lid tab at its -x edge ~[-0.081, 0.16]; was [-0.06, 0.24] yaw 0, tab at +x);
+# spoon [0.18, 0.20] yaw 90 (pointing away; handle centre ~[0.18, 0.155], bowl
+# ~[0.18, 0.267]). Contacts: hold the cup (left, power, palm on the far-left wall clear of the tab), pinch the lid's tab
+# (right, fingers +y from the near side), take the spoon (right pinch on the handle), scoop (right, the spoon bowl in the
+# cup; v3: moved with the cup), hold the spoonful level over the table (right). The grip-specific plan-time IK (key pinch +
+# full peel path, lever-key dig, both hands placed) was checked separately.
+contacts:
+  - {cid: hold_cup, side: L, kind: power, p: [-0.0625, 0.179, 0.775], n: [0.866, -0.5, 0], t: [0, 0, 1], r: 0.034}
+  - {cid: pinch_tab, side: R, kind: pinch, p: [-0.081, 0.16, 0.806], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: take_spoon, side: R, kind: pinch, p: [0.18, 0.155, 0.748], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: scoop, side: R, kind: pinch, p: [0.03, 0.12, 0.84], n: [0, 0, -1], f: [-0.5, 0.86, 0]}
+  - {cid: hold_level, side: R, kind: pinch, p: [0.05, 0.12, 0.90], n: [0, 0, -1], f: [0, 1, 0]}

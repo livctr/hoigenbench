@@ -1,0 +1,17 @@
+# plastic_wrap reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Drawer unit at [0.30, 0.20]
+# (carcass y 0.20-0.60, z 0.74-0.90), bar handle at (0.23, 0.153, 0.82) closed, (0.23, -0.097, 0.82) open 0.25 m; the
+# box (310 x 50 x 50 mm) in the drawer at (0.30, 0.36) -> (0.30, 0.11) when open, set on the table at (-0.08, 0.10).
+# Bowl [-0.14, 0.26], rim r 79.5 mm at z 0.793. Contacts: the handle (open / close), the box in the open drawer, the
+# box steadied on the table (left), the free end pinched at the edge and at the end of the pull, the sheet's corners
+# over the bowl, pressing the rim's far point and its right point.
+contacts:
+  - {cid: open_drawer, side: R, kind: power, p: [0.23, 0.153, 0.82], n: [0, 1, 0], t: [0, 0, 1], r: 0.005}
+  - {cid: closed_drawer_push, side: R, kind: power, p: [0.23, -0.097, 0.82], n: [0, 1, 0], t: [0, 0, 1], r: 0.005}
+  - {cid: take_box, side: R, kind: power, p: [0.30, 0.11, 0.80], n: [0, 0, -1], t: [-1, 0, 0], r: 0.025}
+  - {cid: steady_box, side: L, kind: pinch, p: [-0.18, 0.10, 0.79], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: pinch_free_end, side: R, kind: pinch, p: [-0.08, 0.07, 0.80], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: pull_end, side: R, kind: pinch, p: [-0.08, -0.12, 0.85], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lay_corner_R, side: R, kind: pinch, p: [0.01, 0.20, 0.82], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lay_corner_L, side: L, kind: pinch, p: [-0.29, 0.20, 0.82], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: press_far, side: R, kind: press, p: [-0.14, 0.34, 0.80], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: press_right, side: R, kind: press, p: [-0.06, 0.26, 0.80], n: [0, 0, -1], f: [0, 1, 0]}

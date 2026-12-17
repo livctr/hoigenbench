@@ -1,0 +1,50 @@
+# Benchmark scenario ADL-006 (tasks/adl_library.csv row 6). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builder's docstring (hoigenbench/sim/objects/a12_tp.py).
+id: replace_tp_roll
+adl_id: ADL-006
+title: Replace the toilet paper roll
+status: implemented                 # draft | pending_physics | implemented
+version: 7                    # v7 2026-12-06: new roll starts at (0.29, 0.14) (was (0.16, 0.12)): picked with a bent elbow in front of the right shoulder; v6 2026-12-06: upright single-post holder (a12_tp_post, flange top 0.80 m, post 0.072 m off the wall) instead of the spring spindle; roll at (0.16, 0.12); events E1 tube off, E2 roll on, E3 hands off, E4 hands home; v5 2026-12-03: holder arm span 132 -> 152 mm (6 in) + spindle tube 100 -> 120 mm, new roll starts at (-0.12, 0.13) (left of the midline); v4 2026-11-26: wall + holder x 0.62 -> 0.50, axis z 0.80 -> 0.90 (IRC R307.1 >= 15 in; ADA 604.7 15-48 in); v3: holder moved forward, y -0.10 -> +0.10 (ADA 604.7); v2: wall + holder x 0.45 -> 0.62 (source/rubric.md)
+posture: seated               # triage: seated relocation (wall panel with the holder within seated reach)
+tags: [seated, bimanual, spring, compress, slide, insert, orient, rigid, wall, adl-006]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+episode: {duration_s: 60, settle_s: 1.0, control_hz: 60, sim_dt: 0.002}   # 1.5x the 40 s time band's full credit (M3)
+physics: {noslip_iterations: 10}
+scene:
+  furniture:
+    # a narrow table in front (the new roll stands on it, for the toilet tank's lid) and a side wall at the right: its
+    # face in the plane x = 0.62 (v2; v1 was 0.45 = ADA 604.2's 0.405-0.455 m, where the spindle pinch had
+    # no human arm pose. Residential codes set only a MINIMUM of 15 in / 0.38 m from the toilet's centre line to a side
+    # wall (IRC R307.1 / IPC 405.3.1), so 0.62 m (24 in) is an ordinary non-accessible bathroom; a2_wall)
+    - {name: table, type: table, params: {width: 0.8, depth: 0.6, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+    # v4: face at x = 0.50 (19.7 in from the body's midline, still >= IRC's 15 in): at 0.62 the stub
+    # grasp put the wrist 0.53 m from the shoulder (arm 0.52 m) and both holder contacts needed 20 deg of lean
+    - {name: wall, type: wall_panel, pos: [0.50, 0.0, 0.0], params: {}}
+  objects:
+    # the holder on the wall ahead of the right knee, spindle axis 0.80 m high (ADA 604.7: 15-48 in). v3:
+    # its centre 0.195 m (7.7 in) in front of the seat's front edge (y -0.095), inside ADA 604.7's 7-9 in; v1-v2 had it level
+    # with the seat front (y -0.10), where the plunger-end push put the upper arm on the trunk. It is beside the table's
+    # right edge (table x <= 0.40, roll on the holder x >= 0.49), 0.10 m past its near edge
+    # the empty core on the spindle
+    # v4: on the nearer wall and its axis 0.90 m high (35.4 in, ADA 604.7: 15-48 in), y unchanged; at
+    # 0.90 the mounted roll is 0.10 m above the table top (its inner side is over the table's right edge)
+    # v5: arms 152 mm apart (6 in; a replacement spring roller such as Moen M-Line "fits 4 inch to 6 inch
+    # wide opening" [V-cit]), spindle tube 120 mm (164 mm extended, 148 compressed; listed rollers 11-16 cm [V-cit]): the
+    # spindle's plunger end shows a free 20 mm stub once the core sits toward the far arm (the stub pinch had no pose at 132)
+    # v6: an UPRIGHT single-post holder (KOHLER K-78383 / Margaux K-16255 vertical, Gatco Latitude II
+    # upright [V-cit]): the empty tube lifts off a 60 mm post, the new roll drops on; no spring spindle to hold one-handed
+    - {name: holder, type: a12_tp_post, pos: [0.428, 0.10, 0.80], params: {face: "-x"}}
+    # the new roll standing on its end on the table, its marked (blue) end up
+    # v5: left of the midline, where the left hand takes it while the right hand holds the spindle (v1-v4:
+    # (0.12, 0.20), 0.68 m from the left shoulder)
+    # v6: right of the midline (the right hand does the whole change; v5: (-0.12, 0.13) for a left-hand pick)
+    # v7: (0.29, 0.14), 0.15 m beside the holder: at (0.16, 0.12) the right-hand pick from above had only
+    # straight-arm postures (elbow 3-30 deg, upper arm on the chest); here the plan-time pick posture has the
+    # elbow at 60-90 deg and the upper arm clear of the trunk. Still on the table, >= 5 cm inside its edges
+    - {name: roll, type: a12_tp_roll, on_table: [0.29, 0.14], params: {}}

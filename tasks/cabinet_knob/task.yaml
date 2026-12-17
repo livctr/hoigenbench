@@ -1,0 +1,77 @@
+# Benchmark scenario ADL-084 "Tighten a loose cabinet knob" (tasks/adl_library.csv row 85). Seated relocation (adl_triage
+# "relocate-approved": cabinet door and junk drawer within seated reach). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, hoigenbench/sim/objects/a18_knob.py (cabinet + loose knob on the
+# generic thread, M4 preset; slotted screwdriver), hoigenbench/sim/objects/fixtures.py (the desktop drawer unit).
+id: cabinet_knob
+adl_id: ADL-084
+title: Tighten a loose cabinet knob
+status: implemented
+version: 11                  # v11 (12-11): the put-down place moves from the 0.94 m drawer-unit top to a desk-height side table (0.74 m) right of the chair with a fixed lipped, lined tool tray (static: the chain before the put-down is unchanged), so the driver is put down with a bent elbow and the hand below the shoulder (text.md Adaptation 14); rubric M7 support + side, hand-allowed + tray / side; v10 (12-11): friction-hold door hinge (cab hinge_frictionloss 0.6 N m, hinge_damping 0.3 N m s/rad; was 0.10 / 0.05) so the leaf stays where a hand leaves it (text.md Adaptation 13); v9 (12-11): the tool tray gets a non-slip floor liner (cutlery_tray opt-in liner: condim 6 rolling friction) so a laid-down round-handled driver stops instead of rolling on forever (text.md Adaptation 12); v8 (12-11): M7 "put down, not dropped" adds a no-free-flight check (after the last hand contact the driver COM falls <= 1.5 cm and moves <= 2 cm in 2 s; fakes tool_released_high / tool_tossed; text.md Adaptation 11); v7 (12-11): a shallow desk tool tray (0.19 x 0.29 x 0.04 m, one compartment) on the drawer unit's top, outside the door sweep, so the driver can be put down and stay put (text.md Adaptation 10); v6 (12-11): knob 0.45 turn loose (cab loose_turns) + rubric grasp opposer thumb_or_palm (E2/E4/C2); v5 (12-10): drawer unit turned to face the midline (yaw -90, front at x 0.50, 0.31 wide x 0.20 deep, centre y 0.07) with a round knob pull (IKEA ENERYDA 35 mm, the builder's knob option); table 1.42 wide; driver yawed 35 deg in a two-post holder so the opened drawer brings its handle to ~(0.35, 0.040) (text.md Adaptation 8)
+# v4 (12-10): drawer unit 0.155 wide at x 0.5225 (fully on the table, left edge unchanged), holder shifted -13.8 mm in the box against its left side (wall0b removed)
+# v3 (12-09): layout E (cab right of the midline, yaw 15), drawer right of the cab with a raised driver holder (text.md Adaptation 6)
+# v2 (12-08): combination screw head + cushion-grip cross driver + knob/screw contact numerics (text.md Adaptation 5)
+posture: seated
+tags: [seated, bimanual, tool-use, screwdriver, thread, drawer, cabinet-door, adl-084]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 120            # ~3x a person's ~40 s estimate (source/rubric.md M4)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10}
+
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.42, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # the junk drawer: the fixtures.py desktop drawer unit (as utensils_in_drawer: 0.20 m tall, pull in the upper part of the front)
+    # right of the midline, closed
+    # v3: a narrow drawer unit right of the cabinet, clear of the door's swing (x 0.445-0.600 (v4: 0.155 wide, flush with the table's right edge), y 0.13-0.49); an
+    # organizer insert in the box: a raised holder (two saddle posts + a stop at the handle's end) that keeps the driver
+    # 8.5 cm above the box floor, handle toward the front, so a hand can close round the handle (text.md Adaptation 6)
+    # v5: the unit faces the midline (front at x 0.50, box x 0.50-0.70, y -0.085-0.225: its far edge stays clear of the
+    # cabinet's yaw-15 front face (y 0.227 at x 0.247) over the whole pull), round knob (ENERYDA 35 x 35 mm) at y 0.07;
+    # a two-post holder (post0 under the handle, post1 + two lips round the shaft) keeps the driver 8 cm above the box floor
+    - {name: drawer, type: drawer, on_table: [0.50, 0.07], yaw_deg: -90, params: {height: 0.20, pull_height: 0.35, width: 0.31, depth: 0.20, pull: knob,
+       insert: [{name: post0, size: [0.003, 0.02, 0.0425], pos: [0.0628, 0.126, -0.0302]},
+                {name: post1, size: [0.003, 0.02, 0.05075], pos: [-0.0683, 0.034, -0.02325]},
+                {name: lip1a, size: [0.005, 0.003, 0.006], pos: [-0.0683, 0.014, 0.0335]},
+                {name: lip1b, size: [0.005, 0.003, 0.006], pos: [-0.0683, 0.054, 0.0335]}]}}
+    # the screwdriver on the holder, yawed 35 deg (pick gate: handle at ~(0.35, 0.040) with the drawer 0.253 out)
+    - {name: driver, type: a18_screwdriver, pos: [0.51, 0.1727, 0.87], quat: [0.430459, -0.674381, 0.212632, 0.560986], params: {lying: false, tip: cross, handle_r: 0.019, m_handle: 0.08}}
+    # v3: layout E, right of the midline, yaw 15 (was on_table [-0.20, 0.30], yaw 0)
+    # the wall-cabinet stand-in on the table, left of the midline (v1-v2), door hinged on its left edge, closed; the loose knob
+    # near the door's free (right) edge
+    # v2: combination (slot + cross) knob screw; screw / knob contact numerics (a18_knob.py params; text.md Adaptation 5)
+    # v7: a shallow desk tool / organizer tray on the drawer unit's top (x 0.505-0.695, y -0.075-0.215, floor at z 0.9405),
+    # outside the door sweep (r > 0.36 m from the hinge) and clear of the drawer's pull path; walls 4 cm so a set-down driver stays in it
+    - {name: tray, type: cutlery_tray, pos: [0.60, 0.07, 0.9405], params: {width: 0.19, depth: 0.29, height: 0.04, wall: 0.004, floor: 0.003, slots: [tools], mass: 0.25, liner: true}}   # v9: non-slip liner on the tray floor (rolling friction)
+    - {name: cab, type: a18_knob_cabinet, on_table: [0.275, 0.234], yaw_deg: 15, params: {head: combo, screw_mass: 0.035, knob_inertia: 0.0003, screw_torsion: 0.0017, loose_turns: 0.45, hinge_frictionloss: 0.6, hinge_damping: 0.3}}   # v6: 0.45 turn loose (was 1.5); v10: friction-hold hinge 0.6 N m + damping 0.3 N m s/rad (was 0.10 / 0.05: near-free leaf)
+    # v11 (12-11): a desk-height side return (top 0.27 x 0.36 m at 0.74 m, y -0.45..-0.09: just in front of the desk's front-right corner, right of the
+    # chair: a desk-side table / L-desk return, clear of the drawer unit's overhang) with a fixed lipped tool tray on its top (0.19 x 0.29 m inside the 4 mm x 4 cm rim, a desk
+    # organizer tray screwed to the return): the driver is put down ~0.25 m below the shoulder with a bent elbow; outside the door sweep
+    # (> 0.37 m from the hinge) and the drawer path (tray y < -0.16; the drawer runs along x at y > -0.085). Static (no new joints): the chain
+    # before the put-down is unchanged. The v7 tray on the drawer unit stays (unused).
+    - name: side
+      type: a4_static
+      pos: [0.575, -0.27, 0.0]
+      params:
+        kind: desk_return
+        rgba: [0.62, 0.50, 0.38, 1.0]
+        parts:
+          - {name: top, type: box, size: [0.135, 0.18, 0.015], pos: [0, 0, 0.725]}
+          - {name: panel, type: box, size: [0.01, 0.17, 0.355], pos: [0.125, 0, 0.355]}
+          - {name: rim0, type: box, size: [0.002, 0.145, 0.02], pos: [-0.123, -0.035, 0.76]}
+          - {name: rim1, type: box, size: [0.002, 0.145, 0.02], pos: [0.063, -0.035, 0.76]}
+          - {name: rim2, type: box, size: [0.095, 0.002, 0.02], pos: [-0.03, -0.178, 0.76]}
+          - {name: rim3, type: box, size: [0.095, 0.002, 0.02], pos: [-0.03, 0.108, 0.76]}
+          - {name: liner, type: box, size: [0.091, 0.141, 0.0005], pos: [-0.03, -0.035, 0.7405], contact: 'condim="6" friction="1.0 0.01 0.001" contype="1" conaffinity="1"'}   # non-slip rubber liner (as the v9 tray liner)

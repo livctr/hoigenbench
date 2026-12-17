@@ -1,0 +1,17 @@
+# unwrap_bandage reach declarations (hoigenbench/taskkit/reach.py). v2 scene (2026-11-22): the box
+# now stands upright (s8_bandage_kit: 66 x 45 x 96 mm, top z 0.836, flap lip front edge y 0.2145; the wrapper's top
+# end ~z 0.826-0.832 at y ~0.241): open_flap and take_wrapper moved there. Old note: Box [0.02, 0.24] (96 x 66 x 45 mm, top
+# z 0.785, flap front edge at y 0.207); the planned wrapper standing in it (top edge z ~0.80). The wrapper is opened and
+# the strip unwrapped in front of the chest at ~[0.0-0.10, 0.16, 0.88]; the strip laid down at [0.0, 0.10]. Contacts:
+# lift the flap (right), take the wrapper (right), open the wrapper (right and left pinches), peel tab 1 (left), hold
+# the strip (right), hold the pad (left), peel tab 2 (right), lay the strip down (left).
+contacts:
+  - {cid: open_flap, side: R, kind: pinch, p: [0.02, 0.2145, 0.836], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: take_wrapper, side: R, kind: pinch, p: [0.02, 0.240, 0.826], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: open_wrapper_R, side: R, kind: pinch, p: [0.03, 0.16, 0.88], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: open_wrapper_L, side: L, kind: pinch, p: [-0.03, 0.16, 0.88], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: peel_tab1, side: L, kind: pinch, p: [0.05, 0.16, 0.88], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: hold_strip, side: R, kind: pinch, p: [0.094, 0.16, 0.88], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: hold_pad, side: L, kind: pinch, p: [0.07, 0.16, 0.88], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: peel_tab2, side: R, kind: pinch, p: [0.09, 0.16, 0.88], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lay_strip, side: L, kind: pinch, p: [0.0, 0.10, 0.745], n: [0, 0, -1], f: [0, 1, 0]}

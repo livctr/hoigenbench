@@ -1,0 +1,17 @@
+# microwave_leftovers: contacts the text implies; classes from a kinematic reach check
+# (hoigenbench/validation/seated_reach.py). Alternatives the text does not use: required: false.
+contacts:
+  - {cid: btn_door_press, side: R, kind: press, p: [-0.0735, 0.0135, 0.795], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [microwave], note: index tip on the door-release key}
+  - {cid: door_edge_ajar, side: R, kind: hook, p: [-0.1653, -0.1238, 0.88], n: [-1, 0, 0], t: [0, 0, 1], r: 0.015, free: [-60, -30, 0, 30, 60], note: free edge of the door popped ajar (24 deg)}
+  - {cid: door_edge_90_L, side: L, kind: hook, p: [-0.486, -0.31, 0.88], n: [-1, 0, 0], t: [0, 0, 1], r: 0.015, free: [-60, -30, 0, 30, 60], note: the open door's free edge, swung shut}
+  - {cid: door_push_45_L, side: L, kind: palm, p: [-0.2739, -0.1931, 0.88], n: [0.7071, 0.7071, 0.0], f: [0, 0, 1], free: [-45, 0, 45], required: false, note: alternative to door_edge_90_L}
+  - {cid: bowl_pick_L_near, side: L, kind: pinch, p: [0.10, 0.119, 0.796], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], note: rim nearest the person, thumb on the cover}
+  - {cid: bowl_pick_R, side: R, kind: pinch, p: [0.10, 0.125, 0.796], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], required: false, note: alternative}
+  - {cid: bowl_place_L_near, side: L, kind: pinch, p: [-0.3095, 0.119, 0.845], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [microwave], note: bowl centred on the turntable, same hold}
+  - {cid: btn_min_press, side: R, kind: press, p: [-0.0735, 0.0167, 0.88], n: [0, 0, -1], f: [0, 1, 0], free: [-45, 0, 45], touch: [microwave], note: index tip on the 1 min key}
+boxes:
+  - {name: microwave_floor, lo: [-0.486, 0.05, 0.74], hi: [-0.143, 0.385, 0.771]}
+  - {name: microwave_top, lo: [-0.486, 0.05, 1.002], hi: [-0.143, 0.385, 1.012]}
+  - {name: microwave_left, lo: [-0.486, 0.05, 0.74], hi: [-0.476, 0.385, 1.012]}
+  - {name: microwave_panel, lo: [-0.143, 0.019, 0.74], hi: [-0.014, 0.385, 1.012]}
+  - {name: microwave_back, lo: [-0.486, 0.35, 0.74], hi: [-0.014, 0.385, 1.012]}

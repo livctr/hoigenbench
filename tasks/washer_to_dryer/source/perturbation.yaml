@@ -1,0 +1,24 @@
+# washer_to_dryer (pending_physics): the perturbation protocol, 2026-11-14. Applied by perturb.py.
+# What moves: the machines (as one unit) relative to the person: dx, dy in [-3, +3] cm (chosen: where a person stops in
+# front of them). The garments (v3) lie in the washer drum and move rigidly with the machines (perturb.py).
+# numpy default_rng(70) / default_rng(1070).
+official: {laundry: {pos: [0.0, 0.0, 0.0]}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03]}
+scoring:
+  - {id: s1, moves: {laundry: {dx: -0.011, dy: +0.024}}}
+  - {id: s2, moves: {laundry: {dx: +0.027, dy: -0.006}}}
+  - {id: s3, moves: {laundry: {dx: +0.005, dy: +0.013}}}
+  - {id: s4, moves: {laundry: {dx: -0.029, dy: -0.018}}}
+  - {id: s5, moves: {laundry: {dx: +0.016, dy: +0.029}}}
+  - {id: s6, moves: {laundry: {dx: -0.003, dy: -0.027}}}
+  - {id: s7, moves: {laundry: {dx: +0.022, dy: +0.002}}}
+  - {id: s8, moves: {laundry: {dx: -0.020, dy: +0.008}}}
+held_out:
+  - {id: h1, moves: {laundry: {dx: +0.009, dy: -0.021}}}
+  - {id: h2, moves: {laundry: {dx: -0.025, dy: +0.017}}}
+  - {id: h3, moves: {laundry: {dx: +0.030, dy: +0.010}}}
+  - {id: h4, moves: {laundry: {dx: -0.007, dy: -0.004}}}
+  - {id: h5, moves: {laundry: {dx: +0.013, dy: +0.026}}}
+  - {id: h6, moves: {laundry: {dx: -0.018, dy: -0.013}}}
+  - {id: h7, moves: {laundry: {dx: +0.024, dy: -0.029}}}
+  - {id: h8, moves: {laundry: {dx: -0.001, dy: +0.020}}}

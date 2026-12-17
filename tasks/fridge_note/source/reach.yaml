@@ -1,0 +1,11 @@
+# fridge_note reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Pad [-0.10, 0.08] (top z 0.752);
+# planned pen [0.14, 0.08]; door board face at y 0.23 (z 0.74-1.19; first placed at 0.36 / 0.32: the press was class C,
+# 0.73 m from the shoulder). Contacts: take the pen
+# (right tripod), write on the note (the hand over the pad), steady the pad (left fingertips), peel the note by its
+# lower right corner (left pinch), press the note on the door at z 0.92 left of centre (left hand).
+contacts:
+  - {cid: take_pen, side: R, kind: pinch, p: [0.14, 0.08, 0.75], n: [0, 0, -1], f: [1, 0, 0]}
+  - {cid: write, side: R, kind: pinch, p: [-0.12, 0.06, 0.80], n: [0, 0, -1], f: [0.3, 0.3, -0.9]}
+  - {cid: steady_pad, side: L, kind: press, p: [-0.10, 0.05, 0.753], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: peel_note, side: L, kind: pinch, p: [-0.07, 0.05, 0.753], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: press_on_door, side: L, kind: press, p: [-0.06, 0.229, 0.92], n: [0, 1, 0], f: [0, 0, 1]}

@@ -1,0 +1,72 @@
+# Benchmark scenario ADL-043 (tasks/adl_library.csv row 43, "Take a sweater out of the dresser"). Drafted 2026-11-14.
+# Sources: source/rubric.md, source/feasibility.md, a cloth-asset research note (not released; the
+# drawer fixture). STATUS pending_physics: the folded sweater is MuJoCo 4.0.1 flex cloth (`cloth_sweater`,
+# planned); the drawer unit is the rigid `drawer` fixture and builds on 3.14.
+# v2 (2026-11-22): the sweater is BUILT (ts1_folded_cloth: a letter-folded 3-layer stack, cloth contact on;
+# pending_objects -> objects), the drawer unit widened 0.42 -> 0.56 m (text.md adaptation 3), cloth physics (iterations
+# 300, standard air). Rig: source/feasibility.md 'Rig, task v2'.
+id: take_out_sweater
+adl_id: ADL-043
+title: Take a sweater out of the dresser
+status: implemented    
+version: 9                    # v9 (2026-12-12): episode 48 -> 56 s (the gate fold + tidy added ~8 s; the hands reach home ~49.4 s); text.md Adaptation 4. v8 (2026-12-12): gate fold + cloth-on-wood friction 0.2 (X4: laid rms 4.2 -> 2.5 cm); text.md Adaptations 2 / 6. v7 (2026-12-12): drawer may be closed before or after the lay (E6 from E4; E7 after E5 and E6; C4 window from E4; order E4<E5, E4<E6, E5<E7, E6<E7); rubric + text.md Amb 5 / Motion / Adaptation 5. v6 (2026-12-10): STANDING at a floor dresser (top 0.88 m) instead of seated at a desktop unit; long bar pull (448 mm c-c, raised 4 cm); episode 48 s; rubric: standing contacts / M2 standing / E1 onset / M6 home; text.md adaptation 1 + 4. v5: cloth-on-cloth friction 0.9 (self_friction), cloth on wood stays 0.3, rubric unchanged. v4: knit-like extensible edges (edge_solimp), rubric unchanged. v3 (rubric.md CHOICE 6): X4 KEEP_RMSD_M 2.5 -> 3.5 cm. v2 (2026-11-22): sweater built, drawer 0.56 m, cloth physics
+posture: standing
+tags: [standing, bimanual, drawer, cloth, pick-and-place, adl-043]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: standing
+initial_pose_args: {feet_xy: [0.12, -0.30]}   # v6: heels' midpoint 0.50 m in front of the dresser face, centred on the drawer (gate run)
+body: {preset: v3, stance: standing, balance: v2}   # v6 (every standing task declares v2)
+episode: {duration_s: 56, settle_s: 1.5, control_hz: 60, sim_dt: 0.002}   # v9: 56 s (v6-v8 48 s); a person ~15-25 s (estimate), so ~2-3x
+requires: {mujoco: ">=4.0.1"}
+physics: {noslip_iterations: 10, iterations: 300, density: 1.204, viscosity: 1.81e-5}   # 300: the cloth tasks' rule; standard air
+scene:
+  furniture:
+    # v6: the dresser's carcass below the top drawer (a counter-type cabinet: toe kick 8 x 5 cm, no overhang),
+    # 0.56 m wide x 0.40 deep, 0.72 m high; the drawer unit on it makes the dresser 0.88 m tall (dressers are 30-36 in =
+    # 0.76-0.91 m tall: e.g. IKEA MALM 3-drawer chest 78 cm, HEMNES 3-drawer 96 cm). Named `table` so the contact model and
+    # the rubric treat it as the furniture surface. (v5: table 1.2 x 0.8 x 0.74 + chair; the drawer unit stood on the table.)
+    - {name: table, type: counter, params: {width: 0.56, depth: 0.40, height: 0.72, top_thickness: 0.02, overhang: 0.0,
+                                            toe_kick_height: 0.08, toe_kick_depth: 0.05, pos: [0.12, 0.20, 0.0]}}
+  objects:
+    # the "dresser": a desktop drawer unit on the table (the drawer fixture, 0.30 m travel, 6 N to start opening, bar
+    # pull) at the handle bench's spot (front face 0.20 m in from the table edge, 0.12 m right of the midline).
+    # Width 0.56 m (v2, text.md adaptation 3; was the fixture's 0.42): the
+    # box interior is 0.48 m wide, so the 0.30 m stack leaves ~9 cm per side for the fingers to go down beside it
+    # (0.42 left 2 cm). Depth / height unchanged (0.40 x 0.16).
+    # v6: the top drawer of the floor dresser (mount on the carcass at 0.72; top 0.88, drawer floor 0.746). Pull:
+    # a long bar, 448 mm centres (a standard metric bar-pull size: 96 / 128 / 160 / 192 / 224 / 256 / 320 / 448 mm c-c),
+    # 0.461 m long, raised 4 cm on the front (bar at 0.84 m): the standing right hand grips its right end in front of the
+    # right shoulder and the pull ends beside the hip (the 128 mm bar's centre ended in front of the abdomen: gate runs
+    # 77-153 mm out; long bar 5-14 mm).
+    - {name: drawer, type: drawer, pos: [0.12, 0.20, 0.72], params: {width: 0.56, depth: 0.40, height: 0.16, bar_centres: 0.448,
+                                                                     bar_length: 0.461, handle_dz: 0.04}}
+    # the sweater (v2): a knit pullover folded flat, 0.30 x 0.32 m, lying centred in the drawer box (interior x
+    # -0.12..0.36, y 0.20..0.553, floor top 0.766). ts1_folded_cloth (hoigenbench/sim/objects/ts1_sweater.py): one
+    # 0.833 x 0.32 m sheet letter-folded in thirds (8 + 9 + 8 cells of 1/30 m x 4 cm), so both long sides are folds;
+    # 3 layers 6.5 mm apart, flex radius 3 mm (a 6 mm bulky-knit layer, estimate), 0.35 kg (estimate, feasibility s.3),
+    # cloth-cloth contact on, vertex damping gamma 1/s. Logs extra/sweater_verts (234 x 3).
+    - name: sweater
+      type: ts1_folded_cloth
+      pos: [0.12, 0.3765, 0.749]       # v6: floor top 0.746 (mount 0.72 + 0.026) + flex radius 0.003       # x / y = the stack centre; z = floor top 0.766 + flex radius 0.003
+      # v4: edge_solimp = the edge constraint's impedance [d0, d1, width m]. Measured in a strip pull
+      # rig: 130 N/m per unit strain at <= 1 %, 17 % at 490 N/m; before (0.99 0.999 0.001) 7.7 kN/m.
+      # Sources: weft knits 48-1131 N/m at 0-2.5 % (Kim, Inui & Takatera, KES tensile), cotton jersey ~21 % at 500 gf/cm
+      # (Ramaiah). Friction, mass, thickness, bending (none) unchanged.
+      # v5: self_friction = cloth on cloth 0.9, the low end of knit-on-knit sled values (0.9-2.4 at
+      # 63 N/m2: Ajayi 1988 thesis, Tables 4.4 / 4.5; acrylic plain knit 0.9; fabric friction falls with pressure, and
+      # the 0.35 kg stack loads its layers at 13-26 N/m2, a pinch far more). The engine has one friction per flex, so
+      # the flex takes 0.9 at priority -1 and the listed wood panels (priority 0) take `friction` 0.3 = cloth on wood
+      # as before; skin (priority 1) keeps its own 1.0-1.13 on cloth and on wood. ts1_sweater.py docstring.
+      # v8 (2026-12-12): gate fold (size / count / folds: a 0.567 x 0.32 m sheet, each side folded to the
+      # centre at x = +-0.15 m: 0.30 x 0.32 m, 2 layers with 0.133 m flaps; KonMari / retail fold) instead of the letter
+      # fold; cloth-on-wood friction 0.3 -> 0.2 (knit on a finished / lacquered wood top or drawer; estimate in
+      # the 0.15-0.35 fabric-on-smooth-surface range). Skin-on-cloth and cloth-on-cloth unchanged.
+      params: {size: [0.566667, 0.32], count: [18, 9],
+               folds: [{p: [-0.15, 0.0], d: [0, 1], angle_deg: 180}, {p: [0.15, 0.0], d: [0, -1], angle_deg: 180}],
+               mass: 0.35, friction: 0.2, radius: 0.003, fold_lift: 0.0065, gamma: 1.0, cloth_contact: true,
+               edge_solimp: [0.7, 0.99, 0.007], self_friction: 0.9,
+               support_geoms: [drawer_drawer_bottom, drawer_drawer_side_l, drawer_drawer_side_r, drawer_drawer_back,
+                               drawer_drawer_front, drawer_mount_top, table_top]}

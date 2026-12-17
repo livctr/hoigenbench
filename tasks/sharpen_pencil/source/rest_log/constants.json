@@ -1,0 +1,179 @@
+{
+ "task": "sharpen_pencil",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.8
+   ],
+   [
+    -0.6,
+    0.8
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "legs": 0.05,
+  "leg_inset": 0.04
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "pen_cup": {
+   "entity": "pen_cup",
+   "kind": "pen_cup",
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "inner_radius": 0.035,
+   "floor_z": 0.005,
+   "rim_z": 0.10500000000000001,
+   "outer_radius": 0.038000000000000006,
+   "interior_profile": [
+    [
+     0.005,
+     0.035
+    ],
+    [
+     0.10500000000000001,
+     0.035
+    ]
+   ],
+   "mass": 0.25
+  },
+  "pencil": {
+   "entity": "pencil",
+   "kind": "pencil",
+   "axis_local": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "length": 0.19,
+   "across_flats": 0.0069,
+   "across_corners": 0.007967,
+   "mass": 0.006,
+   "cone_half_deg": 7.0,
+   "tip_radius": 0.0018,
+   "tip_local": [
+    0.095,
+    0.0,
+    0.0
+   ],
+   "end_local": [
+    -0.095,
+    0.0,
+    0.0
+   ],
+   "cone_start_x": 0.079872,
+   "tip_sphere_x": 0.0932,
+   "friction": 0.4
+  },
+  "sharpener": {
+   "entity": "sharpener",
+   "kind": "pencil_sharpener",
+   "size": [
+    0.07,
+    0.036,
+    0.03
+   ],
+   "mass": 0.02,
+   "bore": {
+    "opening_local": [
+     0.035,
+     0.0,
+     0.015
+    ],
+    "axis_local": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.0044,
+    "chamfer_radius": 0.0056,
+    "guide_end_depth": 0.01,
+    "cone_end_depth": 0.029289,
+    "cone_half_deg": 12.0
+   },
+   "cutting_sense": 1,
+   "friction": 0.4,
+   "up_axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

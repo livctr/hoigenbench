@@ -1,0 +1,378 @@
+# Catalog extension (rigid kitchen, tidying and cleaning ADLs). Same schema as ../catalog.yaml
+# (hoigenbench/grasp/API.md section 1). Units m / kg / deg; quaternions w x y z. Every dimension and mass has a ref or
+# is listed under `estimates`. Loaded by api.load_catalog() after catalog.yaml (first definition wins).
+version: 1
+refs:
+  placemat_12x18: {cite: 'Placemat size guides: 12 x 18 in (305 x 457 mm) the most common rectangular placemat (Homenish,
+      "A Guide to Placemat Sizes"; Upgraded Home, "Standard Placemat Size"); other guides list 14 x 18 in', url: 'https://www.homenish.com/?p=14134',
+    verified: search, note: 'search-result summaries read 2026-11-14 (A1); the pages themselves not opened'}
+  napkin_20in: {cite: 'Leontine Linens FAQ "Dinner Napkin Sizes": 20 x 20 in dinner napkins, folding to about 10 x 10 in;
+      other guides 18-26 in', url: 'https://leontinelinens.com/faq/dinner-napkin-sizes', verified: search,
+    note: 'search-result summary read 2026-11-14 (A1)'}
+  table_setting_dims: {cite: 'Dimensions.com, "Basic Table Setting": overall basic setting 15.24 x 13.07 in (387 x 332 mm);
+      the napkin left of the plate with the fork resting on it', url: 'https://dimensions.com/element/basic-table-setting',
+    verified: web, note: 'page opened 2026-11-14 (A1); it gives no plate-to-utensil gaps'}
+objects:
+  - name: folded_napkin
+    label: cloth dinner napkin, folded into a rectangle (rigid stand-in)
+    kind: free
+    geometry_class: flat_slab
+    triage_names: [towel/cloth]
+    tasks:
+      - {id: ADL-011, step: 'take the folded napkin off the plate, lay it left of the plate (the fork goes on it)'}
+    frame: origin at the centre of the bottom face, z up, +x along the long side
+    parts:
+      - {name: pad, primitive: box, size: [0.127, 0.0425, 0.003], pos: [0.0, 0.0, 0.003], material: fabric,
+         graspable: true, role: body}
+    mass: 0.05
+    material: fabric
+    support: {pose: flat, 'on': table, yaw_deg: 0.0, note: 'starts on the dinner plate in ADL-011'}
+    intents: [lift-hold-place]
+    grasps:
+      - {feix: 16, name: Lateral, at: 'edge or corner pinch, thumb on top', source: [bullock2013],
+         note: 'the usual first grasp of a towel (towel_cloth)'}
+    family: precision
+    alt_families: [flat]
+    dims_refs: [napkin_20in]
+    estimates: ['fold: a 20 in (508 mm) square folded in quarters, then in thirds: 254 x 85 mm, 12 layers',
+                'thickness 6 mm (12 layers of ~0.3-0.5 mm cotton, loosely folded): estimate',
+                'mass 50 g (a 20 in cotton dinner napkin): estimate']
+    notes: 'RIGID STAND-IN for a folded cloth napkin (tasks/adl_triage.csv ADL-011: "the cloth napkin stays folded").
+      A real folded napkin is soft and is picked up by gathering the cloth; this slab must be pinched at an edge that
+      overhangs its support. Do not use it where the cloth deforms.'
+  - name: placemat_rect
+    label: rectangular placemat 12 x 18 in (rigid stand-in for a fabric placemat)
+    kind: free
+    geometry_class: flat_slab
+    tasks:
+      - {id: ADL-011, step: 'lies on the table in front of the seat; the plate is centred on it'}
+    frame: origin at the centre of the bottom face, z up, +x along the long side
+    parts:
+      - {name: mat, primitive: box, size: [0.2285, 0.1525, 0.0015], pos: [0.0, 0.0, 0.0015], material: fabric,
+         graspable: false, role: body}
+    mass: 0.08
+    material: fabric
+    support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    intents: [stabilise]
+    family: none
+    needs: 'not grasped in ADL-011 (it stays where it lies); a placemat pickup would need a flat-slab edge grasp'
+    bench: false
+    dims_refs: [placemat_12x18]
+    estimates: ['thickness 3 mm (woven fabric / vinyl placemats 2-4 mm): estimate', 'mass 80 g: estimate']
+    notes: 'RIGID STAND-IN: the fabric placemat stays flat on the table in ADL-011, so a thin rigid slab keeps what the
+      task needs (a target region the plate is centred on, which a careless placement can push).'
+  - name: table_knife_edged
+    label: table (dinner) knife with a distinguishable cutting edge
+    kind: free
+    geometry_class: utensil
+    triage_names: ['utensil (fork/spoon/table knife)']
+    tasks:
+      - {id: ADL-011, step: 'take the knife off the plate, lay it right of the plate with the blade (edge) facing the plate'}
+    frame: 'origin under the middle of the knife lying on the table, +x = the tip, the cutting edge along the blade''s +y
+      side (the spine along -y)'
+    parts:
+      - {name: handle, primitive: box, size: [0.05, 0.0075, 0.004], pos: [-0.0575, 0.0, 0.004], material: stainless_steel,
+         graspable: true, role: handle}
+      - {name: spine, primitive: box, size: [0.0575, 0.004, 0.001], pos: [0.05, -0.006, 0.001], material: stainless_steel,
+         graspable: false, role: blade}
+      - {name: edge, primitive: box, size: [0.0575, 0.006, 0.0005], pos: [0.05, 0.004, 0.0005], material: stainless_steel,
+         graspable: false, role: blade_edge}
+    mass: 0.031
+    material: stainless_steel
+    support: {pose: flat, 'on': table, yaw_deg: 90.0, note: 'pointing away from the subject in a place setting'}
+    intents: [lift-hold-place, rotate_in_hand]
+    grasps:
+      - {feix: 16, name: Lateral, at: pick up, source: [bullock2013]}
+      - {feix: 24, name: Tip Pinch, at: 'pick up off a flat surface', source: [feix2016]}
+    family: precision
+    dims_refs: [ycb2015, flatware_listing]
+    mass_refs: [ycb2015]
+    estimates: ['blade split into a 2 mm x 8 mm spine strip and a 1 mm x 12 mm edge strip (a table knife''s blade
+                 thins from spine to edge): estimate; overall size, handle and mass as catalog.yaml table_knife (YCB 28)']
+    notes: 'Same envelope and mass as table_knife (catalog.yaml); only the blade is split so that the edge side is a
+      physical, visible feature (ADL-011 "blade facing the plate"). The rubric reads the edge direction as the object
+      +y axis.'
+  - name: toy_plush_rigid
+    label: small plush toy (rigid ellipsoid stand-in)
+    kind: free
+    geometry_class: ellipsoid
+    triage_names: ['toy (block, plush)']
+    tasks:
+      - {id: ADL-073, step: 'pick the plush toy up off the table, put it into the lidded box'}
+    frame: origin at the centre of the support contact, z up, +x along the longest axis
+    parts:
+      - {name: body, primitive: ellipsoid, size: [0.08, 0.06, 0.05], pos: [0.0, 0.0, 0.05], material: fabric,
+         graspable: true, role: body}
+    mass: 0.10
+    material: fabric
+    support: {pose: flat, 'on': table, yaw_deg: 0.0, note: 'lying on its flattest side'}
+    intents: [lift-hold-place]
+    grasps:
+      - {feix: 11, name: Power Sphere, at: 'grab the toy from above', source: [bullock2013]}
+      - {feix: 16, name: Lateral, at: 'pinch an ear or limb', source: [o_judgment]}
+    family: power
+    alt_families: [precision]
+    estimates: ['size 160 x 120 x 100 mm (a "6 inch" small plush toy; agent S''s draft ADL-073 used 160 x 100 x 120): estimate',
+                'mass 100 g: estimate (S''s draft)']
+    notes: 'RIGID STAND-IN for a plush toy (catalog.yaml toy_plush is deformable). A real plush toy is squeezed into the
+      hand; this ellipsoid is not compliant (standard prop contact; no softened solref, which would be a chosen
+      parameter). The toy''s softness is not the point of ADL-073 (the lid and the put-away are).'
+  - name: bowl_covered_leftovers
+    label: 'covered bowl of leftovers (rigid: bowl + cover + food as one body)'
+    kind: free
+    geometry_class: bowl
+    triage_names: [bowl]
+    tasks:
+    - {id: ADL-052, step: 'pick the covered bowl up off the table, set it in the centre of the microwave turntable'}
+    frame: origin at the centre of the foot ring contact, z up (as catalog.yaml bowl)
+    parts:
+    - name: foot
+      primitive: cylinder
+      size: [0.04, 0.003]
+      pos: [0.0, 0.0, 0.003]
+      graspable: false
+      role: base
+      material: ceramic
+    - name: floor
+      primitive: cylinder
+      size: [0.046, 0.0025]
+      pos: [0.0, 0.0, 0.0065]
+      graspable: false
+      role: base
+      material: ceramic
+    - name: wall_0
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.06153, 0.0, 0.03037]
+      quat: [0.95245, 0.0, 0.3047, 0.0]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_1
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.05684, 0.02355, 0.03037]
+      quat: [0.93415, -0.05944, 0.29884, 0.18581]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_2
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.04351, 0.04351, 0.03037]
+      quat: [0.87995, -0.1166, 0.2815, 0.36449]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_3
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.02355, 0.05684, 0.03037]
+      quat: [0.79193, -0.16928, 0.25335, 0.52915]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_4
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.0, 0.06153, 0.03037]
+      quat: [0.67348, -0.21545, 0.21545, 0.67348]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_5
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [-0.02355, 0.05684, 0.03037]
+      quat: [0.52915, -0.25335, 0.16928, 0.79193]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_6
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [-0.04351, 0.04351, 0.03037]
+      quat: [0.36449, -0.2815, 0.1166, 0.87995]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_7
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [-0.05684, 0.02355, 0.03037]
+      quat: [0.18581, -0.29884, 0.05944, 0.93415]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_8
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [-0.06153, 0.0, 0.03037]
+      quat: [0.0, -0.3047, 0.0, 0.95245]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_9
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [-0.05684, -0.02355, 0.03037]
+      quat: [-0.18581, -0.29884, -0.05944, 0.93415]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_10
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [-0.04351, -0.04351, 0.03037]
+      quat: [-0.36449, -0.2815, -0.1166, 0.87995]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_11
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [-0.02355, -0.05684, 0.03037]
+      quat: [-0.52915, -0.25335, -0.16928, 0.79193]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_12
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.0, -0.06153, 0.03037]
+      quat: [-0.67348, -0.21545, -0.21545, 0.67348]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_13
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.02355, -0.05684, 0.03037]
+      quat: [-0.79193, -0.16928, -0.25335, 0.52915]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_14
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.04351, -0.04351, 0.03037]
+      quat: [-0.87995, -0.1166, -0.2815, 0.36449]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: wall_15
+      primitive: box
+      size: [0.0015, 0.0166, 0.02886]
+      pos: [0.05684, -0.02355, 0.03037]
+      quat: [-0.93415, -0.05944, -0.29884, 0.18581]
+      graspable: true
+      role: body
+      material: ceramic
+    - name: cover
+      primitive: cylinder
+      size: [0.081, 0.0015]
+      pos: [0.0, 0.0, 0.0562]
+      material: pp
+      graspable: true
+      role: lid
+      mass: 0.03
+    - name: food
+      primitive: cylinder
+      size: [0.045, 0.012]
+      pos: [0.0, 0.0, 0.021]
+      material: food
+      graspable: false
+      role: contents
+      mass: 0.3
+    mass: 0.63
+    com: [0.0, 0.0, 0.024]
+    material: ceramic
+    support: {pose: upright, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, carry]
+    grasps:
+    - feix: 18
+      name: Extension Type
+      at: one hand under / around the bowl, thumb on the rim
+      source: [o_judgment]
+    - feix: 16
+      name: Lateral
+      at: rim pinch
+      source: [bullock2013]
+    family: flat
+    alt_families: [power]
+    round_profile:
+      axis: z
+      points:
+      - [0.0, 0.04]
+      - [0.006, 0.046]
+      - [0.053, 0.0795]
+      open_top: false
+      wall: 0.003
+    dims_refs: [ycb2015]
+    estimates: ['bowl geometry: catalog.yaml bowl (YCB 159 x 53 mm) with a microwave-safe material (ceramic) instead of enamelled steel', 'cover:
+        162 mm PP disc 3 mm on the rim, 30 g: estimate', 'mass 0.63 kg = ceramic bowl ~0.30 kg + leftovers ~0.30 kg + cover 0.03 kg: estimates;
+        centre of mass 24 mm up (food in the bottom): estimate']
+    notes: 'RIGID STAND-IN for a covered bowl of leftovers: the food is a solid part of the body (no sloshing). The YCB bowl is enamelled steel
+      (not microwave-safe); the shape is kept, the material recorded as ceramic.'
+  - name: food_can_labelled
+    label: soup can (YCB tomato soup can size) with its front label panel marked
+    kind: free
+    geometry_class: cyl_container
+    triage_names: [can]
+    tasks:
+      - {id: ADL-076, step: 'take each can out of the grocery bag, stand it upright on the pantry shelf, label facing out'}
+    frame: origin at the centre of the base, z up; the label's front panel faces +x
+    parts:
+      - {name: body, primitive: cylinder, size: [0.033, 0.0505], pos: [0.0, 0.0, 0.0505], material: stainless_steel,
+         graspable: true, role: body, note: tinplate steel can (catalog.yaml food_can_soup)}
+      - {name: label_front, primitive: box, size: [0.0004, 0.018, 0.030], pos: [0.0328, 0.0, 0.0505],
+         material: stainless_steel, graspable: false, role: marker, rgba: [0.85, 0.12, 0.10, 1.0],
+         note: 'the brand panel of the paper label: a 36 x 60 mm patch protruding 0.2 mm from the can wall (a paper
+           label is ~0.1 mm; the patch is a marker, not a grip feature)'}
+    mass: 0.349
+    material: stainless_steel
+    support: {pose: upright, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, carry, rotate_in_hand]
+    grasps:
+      - {feix: 3, name: Medium Wrap, at: 'lift, carry, place upright; turn the label out', source: [bullock2013, feix2014a]}
+    family: power
+    size_range: {diameter: [0.05, 0.105], height: [0.033, 0.14]}
+    mass_range: [0.15, 0.8]
+    dims_refs: [ycb2015]
+    mass_refs: [ycb2015]
+    estimates: ['label panel 36 x 60 mm, 0.2 mm proud: estimate (a marker for "label facing out"; its mass is negligible)']
+    notes: 'catalog.yaml food_can_soup plus a visible front-label patch, so "label facing out" is a physical, visible
+      direction (+x of the object frame). Same mass and outer shape (the patch adds 0.2 mm on one side).'
+  - name: book_hardcover_spined
+    label: hardcover book, 6 x 9 in trim (catalog.yaml book_hardcover) with its spine face marked
+    kind: free
+    geometry_class: flat_slab
+    triage_names: [book]
+    tasks:
+      - {id: ADL-072, step: 'pick the book up from the table, turn it upright, slide it into the gap on the shelf, spine out'}
+      - {id: ADL-072, step: 'the upright neighbour books of the shelf row (stand upright, spine out, between bookends)'}
+    frame: 'origin at the centre of the back cover, z up (thickness), x along the spine (+x = the head), the spine on the
+      -y long side'
+    parts:
+      - {name: block, primitive: box, size: [0.1175, 0.08, 0.014], pos: [0.0, 0.0, 0.014], material: paperboard,
+         graspable: true, role: body, note: catalog.yaml book_hardcover}
+      - {name: spine, primitive: box, size: [0.1175, 0.0004, 0.012], pos: [0.0, -0.0798, 0.014], material: paperboard,
+         graspable: false, role: marker, rgba: [0.55, 0.10, 0.12, 1.0],
+         note: 'the spine cloth: a marker patch 0.2 mm proud of the block (makes "spine facing out" visible)'}
+    mass: 0.65
+    material: paperboard
+    support: {pose: flat, 'on': table, yaw_deg: 0.0}
+    intents: [lift-hold-place, rotate_in_hand, insert, stabilise]
+    grasps:
+      - {feix: 18, name: Extension Type, at: 'lift: thumb on the cover, fingers under the edge', source: [o_judgment]}
+      - {feix: 16, name: Lateral, at: pinch the edge, source: [bullock2013]}
+      - {feix: 22, name: Parallel Extension, at: 'hold upright to insert (across the boards)', source: [o_judgment]}
+    family: flat
+    size_range: {length: [0.2, 0.29], width: [0.13, 0.22], thickness: [0.015, 0.05]}
+    mass_range: [0.3, 1.5]
+    dims_refs: [derived, estimate]
+    mass_refs: [derived]
+    estimates: ['as catalog.yaml book_hardcover: boards 235 x 160 mm, 28 mm thick, 0.65 kg (derived from 200 leaves of
+      80 g/m2 paper + boards)', 'spine marker 235 x 24 mm, 0.2 mm proud: estimate (a marker; mass negligible)']
+    notes: 'catalog.yaml book_hardcover plus a visible spine patch, so "spine facing out" is a physical direction (-y of
+      the object frame). Rigid (the book is not opened in ADL-072).'

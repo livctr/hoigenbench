@@ -1,0 +1,75 @@
+name: cup_steady
+description: >
+  Right hand steadies the cup on the table with Stabilise(mode="steady"): Reach (trunk lean, 3-finger C
+  wrap with the index out, stopping `standoff` short of the contact pose, thumb opened) -> Stabilise steady (palm seek,
+  per-digit contact-stopped closure, per-digit light force trim, palm kept on, cup kept upright; once the stabilised
+  flag (the rubric's cyl + upright + still) has been on for hold_s it lets go itself: release_after_s) -> Release
+  (backs the free hand off) -> Home; nothing else pushes on the cup.
+  Copy of cup_stabilise (B1's port) with the steady mode; the bottle is not in the scene.
+provenance:
+  derived_from: hoigenbench/harness/specs/cup_stabilise.yaml (B1's stabilise scenario)
+  success_items: "the author's choice: the next step needs the cup upright where it stood and the hand off it; the rubric-like E8 / X5 numbers come from an offline cup analysis of the logs"
+task: drink_water
+water: true                       # no bottle in this scene, so no particles either
+episode: {duration_s: 30.0, settle_s: 0.5}
+scene:
+  keep: [cup]
+  placement:
+    cup: {dxy: 0.01}
+seeds: {tuned: [0, 1, 2], held_out: [10, 11, 12]}
+params:
+  h: {default: 0.06, low: 0.045, high: 0.07}              # palm height on the 80 mm cup (m)
+  standoff: {default: 0.012, low: 0.0, high: 0.025}       # the Reach stops this far back along the approach (m)
+  thumb_open_deg: {default: 45.0, low: 15.0, high: 60.0}
+  approach_up: {default: 0.02, low: 0.0, high: 0.04}
+  lead: {default: 0.04, low: 0.04, high: 0.10}           # Reach lead (m) (harness reach from the lap: 0.04; the plan from the lid spot: 0.08)
+  stiff_hand: {default: 0.6, low: 0.4, high: 1.0}
+  F_digit: {default: 1.0, low: 0.7, high: 2.0}
+  F_touch: {default: 0.7, low: 0.5, high: 1.2}
+  stiff_arm: {default: 0.9, low: 0.7, high: 1.2}
+  upright: {default: true}
+  index_mcp: {default: -0.5, low: -0.8, high: 0.0}       # passenger index MCP offset from its preshape (rad)
+  press_tilt_deg: {default: 1.5, low: 0.5, high: 3.0}    # the palm press grows only while the cup is this upright
+  up_dead_deg: {default: 2.0, low: 0.5, high: 4.0}       # upright loop dead band
+  pull_curl: {default: 0.5, low: 0.0, high: 0.7}         # pull-in: extra curl on the wrap fingers in the hold (rad)
+  seek_dir: {default: palm, choices: [palm, approach]}
+  k_palm_thumb: {default: 1.0, low: 0.0, high: 3.0}       # thumb force goal rise per N of palm shortfall
+  hold_s: 4.0
+shapes:
+  wrap: {side: R, kind: wrap, radius: {$radius_at: [cup, $h]}, obj: cup, opts: {fingers: [middle, ring, little], h: $h}}
+focus: [cup]
+plan:
+  steps:
+    - name: reach
+      skill: Reach
+      lane: R
+      args: {side: R, goal: {$candidates: {shape: wrap, obj: cup, standoff: $standoff}}, shape: wrap,
+             size: {$diameter_at: [cup, $h]}, trunk: true, obj: cup, forearm_clear: 0.006, approach_up: $approach_up,
+             thumb_open_deg: $thumb_open_deg, lead: $lead}
+    - name: stabilise
+      skill: Stabilise
+      lane: R
+      after: reach
+      overlap_s: 0.2
+      timeout_s: 14.0
+      args: {side: R, obj: cup, shape: wrap, mode: steady, stiff_arm: $stiff_arm, stiff_hand: $stiff_hand,
+             F_digit: $F_digit, F_touch: $F_touch, upright: $upright, passenger: {mcp_flex: $index_mcp},
+             press_tilt_deg: $press_tilt_deg, up_dead_deg: $up_dead_deg, pull_in: {mcp: -0.15, curl: $pull_curl},
+             release_after_s: $hold_s, seek_dir: $seek_dir,
+             k_palm_thumb: $k_palm_thumb}
+    - {name: release, skill: Release, lane: R, after: stabilise, args: {side: R, obj: cup, shape: wrap, up: 0.08, back_off: 0.04}}
+    - {name: home, skill: Home, lane: R, after: release, overlap_s: 0.2, args: {side: R, trunk: true}}
+success:
+  - {no_error: true}
+  - {steps: all, status: done}
+  - {metric: objects.cup.end_tilt_deg, lt: 5.0}
+  - {metric: objects.cup.moved_mm, lt: 10.0}
+  - {metric: objects.cup.end_hand_N, lt: 0.05}
+  - {metric: "marks.stabilise:hold", ge: 0.0}
+  - {metric: "marks.stabilise:let_go_done", ge: 0.0}
+objective:
+  terms:
+    - {success: 100}
+    - {metric: objects.cup.moved_mm, w: -2.0, clip: [0, 20]}
+    - {metric: objects.cup.tilt_max_deg, w: -1.0, clip: [0, 20]}
+runner: {kin_sync: build, max_seconds: 30.0, keyframes: first, keyframe_cams: [hand_right, cam_hands]}

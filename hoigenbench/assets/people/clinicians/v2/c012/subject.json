@@ -1,0 +1,114 @@
+{
+  "subject_id": "c012",
+  "who": {
+    "location": "UK",
+    "iso3": "GBR",
+    "region": "Western Europe",
+    "super_region": "High income"
+  },
+  "targets": {
+    "sex": "male",
+    "age": 53.562,
+    "height_cm": 182.101,
+    "weight_kg": 96.827,
+    "bmi": 29.199,
+    "young_height_cm": 183.322,
+    "hand_length_cm": 20.998,
+    "hand_breadth_cm": 9.253,
+    "palm_length_cm": 12.46
+  },
+  "soma": {
+    "py-soma-x": "0.1.0",
+    "assets_revision": "6db1b4e8d737db240e680ca5358ae2897f2d9427",
+    "anny": "0.6.1",
+    "identity_model_type": "anny",
+    "phenotype": {
+      "gender": 0.0,
+      "age": 0.81639,
+      "muscle": 0.05006,
+      "weight": 0.69157,
+      "height": 0.41671,
+      "proportions": 0.5,
+      "cupsize": 0.5,
+      "firmness": 0.5,
+      "african": 0.5,
+      "asian": 0.5,
+      "caucasian": 0.5
+    },
+    "local_changes": {
+      "l-hand-fingers-length-incr": 0.39261,
+      "r-hand-fingers-length-incr": 0.39261,
+      "l-hand-scale-incr": -0.07045,
+      "r-hand-scale-incr": -0.07045
+    }
+  },
+  "achieved": {
+    "stature_cm": 182.101,
+    "shape_mass_kg": 96.827,
+    "model_mass_kg": 96.827,
+    "density_kg_m3": 980.0,
+    "waist_cm": 107.779,
+    "humerus_cm": 28.595,
+    "femur_cm": 43.243,
+    "hand_length_cm": 20.998,
+    "hand_breadth_cm": 9.253
+  },
+  "appearance": {
+    "skin_tone": 2,
+    "hair": "short01",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "namuhekam_male_polo_shirt",
+        "colour": "navy"
+      },
+      {
+        "item": "mindfront_male_trousers_2",
+        "colour": "charcoal"
+      },
+      {
+        "item": "punkduck_comfortable_sneakers",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  },
+  "appearance_casual": {
+    "skin_tone": 2,
+    "hair": "short01",
+    "hair_colour": "salt_and_pepper",
+    "facial_hair": "none",
+    "outfit": [
+      {
+        "item": "mindfront_knitted_sweater_01",
+        "colour": "olive"
+      },
+      {
+        "item": "punkduck_male_classic_jeans",
+        "colour": "navy"
+      },
+      {
+        "item": "shoes02",
+        "colour": null
+      },
+      {
+        "item": "kwnet_at_optical_glasses",
+        "colour": null
+      },
+      {
+        "item": "wristwatch",
+        "colour": null
+      }
+    ],
+    "attempts": 1
+  }
+}

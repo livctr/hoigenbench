@@ -1,0 +1,33 @@
+# staple_papers perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is task.yaml's fixed start (papers at [0.10, 0.083] yaw 0, stapler at [-0.10, 0.33] yaw -90).
+# Next to it a run reports the PERTURBED score: mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts
+# are for whoever tunes on the scoring ones. What moves: the stack and the stapler, independently and uniformly:
+#   papers  dx in [-2, +2] cm, dy in [-1.2, +1.2] cm (keeps the near-edge overhang at 13-37 mm, text.md adaptation 3),
+#           dyaw in [-8, +8] deg (chosen: a stack "lying in front of you" is rarely square to the desk edge);
+#   stapler dx, dy in [-2, +2] cm, dyaw in [-10, +10] deg (chosen as tv_remote's +-3 cm / +-20 deg, narrowed: the
+#           stapler is a fixture of the desk that is usually put back in the same place).
+# The ranges keep >= 4 cm between the stack and the stapler (stack x >= -0.005 m at any draw, stapler x <= -0.042 m).
+# The lists are fixed numbers drawn once with numpy default_rng(30) (scoring) and default_rng(1030) (held out): per
+# start papers dx = U(-0.02, 0.02), dy = U(-0.012, 0.012), dyaw = U(-8, 8), then stapler dx, dy = U(-0.02, 0.02),
+# dyaw = U(-10, 10).
+official: {papers: {on_table: [0.10, 0.083], yaw_deg: 0}, stapler: {on_table: [-0.10, 0.33], yaw_deg: -90}}
+ranges: {papers: {dx_m: [-0.02, 0.02], dy_m: [-0.012, 0.012], dyaw_deg: [-8, 8]},
+         stapler: {dx_m: [-0.02, 0.02], dy_m: [-0.02, 0.02], dyaw_deg: [-10, 10]}}
+scoring:
+  - {id: s1, moves: {papers: {dx: -0.011, dy: -0.002, dyaw_deg: -6.5}, stapler: {dx: +0.004, dy: +0.011, dyaw_deg: +7.4}}}
+  - {id: s2, moves: {papers: {dx: -0.007, dy: -0.009, dyaw_deg: -1.6}, stapler: {dx: +0.004, dy: -0.010, dyaw_deg: +2.9}}}
+  - {id: s3, moves: {papers: {dx: +0.016, dy: -0.003, dyaw_deg: -0.3}, stapler: {dx: +0.011, dy: +0.004, dyaw_deg: +4.9}}}
+  - {id: s4, moves: {papers: {dx: +0.000, dy: +0.009, dyaw_deg: -5.5}, stapler: {dx: +0.004, dy: -0.016, dyaw_deg: +9.3}}}
+  - {id: s5, moves: {papers: {dx: -0.003, dy: -0.009, dyaw_deg: +6.4}, stapler: {dx: +0.017, dy: -0.011, dyaw_deg: -3.6}}}
+  - {id: s6, moves: {papers: {dx: -0.013, dy: -0.003, dyaw_deg: -0.4}, stapler: {dx: -0.008, dy: -0.007, dyaw_deg: -4.8}}}
+  - {id: s7, moves: {papers: {dx: -0.015, dy: -0.008, dyaw_deg: +7.7}, stapler: {dx: -0.013, dy: +0.013, dyaw_deg: +8.1}}}
+  - {id: s8, moves: {papers: {dx: +0.005, dy: +0.004, dyaw_deg: -3.2}, stapler: {dx: -0.014, dy: +0.018, dyaw_deg: -4.8}}}
+held_out:
+  - {id: h1, moves: {papers: {dx: -0.011, dy: -0.011, dyaw_deg: +5.0}, stapler: {dx: +0.003, dy: +0.020, dyaw_deg: +3.9}}}
+  - {id: h2, moves: {papers: {dx: -0.008, dy: -0.011, dyaw_deg: -7.8}, stapler: {dx: -0.014, dy: +0.001, dyaw_deg: +4.8}}}
+  - {id: h3, moves: {papers: {dx: -0.008, dy: -0.008, dyaw_deg: +4.3}, stapler: {dx: -0.003, dy: -0.006, dyaw_deg: +5.8}}}
+  - {id: h4, moves: {papers: {dx: +0.005, dy: -0.008, dyaw_deg: +0.0}, stapler: {dx: -0.003, dy: -0.011, dyaw_deg: +6.6}}}
+  - {id: h5, moves: {papers: {dx: -0.008, dy: -0.002, dyaw_deg: +5.3}, stapler: {dx: -0.007, dy: -0.003, dyaw_deg: +4.5}}}
+  - {id: h6, moves: {papers: {dx: +0.018, dy: -0.007, dyaw_deg: +4.3}, stapler: {dx: +0.001, dy: +0.012, dyaw_deg: +9.1}}}
+  - {id: h7, moves: {papers: {dx: +0.011, dy: -0.007, dyaw_deg: -0.8}, stapler: {dx: +0.005, dy: -0.011, dyaw_deg: +1.3}}}
+  - {id: h8, moves: {papers: {dx: -0.009, dy: +0.004, dyaw_deg: +7.0}, stapler: {dx: -0.005, dy: -0.014, dyaw_deg: +8.3}}}

@@ -1,0 +1,15 @@
+# trim_leaves reach declarations (hoigenbench/taskkit/reach.py). 2026-11-15. Plant pot base [-0.02, 0.22,
+# 0.74]; dead leaves' nodes (planned, pot frame z 0.16 / 0.177 / 0.194 -> world 0.900 / 0.917 / 0.934) at azimuths
+# -90 (toward the person), 47.5 (back right), 185 deg (left); stalks 40 mm, blades 70 mm drooping 35 deg. Scissors
+# [0.24, 0.14] flat, loops at x ~0.20. Contacts: take the scissors (right pinch in the loops), hold each dead leaf (left
+# pinch on the blade's middle), snip (right hand holding the scissors on edge beside the stalk, ~6 cm from the cut),
+# lay the scissors down.
+contacts:
+  - {cid: take_scissors, side: R, kind: pinch, p: [0.20, 0.14, 0.748], n: [0, 0, -1], f: [-1, 0, 0]}
+  - {cid: hold_leaf0, side: L, kind: pinch, p: [-0.02, 0.15, 0.885], n: [1, 0, 0], f: [0, 1, 0]}
+  - {cid: snip_leaf0, side: R, kind: power, p: [0.04, 0.19, 0.90], n: [-1, 0, 0], t: [0, 0, 1], r: 0.01}
+  - {cid: hold_leaf1, side: L, kind: pinch, p: [0.034, 0.279, 0.90], n: [1, 0, 0], f: [0, 1, 0]}
+  - {cid: snip_leaf1, side: R, kind: power, p: [0.06, 0.22, 0.917], n: [-0.7, 0.7, 0], t: [0, 0, 1], r: 0.01}
+  - {cid: hold_leaf2, side: L, kind: pinch, p: [-0.10, 0.213, 0.917], n: [1, 0, 0], f: [0, 1, 0]}
+  - {cid: snip_leaf2, side: R, kind: power, p: [0.0, 0.17, 0.934], n: [-0.7, 0.7, 0], t: [0, 0, 1], r: 0.01}
+  - {cid: lay_scissors, side: R, kind: pinch, p: [0.20, 0.14, 0.76], n: [0, 0, -1], f: [-1, 0, 0]}

@@ -1,0 +1,23 @@
+# burner_stir reach contacts. Knob axis (0.32, 0.125) on a 1.5 cm pad on the cooktop (top 0.78), its top
+# 0.832; the spoon's handle end overhangs the rest's open end (handle top 0.808, y 0.104-0.19); the pot on the front-left
+# burner (0.02, 0.20), interior radius ~0.08-0.096, floor top 0.784. Stirring: the spoon's bowl centre at 0.81 m on a
+# 4.5 cm circle round the pot axis, the spoon leaning 60 deg up toward the person (and a little right), held 0.20 m up
+# its handle in a fist (power grip, the free angles turn the palm about the handle).
+boxes:
+  - {name: cooktop, lo: [-0.09, 0.10, 0.74], hi: [0.37, 0.50, 0.78]}
+  - {name: knob_pad, lo: [0.27, 0.10, 0.78], hi: [0.37, 0.15, 0.795]}
+  - {name: pot, lo: [-0.08, 0.10, 0.78], hi: [0.12, 0.30, 0.86]}
+  - {name: rest, lo: [0.15, 0.19, 0.78], hi: [0.25, 0.41, 0.808]}
+contacts:
+  - {cid: knob_pinch, side: R, kind: pinch, p: [0.32, 0.125, 0.832], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], touch: [knob]}
+  - {cid: spoon_pick, side: R, kind: pinch, p: [0.20, 0.13, 0.808], n: [0, 0, -1], f: [0, 1, 0],
+     free: [-90, -45, 0, 45, 90], note: "the handle end over the rest's open end; also the return pose"}
+  - {cid: stir_right, side: R, kind: power, p: [0.094, 0.104, 0.983], n: [-0.958, -0.287, 0.0], t: [0.144, -0.479, 0.866],
+     r: 0.008, free: [-90, -45, 0, 45, 90]}
+  - {cid: stir_back, side: R, kind: power, p: [0.049, 0.149, 0.983], n: [-0.958, -0.287, 0.0], t: [0.144, -0.479, 0.866],
+     r: 0.008, free: [-90, -45, 0, 45, 90]}
+  - {cid: stir_left, side: R, kind: power, p: [0.004, 0.104, 0.983], n: [-0.958, -0.287, 0.0], t: [0.144, -0.479, 0.866],
+     r: 0.008, free: [-90, -45, 0, 45, 90]}
+  - {cid: stir_front, side: R, kind: power, p: [0.049, 0.059, 0.983], n: [-0.958, -0.287, 0.0], t: [0.144, -0.479, 0.866],
+     r: 0.008, free: [-90, -45, 0, 45, 90]}

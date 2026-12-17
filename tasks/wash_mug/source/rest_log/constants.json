@@ -1,0 +1,1647 @@
+{
+ "task": "wash_mug",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.24,
+     0.09,
+     0.62
+    ],
+    [
+     0.24,
+     0.47,
+     0.74
+    ]
+   ],
+   "depth": 0.12,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.24,
+     0.09
+    ],
+    [
+     0.24,
+     0.09
+    ],
+    [
+     0.24,
+     0.47
+    ],
+    [
+     -0.24,
+     0.47
+    ]
+   ]
+  }
+ },
+ "sink": {
+  "entity": "table",
+  "kind": "sink_counter",
+  "z_top": 0.74,
+  "polygon": [
+   [
+    -0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ],
+   [
+    0.6,
+    0.61
+   ],
+   [
+    -0.6,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.71,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0,
+  "basin": {
+   "box_world": [
+    [
+     -0.24,
+     0.09,
+     0.62
+    ],
+    [
+     0.24,
+     0.47,
+     0.74
+    ]
+   ],
+   "depth": 0.12,
+   "wall": 0.01,
+   "rim_polygon": [
+    [
+     -0.24,
+     0.09
+    ],
+    [
+     0.24,
+     0.09
+    ],
+    [
+     0.24,
+     0.47
+    ],
+    [
+     -0.24,
+     0.47
+    ]
+   ]
+  }
+ },
+ "chair": {
+  "entity": "chair",
+  "z_seat": 0.4,
+  "seat_polygon": [
+   [
+    -0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.545
+   ],
+   [
+    0.23,
+    -0.095
+   ],
+   [
+    -0.23,
+    -0.095
+   ]
+  ],
+  "seat_front_y": -0.095,
+  "back_front_y": -0.515
+ },
+ "particles": {
+  "entity": "water",
+  "N": 300,
+  "radius": 0.006,
+  "v_p": 1.4e-06,
+  "mass_each": 0.0014,
+  "start_container": "faucet_reservoir",
+  "in_scene": false,
+  "source": "faucet_emitter faucet (parked out of reach until released)",
+  "total_volume": 0.00042
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "faucet": {
+   "entity": "faucet",
+   "kind": "fixture",
+   "fixture": "lever",
+   "mass": 0.11249999999999999,
+   "radius": 0.0095,
+   "height": 0.11800000000000001,
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "handle": {
+    "type": "lever",
+    "radius": 0.0095,
+    "length": 0.11800000000000001,
+    "projection": 0.068,
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "centre_local": [
+     0,
+     0,
+     0.0651
+    ],
+    "out_local": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pivot_radius": 0.012
+   },
+   "joint": {
+    "name": "faucet_hinge",
+    "type": "hinge",
+    "units": "rad",
+    "range": [
+     0.0,
+     0.4363323129985824
+    ],
+    "q_closed": 0.0,
+    "frictionloss": 0.3,
+    "damping": 0.005,
+    "stiffness": 0.0,
+    "springref": 0.0,
+    "armature": 0.0002,
+    "variant": "faucet",
+    "direction": "free end up",
+    "axis_world": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "pivot_world": [
+     0.0,
+     0.48500000000000004,
+     0.87
+    ]
+   },
+   "handle_pose0": {
+    "pos": [
+     0.0,
+     0.47300000000000003,
+     0.87
+    ],
+    "quat": [
+     0.5,
+     0.5,
+     -0.5,
+     0.5
+    ]
+   },
+   "mount": {
+    "entity": "faucet_mount",
+    "pos": [
+     0.0,
+     0.535,
+     0.74
+    ],
+    "quat": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "front_normal_world": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "box_world": {
+     "centre": [
+      0.0,
+      0.555,
+      0.89
+     ],
+     "half": [
+      0.12,
+      0.02,
+      0.15
+     ],
+     "quat": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "moving": {
+    "entity": "faucet_lever",
+    "mass": 0.15
+   },
+   "parts": [
+    "faucet_lever",
+    "faucet_mount",
+    "faucet_spout",
+    "faucet_reservoir"
+   ],
+   "model": {},
+   "params": {
+    "variant": "faucet",
+    "plate_width": 0.24,
+    "plate_height": 0.3,
+    "plate_thickness": 0.04,
+    "axis_height": 0.95,
+    "point": 1,
+    "length": 0.13,
+    "grip_radius": 0.0095,
+    "projection": 0.068,
+    "rose_radius": 0.026,
+    "mass": 0.15,
+    "range_deg": 40.0,
+    "return_preload_Nm": 0.5,
+    "return_end_Nm": 1.0,
+    "frictionloss": 0.2,
+    "damping": 0.005,
+    "faucet_frictionloss": 0.3,
+    "faucet_range_deg": 25.0,
+    "faucet_rest_deg": 0.0,
+    "faucet_v2": true,
+    "handle_dz": 0.0,
+    "axis_z": 0.13
+   },
+   "refs": [
+    "sedal_en35",
+    "genebre_d35",
+    "ada2010"
+   ],
+   "emitter": {
+    "type": "e6_faucet_drain",
+    "approved": "declared plumbing mechanism (2026-11-14)",
+    "valve_joint": "faucet_hinge",
+    "flow_curve": "linear between q_dead and q_full",
+    "flow_full_m3s": 0.00011399999999999999,
+    "q_dead": 0.03490658503988659,
+    "q_full": 0.4363323129985824,
+    "outlet": [
+     0.08,
+     0.285,
+     0.968
+    ],
+    "bore_top": [
+     0.08,
+     0.285,
+     0.998
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "outlet_radius": 0.011,
+    "nozzle_length": 0.03,
+    "spawn_speed_min": 1.0,
+    "backlog_max": 3,
+    "temp_c": 15.0,
+    "spout": {
+     "entity": "faucet_spout",
+     "column": [
+      [
+       0.08,
+       0.485,
+       0.74
+      ],
+      [
+       0.08,
+       0.485,
+       1.01
+      ],
+      0.016
+     ],
+     "arm": [
+      [
+       0.08,
+       0.485,
+       1.01
+      ],
+      [
+       0.08,
+       0.285,
+       1.01
+      ],
+      0.012
+     ]
+    },
+    "reservoir": {
+     "entity": null,
+     "body": "faucet_reservoir",
+     "box_world": [
+      [
+       -0.005,
+       2.03,
+       0.0
+      ],
+      [
+       0.293,
+       2.328,
+       0.04
+      ]
+     ],
+     "cells": 324,
+     "cell": 0.016
+    },
+    "extra_keys": [
+     "faucet_q",
+     "faucet_flow_mlps",
+     "faucet_supplied_ml",
+     "faucet_released",
+     "faucet_dry",
+     "faucet_waits",
+     "faucet_drained",
+     "faucet_in_scene"
+    ],
+    "refs": [
+     "ca_title20_2016 (1.8 gpm kitchen) [U]",
+     "10 CFR 430.32(o) (2.2 gpm) [U]",
+     "WaterSense lavatory 1.5 gpm [U]",
+     "sedal_en35 / genebre_d35 (fixtures.py) [V]",
+     "v_p from an offline calibration rig"
+    ],
+    "drain": {
+     "geoms": [
+      "table_basin_bottom"
+     ],
+     "delay_s": 0.25,
+     "rule": "a released particle touching a drain geom for delay_s returns to its parking cell",
+     "release_order": "lowest-index parked particle (ring)"
+    }
+   },
+   "particles": {
+    "entity": "water",
+    "N": 300,
+    "radius": 0.006,
+    "v_p": 1.4e-06,
+    "source": "faucet_emitter"
+   }
+  },
+  "mug": {
+   "entity": "mug",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "mug_ceramic_11oz",
+   "mass": 0.33,
+   "material": "ceramic",
+   "support": {
+    "pose": "upright",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "floor",
+     "primitive": "cylinder",
+     "size": [
+      0.038,
+      0.004
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.004
+     ],
+     "material": "ceramic",
+     "graspable": false,
+     "role": "base"
+    },
+    {
+     "name": "wall_0",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.0375,
+      0.0,
+      0.048
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_1",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.03465,
+      0.01435,
+      0.048
+     ],
+     "quat": [
+      0.98079,
+      0.0,
+      0.0,
+      0.19509
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_2",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.02652,
+      0.02652,
+      0.048
+     ],
+     "quat": [
+      0.92388,
+      0.0,
+      0.0,
+      0.38268
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_3",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.01435,
+      0.03465,
+      0.048
+     ],
+     "quat": [
+      0.83147,
+      0.0,
+      0.0,
+      0.55557
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_4",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.0,
+      0.0375,
+      0.048
+     ],
+     "quat": [
+      0.70711,
+      0.0,
+      0.0,
+      0.70711
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_5",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      -0.01435,
+      0.03465,
+      0.048
+     ],
+     "quat": [
+      0.55557,
+      0.0,
+      0.0,
+      0.83147
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_6",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      -0.02652,
+      0.02652,
+      0.048
+     ],
+     "quat": [
+      0.38268,
+      0.0,
+      0.0,
+      0.92388
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_7",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      -0.03465,
+      0.01435,
+      0.048
+     ],
+     "quat": [
+      0.19509,
+      0.0,
+      0.0,
+      0.98079
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_8",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      -0.0375,
+      0.0,
+      0.048
+     ],
+     "quat": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_9",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      -0.03465,
+      -0.01435,
+      0.048
+     ],
+     "quat": [
+      -0.19509,
+      0.0,
+      0.0,
+      0.98079
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_10",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      -0.02652,
+      -0.02652,
+      0.048
+     ],
+     "quat": [
+      -0.38268,
+      0.0,
+      0.0,
+      0.92388
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_11",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      -0.01435,
+      -0.03465,
+      0.048
+     ],
+     "quat": [
+      -0.55557,
+      0.0,
+      0.0,
+      0.83147
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_12",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.0,
+      -0.0375,
+      0.048
+     ],
+     "quat": [
+      -0.70711,
+      0.0,
+      0.0,
+      0.70711
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_13",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.01435,
+      -0.03465,
+      0.048
+     ],
+     "quat": [
+      -0.83147,
+      0.0,
+      0.0,
+      0.55557
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_14",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.02652,
+      -0.02652,
+      0.048
+     ],
+     "quat": [
+      -0.92388,
+      0.0,
+      0.0,
+      0.38268
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "wall_15",
+     "primitive": "box",
+     "size": [
+      0.0025,
+      0.00835,
+      0.048
+     ],
+     "pos": [
+      0.03465,
+      -0.01435,
+      0.048
+     ],
+     "quat": [
+      -0.98079,
+      0.0,
+      0.0,
+      0.19509
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "body"
+    },
+    {
+     "name": "handle_top",
+     "primitive": "capsule",
+     "size": [
+      0.006,
+      0.01513
+     ],
+     "pos": [
+      0.053,
+      0.0,
+      0.08
+     ],
+     "quat": [
+      0.65872,
+      0.0,
+      0.75238,
+      0.0
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "handle_grip",
+     "primitive": "capsule",
+     "size": [
+      0.006,
+      0.026
+     ],
+     "pos": [
+      0.068,
+      0.0,
+      0.052
+     ],
+     "quat": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "handle"
+    },
+    {
+     "name": "handle_bottom",
+     "primitive": "capsule",
+     "size": [
+      0.006,
+      0.01513
+     ],
+     "pos": [
+      0.053,
+      0.0,
+      0.024
+     ],
+     "quat": [
+      0.65872,
+      0.0,
+      -0.75238,
+      0.0
+     ],
+     "material": "ceramic",
+     "graspable": true,
+     "role": "handle"
+    }
+   ],
+   "aabb": [
+    [
+     -0.040155088778798254,
+     -0.04015511102122817,
+     0.0
+    ],
+    [
+     0.07400000000000001,
+     0.04015511102122817,
+     0.096
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.11415508877879826,
+     0.08031022204245634,
+     0.096
+    ],
+    "largest": 0.11415508877879826,
+    "smallest": 0.08031022204245634,
+    "height": 0.096
+   }
+  },
+  "sponge": {
+   "kind": "dish_wand",
+   "entity": "sponge",
+   "parts": [
+    "sponge_head"
+   ],
+   "mass": 0.047,
+   "radius": 0.01,
+   "height": 0.28,
+   "aabb": [
+    [
+     -0.0225,
+     -0.0225,
+     0.0
+    ],
+    [
+     0.0225,
+     0.0225,
+     0.28
+    ]
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "head": {
+    "entity": "sponge_head",
+    "r": 0.0225,
+    "length": 0.07,
+    "centre_local": [
+     0.0,
+     0.0,
+     0.035
+    ],
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "tip_local": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "handle": {
+    "r": 0.01,
+    "z0": 0.085,
+    "z1": 0.28
+   },
+   "grasp": {
+    "frame": "sponge",
+    "centre_local": [
+     0.0,
+     0.0,
+     0.18250000000000002
+    ],
+    "axis_local": [
+     0,
+     0,
+     1
+    ],
+    "span": [
+     0.095,
+     0.27
+    ],
+    "r": 0.01,
+    "note": "power grip on the handle; the working end (head) is toward -z of the object frame"
+   },
+   "n_verts": 42,
+   "verts_local": [
+    [
+     0.0225,
+     0.0,
+     0.0
+    ],
+    [
+     0.01590990257669732,
+     0.01590990257669732,
+     0.0
+    ],
+    [
+     1.3777276490407724e-18,
+     0.0225,
+     0.0
+    ],
+    [
+     -0.01590990257669732,
+     0.01590990257669732,
+     0.0
+    ],
+    [
+     -0.0225,
+     2.7554552980815448e-18,
+     0.0
+    ],
+    [
+     -0.015909902576697322,
+     -0.01590990257669732,
+     0.0
+    ],
+    [
+     -4.1331829471223164e-18,
+     -0.0225,
+     0.0
+    ],
+    [
+     0.015909902576697315,
+     -0.015909902576697322,
+     0.0
+    ],
+    [
+     0.0225,
+     0.0,
+     0.0175
+    ],
+    [
+     0.01590990257669732,
+     0.01590990257669732,
+     0.0175
+    ],
+    [
+     1.3777276490407724e-18,
+     0.0225,
+     0.0175
+    ],
+    [
+     -0.01590990257669732,
+     0.01590990257669732,
+     0.0175
+    ],
+    [
+     -0.0225,
+     2.7554552980815448e-18,
+     0.0175
+    ],
+    [
+     -0.015909902576697322,
+     -0.01590990257669732,
+     0.0175
+    ],
+    [
+     -4.1331829471223164e-18,
+     -0.0225,
+     0.0175
+    ],
+    [
+     0.015909902576697315,
+     -0.015909902576697322,
+     0.0175
+    ],
+    [
+     0.0225,
+     0.0,
+     0.035
+    ],
+    [
+     0.01590990257669732,
+     0.01590990257669732,
+     0.035
+    ],
+    [
+     1.3777276490407724e-18,
+     0.0225,
+     0.035
+    ],
+    [
+     -0.01590990257669732,
+     0.01590990257669732,
+     0.035
+    ],
+    [
+     -0.0225,
+     2.7554552980815448e-18,
+     0.035
+    ],
+    [
+     -0.015909902576697322,
+     -0.01590990257669732,
+     0.035
+    ],
+    [
+     -4.1331829471223164e-18,
+     -0.0225,
+     0.035
+    ],
+    [
+     0.015909902576697315,
+     -0.015909902576697322,
+     0.035
+    ],
+    [
+     0.0225,
+     0.0,
+     0.052500000000000005
+    ],
+    [
+     0.01590990257669732,
+     0.01590990257669732,
+     0.052500000000000005
+    ],
+    [
+     1.3777276490407724e-18,
+     0.0225,
+     0.052500000000000005
+    ],
+    [
+     -0.01590990257669732,
+     0.01590990257669732,
+     0.052500000000000005
+    ],
+    [
+     -0.0225,
+     2.7554552980815448e-18,
+     0.052500000000000005
+    ],
+    [
+     -0.015909902576697322,
+     -0.01590990257669732,
+     0.052500000000000005
+    ],
+    [
+     -4.1331829471223164e-18,
+     -0.0225,
+     0.052500000000000005
+    ],
+    [
+     0.015909902576697315,
+     -0.015909902576697322,
+     0.052500000000000005
+    ],
+    [
+     0.0225,
+     0.0,
+     0.07
+    ],
+    [
+     0.01590990257669732,
+     0.01590990257669732,
+     0.07
+    ],
+    [
+     1.3777276490407724e-18,
+     0.0225,
+     0.07
+    ],
+    [
+     -0.01590990257669732,
+     0.01590990257669732,
+     0.07
+    ],
+    [
+     -0.0225,
+     2.7554552980815448e-18,
+     0.07
+    ],
+    [
+     -0.015909902576697322,
+     -0.01590990257669732,
+     0.07
+    ],
+    [
+     -4.1331829471223164e-18,
+     -0.0225,
+     0.07
+    ],
+    [
+     0.015909902576697315,
+     -0.015909902576697322,
+     0.07
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.07
+    ]
+   ],
+   "extra_key": "sponge_verts",
+   "water": "not modelled (no absorption); the head's damp mass is carried throughout",
+   "refs": [
+    "11 in sponge wands: Dawn Ultra 11in Puff glassware wand (Walmart 769634532), Scotch-Brite Heavy Duty Dishwand 11.25 in (Target A-16823908) [retailer listings, summary seen]",
+    "handle 6.5-8.5 in: Scotch-Brite dishwand listings (doitbest 616001 / 639622)",
+    "head 4.5 cm across: sponge cup brush listing 18 cm x 4.5 cm; head length and masses: estimates"
+   ]
+  },
+  "caddy": {
+   "entity": "caddy",
+   "kind": "sponge_caddy",
+   "origin": [
+    0.32144,
+    0.12856,
+    0.7535
+   ],
+   "quat": [
+    0.89835,
+    -0.21567,
+    -0.08934,
+    0.37211
+   ],
+   "regions": {
+    "slot": {
+     "box_world": [
+      [
+       0.262329672918,
+       0.09641534393180001,
+       0.745714184664
+      ],
+      [
+       0.3535843862284,
+       0.187669132701,
+       0.83613062434
+      ]
+     ],
+     "box_local": [
+      [
+       -0.025,
+       -0.025,
+       0.004
+      ],
+      [
+       0.025,
+       0.025,
+       0.08
+      ]
+     ]
+    }
+   },
+   "parts_local": [
+    {
+     "name": "base",
+     "type": "box",
+     "size": [
+      0.028,
+      0.028,
+      0.002
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.002
+     ]
+    },
+    {
+     "name": "foot",
+     "type": "box",
+     "size": [
+      0.028,
+      0.028,
+      0.02
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      -0.018
+     ]
+    },
+    {
+     "name": "wall_l",
+     "type": "box",
+     "size": [
+      0.0015,
+      0.028,
+      0.0225
+     ],
+     "pos": [
+      -0.0265,
+      0.0,
+      0.0265
+     ]
+    },
+    {
+     "name": "wall_r",
+     "type": "box",
+     "size": [
+      0.0015,
+      0.028,
+      0.0225
+     ],
+     "pos": [
+      0.0265,
+      0.0,
+      0.0265
+     ]
+    },
+    {
+     "name": "end_f",
+     "type": "box",
+     "size": [
+      0.025,
+      0.0015,
+      0.0225
+     ],
+     "pos": [
+      0.0,
+      -0.0265,
+      0.0265
+     ]
+    },
+    {
+     "name": "end_b",
+     "type": "box",
+     "size": [
+      0.025,
+      0.0015,
+      0.0225
+     ],
+     "pos": [
+      0.0,
+      0.0265,
+      0.0265
+     ]
+    },
+    {
+     "name": "flare_l",
+     "type": "box",
+     "size": [
+      0.0015,
+      0.036,
+      0.015
+     ],
+     "pos": [
+      -0.033799,
+      0.0,
+      0.06124
+     ],
+     "quat": [
+      0.965926,
+      0.0,
+      -0.258819,
+      0.0
+     ]
+    },
+    {
+     "name": "flare_r",
+     "type": "box",
+     "size": [
+      0.0015,
+      0.036,
+      0.015
+     ],
+     "pos": [
+      0.033799,
+      0.0,
+      0.06124
+     ],
+     "quat": [
+      0.965926,
+      0.0,
+      0.258819,
+      0.0
+     ]
+    },
+    {
+     "name": "flare_f",
+     "type": "box",
+     "size": [
+      0.036,
+      0.0015,
+      0.015
+     ],
+     "pos": [
+      0.0,
+      -0.033799,
+      0.06124
+     ],
+     "quat": [
+      0.965926,
+      0.258819,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "flare_b",
+     "type": "box",
+     "size": [
+      0.036,
+      0.0015,
+      0.015
+     ],
+     "pos": [
+      0.0,
+      0.033799,
+      0.06124
+     ],
+     "quat": [
+      0.965926,
+      -0.258819,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "parts": []
+  },
+  "soap": {
+   "entity": "soap",
+   "kind": "soap_bottle",
+   "origin": [
+    0.44,
+    0.2,
+    0.74
+   ],
+   "quat": [
+    0.9914448613738104,
+    0.0,
+    0.0,
+    -0.13052619222005157
+   ],
+   "free": true,
+   "joint": "soap_hinge",
+   "range": [
+    0.0,
+    2.792526803190927
+   ],
+   "closed_q": 0.0,
+   "stiffness": 0.0,
+   "springref": 0.0,
+   "hinge_pos_local": [
+    0.0,
+    0.012,
+    0.196
+   ],
+   "hinge_axis_local": [
+    -1,
+    0,
+    0
+   ],
+   "regions": {},
+   "parts": [
+    "soap_part"
+   ],
+   "mass": 0.438,
+   "nozzle_local": [
+    0.0,
+    0.0,
+    0.202
+   ],
+   "axis_local": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "squeeze_entity": "soap",
+   "aabb": [
+    [
+     -0.03,
+     -0.03,
+     0.0
+    ],
+    [
+     0.03,
+     0.03,
+     0.208
+    ]
+   ],
+   "radius": 0.03,
+   "height": 0.208
+  },
+  "rack": {
+   "entity": "rack",
+   "kind": "dish_rack",
+   "origin": [
+    -0.345,
+    0.26,
+    0.74
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "regions": {
+    "tray": {
+     "box_world": [
+      [
+       -0.43,
+       0.14500000000000002,
+       0.774
+      ],
+      [
+       -0.25999999999999995,
+       0.375,
+       0.94
+      ]
+     ],
+     "box_local": [
+      [
+       -0.085,
+       -0.115,
+       0.034
+      ],
+      [
+       0.085,
+       0.115,
+       0.2
+      ]
+     ]
+    }
+   },
+   "parts_local": [
+    {
+     "name": "tray",
+     "type": "box",
+     "size": [
+      0.09,
+      0.12,
+      0.004
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.03
+     ]
+    },
+    {
+     "name": "foot_l",
+     "type": "box",
+     "size": [
+      0.004,
+      0.12,
+      0.013
+     ],
+     "pos": [
+      -0.086,
+      0.0,
+      0.013
+     ]
+    },
+    {
+     "name": "foot_r",
+     "type": "box",
+     "size": [
+      0.004,
+      0.12,
+      0.013
+     ],
+     "pos": [
+      0.086,
+      0.0,
+      0.013
+     ]
+    },
+    {
+     "name": "rail_b",
+     "type": "box",
+     "size": [
+      0.09,
+      0.003,
+      0.03
+     ],
+     "pos": [
+      0.0,
+      0.117,
+      0.064
+     ]
+    },
+    {
+     "name": "rail_l",
+     "type": "box",
+     "size": [
+      0.003,
+      0.12,
+      0.02
+     ],
+     "pos": [
+      -0.087,
+      0.0,
+      0.054
+     ]
+    }
+   ],
+   "parts": []
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "seated_hands_under_table",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ }
+}

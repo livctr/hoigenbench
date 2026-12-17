@@ -1,0 +1,47 @@
+# Benchmark scenario ADL-035 "Open a can of soda and pour it into a glass" (tasks/adl_library.csv row 35), seated at
+# the dining table (triage: posture seated, seated_variant yes). Drafted 2026-11-15.
+# Sources: source/rubric.md, source/feasibility.md, the builders' docstrings (hoigenbench/sim/objects/a21_soda.py
+# a21_soda_can; hoigenbench/sim/objects/cup.py cup = drink_water's glass).
+id: soda_pour
+adl_id: ADL-035
+title: Open a can of soda and pour it into a glass
+status: implemented                 # draft | pending_physics | implemented
+version: 2                    # v2 (2026-12-12): can yaw 90 -> 100 (the steadying hand's reach)
+posture: seated
+tags: [seated, bimanual, pull-tab, breakaway, pouring, granular, adl-035]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, pose, chair and table (so its calibrations carry over).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 60             # ~3x a person's ~15-20 s (source/rubric.md M3; estimate)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+# contact v3 needs the noslip pass; the particle fill needs CG iterations 300 (drink_water's header)
+physics: {noslip_iterations: 10, iterations: 300}
+
+# World frame (CONTRACT.md section 3): z up, origin on the floor under the midpoint of the table's near edge, +y away
+# from the subject, +x to the subject's right.
+scene:
+  furniture:
+    # support_friction: sourced object-on-table friction, ON for every new task
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03, support_friction: true}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The can stands upright on the table in front of the right hand, its tab's ring toward the person and its mouth
+    # away (yaw 90: the can's +x, rivet -> mouth, points along +y). 12 oz can (66 mm x 122 mm), 252 mL of particle soda.
+    # v2: yaw 100 (the ring 10 deg toward the left hand: the left top press fails at yaw 90).
+    - {name: can, type: a21_soda_can, on_table: [0.10, 0.20], yaw_deg: 100, params: {}}
+    # The empty glass beside it, in front of the left hand: drink_water's glass (205 mL to the rim; v_p was measured
+    # in it), smooth walls.
+    - name: glass
+      type: cup
+      on_table: [-0.08, 0.22]
+      params: {inner_radius_bottom: 0.027, inner_radius_top: 0.032, inner_height: 0.075, wall: 0.003, smooth_walls: true}

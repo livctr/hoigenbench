@@ -1,0 +1,214 @@
+{
+ "task": "replace_trash_bag",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "table": {
+  "entity": "table",
+  "kind": "counter",
+  "z_top": 0.91,
+  "polygon": [
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    -0.30000000000000004,
+    0.0
+   ],
+   [
+    -0.30000000000000004,
+    0.61
+   ],
+   [
+    -1.0,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.88,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0
+ },
+ "counter": {
+  "entity": "table",
+  "kind": "counter",
+  "z_top": 0.91,
+  "polygon": [
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    -0.30000000000000004,
+    0.0
+   ],
+   [
+    -0.30000000000000004,
+    0.61
+   ],
+   [
+    -1.0,
+    0.61
+   ]
+  ],
+  "thickness": 0.03,
+  "z_underside": 0.88,
+  "support_friction": true,
+  "overhang": 0.025,
+  "toe_kick": [
+   0.1,
+   0.075
+  ],
+  "front_y": 0.0
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "trash_can": {
+   "entity": "trash_can",
+   "kind": "step_can",
+   "origin": [
+    0.0,
+    0.178,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "free": true,
+   "joint": "trash_can_hinge",
+   "range": [
+    0.0,
+    1.7453292519943295
+   ],
+   "closed_q": 0.0,
+   "stiffness": 0.0,
+   "springref": 0.0,
+   "hinge_pos_local": [
+    0.0,
+    0.178,
+    0.648
+   ],
+   "hinge_axis_local": [
+    -1,
+    0,
+    0
+   ],
+   "regions": {
+    "interior": {
+     "box_world": [
+      [
+       -0.229,
+       0.006000000000000005,
+       0.01
+      ],
+      [
+       0.229,
+       0.35,
+       0.648
+      ]
+     ],
+     "box_local": [
+      [
+       -0.229,
+       -0.172,
+       0.01
+      ],
+      [
+       0.229,
+       0.172,
+       0.648
+      ]
+     ]
+    },
+    "footprint": {
+     "box_world": [
+      [
+       -0.235,
+       0.0,
+       0.0
+      ],
+      [
+       0.235,
+       0.356,
+       0.648
+      ]
+     ],
+     "box_local": [
+      [
+       -0.235,
+       -0.178,
+       0.0
+      ],
+      [
+       0.235,
+       0.178,
+       0.648
+      ]
+     ]
+    }
+   },
+   "parts": [
+    "trash_can_part"
+   ],
+   "mass": 10.600000000000001,
+   "rim_z": 0.648,
+   "lid": {
+    "depth": 0.356,
+    "front_local": [
+     0.0,
+     -0.178,
+     0.654
+    ],
+    "lip_local": [
+     0.0,
+     -0.184,
+     0.646
+    ],
+    "open_stop_deg": 100
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

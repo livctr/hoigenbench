@@ -1,0 +1,25 @@
+# tie_shoelaces: the perturbation protocol (docs/AUTHORING.md section 10). 2026-11-15.
+# OFFICIAL = task.yaml's start (shoe [0.0, 0.10] yaw 90). PERTURBED: mean and minimum over the 8 scoring starts; tuners
+# also report the 8 held-out starts. What moves (uniform; chosen): the shoe dx, dy +-3 cm and yaw +-20 deg (a shoe set
+# down in front of a person, toe roughly away; the planned lace and eyelets move with it). One object: no gap check.
+# Drawn with numpy default_rng(42) (scoring), default_rng(1042) (held out).
+official: {shoe: {on_table: [0.0, 0.10], yaw_deg: 90}}
+ranges: {shoe_dxy_m: [-0.03, 0.03], shoe_dyaw_deg: [-20, 20]}
+scoring:
+  - {id: s1, moves: {shoe: {dx: +0.016, dy: -0.004, dyaw_deg: +14.3}}}
+  - {id: s2, moves: {shoe: {dx: +0.012, dy: -0.024, dyaw_deg: +19.0}}}
+  - {id: s3, moves: {shoe: {dx: +0.016, dy: +0.017, dyaw_deg: -14.9}}}
+  - {id: s4, moves: {shoe: {dx: -0.003, dy: -0.008, dyaw_deg: +17.1}}}
+  - {id: s5, moves: {shoe: {dx: +0.009, dy: +0.019, dyaw_deg: -2.3}}}
+  - {id: s6, moves: {shoe: {dx: -0.016, dy: +0.003, dyaw_deg: -17.4}}}
+  - {id: s7, moves: {shoe: {dx: +0.020, dy: +0.008, dyaw_deg: +10.3}}}
+  - {id: s8, moves: {shoe: {dx: -0.009, dy: +0.028, dyaw_deg: +15.7}}}
+held_out:
+  - {id: h1, moves: {shoe: {dx: -0.009, dy: -0.008, dyaw_deg: +3.0}}}
+  - {id: h2, moves: {shoe: {dx: +0.015, dy: -0.019, dyaw_deg: +3.4}}}
+  - {id: h3, moves: {shoe: {dx: +0.002, dy: +0.006, dyaw_deg: -9.4}}}
+  - {id: h4, moves: {shoe: {dx: -0.029, dy: -0.016, dyaw_deg: +15.6}}}
+  - {id: h5, moves: {shoe: {dx: +0.024, dy: -0.026, dyaw_deg: -3.8}}}
+  - {id: h6, moves: {shoe: {dx: +0.021, dy: +0.029, dyaw_deg: +2.3}}}
+  - {id: h7, moves: {shoe: {dx: -0.011, dy: +0.006, dyaw_deg: +14.5}}}
+  - {id: h8, moves: {shoe: {dx: -0.020, dy: -0.018, dyaw_deg: +0.6}}}

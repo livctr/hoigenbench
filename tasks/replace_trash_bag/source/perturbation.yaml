@@ -1,0 +1,35 @@
+# replace_trash_bag: the perturbation protocol (docs/AUTHORING.md section 10). Applied by tasks/replace_trash_bag/
+# perturb.py (the can and the planned full bag lining it move together).
+#
+# The OFFICIAL score is the fixed start of task.yaml (the can's footprint centre at [0.0, 0.178] on the floor, yaw 0:
+# its front face 7.5 cm in front of the toes; the folded new bag on the counter at [-0.42, 0.10]). The PERTURBED score
+# is the mean (and the minimum) of the rubric totals over the 8 "scoring" starts; the 8 "held_out" starts are for
+# whoever tunes on the scoring ones.
+#
+# What moves: the can AND the full bag inside it (same dx, dy, dyaw about the can's origin), dx, dy uniform in
+# [-3, +3] cm and yaw in [-10, +10] deg (chosen: a can "at the end of the counter" sits within a few cm and degrees of
+# its spot; -3 cm in y keeps its front face 4.5 cm ahead of the toes; the worst corner (dx -3 cm, yaw 10 deg) stays
+# 8 mm clear of the counter's end at x = -0.30). The new bag, the counter and the body never
+# move. Fixed numbers drawn once with draw_starts.py: numpy default_rng(16) (scoring) and default_rng(1016)
+# (held out), `python draw_starts.py perturbation.yaml 16 0.03 10`, rounded to mm / 0.1 deg. The bags are pending:
+# `hgb taskcheck --starts` builds the 3.14 part (counter + can) for every start; the bags' starts after the flip.
+official: {trash_can: {pos: [0.0, 0.178, 0.0], yaw_deg: 0}, new_bag: {pos: [-0.42, 0.10, 0.91]}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.03, 0.03], dyaw_deg: [-10, 10]}
+scoring:
+  - {id: s1, dx: +0.004, dy: -0.004, dyaw_deg: -8.1}
+  - {id: s2, dx: -0.009, dy: +0.007, dyaw_deg: -9.6}
+  - {id: s3, dx: +0.022, dy: +0.021, dyaw_deg: -9.1}
+  - {id: s4, dx: +0.018, dy: -0.019, dyaw_deg: +3.9}
+  - {id: s5, dx: -0.021, dy: +0.011, dyaw_deg: +9.2}
+  - {id: s6, dx: +0.029, dy: +0.010, dyaw_deg: -6.7}
+  - {id: s7, dx: -0.006, dy: -0.013, dyaw_deg: +9.1}
+  - {id: s8, dx: -0.012, dy: +0.004, dyaw_deg: -1.9}
+held_out:
+  - {id: h1, dx: -0.016, dy: -0.003, dyaw_deg: -2.9}
+  - {id: h2, dx: +0.005, dy: -0.005, dyaw_deg: -0.3}
+  - {id: h3, dx: +0.026, dy: +0.005, dyaw_deg: +4.0}
+  - {id: h4, dx: +0.014, dy: -0.009, dyaw_deg: -9.8}
+  - {id: h5, dx: +0.014, dy: +0.004, dyaw_deg: +7.6}
+  - {id: h6, dx: +0.023, dy: +0.002, dyaw_deg: +4.8}
+  - {id: h7, dx: -0.003, dy: +0.027, dyaw_deg: +5.5}
+  - {id: h8, dx: -0.027, dy: -0.016, dyaw_deg: -8.5}

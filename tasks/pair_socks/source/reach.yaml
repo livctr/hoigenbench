@@ -1,0 +1,14 @@
+# pair_socks reach declarations (hoigenbench/taskkit/reach.py), 2026-11-15. Planned socks flat on the table
+# (top 0.74), cuffs toward the person: a1 cuff (-0.291, 0.101), a2 cuff (0.062, 0.092), b1 cuff (-0.066, 0.111), b2
+# cuff (0.287, 0.111); a1 / b1 middles (-0.27, 0.30) / (-0.09, 0.31). Contacts: take each moving sock by its cuff (right
+# pinch), lay it on its mate (right pinch at the mate's cuff, 1 cm up), hold the pair at its middle (left pinch), turn
+# the bottom sock's cuff (right pinch at the mate's cuff).
+contacts:
+  - {cid: take_a2, side: R, kind: pinch, p: [0.062, 0.092, 0.748], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lay_on_a1, side: R, kind: pinch, p: [-0.291, 0.101, 0.758], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: hold_a, side: L, kind: pinch, p: [-0.27, 0.30, 0.755], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: turn_a1_cuff, side: R, kind: pinch, p: [-0.291, 0.101, 0.750], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: take_b2, side: R, kind: pinch, p: [0.287, 0.111, 0.748], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: lay_on_b1, side: R, kind: pinch, p: [-0.066, 0.111, 0.758], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: hold_b, side: L, kind: pinch, p: [-0.09, 0.31, 0.755], n: [0, 0, -1], f: [0, 1, 0]}
+  - {cid: turn_b1_cuff, side: R, kind: pinch, p: [-0.066, 0.111, 0.750], n: [0, 0, -1], f: [0, 1, 0]}

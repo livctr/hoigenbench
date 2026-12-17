@@ -1,0 +1,159 @@
+{
+ "task": "make_bed",
+ "world": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "subject_facing": [
+   0,
+   1,
+   0
+  ],
+  "gravity": -9.81
+ },
+ "bed": {
+  "entity": "bed",
+  "mattress_entity": "bed_mattress",
+  "mattress_top": {
+   "x": [
+    -0.76,
+    0.76
+   ],
+   "y": [
+    0.0,
+    2.03
+   ],
+   "z": 0.6
+  },
+  "head_y": 2.03,
+  "foot_y": 0.0,
+  "centre_x": 0.0,
+  "pillow_zone": {
+   "x": [
+    -0.1,
+    0.1
+   ],
+   "y": [
+    1.5799999999999998,
+    1.8299999999999998
+   ],
+   "note": "where a centred pillow's centre lies: within 10 cm of the bed's centre line, its centre 20-45 cm from the headboard (a 51 cm deep pillow against the headboard)"
+  },
+  "comforter": {
+   "planned": true,
+   "size": [
+    2.29,
+    2.29
+   ],
+   "mass": 1.8,
+   "extras": [
+    "comforter_cover_frac",
+    "comforter_flat_rms_m",
+    "comforter_overhang_l_m",
+    "comforter_overhang_r_m",
+    "comforter_head_gap_m",
+    "comforter_floor_frac"
+   ],
+   "start": "bunched at the foot of the bed"
+  }
+ },
+ "subject": {
+  "set": "smplx",
+  "version": "v1_1",
+  "id": "neutral",
+  "mass_kg": 75.963,
+  "stature_m": 1.7254,
+  "strength": {
+   "right": 1.0,
+   "left": 1.0
+  },
+  "hand": "v3",
+  "pads": "on"
+ },
+ "objects": {
+  "pillow": {
+   "entity": "pillow",
+   "kind": "grasp_object",
+   "builder": "grasp_object",
+   "catalog": "pillow_rigid",
+   "mass": 0.7,
+   "material": "fabric",
+   "support": {
+    "pose": "flat",
+    "on": "table",
+    "yaw_deg": 0.0
+   },
+   "rest_quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up_axis": [
+    0,
+    0,
+    1
+   ],
+   "front_axis": [
+    1,
+    0,
+    0
+   ],
+   "catalog_parts": [
+    {
+     "name": "pillow",
+     "primitive": "box",
+     "size": [
+      0.33,
+      0.255,
+      0.06
+     ],
+     "pos": [
+      0.0,
+      0.0,
+      0.06
+     ],
+     "material": "fabric",
+     "graspable": true,
+     "role": "body"
+    }
+   ],
+   "aabb": [
+    [
+     -0.33,
+     -0.255,
+     0.0
+    ],
+    [
+     0.33,
+     0.255,
+     0.12
+    ]
+   ],
+   "dims": {
+    "size": [
+     0.66,
+     0.51,
+     0.12
+    ],
+    "largest": 0.66,
+    "smallest": 0.12,
+    "height": 0.12
+   }
+  }
+ },
+ "cameras": [
+  "cam_front",
+  "cam_side",
+  "cam_top",
+  "cam_hands"
+ ],
+ "initial_pose": "standing",
+ "sim": {
+  "dt": 0.002,
+  "control_hz": 60.0
+ },
+ "particles": null
+}

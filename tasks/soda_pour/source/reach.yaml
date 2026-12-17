@@ -1,0 +1,14 @@
+# soda_pour reach contacts (2026-11-15). Can (r 33 mm, 122 mm) at (0.10, 0.20) on the 0.74 m table, yaw 90:
+# the tab's ring end at (0.10, 0.179, 0.873) (20 mm toward the person from the axis, 11 mm above the lid), the mouth
+# centre at (0.10, 0.216, 0.862). Glass (rim r 35 mm, 81 mm) at (-0.08, 0.22).
+contacts:
+  - {cid: steady_can_L, side: L, kind: power, p: [0.10, 0.20, 0.80], n: [0.707, 0.707, 0], t: [0, 0, 1], r: 0.033,
+     free: [-60, -30, 0, 30, 60], note: "the left hand steadies the can while the right lifts the ring"}
+  - {cid: tab_ring_R, side: R, kind: pinch, p: [0.10, 0.178, 0.872], n: [0, 0.707, -0.707], f: [0, 0.707, 0.707],
+     free: [-90, -45, 0, 45, 90], note: "the right index fingertip under the ring end, lifting"}
+  - {cid: can_grasp_R, side: R, kind: power, p: [0.10, 0.20, 0.80], n: [0, 1, 0], t: [0, 0, 1], r: 0.033,
+     free: [-60, -30, 0, 30, 60]}
+  - {cid: glass_hold_L, side: L, kind: power, p: [-0.08, 0.20, 0.82], n: [0.5, 0.866, 0], t: [0, 0, 1], r: 0.033,
+     free: [-60, -30, 0, 30, 60], note: "the left hand lifts the glass ~6 cm and tilts it toward the can"}
+  - {cid: pour_over_glass_R, side: R, kind: power, p: [-0.01, 0.21, 0.90], n: [0, 1, 0], t: [-0.866, 0, -0.5],
+     r: 0.033, free: [-60, -30, 0, 30, 60], note: "the can tilted 120 deg, its mouth at the glass's rim"}

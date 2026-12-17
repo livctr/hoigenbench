@@ -1,0 +1,29 @@
+# kettle_fill perturbation protocol (docs/AUTHORING.md section 10; hoigenbench/taskkit/perturb.py reads it).
+# The OFFICIAL score is the fixed start of task.yaml (kettle and base at [0.30, 0.17], yaw 0). Next to it a run reports
+# the PERTURBED score: mean and minimum over the 8 "scoring" starts; the 8 "held_out" starts are for whoever tunes on
+# the scoring ones. What moves: only the kettle with its power base (one builder item), dx in [-3, +3] cm, dy in
+# [-2, +2] cm, yaw in [-20, +20] deg (chosen as tv_remote's +-3 cm / +-20 deg; dy narrower so the base stays >= 5 cm
+# from the counter's front edge and the base never reaches the basin: min gap to the basin rim 4.5 cm, to the front
+# edge 7.5 cm). The faucet is plumbing and does not move. Fixed numbers drawn once with numpy default_rng(53): per start
+# dx = uniform(-0.03, 0.03), dy = uniform(-0.02, 0.02), dyaw = uniform(-20, 20); the first 8 score, the next 8 are held out.
+official: {kettle: {on_table: [0.30, 0.17], yaw_deg: 0}}
+ranges: {dx_m: [-0.03, 0.03], dy_m: [-0.02, 0.02], dyaw_deg: [-20, 20]}
+object: kettle
+scoring:
+  - {id: s1, dx: -0.029, dy: +0.009, dyaw_deg: -6.8}
+  - {id: s2, dx: +0.026, dy: -0.016, dyaw_deg: +6.7}
+  - {id: s3, dx: +0.019, dy: +0.008, dyaw_deg: +19.9}
+  - {id: s4, dx: +0.016, dy: -0.008, dyaw_deg: -7.9}
+  - {id: s5, dx: +0.006, dy: +0.005, dyaw_deg: -12.7}
+  - {id: s6, dx: +0.017, dy: +0.016, dyaw_deg: +8.2}
+  - {id: s7, dx: -0.025, dy: +0.012, dyaw_deg: -5.0}
+  - {id: s8, dx: -0.025, dy: -0.019, dyaw_deg: +7.5}
+held_out:
+  - {id: h1, dx: +0.023, dy: +0.012, dyaw_deg: +0.1}
+  - {id: h2, dx: +0.023, dy: +0.020, dyaw_deg: -5.9}
+  - {id: h3, dx: -0.024, dy: +0.017, dyaw_deg: -0.5}
+  - {id: h4, dx: +0.029, dy: +0.009, dyaw_deg: -18.2}
+  - {id: h5, dx: +0.020, dy: +0.005, dyaw_deg: -1.0}
+  - {id: h6, dx: +0.010, dy: +0.004, dyaw_deg: +0.5}
+  - {id: h7, dx: -0.002, dy: -0.016, dyaw_deg: -17.1}
+  - {id: h8, dx: +0.024, dy: +0.001, dyaw_deg: +12.3}

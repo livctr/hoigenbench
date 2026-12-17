@@ -1,0 +1,50 @@
+# Benchmark scenario ADL-011 "Set a place setting" (tasks/adl_library.csv row 11). Drafted 2026-11-14.
+# Format: docs/AUTHORING.md. Sources: source/rubric.md, source/feasibility.md, source/perturbation.yaml, the catalog
+# entries (hoigenbench/grasp/catalog.yaml: dinner_plate, dinner_fork; catalog.d/A1.yaml: folded_napkin, placemat_rect,
+# table_knife_edged) for every object number.
+id: set_place_setting
+adl_id: ADL-011
+title: Set a place setting
+status: implemented                 # draft | pending_physics | implemented
+version: 4                    # v4 (2026-11-22): text only: the napkin may be pinched across its folded width (rubric unchanged). v3 (2026-11-22): plate pull to the edge <= 12 cm before its lift. v2 (2026-11-21): thin-walled plate dinner_plate_shell
+posture: seated
+tags: [seated, unimanual, pick-and-place, orient, in-hand-turn, rigid, adl-011]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+# drink_water's subject, body, chair and table (the person sets their own place at the dining table, seated):
+# the stock SMPL-X v1.1 neutral at betas 0, body v3, seat 0.40 m, table 0.74 m (a dining-table height: 2010 ADA 902.3
+# dining surfaces 28-34 in = 0.71-0.86 m).
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 90             # 4 items, each a reach-grasp-carry-place-release (~6-10 s each for a person: source/rubric.md M5); ~3x
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+physics: {noslip_iterations: 10}       # contact v3 needs the noslip pass (as drink_water); no particles
+
+# World frame: z up, origin on the floor under the midpoint of the table's near edge, +y away from the subject, +x to
+# the subject's right; `on_table` = [x, y] on the table top; `pos` z = the support surface (grasp_object lifts the
+# object's lowest point onto it).
+scene:
+  furniture:
+    - {name: table, type: table, params: {width: 1.2, depth: 0.8, height: 0.74, top_thickness: 0.03}}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # The placemat (12 x 18 in, long side across) centred in front of the seat, its near edge 2.5 cm from the table
+    # edge (utensils "about an inch from the table edge" in etiquette guides: chosen).
+    - {name: placemat, type: grasp_object, on_table: [0.0, 0.1775], yaw_deg: 0, params: {catalog: placemat_rect}}
+    # The "stack" on the right of the placemat (1.25 cm gap): the dinner plate (YCB 258 mm, 279 g); on its far part
+    # the folded napkin lying across (long side along x); on its near part the fork (tines to the right) and the knife
+    # (tip to the right, cutting edge away from the person), both across the plate. Plate top 24 mm above the table.
+    # v2 (rule (a), 2026-11-21): the thin-walled stand-in of the
+    # same YCB enamel plate (catalog.d/HM5i.yaml dinner_plate_shell: same 258 x 24 mm envelope, 279 g, 2.5 mm shell whose
+    # underside follows the top), so the fingers fit under the rim and the well as under the real stamped plate.
+    - {name: plate, type: grasp_object, on_table: [0.37, 0.17], yaw_deg: 0, params: {catalog: dinner_plate_shell}}
+    - {name: napkin, type: grasp_object, pos: [0.37, 0.2325, 0.764], yaw_deg: 0, params: {catalog: folded_napkin}}
+    - {name: fork, type: grasp_object, pos: [0.37, 0.14, 0.764], yaw_deg: 0, params: {catalog: dinner_fork}}
+    - {name: knife, type: grasp_object, pos: [0.37, 0.10, 0.764], yaw_deg: 0, params: {catalog: table_knife_edged}}

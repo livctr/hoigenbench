@@ -1,0 +1,56 @@
+# Benchmark scenario ADL-089 "Fill a water bottle and pack it in a backpack" (tasks/adl_library.csv row 89). Seated
+# relocation at a roll-under sink (adl_triage seated_variant "relocate-approved").
+# Drafted 2026-11-15. Sources: source/rubric.md, source/feasibility.md,
+# hoigenbench/sim/objects/faucet_emitter.py (the faucet particle emitter), bottle.py (drink_water's threaded
+# bottle and its thread: neck v3), a33_backpack.py (a daypack with a rigid side pocket: the stand-in).
+id: bottle_backpack
+adl_id: ADL-089
+title: Fill a water bottle and pack it in a backpack
+status: implemented
+version: 2                    # v2 (2026-11-22): E6 / X5 re-screw gate scaled to the cap height at the first seated frame (as drink_water)
+posture: seated
+tags: [seated, bimanual, faucet, particles, thread, unscrew, screw, insert, carry, adl-089]
+text: text.md
+rubric: rubric.py
+sources: [../adl_library.csv, source/rubric.md, source/perturbation.yaml, source/feasibility.md]
+
+subject: {set: smplx, version: v1_1, id: neutral}
+initial_pose: seated_hands_under_table
+body: {preset: v3}
+
+episode:
+  duration_s: 120            # ~3x a person's ~35-40 s estimate (source/rubric.md M3)
+  settle_s: 1.0
+  control_hz: 60
+  sim_dt: 0.002
+
+physics: {noslip_iterations: 10, iterations: 300}   # 300: water particles (AUTHORING 13; kettle_fill's setting)
+
+scene:
+  furniture:
+    # kettle_fill's roll-under sink (taskkit sink("roll_under")): counter 0.74 m, open below for the knees; a 0.40 x 0.28 m
+    # basin 0.15 m deep left of centre, the counter right of it free for the bottle and the backpack
+    - name: table
+      type: sink_counter
+      pos: [0.0, 0.0, 0.0]
+      params: {width: 1.2, depth: 0.61, height: 0.74, basin: [-0.25, 0.15, 0.08, 0.36], basin_depth: 0.15, cabinet: false,
+               support_friction: true}
+    - {name: chair, type: chair, params: {seat_height: 0.40, seat_depth: 0.45, seat_width: 0.46, back: true}, pos: [0.0, -0.32, 0.0]}
+  objects:
+    # single-lever faucet with running water (faucet_emitter, kettle_fill's placement): lever post at (-0.13, 0.31),
+    # outlet at (-0.05, 0.15) ~0.23 m over the deck. Water = drink_water's particle model (r 3.5 mm, v_p 2.8e-7 m3:
+    # bottle.py's calibration), so the bottle's fill reads as in drink_water; 2000 particles = 0.56 L available (the
+    # bottle holds ~0.55 L to the mouth). outlet_radius 7 mm: a junior (M16.5) aerator's ~14 mm stream [E], so the
+    # stream (+-3 mm of jitter) fits the 21.8 mm bore with the bottle within ~4 mm of the axis
+    - {name: faucet, type: faucet_emitter, on_table: [-0.13, 0.36],
+       params: {N: 1400, particle_radius: 0.0035, v_p: 2.8e-7, spout_reach: 0.16, outlet_radius: 0.007}}
+    # drink_water's 500 ml bottle (28 mm PCO-1881-like screw cap, neck v3 thread catch, coast stop), EMPTY, cap on,
+    # standing on the counter right of the basin (adaptation: no dish rack)
+    - name: bottle
+      type: threaded_bottle
+      on_table: [0.24, 0.15]
+      params: {body_radius: 0.034, body_height: 0.10, neck_radius: 0.0137, mouth_radius: 0.0109, cap_radius: 0.0152,
+               phi_eng_deg: 390, pitch_mm: 3.2, breakaway_torque: 0.12, running_torque: 0.06,
+               fill_count: 0, neck_version: 3, smooth_walls: true, thread_coast_stop: true}
+    # a packed daypack standing on the counter at the right, its side pocket (rigid sleeve) facing the person
+    - {name: backpack, type: a33_backpack, on_table: [0.42, 0.40], yaw_deg: 0}

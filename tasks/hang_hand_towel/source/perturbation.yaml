@@ -1,0 +1,24 @@
+# hang_hand_towel: perturbation protocol (draft, 2026-11-14). OFFICIAL = task.yaml (heap at [0.18, 0.22], seed 38).
+# What moves: only the towel heap (dx, dy in [-4, +4] cm, yaw in [-30, +30] deg, the crumple seed); the ring, wall,
+# furniture and body never move. Chosen ranges as fold_towel. Fixed numbers from numpy default_rng(38) / (1038).
+object: towel     # 12-08: the moved object (without it s1-s8 moved the wall)
+official: {on_table: [0.10, 0.40], yaw_deg: 0, crumple_seed: 38}   # v2
+ranges: {dx_m: [-0.04, 0.04], dy_m: [-0.04, 0.04], dyaw_deg: [-30, 30], crumple_seed: [100, 999]}
+scoring:
+  - {id: s1, dx: -0.001, dy: -0.020, dyaw_deg: +13.2, crumple_seed: 529}
+  - {id: s2, dx: +0.035, dy: -0.037, dyaw_deg: +20.1, crumple_seed: 670}
+  - {id: s3, dx: -0.000, dy: -0.005, dyaw_deg: -0.9, crumple_seed: 724}
+  - {id: s4, dx: -0.034, dy: +0.019, dyaw_deg: +10.2, crumple_seed: 221}
+  - {id: s5, dx: -0.008, dy: +0.002, dyaw_deg: -6.3, crumple_seed: 442}
+  - {id: s6, dx: -0.023, dy: +0.027, dyaw_deg: +1.3, crumple_seed: 465}
+  - {id: s7, dx: +0.010, dy: +0.011, dyaw_deg: -18.4, crumple_seed: 400}
+  - {id: s8, dx: +0.007, dy: +0.003, dyaw_deg: +11.4, crumple_seed: 218}
+held_out:
+  - {id: h1, dx: -0.014, dy: -0.032, dyaw_deg: -6.4, crumple_seed: 613}
+  - {id: h2, dx: +0.005, dy: +0.010, dyaw_deg: +15.0, crumple_seed: 443}
+  - {id: h3, dx: +0.035, dy: +0.030, dyaw_deg: -18.8, crumple_seed: 132}
+  - {id: h4, dx: -0.008, dy: -0.028, dyaw_deg: +9.0, crumple_seed: 630}
+  - {id: h5, dx: -0.022, dy: -0.029, dyaw_deg: +16.6, crumple_seed: 865}
+  - {id: h6, dx: -0.029, dy: -0.015, dyaw_deg: +12.6, crumple_seed: 399}
+  - {id: h7, dx: +0.025, dy: -0.013, dyaw_deg: +21.9, crumple_seed: 559}
+  - {id: h8, dx: -0.038, dy: +0.023, dyaw_deg: +15.8, crumple_seed: 164}
